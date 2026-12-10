@@ -7,6 +7,7 @@ permissions:
   contents: write
   pull-requests: write
   issues: write
+  actions: write   # to dispatch CI on the bot PR branch
 concurrency: { group: watch, cancel-in-progress: false }
 jobs:
   watch:
@@ -51,6 +52,7 @@ jobs:
           if [ -n "$(git status --porcelain data/offers)" ]; then echo "data=true" >> "$GITHUB_OUTPUT"; fi
       # Data edits go through a pull request for a human to review.
       - uses: peter-evans/create-pull-request@v7
+        id: cpr
         if: steps.what.outputs.data == 'true'
         with:
           branch: bot/daily-watch
@@ -59,6 +61,10 @@ jobs:
           commit-message: 'watch: update data from official pages'
           title: 'watch: official pages changed'
           body-path: .watch/pr-body.md
+      # PRs opened with GITHUB_TOKEN don't trigger CI, so run the required `check` explicitly.
+      - name: Run CI on the bot PR
+        if: steps.cpr.outputs.pull-request-head-sha != ''
+        run: gh workflow run ci.yml --ref bot/daily-watch
       # Pages changed or failed but nothing was edited: keep one rolling issue for a human look.
       - name: Open or update the review issue
         if: steps.what.outputs.data != 'true' && (steps.what.outputs.review != '0' || steps.what.outputs.failed != '0')

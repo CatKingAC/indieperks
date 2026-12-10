@@ -1,6 +1,9 @@
 name: Validate and build
 on:
   pull_request:
+  # Bot PRs are opened with GITHUB_TOKEN, which does not fire pull_request,
+  # so the Daily watch workflow dispatches this run on the bot branch instead.
+  workflow_dispatch:
   push:
     branches: [main]
 jobs:
