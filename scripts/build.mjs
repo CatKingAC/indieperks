@@ -17,7 +17,7 @@ const CONTACT = 'support@indieperks.dev';
 const ABOUT_UPDATED = '2026-12-10'; // bump when the About page text changes (sitemap lastmod)
 // Kit (kit.com) form ids for the monthly email, one form per language. They are public by design (Kit's own embed
 // code shows them). While an id is null the email box is hidden and only the RSS feeds are offered.
-const KIT_FORMS = { en: process.env.KIT_FORM_EN || null, zh: process.env.KIT_FORM_ZH || null };
+const KIT_FORMS = { en: process.env.KIT_FORM_EN || '10315875', zh: process.env.KIT_FORM_ZH || '10315879' };
 const INDEXNOW_KEY = '5f0c3a9e2b7d4e81a6c94f2d7b3e1a08';
 const LANGS = ['en', 'zh'];
 const PREFIX = { en: '', zh: '/zh' };
