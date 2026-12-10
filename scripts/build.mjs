@@ -15,6 +15,9 @@ const DIST = join(ROOT, 'dist');
 const BLOG_DIR = join(ROOT, 'content', 'blog');
 const CONTACT = 'support@indieperks.dev';
 const ABOUT_UPDATED = '2026-12-10'; // bump when the About page text changes (sitemap lastmod)
+// Kit (kit.com) form ids for the monthly email, one form per language. They are public by design (Kit's own embed
+// code shows them). While an id is null the email box is hidden and only the RSS feeds are offered.
+const KIT_FORMS = { en: process.env.KIT_FORM_EN || null, zh: process.env.KIT_FORM_ZH || null };
 const INDEXNOW_KEY = '5f0c3a9e2b7d4e81a6c94f2d7b3e1a08';
 const LANGS = ['en', 'zh'];
 const PREFIX = { en: '', zh: '/zh' };
@@ -58,7 +61,7 @@ const T = {
     details: 'Details', gotchas: 'Gotchas', changelog: 'Changelog', sources: 'Sources',
     manual: 'manual check', watched: 'watched daily',
     report: 'Report a change or mistake', edit: 'Edit on GitHub ↗',
-    changesTitle: 'Recent changes', changesLede: 'Adjustments, shutdowns and new rules across credits and free tiers, newest first. Subscribe via <a href="/changes.xml">RSS</a>.',
+    changesTitle: 'Recent changes', changesLede: 'Adjustments, shutdowns and new rules across credits and free tiers, newest first. Follow them by <a href="/changes.xml">RSS</a> or <a href="/subscribe/">email</a>.',
     changesDesc: 'Latest changes to cloud credits and free tiers for indie developers.',
     blogTitle: 'Blog', blogLede: 'Occasional write-ups for indie developers: monthly roundups, applying for credits, combining free tiers, lessons learned.', noPosts: '// no posts yet',
     blogDesc: 'The IndiePerks blog: monthly roundups of cloud credits and free tiers, how to apply, and lessons learned by indie developers.',
@@ -75,7 +78,21 @@ const T = {
     footer: 'Data comes from official pages, and every entry shows when it was verified. Programs change often, so confirm on the official page before applying.',
     homeDesc: (n) => `${n} startup credits and free tiers for indie developers and bootstrapped founders: who can apply without a VC, how to apply, and when each was last verified.`,
     notFound: 'no such file or directory', backHome: 'Back to home',
-    rssChanges: 'IndiePerks changes', rssBlog: 'IndiePerks blog',
+    rssChanges: 'IndiePerks changes', rssBlog: 'IndiePerks blog', rssAll: 'IndiePerks',
+    subTitle: 'Subscribe', subDesc: 'Get IndiePerks updates by RSS or a monthly email: new posts, and every change to cloud credits and free tiers.',
+    subLede: 'Two ways to keep up. Pick whatever fits how you read.',
+    subBoxTitle: 'Stay in the loop',
+    subBoxText: 'One email a month with the roundup of credits and free tiers. Or follow by RSS.',
+    emailTitle: 'Monthly email', emailText: 'The monthly roundup in your inbox: new programs, cuts and rule changes, checked against the official pages. One email a month, no ads, unsubscribe any time.',
+    emailLabel: 'Email address', emailPlaceholder: 'you@example.com', emailButton: 'subscribe',
+    emailOk: 'Almost done. Check your inbox and click the confirmation link.', emailErr: 'That did not work. Check the address and try again.',
+    rssTitle: 'RSS feeds', rssText: 'Paste a feed URL into any RSS reader (Feedly, Inoreader, NetNewsWire, Readwise…). Most people only need the first one.',
+    feeds: {
+      all: ['All updates', 'Blog posts and data changes in one feed. Recommended.'],
+      blog: ['Blog only', 'Monthly roundups and longer posts.'],
+      changes: ['Changes only', 'One item for every change to an entry: new programs, cuts, shutdowns.'],
+    },
+    copyFeed: 'copy URL', moreWays: 'all ways to subscribe →',
   },
   zh: {
     siteTitle: 'IndiePerks · 独立开发者创业优惠和云服务免费额度',
@@ -93,7 +110,7 @@ const T = {
     details: '详情', gotchas: '要注意的坑', changelog: '变更记录', sources: '数据来源',
     manual: '需手动核实', watched: '每日自动检测',
     report: '报告变化或错误', edit: '在 GitHub 上修改 ↗',
-    changesTitle: '最近变化', changesLede: '各家额度和免费档的调整、下线和新规则，按时间倒序。可以用 <a href="/zh/changes.xml">RSS</a> 订阅。',
+    changesTitle: '最近变化', changesLede: '各家额度和免费档的调整、下线和新规则，按时间倒序。可以用 <a href="/zh/changes.xml">RSS</a> 或<a href="/zh/subscribe/">邮件</a>订阅。',
     changesDesc: '独立开发者云额度、创业项目和免费档的最新调整、暂停和下线记录，按时间倒序，每条都附官方来源和核实日期。',
     blogTitle: '博客', blogLede: '给独立开发者的不定期文章：每月合集、额度怎么申请、免费档怎么搭、踩过的坑。', noPosts: '// 还没有文章',
     blogDesc: 'IndiePerks 博客：每月整理独立开发者能拿的云额度和免费档，以及申请方法和踩坑记录。',
@@ -110,7 +127,21 @@ const T = {
     footer: '数据来自各家官方页面，每条都标了核实日期。额度和条件经常调整，申请前请点开官方链接确认。',
     homeDesc: (n) => `独立开发者创业优惠和云服务免费额度大全，共 ${n} 条：不靠风投能不能申请、怎么申请、超额会怎样，每条标注核实日期。`,
     notFound: '没有这个页面', backHome: '回到首页',
-    rssChanges: 'IndiePerks 变更', rssBlog: 'IndiePerks 博客',
+    rssChanges: 'IndiePerks 变更', rssBlog: 'IndiePerks 博客', rssAll: 'IndiePerks 中文',
+    subTitle: '订阅', subDesc: '用 RSS 或每月一封邮件订阅 IndiePerks：新文章，以及云额度和免费档的每一次变化。',
+    subLede: '两种方式，按你的阅读习惯选一个就行。',
+    subBoxTitle: '订阅更新',
+    subBoxText: '每月一封邮件，整理当月的额度和免费档变化。也可以用 RSS 订阅。',
+    emailTitle: '每月邮件', emailText: '每月合集直接发到邮箱：新项目、额度缩水、规则调整，都对照官方页面核实过。每月一封，没有广告，随时退订。',
+    emailLabel: '邮箱地址', emailPlaceholder: 'you@example.com', emailButton: '订阅',
+    emailOk: '还差一步：去邮箱点一下确认链接。', emailErr: '没成功，检查一下邮箱地址再试一次。',
+    rssTitle: 'RSS 订阅源', rssText: '把订阅地址粘贴到任意 RSS 阅读器（Feedly、Inoreader、NetNewsWire、Folo 等）。大多数人订第一个就够了。',
+    feeds: {
+      all: ['全部更新', '博客文章和数据变更合在一起，推荐订这个。'],
+      blog: ['只看博客', '每月合集和长文。'],
+      changes: ['只看变更', '每条数据变化一条：新项目、额度缩水、下线。'],
+    },
+    copyFeed: '复制地址', moreWays: '所有订阅方式 →',
   },
 };
 
@@ -218,7 +249,7 @@ function layout({ lang, title, description, path, body, active = '', head = '', 
   // Brand suffix only while the whole title stays short; Google shows the site name separately anyway.
   const full = fullTitle ?? (!title ? t.siteTitle : `${title} · IndiePerks`.length <= 65 ? `${title} · IndiePerks` : title);
   const other = lang === 'en' ? 'zh' : 'en';
-  const nav = [['/', 'perks'], ['/changes/', 'changes'], ['/blog/', 'blog'], ['/about/', 'about']];
+  const nav = [['/', 'perks'], ['/changes/', 'changes'], ['/blog/', 'blog'], ['/subscribe/', 'subscribe'], ['/about/', 'about']];
   const url = `${SITE}${p}${path}`;
   const hreflang = alt
     ? `<link rel="alternate" hreflang="en" href="${SITE}${path}">
@@ -241,8 +272,9 @@ ${hreflang}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="alternate" type="application/rss+xml" title="${esc(t.rssChanges)}" href="${SITE}${p}/changes.xml">
+<link rel="alternate" type="application/rss+xml" title="${esc(t.rssAll)}" href="${SITE}${p}/feed.xml">
 <link rel="alternate" type="application/rss+xml" title="${esc(t.rssBlog)}" href="${SITE}${p}/blog.xml">
+<link rel="alternate" type="application/rss+xml" title="${esc(t.rssChanges)}" href="${SITE}${p}/changes.xml">
 <meta property="og:site_name" content="IndiePerks">
 <meta property="og:title" content="${esc(title || t.siteTitle)}">
 <meta property="og:description" content="${esc(description)}">
@@ -274,7 +306,7 @@ ${body}
 <footer class="wrap foot">
   <nav class="cats mono" aria-label="${esc(t.categories)}">${Object.keys(GUIDES).map((g) => `<a href="${p}/${g}/">#${g}</a>`).join('')}${Object.entries(CATEGORIES).map(([k, v]) => `<a href="${p}/c/${k}/">#${esc(v[lang])}</a>`).join('')}</nav>
   <p>${esc(t.footer)}</p>
-  <p class="mono">MIT (code) · CC BY 4.0 (data) · <a href="${REPO}">github</a> · <a href="${p}/changes.xml">rss</a> · <a href="/data.json">data.json</a> · <a href="https://x.com/${X_HANDLE}">@${X_HANDLE}</a> · <a href="mailto:${CONTACT}">${CONTACT}</a></p>
+  <p class="mono">MIT (code) · CC BY 4.0 (data) · <a href="${REPO}">github</a> · <a href="${p}/about/">about</a> · <a href="${p}/subscribe/">subscribe</a> · <a href="${p}/feed.xml">rss</a> · <a href="/data.json">data.json</a> · <a href="https://x.com/${X_HANDLE}">@${X_HANDLE}</a> · <a href="mailto:${CONTACT}">${CONTACT}</a></p>
 </footer>
 <script src="/site.js" defer></script>
 </body>
@@ -333,6 +365,7 @@ function indexPage(lang) {
   </dl>
 </section>
 ${recent.length ? `<section class="log reveal"><h2 class="sec"><span class="mono" aria-hidden="true">// </span>${t.recent}</h2><ul>${recent.map((c) => `<li><time class="mono" datetime="${c.date}">${c.date}</time><a href="${p}/o/${c.offer.id}/">${esc(c.offer.name)}</a><span>${esc(c.note)}</span></li>`).join('')}</ul><a class="more mono" href="${p}/changes/">${t.allChanges}</a></section>` : ''}
+${subscribeBox(lang, 'home-email')}
 <section class="filters" id="filters" aria-label="filters" data-result-all="${esc(t.resultAll('{n}'))}" data-result-some="${esc(t.resultSome('{n}', '{t}'))}" data-items="${esc(t.items)}">
   <div class="search"><span class="mono" aria-hidden="true">&gt;</span><input type="search" id="q" placeholder="${esc(t.search)}" aria-label="search" autocomplete="off"></div>
   <div class="chips" role="group" aria-label="category">
@@ -539,7 +572,8 @@ function changesPage(lang) {
   const p = PREFIX[lang];
   const body = `<h1 class="page-title">${t.changesTitle}</h1>
 <p class="lede">${t.changesLede}</p>
-<ul class="timeline">${allChanges(lang).map((c) => `<li class="reveal"><time class="mono" datetime="${c.date}">${c.date}</time><span><a href="${p}/o/${c.offer.id}/">${esc(c.offer.name)}</a>: ${esc(c.note)}</span></li>`).join('')}</ul>`;
+<ul class="timeline">${allChanges(lang).map((c) => `<li class="reveal"><time class="mono" datetime="${c.date}">${c.date}</time><span><a href="${p}/o/${c.offer.id}/">${esc(c.offer.name)}</a>: ${esc(c.note)}</span></li>`).join('')}</ul>
+${subscribeBox(lang)}`;
   return layout({ lang, title: t.changesTitle, description: t.changesDesc, path: '/changes/', body, active: 'changes' });
 }
 
@@ -553,7 +587,8 @@ function blogIndex(lang) {
   <h2 style="view-transition-name:n-${n.slug}">${esc(n.title)}</h2>
   <p>${esc(n.summary)}</p>
   <div class="tags">${n.tags.map((g) => `<span class="tag">#${esc(g)}</span>`).join('')}</div>
-</a>`).join('') || `<p class="mono">${t.noPosts}</p>`}</div>`;
+</a>`).join('') || `<p class="mono">${t.noPosts}</p>`}</div>
+${subscribeBox(lang)}`;
   return layout({ lang, title: t.blogTitle, description: t.blogDesc, path: '/blog/', body, active: 'blog' });
 }
 
@@ -588,6 +623,7 @@ function postPage(n, lang) {
   ${shares.map(([name, href]) => `<a class="chip" href="${href}" target="_blank" rel="noopener">#${name}</a>`).join('')}
   <button type="button" class="chip" data-copy="${url}" data-copied="${esc(t.copied)}">#${t.copy}</button>
 </div>
+${subscribeBox(lang)}
 <p class="actions"><a class="btn ghost" href="${p}/blog/">${t.allPosts}</a></p>
 ${ld({ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: n.title, description: n.summary, inLanguage: HTML_LANG[lang], datePublished: `${n.date}T00:00:00Z`, dateModified: `${n.updated}T00:00:00Z`, author: [author], publisher: { '@type': 'Organization', name: 'IndiePerks', url: `${SITE}/`, logo: { '@type': 'ImageObject', url: `${SITE}/apple-touch-icon.png` } }, image: [`${SITE}${og}`], mainEntityOfPage: url })}
 ${breadcrumbs([[t.home, `${p}/`], [t.blogTitle, `${p}/blog/`], [n.title, `${p}/blog/${n.slug}/`]])}`;
@@ -662,6 +698,57 @@ function aboutPage(lang) {
   return layout({ lang, title: t.aboutTitle, description: t.aboutDesc, path: '/about/', body, active: 'about' });
 }
 
+// ---------- subscribe ----------
+const feedUrl = (lang, kind) => `${SITE}${PREFIX[lang]}/${{ all: 'feed', blog: 'blog', changes: 'changes' }[kind]}.xml`;
+
+function emailForm(lang, id) {
+  const t = T[lang];
+  const form = KIT_FORMS[lang];
+  if (!form) return '';
+  // Posts straight to Kit's public form endpoint. Works without JS (Kit shows its own confirmation page);
+  // site.js upgrades it to an inline message. Kit sends the double opt-in email.
+  return `<form class="signup" action="https://app.kit.com/forms/${esc(form)}/subscriptions" method="post" data-kit data-ok="${esc(t.emailOk)}" data-err="${esc(t.emailErr)}">
+  <label class="sr" for="${id}">${t.emailLabel}</label>
+  <div class="search"><span class="mono" aria-hidden="true">@</span><input id="${id}" type="email" name="email_address" required autocomplete="email" inputmode="email" placeholder="${esc(t.emailPlaceholder)}"></div>
+  <button class="btn" type="submit">${t.emailButton}</button>
+  <p class="signup-msg mono" role="status" aria-live="polite"></p>
+</form>`;
+}
+
+function subscribeBox(lang, id = 'sub-email') {
+  const t = T[lang];
+  const p = PREFIX[lang];
+  return `<aside class="subbox reveal" aria-labelledby="${id}-h">
+  <h2 class="sec" id="${id}-h"><span class="mono" aria-hidden="true">// </span>${t.subBoxTitle}</h2>
+  <p class="muted">${KIT_FORMS[lang] ? t.subBoxText : t.rssText}</p>
+  ${emailForm(lang, id)}
+  <p class="mono subbox-links"><a href="${feedUrl(lang, 'all')}">rss</a> · <a href="${p}/subscribe/">${t.moreWays}</a></p>
+</aside>`;
+}
+
+function subscribePage(lang) {
+  const t = T[lang];
+  const email = KIT_FORMS[lang] ? `<section class="subsec reveal">
+  <h2 class="sec"><span class="mono" aria-hidden="true">01 </span>${t.emailTitle}</h2>
+  <p class="muted">${t.emailText}</p>
+  ${emailForm(lang, 'page-email')}
+</section>` : '';
+  const feeds = ['all', 'blog', 'changes'].map((k) => `<li>
+    <div><b>${t.feeds[k][0]}</b><span class="muted">${t.feeds[k][1]}</span></div>
+    <code>${feedUrl(lang, k)}</code>
+    <span class="feed-actions"><button type="button" class="chip" data-copy="${feedUrl(lang, k)}" data-copied="${esc(t.copied)}">#${t.copyFeed}</button><a class="chip" href="${feedUrl(lang, k)}">#rss</a></span>
+  </li>`).join('');
+  const body = `<h1 class="page-title">${t.subTitle}</h1>
+<p class="lede">${t.subLede}</p>
+${email}
+<section class="subsec reveal">
+  <h2 class="sec"><span class="mono" aria-hidden="true">${email ? '02' : '01'} </span>${t.rssTitle}</h2>
+  <p class="muted">${t.rssText}</p>
+  <ul class="feeds">${feeds}</ul>
+</section>`;
+  return layout({ lang, title: t.subTitle, description: t.subDesc, path: '/subscribe/', body, active: 'subscribe' });
+}
+
 function rss({ title, link, self, description, lang, items }) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
@@ -674,7 +761,7 @@ ${items.map((i) => `<item>
   <title>${esc(i.title)}</title>
   <link>${i.link}</link>
   <guid isPermaLink="${i.guid ? 'false' : 'true'}">${esc(i.guid || i.link)}</guid>
-  <pubDate>${new Date(`${i.date}T00:00:00Z`).toUTCString()}</pubDate>
+  <pubDate>${new Date(`${i.date}T00:00:00Z`).toUTCString()}</pubDate>${i.category ? `\n  <category>${esc(i.category)}</category>` : ''}
   <description>${esc(i.description)}</description>
 </item>`).join('\n')}
 </channel></rss>`;
@@ -694,6 +781,7 @@ if (existsSync(join(ROOT, 'src', 'public'))) cpSync(join(ROOT, 'src', 'public'),
 const pages = [
   { path: '/', langs: LANGS, lastmod: allOffersUpdated },
   { path: '/changes/', langs: LANGS, lastmod: allOffersUpdated },
+  { path: '/subscribe/', langs: LANGS, lastmod: ABOUT_UPDATED },
   { path: '/about/', langs: LANGS, lastmod: maxDate([ABOUT_UPDATED, allOffersUpdated]) },
   { path: '/blog/', langs: LANGS, lastmod: maxDate([...posts.en.map((n) => n.updated), ABOUT_UPDATED]) },
   ...posts.en.map((n) => ({ path: `/blog/${n.slug}/`, langs: n.hasZh ? LANGS : ['en'], lastmod: maxDate([n.updated, posts.zh.find((z) => z.slug === n.slug)?.updated]) })),
@@ -713,13 +801,19 @@ for (const lang of LANGS) {
   for (const c of Object.keys(CATEGORIES)) write(at(`c/${c}/index.html`), categoryPage(c, lang));
   for (const g of Object.keys(GUIDES)) write(at(`${g}/index.html`), guidePage(g, lang));
   for (const o of offers) write(at(`o/${o.id}/index.html`), offerPage(o, lang));
+  write(at('subscribe/index.html'), subscribePage(lang));
+  // RSS: changes (one item per data change), blog, and both together (the one we promote)
+  const changeItems = allChanges(lang).slice(0, 50).map((c) => ({ title: `${c.offer.name}: ${c.note}`, link: `${SITE}${PREFIX[lang]}/o/${c.offer.id}/`, guid: `${lang}-${c.offer.id}-${c.date}-${c.note.slice(0, 20)}`, date: c.date, description: c.note, category: lang === 'zh' ? '变更' : 'change' }));
+  const postItems = posts[lang].map((n) => ({ title: n.title, link: `${SITE}${postUrl(n, lang)}`, date: n.date, description: n.summary, category: lang === 'zh' ? '博客' : 'blog' }));
   write(at('changes.xml'), rss({
-    title: T[lang].rssChanges, link: `${SITE}${PREFIX[lang]}/changes/`, self: `${SITE}${PREFIX[lang]}/changes.xml`, description: T[lang].changesDesc, lang,
-    items: allChanges(lang).slice(0, 50).map((c) => ({ title: `${c.offer.name}: ${c.note}`, link: `${SITE}${PREFIX[lang]}/o/${c.offer.id}/`, guid: `${lang}-${c.offer.id}-${c.date}-${c.note.slice(0, 20)}`, date: c.date, description: c.note })),
+    title: T[lang].rssChanges, link: `${SITE}${PREFIX[lang]}/changes/`, self: feedUrl(lang, 'changes'), description: T[lang].changesDesc, lang, items: changeItems,
   }));
   write(at('blog.xml'), rss({
-    title: T[lang].rssBlog, link: `${SITE}${PREFIX[lang]}/blog/`, self: `${SITE}${PREFIX[lang]}/blog.xml`, description: T[lang].blogDesc, lang,
-    items: posts[lang].map((n) => ({ title: n.title, link: `${SITE}${postUrl(n, lang)}`, date: n.date, description: n.summary })),
+    title: T[lang].rssBlog, link: `${SITE}${PREFIX[lang]}/blog/`, self: feedUrl(lang, 'blog'), description: T[lang].blogDesc, lang, items: postItems,
+  }));
+  write(at('feed.xml'), rss({
+    title: T[lang].rssAll, link: `${SITE}${PREFIX[lang]}/`, self: feedUrl(lang, 'all'), description: T[lang].subDesc, lang,
+    items: [...postItems, ...changeItems].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 60),
   }));
   write(at('404.html'), layout({ lang, title: '404', description: T[lang].notFound, path: '/404', alt: false, noindex: true, body: `<section class="hero"><p class="term mono"><span class="prompt">$</span> cd this-page</p><h1>404<br><em>${T[lang].notFound}</em></h1><p><a class="btn" href="${PREFIX[lang]}/">${T[lang].backHome}</a></p></section>` }));
 }
@@ -729,6 +823,15 @@ for (const n of posts.en) write(`blog/${n.slug}/index.md`, n.markdown.replace(/\
 write('devto.json', JSON.stringify(posts.en.filter((n) => n.devto).map((n) => ({
   slug: n.slug, title: n.title, description: n.summary || '', tags: (n.devto_tags || []).slice(0, 4),
   canonical_url: `${SITE}/blog/${n.slug}/`, markdown_path: `/blog/${n.slug}/index.md`,
+})), null, 2));
+
+// Monthly email: posts with `newsletter: true` become Kit broadcasts, sent by the Worker cron (one per language,
+// to the subscribers of that language's form). Links are absolute so they work in an inbox.
+const absLinks = (html) => html.replace(/(href|src)="\/(?!\/)/g, `$1="${SITE}/`);
+write('newsletter.json', JSON.stringify(LANGS.flatMap((lang) => posts[lang].filter((n) => n.newsletter && (lang === 'en' || n.hasZh)).map((n) => {
+  const url = `${SITE}${postUrl(n, lang)}`;
+  const web = lang === 'zh' ? `在网页上阅读：<a href="${url}">${url}</a>` : `Read it on the web: <a href="${url}">${url}</a>`;
+  return { key: `indieperks:${lang}:${n.slug}`, lang, slug: n.slug, date: n.date, subject: n.title, preview: n.summary, url, html: `${absLinks(n.html)}\n<hr>\n<p>${web}</p>` };
 })), null, 2));
 
 write('data.json', JSON.stringify({ generated: today, license: 'CC BY 4.0', source: SITE, offers }, null, 2));

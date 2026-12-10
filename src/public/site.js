@@ -46,6 +46,35 @@
     });
   }
 
+  // Email signup: post to Kit's form endpoint and show the result inline.
+  // If the request can't be made from here, fall back to a normal form post (Kit shows its own page).
+  for (const f of $$('form[data-kit]')) {
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = $('button', f);
+      const msg = $('.signup-msg', f);
+      const email = f.elements.email_address.value.trim();
+      btn.disabled = true;
+      f.classList.remove('ok', 'err');
+      let res;
+      try {
+        res = await fetch(f.action, {
+          method: 'POST',
+          headers: { accept: 'application/json', 'content-type': 'application/json' },
+          body: JSON.stringify({ email_address: email }),
+        });
+      } catch {
+        f.submit();
+        return;
+      }
+      const data = await res.json().catch(() => ({}));
+      btn.disabled = false;
+      const ok = res.ok && data.status === 'success';
+      f.classList.add(ok ? 'ok' : 'err');
+      msg.textContent = ok ? f.dataset.ok : f.dataset.err;
+    });
+  }
+
   // ---------- Home page filters ----------
   const q = $('#q');
   if (!q) return;

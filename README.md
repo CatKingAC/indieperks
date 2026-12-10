@@ -142,6 +142,7 @@ src/worker.js       Cloudflare Worker (serves the site, IndexNow pings, cross-po
 2. Build command `npm run build`, deploy command `npx wrangler deploy`.
 3. Worker → Settings → Domains & Routes → add `indieperks.dev`.
 4. Optional: add the secret `DEVTO_API_KEY` to cross-post blog posts marked `devto: true` to dev.to.
+5. Optional: monthly email via [Kit](https://kit.com). Add the secret `KIT_API_KEY`, put your two Kit form ids in `KIT_FORMS` in `scripts/build.mjs`, and create segments named `IndiePerks EN` and `IndiePerks ZH`. Posts marked `newsletter: true` are emailed once per language by the daily cron.
 
 **GitHub**
 - Settings → Actions → General → enable *Allow GitHub Actions to create and approve pull requests*.
