@@ -102,9 +102,9 @@ async function allowedByRobots(url) {
   return robotsAllows(robotsCache.get(u.origin), u.pathname + u.search);
 }
 
-async function fetchText(url) {
-  const target = baseOverride ? `${baseOverride}/${slugForUrl(url)}.html` : url;
-  if (!baseOverride && !(await allowedByRobots(url))) return { error: 'disallowed by robots.txt' };
+async function fetchText(url, fetchUrl = url) {
+  const target = baseOverride ? `${baseOverride}/${slugForUrl(url)}.html` : fetchUrl;
+  if (!baseOverride && !(await allowedByRobots(fetchUrl))) return { error: 'disallowed by robots.txt' };
   try {
     const res = await fetch(target, {
       headers: { 'user-agent': UA, 'accept-language': 'en-US,en;q=0.9' },
@@ -133,7 +133,7 @@ async function main() {
     for (const src of o.sources) {
       if (src.watch === false) continue;
       const file = join(SNAP_DIR, o.id, `${slugForUrl(src.url)}.txt`);
-      const result = await fetchText(src.url);
+      const result = await fetchText(src.url, src.fetch);
       if (result.error) {
         report.failed.push({ id: o.id, url: src.url, error: result.error });
         console.log(`✗ ${o.id} ${src.url}：${result.error}`);

@@ -16,6 +16,8 @@ gotchas:
 url: https://ai.google.dev/gemini-api/docs/pricing
 sources:
 - url: https://ai.google.dev/gemini-api/docs/pricing
+  fetch: https://ai.google.dev/gemini-api/docs/pricing.md.txt
+  note: the HTML page renders with JavaScript, so the watch reads the Markdown export
 last_verified: 2026-12-08
 changes:
 - date: 2026-12-08

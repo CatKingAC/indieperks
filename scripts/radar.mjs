@@ -21,9 +21,25 @@ const FEEDS = [
 ];
 
 async function get(url, as = 'json') {
-  const res = await fetch(url, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(30000) });
+  const headers = { 'user-agent': UA };
+  if (url.startsWith('https://api.github.com/') && process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  const res = await fetch(url, { headers, signal: AbortSignal.timeout(30000) });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return as === 'json' ? res.json() : res.text();
+}
+
+// Added Markdown list items in a GitHub commit (from its /commit/<sha> link), cut to one line each
+async function addedListLines(link) {
+  const m = link.match(/github\.com\/([^/]+\/[^/]+)\/commit\/([0-9a-f]{7,40})/);
+  if (!m) return [];
+  try {
+    const c = await get(`https://api.github.com/repos/${m[1]}/commits/${m[2]}`);
+    return (c.files || [])
+      .flatMap((f) => (f.patch || '').split('\n'))
+      .filter((l) => /^\+\s*[-*]\s/.test(l))
+      .map((l) => l.replace(/^\+\s*[-*]\s*/, '').replace(/\s+/g, ' ').slice(0, 280))
+      .slice(0, 3);
+  } catch { return []; }
 }
 
 async function main() {
@@ -67,7 +83,11 @@ async function main() {
         .filter((e) => !/^merge (pull request|branch)/i.test(e.title));
       if (entries.length) {
         lines.push(`\n## Recent commits to ${f.name}\n`);
-        for (const e of entries.slice(0, 30)) lines.push(`- [ ] ${e.title.replace(/\s+/g, ' ')} [view](${e.link})`);
+        for (const e of entries.slice(0, 30)) {
+          lines.push(`- [ ] ${e.title.replace(/\s+/g, ' ')} [view](${e.link})`);
+          // Show the list lines the commit added, so the entry can be judged without opening it
+          for (const added of await addedListLines(e.link)) lines.push(`  > ${added}`);
+        }
       }
     } catch (err) { errors.push(`${f.name}: ${err.message}`); }
   }
