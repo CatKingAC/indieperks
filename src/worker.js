@@ -10,8 +10,11 @@ export default {
     return env.ASSETS.fetch(request);
   },
 
-  async scheduled(_event, env, ctx) {
-    ctx.waitUntil(Promise.allSettled([pingIndexNow(env), crosspostToDevto(env)]));
+  async scheduled(_event, env) {
+    const results = await Promise.allSettled([pingIndexNow(env), crosspostToDevto(env)]);
+    const failed = results.filter((r) => r.status === 'rejected').map((r) => r.reason);
+    // Rethrow so the run shows as an error in Workers Observability and Issues
+    if (failed.length) throw new AggregateError(failed, failed.map((e) => e?.message ?? String(e)).join('; '));
   },
 };
 
@@ -21,7 +24,7 @@ async function pingIndexNow(env) {
   const { key, urls } = await res.json();
   const since = new Date(Date.now() - 2 * 86400000).toISOString().slice(0, 10);
   const urlList = urls.filter((u) => u.lastmod >= since).map((u) => u.url);
-  if (!urlList.length) return;
+  if (!urlList.length) return console.log('IndexNow: nothing changed in the last 2 days');
   const r = await fetch('https://api.indexnow.org/indexnow', {
     method: 'POST',
     headers: { 'content-type': 'application/json; charset=utf-8' },
@@ -38,8 +41,9 @@ async function crosspostToDevto(env) {
 
   const headers = { 'api-key': env.DEVTO_API_KEY, 'content-type': 'application/json', accept: 'application/vnd.forem.api-v1+json' };
   const mine = await fetch('https://dev.to/api/articles/me/all?per_page=1000', { headers });
-  if (!mine.ok) { console.log(`dev.to: failed to list articles: ${mine.status}`); return; }
+  if (!mine.ok) throw new Error(`dev.to: failed to list articles: HTTP ${mine.status}`);
   const existing = new Set((await mine.json()).map((a) => a.canonical_url));
+  console.log(`dev.to: ${wanted.length} posts marked for cross-posting, ${wanted.filter((n) => existing.has(n.canonical_url)).length} already on dev.to`);
 
   for (const note of wanted) {
     if (existing.has(note.canonical_url)) continue;
@@ -58,6 +62,7 @@ async function crosspostToDevto(env) {
         },
       }),
     });
-    console.log(`dev.to ${note.slug}: ${res.status}`);
+    if (!res.ok) throw new Error(`dev.to ${note.slug}: HTTP ${res.status} ${(await res.text()).slice(0, 300)}`);
+    console.log(`dev.to ${note.slug}: posted, HTTP ${res.status}`);
   }
 }
