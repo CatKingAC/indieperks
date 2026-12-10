@@ -1,0 +1,37 @@
+name: IndexNow
+# Tells Bing, Yandex and other IndexNow engines about new or changed pages after each deploy.
+# Run it by hand with "all" to submit every page once.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Submit every page, not only the ones changed in the last 2 days
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency: indexnow
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for Cloudflare to deploy this commit
+        if: github.event_name == 'push'
+        run: sleep 180
+      - name: Submit URLs
+        env:
+          ALL: ${{ inputs.all }}
+        run: |
+          set -euo pipefail
+          curl -fsS https://indieperks.dev/indexnow.json -o indexnow.json
+          since=$(date -u -d '2 days ago' +%F)
+          if [ "${ALL:-false}" = "true" ]; then since=0000-00-00; fi
+          jq --arg since "$since" '{host: "indieperks.dev", key: .key, keyLocation: ("https://indieperks.dev/" + .key + ".txt"), urlList: [.urls[] | select(.lastmod >= $since) | .url]}' indexnow.json > body.json
+          n=$(jq '.urlList | length' body.json)
+          echo "URLs to submit: $n"
+          if [ "$n" = "0" ]; then exit 0; fi
+          code=$(curl -sS -o resp.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow -H 'content-type: application/json; charset=utf-8' --data @body.json)
+          echo "IndexNow HTTP $code"; cat resp.txt || true
+          case "$code" in 200|202) ;; *) exit 1 ;; esac
