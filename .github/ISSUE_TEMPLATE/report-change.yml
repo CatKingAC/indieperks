@@ -1,0 +1,22 @@
+name: 报告变化或错误
+description: 某条数据过期了、写错了，或者官方改了规则
+labels: [data]
+body:
+  - type: input
+    id: offer
+    attributes:
+      label: 哪一条
+      description: 网站上的名字，或者 data/offers 下的文件名
+    validations: { required: true }
+  - type: input
+    id: url
+    attributes:
+      label: 官方页面链接
+      description: 只接受官方来源
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: 哪里变了
+      description: 请贴上官方页面的原文
+    validations: { required: true }

@@ -1,0 +1,21 @@
+id: render-startups
+name: Render for Startups
+provider: Render
+kind: credits
+category: hosting
+summary: 500 美元到 10 万美元多档，最低档也要求至少 2.5 万美元种子融资
+max_usd: 100000
+self_apply: false
+over_limit: unknown
+details:
+  - Prototype 档 500 美元：新客户，有种子融资（至少 2.5 万美元），成立 4 年内，融资总额不到 5000 万美元，A 轮及以前
+  - Build 档：通过合作方申请，2500 美元，部分合作方 5000 美元
+  - Scale 档：来自认可的顶级风投，融资不到 100 万美元给 1 万美元，100 万美元以上给 2.5 万美元
+  - AI 档：10 万美元，要求认可的顶级风投、融资至少 250 万美元
+  - 额度一年有效
+gotchas:
+  - 纯自筹的不符合 Prototype 档
+url: https://render.com/startups
+sources:
+  - url: https://render.com/startups
+last_verified: 2026-12-08

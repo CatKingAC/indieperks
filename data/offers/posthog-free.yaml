@@ -1,0 +1,16 @@
+id: posthog-free
+name: PostHog 免费档
+provider: PostHog
+kind: free-tier
+category: devtools
+summary: 每月 100 万事件、5000 条录屏；用到上限就停，不会突然扣费
+self_apply: true
+needs_card: false
+over_limit: stop-no-charge
+details:
+  - 每月免费 100 万事件、5000 条会话录屏、100 万次功能开关请求
+  - 不用信用卡
+url: https://posthog.com/pricing
+sources:
+  - url: https://posthog.com/pricing
+last_verified: 2026-12-08

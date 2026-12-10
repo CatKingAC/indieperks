@@ -1,0 +1,20 @@
+id: github-startups
+name: GitHub for Startups
+provider: GitHub
+kind: credits
+category: devtools
+summary: 1 万美元平台额度，必须通过 GitHub 的合作方申请
+max_usd: 10000
+self_apply: false
+needs_card: true
+over_limit: bill-after
+details:
+  - 可用在 Enterprise、Copilot、Advanced Security、Actions 等产品上，最长 12 个月
+  - 条件：已有外部融资（B 轮及以前），最近 6 个月没用过 GitHub Enterprise，之前没领过 GitHub 额度
+  - 学生另有渠道：学生包里有 100 美元 Azure 额度，限 18 岁以上学生（https://education.github.com/pack）
+gotchas:
+  - 要有效的付款方式，额度用完或到期后自动转标准计费
+url: https://github.com/enterprise/startups
+sources:
+  - url: https://github.com/enterprise/startups
+last_verified: 2026-12-08

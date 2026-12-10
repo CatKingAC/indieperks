@@ -1,0 +1,16 @@
+id: sentry-developer
+name: Sentry Developer
+provider: Sentry
+kind: free-tier
+category: devtools
+summary: 免费 1 个用户，5000 个错误和 500 万个 span；不能加购
+self_apply: true
+over_limit: stop-no-charge
+details:
+  - 限 1 个用户，含 5000 个错误和 500 万个 span
+gotchas:
+  - 免费档不能加购超出的量
+url: https://sentry.io/pricing/
+sources:
+  - url: https://sentry.io/pricing/
+last_verified: 2026-12-08

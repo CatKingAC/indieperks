@@ -1,0 +1,21 @@
+id: deno-deploy
+name: Deno Deploy
+provider: Deno
+kind: free-tier
+category: hosting
+status: ending
+summary: Deno 团队加入 Cloudflare，Deno Deploy 再运行六个月后关闭（约 2027 年 4 月）
+self_apply: true
+over_limit: unknown
+details:
+  - 官方 2026 年 10 月 9 日宣布 Deno 团队加入 Cloudflare
+  - Deno Deploy 会再运行六个月后关闭，按此推算约 2027 年 4 月，具体日期页面没写
+gotchas:
+  - 新项目不建议再放这里
+url: https://deno.com/blog/cloudflare
+sources:
+  - url: https://deno.com/blog/cloudflare
+last_verified: 2026-12-08
+changes:
+  - date: 2026-10-09
+    note: 宣布加入 Cloudflare，Deno Deploy 六个月后关闭

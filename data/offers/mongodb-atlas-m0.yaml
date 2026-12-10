@@ -1,0 +1,14 @@
+id: mongodb-atlas-m0
+name: MongoDB Atlas M0
+provider: MongoDB
+kind: free-tier
+category: database
+summary: 官方写永久免费，512 MB 存储，共享 CPU 和内存
+self_apply: true
+over_limit: unknown
+details:
+  - 512 MB 存储，共享 CPU 和内存
+url: https://www.mongodb.com/pricing
+sources:
+  - url: https://www.mongodb.com/pricing
+last_verified: 2026-12-08

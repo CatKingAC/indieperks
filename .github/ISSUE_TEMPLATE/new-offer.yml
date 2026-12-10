@@ -1,0 +1,24 @@
+name: 推荐新服务
+description: 推荐一个给独立开发者的额度、创业项目或长期免费档
+labels: [new-offer]
+body:
+  - type: input
+    id: name
+    attributes: { label: 服务名称 }
+    validations: { required: true }
+  - type: input
+    id: url
+    attributes: { label: 官方页面链接 }
+    validations: { required: true }
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 类型
+      options: [创业额度（要申请）, 长期免费档]
+    validations: { required: true }
+  - type: textarea
+    id: details
+    attributes:
+      label: 内容
+      description: 额度多少、门槛是什么、超额以后会怎样。请贴官方原文。
+    validations: { required: true }

@@ -1,0 +1,17 @@
+id: openrouter-free
+name: OpenRouter 免费模型
+provider: OpenRouter
+kind: free-tier
+category: ai
+summary: 没买过额度每天 50 次免费请求，买过至少 10 个额度每天 1000 次
+self_apply: true
+over_limit: unknown
+details:
+  - 没买过额度的话，免费模型每天总共 50 次请求
+  - 买过至少 10 个额度，每天 1000 次
+gotchas:
+  - 官方说这些免费模型通常不适合生产环境
+url: https://openrouter.ai/docs/faq
+sources:
+  - url: https://openrouter.ai/docs/faq
+last_verified: 2026-12-08

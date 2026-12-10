@@ -1,0 +1,16 @@
+id: fly-free
+name: Fly.io 免费计划
+provider: Fly.io
+kind: free-tier
+category: hosting
+summary: 不绑卡只有 1 美元一次性额度；绑卡后每月 5 美元用量，最多 3 台机器
+self_apply: true
+needs_card: true
+over_limit: unknown
+details:
+  - 不绑卡只有 1 美元的一次性额度
+  - 绑卡以后每月 5 美元用量，免费计划最多 3 台机器
+url: https://fly.io/pricing/
+sources:
+  - url: https://fly.io/pricing/
+last_verified: 2026-12-08

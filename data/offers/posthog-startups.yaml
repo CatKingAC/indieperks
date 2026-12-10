@@ -1,0 +1,26 @@
+id: posthog-startups
+name: PostHog for Startups
+provider: PostHog
+kind: credits
+category: devtools
+summary: 5 万美元额度 12 个月，可以自己申请
+max_usd: 50000
+self_apply: true
+needs_card: true
+over_limit: unknown
+details:
+  - 5 万美元 PostHog 额度，12 个月，另有价值 1.2 万美元的合作方优惠
+  - 条件：公司成立不到 2 年，融资不到 500 万美元
+  - PostHog 账号要是 2023 年 1 月 1 日以后注册的
+  - 额度自动抵扣
+gotchas:
+  - 要用公司域名邮箱的账号申请，个人邮箱不收
+  - 账号需要先升级到付费套餐（页面写「只按用量收费」）
+  - 2026 年 9 月 14 日起，额度不能用在 PostHog AI、Slack 应用、Replay Vision、Inbox 等 AI 工具上
+url: https://posthog.com/startups
+sources:
+  - url: https://posthog.com/startups
+last_verified: 2026-12-08
+changes:
+  - date: 2026-09-14
+    note: 额度不能再抵扣 AI 工具的账单

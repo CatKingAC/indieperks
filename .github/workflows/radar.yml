@@ -1,0 +1,24 @@
+name: 每周雷达
+on:
+  schedule:
+    - cron: '23 2 * * 1'   # 每周一 UTC 02:23
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run radar
+      - name: 超过 60 天没核实的条目
+        run: |
+          npm run --silent validate | sed -n '/没核实/,$p' > .watch/stale.txt || true
+          if [ -s .watch/stale.txt ]; then printf '\n\n## 待重新核实\n\n```\n' >> .watch/radar.md; cat .watch/stale.txt >> .watch/radar.md; printf '```\n' >> .watch/radar.md; fi
+      - run: gh issue create --title "每周雷达 $(date -u +%F)" --body-file .watch/radar.md --label radar || gh issue create --title "每周雷达 $(date -u +%F)" --body-file .watch/radar.md
+        env:
+          GH_TOKEN: ${{ github.token }}

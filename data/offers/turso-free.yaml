@@ -1,0 +1,16 @@
+id: turso-free
+name: Turso 免费档
+provider: Turso
+kind: free-tier
+category: database
+summary: 100 个数据库，5 GB 存储，每月读 5 亿行；不用信用卡
+self_apply: true
+needs_card: false
+over_limit: unknown
+details:
+  - 100 个数据库，5 GB 存储
+  - 每月读 5 亿行、写 1000 万行
+url: https://turso.tech/pricing
+sources:
+  - url: https://turso.tech/pricing
+last_verified: 2026-12-08

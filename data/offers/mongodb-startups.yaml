@@ -1,0 +1,20 @@
+id: mongodb-startups
+name: MongoDB for Startups
+provider: MongoDB
+kind: credits
+category: database
+summary: Atlas 额度最高 1.5 万美元，有面向自筹团队的档位
+max_usd: 15000
+self_apply: true
+over_limit: unknown
+details:
+  - 金额取决于阶段和投资方，有自筹档，但页面没写这一档的具体金额
+  - 条件：成立 7 年内，B 轮及以前，做单一软件产品，要有官网和 LinkedIn 主页
+  - 500 美元额度有效 6 个月，超过 500 美元的是 12 个月，从激活优惠码那天算起
+gotchas:
+  - 批准后 30 天内必须激活优惠码
+  - 外包和代理公司不收
+url: https://www.mongodb.com/solutions/startups
+sources:
+  - url: https://www.mongodb.com/solutions/startups
+last_verified: 2026-12-08

@@ -1,0 +1,18 @@
+id: openai-startups
+name: OpenAI for Startups
+provider: OpenAI
+kind: credits
+category: ai
+summary: 只能通过合作风投领取，需要风投给的推荐码，页面没写金额
+max_usd: null
+self_apply: false
+over_limit: unknown
+details:
+  - 官网列的合作风投：Thrive Capital、Sequoia、a16z、Kleiner Perkins、Conviction Partners
+  - 申请时需要风投给的推荐码
+gotchas:
+  - 页面没写具体金额
+url: https://openai.com/startups/
+sources:
+  - url: https://openai.com/startups/
+last_verified: 2026-12-08

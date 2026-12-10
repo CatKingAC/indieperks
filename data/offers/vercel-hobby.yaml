@@ -1,0 +1,21 @@
+id: vercel-hobby
+name: Vercel Hobby
+provider: Vercel
+kind: free-tier
+category: hosting
+summary: 免费但只限个人或非商业用途，超额可能被暂停约 30 天
+self_apply: true
+needs_card: false
+commercial_ok: false
+over_limit: suspend
+details:
+  - 每月 100 GB 快速数据传输、100 万次 CDN 请求、100 万次函数调用、4 小时 Active CPU
+gotchas:
+  - 条款写明 Hobby 只能个人或非商业用途，做收费产品得上 Pro
+  - 超出额度 Vercel 可以暂停 Hobby 团队，通常要等 30 天才能再用超限的功能
+url: https://vercel.com/docs/plans/hobby
+sources:
+  - url: https://vercel.com/docs/plans/hobby
+  - url: https://vercel.com/legal/terms
+    note: 商用限制在条款里
+last_verified: 2026-12-08

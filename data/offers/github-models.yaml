@@ -1,0 +1,19 @@
+id: github-models
+name: GitHub Models
+provider: GitHub
+kind: free-tier
+category: ai
+status: ended
+summary: 2026 年 7 月 30 日已经完全停用
+self_apply: null
+over_limit: unknown
+details:
+  - 2026 年 7 月 30 日已经完全停用
+url: https://github.blog/changelog/
+sources:
+  - url: https://github.blog/changelog/
+    watch: false
+last_verified: 2026-12-08
+changes:
+  - date: 2026-07-30
+    note: 完全停用

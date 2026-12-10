@@ -1,0 +1,19 @@
+id: github-pages
+name: GitHub Pages
+provider: GitHub
+kind: free-tier
+category: hosting
+summary: 免费静态站，每月 100 GB 流量（软限制），不能跑以交易为主的网站
+self_apply: true
+needs_card: false
+commercial_ok: false
+over_limit: unknown
+details:
+  - 只能放静态站，站点最大 1 GB，每月 100 GB 流量（软限制）
+  - 免费账号只能在公开仓库里用
+gotchas:
+  - 官方写明不能拿来跑网店这类以商业交易为主的网站
+url: https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits
+sources:
+  - url: https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits
+last_verified: 2026-12-08

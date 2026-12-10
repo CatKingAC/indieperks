@@ -1,0 +1,16 @@
+id: google-cloud-always-free
+name: Google Cloud Always Free
+provider: Google Cloud
+kind: free-tier
+category: hosting
+summary: 一台 e2-micro 虚拟机（限美国三个区域）+ Cloud Run 每月 200 万次请求
+self_apply: true
+over_limit: unknown
+details:
+  - 一台 e2-micro 虚拟机，限俄勒冈、爱荷华、南卡罗来纳三个区域
+  - 30 GB 标准持久盘，北美出站流量每月 1 GB
+  - Cloud Run 每月 200 万次请求
+url: https://docs.cloud.google.com/free/docs/free-cloud-features
+sources:
+  - url: https://docs.cloud.google.com/free/docs/free-cloud-features
+last_verified: 2026-12-08

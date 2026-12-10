@@ -1,0 +1,19 @@
+id: cloudflare-storage
+name: Cloudflare R2 / D1 / KV 免费档
+provider: Cloudflare
+kind: free-tier
+category: database
+summary: R2 每月 10 GB 且出站免费；D1 共 5 GB；KV 1 GB
+self_apply: true
+needs_card: false
+over_limit: unknown
+details:
+  - R2：每月 10 GB 存储，A 类操作 100 万次，B 类操作 1000 万次，出站流量免费
+  - D1：每天读 500 万行、写 10 万行，账号总存储 5 GB，最多 10 个数据库，单库最大 500 MB
+  - KV：每天读 10 万次，写、删、列出各 1000 次，存 1 GB
+url: https://developers.cloudflare.com/r2/pricing/
+sources:
+  - url: https://developers.cloudflare.com/r2/pricing/
+  - url: https://developers.cloudflare.com/d1/platform/pricing/
+  - url: https://developers.cloudflare.com/kv/platform/pricing/
+last_verified: 2026-12-08

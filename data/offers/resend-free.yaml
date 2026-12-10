@@ -1,0 +1,15 @@
+id: resend-free
+name: Resend 免费档
+provider: Resend
+kind: free-tier
+category: email
+summary: 每月 3000 封，每天最多 100 封，3 个自定义域名
+self_apply: true
+over_limit: unknown
+details:
+  - 每月 3000 封，每天最多 100 封
+  - 3 个自定义域名
+url: https://resend.com/pricing
+sources:
+  - url: https://resend.com/pricing
+last_verified: 2026-12-08

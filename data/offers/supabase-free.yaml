@@ -1,0 +1,18 @@
+id: supabase-free
+name: Supabase 免费档
+provider: Supabase
+kind: free-tier
+category: database
+summary: 最多 2 个活跃项目，每个 500 MB 数据库；一周请求太少会暂停
+self_apply: true
+needs_card: false
+over_limit: suspend
+details:
+  - 最多 2 个活跃项目，每个项目 500 MB 数据库、1 GB 文件存储
+gotchas:
+  - 一周内数据库请求太少，项目会被暂停，暂停后一年内可以恢复
+url: https://supabase.com/pricing
+sources:
+  - url: https://supabase.com/pricing
+  - url: https://supabase.com/docs/guides/platform/project-pausing
+last_verified: 2026-12-08

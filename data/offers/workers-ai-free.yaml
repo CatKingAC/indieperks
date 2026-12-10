@@ -1,0 +1,16 @@
+id: workers-ai-free
+name: Cloudflare Workers AI 免费档
+provider: Cloudflare
+kind: free-tier
+category: ai
+summary: 每天免费 1 万 Neurons，超出要升级 Workers Paid
+self_apply: true
+needs_card: false
+over_limit: paid-upgrade
+details:
+  - 每天免费 1 万 Neurons
+  - Workers Paid 按每 1000 Neurons 0.011 美元计费
+url: https://developers.cloudflare.com/workers-ai/platform/pricing/
+sources:
+  - url: https://developers.cloudflare.com/workers-ai/platform/pricing/
+last_verified: 2026-12-08

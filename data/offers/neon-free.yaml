@@ -1,0 +1,17 @@
+id: neon-free
+name: Neon 免费档
+provider: Neon
+kind: free-tier
+category: database
+summary: 100 个项目，每个 1 GB 存储，空闲 5 分钟缩到零；没有时间限制，不用信用卡
+self_apply: true
+needs_card: false
+over_limit: unknown
+details:
+  - 100 个项目，每个项目每月 100 CU 小时、1 GB 存储、5 GB 出站流量
+  - 空闲 5 分钟后缩到零，不算 CU 小时
+  - 官方写了没有时间限制，不用信用卡
+url: https://neon.com/pricing
+sources:
+  - url: https://neon.com/pricing
+last_verified: 2026-12-08

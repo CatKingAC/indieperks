@@ -1,0 +1,22 @@
+id: anthropic-startups
+name: Claude Startups
+provider: Anthropic
+kind: credits
+category: ai
+status: paused
+summary: 当前这一批已满员，暂不接受新申请；合作投资方渠道最多 10 万美元 API 额度
+max_usd: 100000
+self_apply: false
+over_limit: unknown
+details:
+  - Claude Startups 当前一批已满，可以订阅通讯等下一批
+  - 投资方在 Anthropic 合作网络里的话，可以通过投资方领最多 10 万美元额外 API 额度
+gotchas:
+  - 额度只能用在 Claude 控制台的官方 API 上，不能用在 AWS、Google Cloud、Azure 等第三方平台
+url: https://www.anthropic.com/startups
+sources:
+  - url: https://www.anthropic.com/startups
+last_verified: 2026-12-08
+changes:
+  - date: 2026-12-08
+    note: 当前一批已满，暂停接受新申请

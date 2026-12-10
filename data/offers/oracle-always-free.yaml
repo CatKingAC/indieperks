@@ -1,0 +1,21 @@
+id: oracle-always-free
+name: Oracle Cloud Always Free
+provider: Oracle Cloud
+kind: free-tier
+category: hosting
+summary: Arm 机器合计 2 OCPU、12 GB 内存，块存储 200 GB；利用率太低可能被回收
+self_apply: true
+needs_card: true
+over_limit: suspend
+details:
+  - Arm 机器（A1）合计 2 个 OCPU、12 GB 内存
+  - 最多两台 AMD 微型实例，块存储合计 200 GB
+gotchas:
+  - 7 天内 CPU、网络、内存利用率都低于 20%，实例可能被回收
+  - 账号闲置 30 天以上可能被暂停或终止
+  - 注册要信用卡或类似信用卡的借记卡，不收带 PIN 的借记卡、虚拟卡和预付卡
+url: https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm
+sources:
+  - url: https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm
+  - url: https://www.oracle.com/cloud/free/faq/
+last_verified: 2026-12-08

@@ -1,0 +1,26 @@
+id: vercel-startups
+name: Vercel for Startups
+provider: Vercel
+kind: credits
+category: hosting
+summary: 最高 3 万美元，必须通过 Vercel 认可的风投或孵化器申请
+max_usd: 30000
+self_apply: false
+needs_card: true
+over_limit: bill-after
+details:
+  - 2026 年 8 月 6 日以后通过的团队，拿到的是企业合同里的「灵活承诺额度」，有效一年，按 Enterprise 条款走
+  - 条件：A 轮或更早，并且在最近一轮融资后 12 个月内申请
+  - 要上传合作方后台的截图当证明
+  - 页面写审核 5 到 7 天
+gotchas:
+  - 必须绑付款方式，额度用完或到期后按标准价计费
+  - 额度里最多 50% 能用在 AI Gateway 上
+  - 官网要有，邮箱要和官网域名一致
+url: https://vercel.com/startups/credits
+sources:
+  - url: https://vercel.com/startups/credits
+last_verified: 2026-12-08
+changes:
+  - date: 2026-08-06
+    note: 改成企业合同里的灵活承诺额度，AI Gateway 最多用 50%

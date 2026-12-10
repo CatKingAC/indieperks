@@ -1,0 +1,18 @@
+id: netlify-free
+name: Netlify Free
+provider: Netlify
+kind: free-tier
+category: hosting
+summary: 每月 300 积分硬上限，不会产生费用；用完全账号站点暂停到下个周期
+self_apply: true
+needs_card: false
+over_limit: stop-no-charge
+details:
+  - 每月 300 积分，官方说不会产生费用
+  - 一次生产部署扣 15 积分，1 GB 流量扣 20 积分，每 1 万次网页请求扣 2 积分
+gotchas:
+  - 一个项目超限，账号下所有项目都会暂停，直到下个计费周期
+url: https://www.netlify.com/pricing/
+sources:
+  - url: https://www.netlify.com/pricing/
+last_verified: 2026-12-08

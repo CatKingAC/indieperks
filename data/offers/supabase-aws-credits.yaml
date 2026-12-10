@@ -1,0 +1,20 @@
+id: supabase-aws-credits
+name: Supabase 额度（经 AWS Activate）
+provider: Supabase
+kind: credits
+category: database
+summary: Supabase 没有独立的创业额度项目，官方渠道是 AWS Activate 里的 300 美元
+max_usd: 300
+self_apply: false
+over_limit: unknown
+details:
+  - 官网创业页面只有产品介绍，没有额度金额和申请表
+  - AWS Activate 里有 300 美元 Supabase 额度，AWS 页面写 12 个月内分用
+gotchas:
+  - 资格条件（风投支持、总融资不到 500 万美元、有 AWS 账号）只在第三方网站看到，AWS 页面跳登录无法直接核实
+url: https://aws.amazon.com/startups/offers/supabase
+sources:
+  - url: https://aws.amazon.com/startups/offers/supabase
+    watch: false
+    note: 会跳到 AWS 登录页，需要手动核实
+last_verified: 2026-12-08

@@ -1,0 +1,20 @@
+id: digitalocean-startups
+name: DigitalOcean Hatch
+provider: DigitalOcean
+kind: credits
+category: hosting
+status: paused
+summary: 申请暂停中，官方说 2027 年初推出新版本
+max_usd: null
+self_apply: null
+over_limit: unknown
+details:
+  - 申请暂停中，官方说 2027 年初推出新版本
+  - 已有成员不受影响
+url: https://www.digitalocean.com/hatch
+sources:
+  - url: https://www.digitalocean.com/hatch
+last_verified: 2026-12-08
+changes:
+  - date: 2026-12-08
+    note: 申请暂停，2027 年初推出新版本

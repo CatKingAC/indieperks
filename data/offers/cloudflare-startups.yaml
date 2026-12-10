@@ -1,0 +1,29 @@
+id: cloudflare-startups
+name: Cloudflare for Startups
+provider: Cloudflare
+kind: credits
+category: hosting
+summary: 三档额度 1 万 / 10 万 / 35 万美元，自筹且融资不到 100 万美元可以自己申请 1 万美元档
+max_usd: 350000
+self_apply: true
+over_limit: unknown
+details:
+  - 1 万美元档：自筹或自费，融资不到 100 万美元，页面写明没有最低融资要求
+  - 10 万美元档：融资不到 500 万美元，并且由合作方投资
+  - 35 万美元档：融资 500 万美元以上，同样要合作方投资
+  - 额度一年内用完，到期不能延期
+  - 通用条件：公司成立 10 年内，B 轮及以前，做技术产品，有公开官网，在 LinkedIn、X 或 GitHub 上有活动，必须是营利公司
+  - 页面写审核最多 48 小时
+gotchas:
+  - 邮箱要和公司域名一致，不收个人邮箱
+  - 不覆盖 Workers AI（12 月 1 日起新加入的团队）、AI Gateway、域名注册
+  - R2 在 1 万美元档最多抵扣 2500 美元
+url: https://www.cloudflare.com/startups/
+sources:
+  - url: https://www.cloudflare.com/startups/
+last_verified: 2026-12-08
+changes:
+  - date: 2026-12-01
+    note: 新加入团队的额度不再覆盖 Workers AI
+  - date: 2026-12-08
+    note: 最低档从 5000 美元调到 1 万美元，最高档从 25 万美元提到 35 万美元

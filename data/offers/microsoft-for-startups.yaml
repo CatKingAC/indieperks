@@ -1,0 +1,19 @@
+id: microsoft-for-startups
+name: Microsoft for Startups
+provider: Microsoft Azure
+kind: credits
+category: hosting
+summary: 最高 15 万美元 Azure 额度，通过企业验证先解锁 5000 美元
+max_usd: 150000
+self_apply: true
+over_limit: unknown
+details:
+  - 最高 15 万美元 Azure 额度，随 Azure 用量增长分阶段解锁
+  - 通过企业验证后，先解锁最高 5000 美元
+  - 面向做软件产品的早期创业公司，所有创业公司用同一个入口申请
+gotchas:
+  - 没读到必须有风投的要求，以官方页面为准
+url: https://www.microsoft.com/en-us/startups
+sources:
+  - url: https://www.microsoft.com/en-us/startups
+last_verified: 2026-12-08
