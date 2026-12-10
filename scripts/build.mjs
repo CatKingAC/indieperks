@@ -4,6 +4,8 @@ import { mkdirSync, writeFileSync, rmSync, cpSync, existsSync, readdirSync, read
 import { join } from 'node:path';
 import YAML from 'yaml';
 import { marked } from 'marked';
+import { markSvg } from './brand.mjs';
+import { renderOg } from './og.mjs';
 import { ROOT, loadOffers, CATEGORIES, KINDS, OVER_LIMIT, daysSince, STALE_DAYS } from './lib.mjs';
 
 export const SITE = 'https://indieperks.dev';
@@ -181,7 +183,16 @@ const breadcrumbs = (items) => ld({
 
 // path is language-neutral, e.g. "/o/x/". alt=false: page exists in this language only (no hreflang).
 // noindex: keep out of search (404). ogType: "website" or "article".
-function layout({ lang, title, description, path, body, active = '', head = '', alt = true, noindex = false, ogType = 'website', fullTitle }) {
+const LOGO_MARK = markSvg({ size: 26 }).replace('<svg ', '<svg class="mark" aria-hidden="true" ');
+
+// OG images rendered after the pages are written; path is the URL path under the site root
+const ogJobs = [];
+function ogImage(path, spec) {
+  ogJobs.push({ path, spec });
+  return path;
+}
+
+function layout({ lang, title, description, path, body, active = '', head = '', alt = true, noindex = false, ogType = 'website', fullTitle, og }) {
   const t = T[lang];
   const p = PREFIX[lang];
   // Brand suffix only while the whole title stays short; Google shows the site name separately anyway.
@@ -194,7 +205,7 @@ function layout({ lang, title, description, path, body, active = '', head = '', 
 <link rel="alternate" hreflang="zh-Hans" href="${SITE}/zh${path}">
 <link rel="alternate" hreflang="x-default" href="${SITE}${path}">`
     : '';
-  const ogImage = `${SITE}/og${lang === 'zh' ? '-zh' : ''}.png`;
+  const ogImage = og ? `${SITE}${og}` : `${SITE}/og${lang === 'zh' ? '-zh' : ''}.png`;
   return `<!doctype html>
 <html lang="${HTML_LANG[lang]}">
 <head>
@@ -206,8 +217,10 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<meta name="robots" cont
 <link rel="canonical" href="${url}">`}
 ${hreflang}
 <meta name="theme-color" content="#0a0b0d">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="${esc(t.rssChanges)}" href="${SITE}${p}/changes.xml">
 <link rel="alternate" type="application/rss+xml" title="${esc(t.rssBlog)}" href="${SITE}${p}/blog.xml">
 <meta property="og:site_name" content="IndiePerks">
@@ -220,8 +233,9 @@ ${alt ? `<meta property="og:locale:alternate" content="${lang === 'en' ? 'zh_CN'
 <meta property="og:image" content="${ogImage}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(t.siteTitle)}">
+<meta property="og:image:alt" content="${esc(og ? (title || t.siteTitle) : t.siteTitle)}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${ogImage}">
 <meta name="twitter:site" content="@${X_HANDLE}">
 <meta name="twitter:creator" content="@${X_HANDLE}">
 <link rel="stylesheet" href="/style.css">
@@ -231,7 +245,7 @@ ${head}
 <a class="skip" href="#main">${lang === 'zh' ? '跳到正文' : 'Skip to content'}</a>
 <div class="bg" aria-hidden="true"></div>
 <header class="top"><div class="wrap">
-  <a class="logo" href="${p}/" aria-label="IndiePerks home"><span class="prompt">~/</span>indieperks<span class="cursor" aria-hidden="true">_</span></a>
+  <a class="logo" href="${p}/" aria-label="IndiePerks home">${LOGO_MARK}<span>indie<span class="prompt">perks</span><span class="cursor" aria-hidden="true">_</span></span></a>
   <nav aria-label="${lang === 'zh' ? '主导航' : 'Main'}">${nav.map(([href, key]) => `<a href="${p}${href}"${active === key ? ' aria-current="page"' : ''}>${key}</a>`).join('')}<a href="${REPO}" class="gh">github ↗</a><a class="lang" href="${PREFIX[other]}${alt ? path : '/'}" hreflang="${other === 'zh' ? 'zh-Hans' : 'en'}" lang="${HTML_LANG[other]}">${t.switchLabel}</a></nav>
 </div></header>
 <main class="wrap" id="main">
@@ -359,7 +373,16 @@ ${related.length ? `<h2 class="sec reveal"><span class="mono" aria-hidden="true"
 ${ld({ '@context': 'https://schema.org', '@type': 'WebPage', name: v.name, description: v.summary, inLanguage: HTML_LANG[lang], dateModified: offerUpdated(o), url: `${SITE}${p}/o/${o.id}/`, isPartOf: { '@type': 'WebSite', name: 'IndiePerks', url: `${SITE}/` } })}
 ${breadcrumbs([[t.home, `${p}/`], [catLabel, `${p}/c/${o.category}/`], [v.name, `${p}/o/${o.id}/`]])}`;
   const title = t.offerTitle(v.name, o.kind);
-  return layout({ lang, title, description: t.offerDesc(v, o), path: `/o/${o.id}/`, body, active: 'perks' });
+  const og = ogImage(`/og/${lang === 'zh' ? 'zh/' : ''}o/${o.id}.png`, {
+    lang, title: v.name, sub: v.summary,
+    kicker: lang === 'zh' ? (o.kind === 'credits' ? '#创业额度' : '#免费档') : `#${o.kind}`,
+    tags: [
+      lang === 'zh' ? (o.self_apply ? '#可自己申请' : '#需要VC或推荐') : (o.self_apply ? '#self-apply' : '#needs-vc'),
+      lang === 'zh' ? `#${CATEGORIES[o.category].zh.replace(/\s+/g, '')}` : `#${o.category}`,
+      lang === 'zh' ? `核实于 ${o.last_verified}` : `verified ${o.last_verified}`,
+    ],
+  });
+  return layout({ lang, title, description: t.offerDesc(v, o), path: `/o/${o.id}/`, body, active: 'perks', og });
 }
 
 function changesPage(lang) {
@@ -401,6 +424,10 @@ function postPage(n, lang) {
     ['Telegram', `https://t.me/share/url?url=${u}&text=${ti}`],
   ];
   const author = { '@type': 'Person', name: X_HANDLE, url: `https://x.com/${X_HANDLE}` };
+  const og = ogImage(`/og/${lang === 'zh' ? 'zh/' : ''}blog/${n.slug}.png`, {
+    lang, title: n.title, sub: n.summary, kicker: lang === 'zh' ? '#博客' : '#blog',
+    tags: [...n.tags.slice(0, 2).map((g) => `#${g}`), n.date],
+  });
   const body = `<p class="crumbs mono"><a href="${p}/blog/">~/blog</a> / <b>${esc(n.slug)}</b></p>
 <article class="prose">
   <h1 class="page-title" style="view-transition-name:n-${n.slug}">${esc(n.title)}</h1>
@@ -413,10 +440,10 @@ function postPage(n, lang) {
   <button type="button" class="chip" data-copy="${url}" data-copied="${esc(t.copied)}">#${t.copy}</button>
 </div>
 <p class="actions"><a class="btn ghost" href="${p}/blog/">${t.allPosts}</a></p>
-${ld({ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: n.title, description: n.summary, inLanguage: HTML_LANG[lang], datePublished: `${n.date}T00:00:00Z`, dateModified: `${n.updated}T00:00:00Z`, author: [author], publisher: { '@type': 'Organization', name: 'IndiePerks', url: `${SITE}/`, logo: { '@type': 'ImageObject', url: `${SITE}/apple-touch-icon.png` } }, image: [`${SITE}/og${lang === 'zh' ? '-zh' : ''}.png`], mainEntityOfPage: url })}
+${ld({ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: n.title, description: n.summary, inLanguage: HTML_LANG[lang], datePublished: `${n.date}T00:00:00Z`, dateModified: `${n.updated}T00:00:00Z`, author: [author], publisher: { '@type': 'Organization', name: 'IndiePerks', url: `${SITE}/`, logo: { '@type': 'ImageObject', url: `${SITE}/apple-touch-icon.png` } }, image: [`${SITE}${og}`], mainEntityOfPage: url })}
 ${breadcrumbs([[t.home, `${p}/`], [t.blogTitle, `${p}/blog/`], [n.title, `${p}/blog/${n.slug}/`]])}`;
   return layout({
-    lang, title: n.title, description: n.summary, path: `/blog/${n.slug}/`, body, active: 'blog', alt: n.hasZh, ogType: 'article',
+    lang, title: n.title, description: n.summary, path: `/blog/${n.slug}/`, body, active: 'blog', alt: n.hasZh, ogType: 'article', og,
     head: `<meta property="article:published_time" content="${n.date}T00:00:00Z">\n<meta property="article:modified_time" content="${n.updated}T00:00:00Z">\n<meta property="article:author" content="https://x.com/${X_HANDLE}">`,
   });
 }
@@ -607,4 +634,10 @@ ${sortOffers(offers).map((o) => `- [${o.name}](/o/${o.id}/): ${o.summary} (verif
 `);
 
 const htmlCount = pages.reduce((n, pg) => n + pg.langs.length, 0);
+for (const { path, spec } of ogJobs) {
+  const file = join(DIST, ...path.split('/').filter(Boolean));
+  mkdirSync(join(file, '..'), { recursive: true });
+  writeFileSync(file, await renderOg(spec));
+}
+console.log(`✓ rendered ${ogJobs.length} OG images`);
 console.log(`✓ built ${htmlCount} indexable pages into dist/ (${offers.length} offers, ${Object.keys(CATEGORIES).length} categories, ${posts.en.length} posts, ${LANGS.length} languages)`);
