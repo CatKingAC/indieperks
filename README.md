@@ -146,6 +146,7 @@ src/worker.js       Cloudflare Worker (serves the site, cross-posts notes to dev
 **GitHub**
 - Settings → Actions → General → enable *Allow GitHub Actions to create and approve pull requests*.
 - Settings → Secrets and variables → Actions:
+  - secret `ANTHROPIC_API_KEY` — use Claude (default model `claude-opus-5-5`; set variable `LLM_MODEL` to change it). Or instead:
   - secret `LLM_API_KEY` — any OpenAI-compatible API (Gemini and Groq both have free tiers)
   - variable `LLM_MODEL` — the model name
   - variable `LLM_BASE_URL` — optional, defaults to Gemini's OpenAI-compatible endpoint

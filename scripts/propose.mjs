@@ -3,19 +3,31 @@
 // is not in the new snapshot, or whose YAML fails the schema, are discarded.
 // Accepted proposals rewrite data/offers/*.yaml; .watch/pr-body.md becomes the PR description.
 //
-// Environment (any OpenAI-compatible API works, e.g. the Gemini or Groq free tiers):
-//   LLM_API_KEY   required; without it only the PR body is written and data is untouched
-//   LLM_BASE_URL  default https://generativelanguage.googleapis.com/v1beta/openai
-//   LLM_MODEL     required; a model name your account can use
+// Two providers:
+//   Anthropic (Claude):  secret ANTHROPIC_API_KEY, optional var LLM_MODEL (default claude-opus-5-5)
+//   OpenAI-compatible:   secret LLM_API_KEY + var LLM_MODEL, optional var LLM_BASE_URL
+//                        (default: Gemini's OpenAI-compatible endpoint; Groq etc. also work)
+// LLM_PROVIDER=anthropic|openai picks one explicitly; otherwise Anthropic is used when
+// ANTHROPIC_API_KEY is set. With no key at all, only the PR body is written and data is untouched.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import YAML from 'yaml';
+import { z } from 'zod';
+import Anthropic from '@anthropic-ai/sdk';
+import { betaZodOutputFormat } from '@anthropic-ai/sdk/helpers/beta/zod';
 import { ROOT, OFFERS_DIR, OfferSchema } from './lib.mjs';
 
 const REPORT = join(ROOT, '.watch', 'report.json');
 const BASE = (process.env.LLM_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta/openai').replace(/\/$/, '');
-const KEY = process.env.LLM_API_KEY;
-const MODEL = process.env.LLM_MODEL;
+const PROVIDER = process.env.LLM_PROVIDER || (process.env.ANTHROPIC_API_KEY ? 'anthropic' : 'openai');
+const KEY = PROVIDER === 'anthropic' ? process.env.ANTHROPIC_API_KEY : process.env.LLM_API_KEY;
+const MODEL = process.env.LLM_MODEL || (PROVIDER === 'anthropic' ? 'claude-opus-5-5' : '');
+const Verdict = z.object({
+  relevant: z.boolean(),
+  summary: z.string(),
+  evidence: z.array(z.string()),
+  yaml: z.string(),
+});
 const today = new Date().toISOString().slice(0, 10);
 const norm = (s) => s.replace(/\s+/g, ' ').trim().toLowerCase();
 
@@ -30,8 +42,31 @@ Rules:
 - evidence holds the official sentences you relied on. Each must appear verbatim in the added lines.
 Return JSON only: {"relevant": boolean, "summary": "one English sentence", "evidence": ["verbatim text", ...], "yaml": "the full new YAML, or an empty string"}`;
 
-async function ask(offerYaml, change) {
-  const user = `Current YAML:\n\`\`\`yaml\n${offerYaml}\n\`\`\`\n\nPage: ${change.url}\n\nRemoved lines:\n${change.removed.slice(0, 120).join('\n') || '(none)'}\n\nAdded lines:\n${change.added.slice(0, 120).join('\n') || '(none)'}`;
+function userPrompt(offerYaml, change) {
+  return `Current YAML:\n\`\`\`yaml\n${offerYaml}\n\`\`\`\n\nPage: ${change.url}\n\nRemoved lines:\n${change.removed.slice(0, 120).join('\n') || '(none)'}\n\nAdded lines:\n${change.added.slice(0, 120).join('\n') || '(none)'}`;
+}
+
+let anthropic;
+async function askAnthropic(offerYaml, change) {
+  anthropic ??= new Anthropic({ apiKey: KEY });
+  const res = await anthropic.beta.messages.parse({
+    model: MODEL,
+    max_tokens: 16000,
+    // Opus / Sonnet / Fable: if the model declines, the API retries on a fallback model in the same call.
+    // Haiku has no server-side fallback, so the field is left out there.
+    ...(/haiku/.test(MODEL) ? {} : { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' }),
+    output_config: { effort: 'medium', format: betaZodOutputFormat(Verdict) },
+    system: SYSTEM,
+    messages: [{ role: 'user', content: userPrompt(offerYaml, change) }],
+  });
+  const u = res.usage;
+  console.log(`  ${change.id}: ${u.input_tokens} in / ${u.output_tokens} out tokens (${res.model})`);
+  if (res.stop_reason === 'refusal') throw new Error('model declined the request');
+  if (!res.parsed_output) throw new Error(`no structured output (stop_reason ${res.stop_reason})`);
+  return res.parsed_output;
+}
+
+async function askOpenAI(offerYaml, change) {
   const res = await fetch(`${BASE}/chat/completions`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', authorization: `Bearer ${KEY}` },
@@ -39,14 +74,16 @@ async function ask(offerYaml, change) {
       model: MODEL,
       temperature: 0,
       response_format: { type: 'json_object' },
-      messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: user }],
+      messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: userPrompt(offerYaml, change) }],
     }),
     signal: AbortSignal.timeout(120000),
   });
   if (!res.ok) throw new Error(`LLM HTTP ${res.status}: ${(await res.text()).slice(0, 300)}`);
   const content = (await res.json()).choices[0].message.content;
-  return JSON.parse(content.replace(/^```(json)?\s*|\s*```$/g, ''));
+  return Verdict.parse(JSON.parse(content.replace(/^```(json)?\s*|\s*```$/g, '')));
 }
+
+const ask = PROVIDER === 'anthropic' ? askAnthropic : askOpenAI;
 
 function quoteBlock(lines, max = 15) {
   if (!lines.length) return '(none)';
@@ -63,7 +100,7 @@ async function main() {
   for (const change of report.changed) {
     const file = join(OFFERS_DIR, `${change.id}.yaml`);
     const current = readFileSync(file, 'utf8');
-    let verdict = 'LLM not called (LLM_API_KEY / LLM_MODEL not set). Please compare the page changes below by hand.';
+    let verdict = 'LLM not called (no ANTHROPIC_API_KEY, or no LLM_API_KEY + LLM_MODEL). Please compare the page changes below by hand.';
     if (KEY && MODEL) {
       try {
         const r = await ask(current, change);

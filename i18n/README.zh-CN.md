@@ -150,6 +150,7 @@ src/worker.js       Cloudflare Worker (serves the site, cross-posts notes to dev
 **GitHub**
 - Settings → Actions → General → 勾选 *Allow GitHub Actions to create and approve pull requests*。
 - Settings → Secrets and variables → Actions：
+  - Secret `ANTHROPIC_API_KEY`：用 Claude（默认模型 `claude-opus-5-5`，可用变量 `LLM_MODEL` 改）。或者改用：
   - Secret `LLM_API_KEY`：任何 OpenAI 兼容接口（Gemini 和 Groq 都有免费档）
   - Variable `LLM_MODEL`：模型名
   - Variable `LLM_BASE_URL`：可选，默认是 Gemini 的 OpenAI 兼容地址
