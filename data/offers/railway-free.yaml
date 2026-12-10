@@ -3,7 +3,7 @@ name: Railway Free
 provider: Railway
 kind: free-tier
 category: hosting
-summary: $5 of usage a month, no credit card; idle services sleep
+summary: $5 of usage credit a month plus free static website hosting, no credit card; container services sleep when idle but static sites don't
 self_apply: true
 needs_card: false
 over_limit: unknown
@@ -11,19 +11,29 @@ details:
 - $5 of usage credit a month
 - Up to 3 services per project, each up to 1 vCPU and 0.5 GB RAM, 0.5 GB volume storage
 - New accounts get a 30-day trial with higher limits
+- Static Websites and global edge bandwidth across 28 Railway CDN locations are free on every plan, with zero running containers and no sleeping on Free
 gotchas:
-- Idle services sleep and wake on request
+- Container services sleep after 5 to 10 minutes without outbound traffic and wake on the next request
+- Sleep is based on outbound traffic, so a bot holding a WebSocket or a worker polling a queue keeps itself awake
+- Static Websites never sleep
 - The page doesn't say whether this credit expires
 url: https://railway.com/pricing
 sources:
 - url: https://railway.com/pricing
-last_verified: 2026-12-08
+last_verified: 2026-12-10
+changes:
+- date: 2026-12-10
+  note: "Added free static website hosting and clarified that only container services sleep on the Free plan."
+  note_zh: "新增免费静态网站托管，并说明 Free 套餐中只有容器服务会休眠。"
 zh:
-  summary: 每月 5 美元用量额度，不用绑卡；闲置会休眠
+  summary: 每月 5 美元用量额度，外加免费静态网站托管，不用绑卡；容器服务闲置会休眠，静态网站则不会
   details:
   - 每月 5 美元用量额度
   - 一个项目最多 3 个服务，每个服务最多 1 vCPU、0.5 GB 内存，卷存储 0.5 GB
   - 新账号前 30 天是试用，有更高限额
+  - 静态网站和覆盖 28 个 Railway CDN 位置的全球边缘带宽在所有套餐中免费，Free 套餐不运行容器且不休眠
   gotchas:
-  - 闲置会休眠，有请求时唤醒
+  - 容器服务在 5 到 10 分钟没有出站流量后休眠，下一次请求会唤醒
+  - 休眠基于出站流量，因此保持 WebSocket 的机器人或轮询队列的 worker 会让自己保持唤醒
+  - 静态网站从不休眠
   - 页面没写这个额度会不会到期
