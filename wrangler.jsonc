@@ -1,5 +1,5 @@
 {
-  // Cloudflare Workers 配置：npm run build 生成 dist/，再由 wrangler deploy 上传
+  // Cloudflare Workers config: `npm run build` writes dist/, `wrangler deploy` uploads it
   "name": "indieperks",
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
@@ -8,8 +8,8 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page"
   },
-  // 每天 UTC 03:00 检查一次有没有要转发到 dev.to 的笔记
+  // Daily at 03:00 UTC: cross-post new notes to dev.to
   "triggers": { "crons": ["0 3 * * *"] }
-  // Secret（在 Cloudflare 后台 Worker → Settings → Variables and Secrets 添加）：
-  //   DEVTO_API_KEY  dev.to 的 API key（dev.to → Settings → Extensions → DEV Community API Keys）
+  // Secrets (Cloudflare dashboard → Worker → Settings → Variables and Secrets):
+  //   DEVTO_API_KEY  your dev.to API key (dev.to → Settings → Extensions → DEV Community API Keys)
 }

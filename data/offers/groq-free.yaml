@@ -1,15 +1,21 @@
 id: groq-free
-name: Groq 免费档
+name: Groq Free Tier
 provider: Groq
 kind: free-tier
 category: ai
-summary: gpt-oss-120b / 20b 每天各 1000 次请求，whisper-large-v3 每天 2000 次
+summary: gpt-oss-120b / 20b at 1,000 requests a day each, whisper-large-v3 at 2,000 a day
 self_apply: true
 over_limit: unknown
 details:
-  - gpt-oss-120b 和 gpt-oss-20b 每天各 1000 次请求，每分钟 30 次，每天 20 万 token
-  - whisper-large-v3 每天 2000 次请求
+- 'gpt-oss-120b and gpt-oss-20b: 1,000 requests a day each, 30 a minute, 200K tokens a day'
+- 'whisper-large-v3: 2,000 requests a day'
 url: https://console.groq.com/docs/rate-limits
 sources:
-  - url: https://console.groq.com/docs/rate-limits
+- url: https://console.groq.com/docs/rate-limits
 last_verified: 2026-12-08
+zh:
+  name: Groq 免费档
+  summary: gpt-oss-120b / 20b 每天各 1000 次请求，whisper-large-v3 每天 2000 次
+  details:
+  - gpt-oss-120b 和 gpt-oss-20b 每天各 1000 次请求，每分钟 30 次，每天 20 万 token
+  - whisper-large-v3 每天 2000 次请求

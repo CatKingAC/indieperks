@@ -3,16 +3,23 @@ name: OpenAI for Startups
 provider: OpenAI
 kind: credits
 category: ai
-summary: 只能通过合作风投领取，需要风投给的推荐码，页面没写金额
+summary: Only available through partner VCs with a referral code; the page lists no amount
 max_usd: null
 self_apply: false
 over_limit: unknown
 details:
-  - 官网列的合作风投：Thrive Capital、Sequoia、a16z、Kleiner Perkins、Conviction Partners
-  - 申请时需要风投给的推荐码
+- 'Partner VCs listed: Thrive Capital, Sequoia, a16z, Kleiner Perkins, Conviction Partners'
+- You need a referral code from the VC to apply
 gotchas:
-  - 页面没写具体金额
+- The page does not state an amount
 url: https://openai.com/startups/
 sources:
-  - url: https://openai.com/startups/
+- url: https://openai.com/startups/
 last_verified: 2026-12-08
+zh:
+  summary: 只能通过合作风投领取，需要风投给的推荐码，页面没写金额
+  details:
+  - 官网列的合作风投：Thrive Capital、Sequoia、a16z、Kleiner Perkins、Conviction Partners
+  - 申请时需要风投给的推荐码
+  gotchas:
+  - 页面没写具体金额

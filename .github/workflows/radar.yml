@@ -1,7 +1,7 @@
-name: 每周雷达
+name: Weekly radar
 on:
   schedule:
-    - cron: '23 2 * * 1'   # 每周一 UTC 02:23
+    - cron: '23 2 * * 1'   # Mondays at 02:23 UTC
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,10 +15,10 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run radar
-      - name: 超过 60 天没核实的条目
+      - name: Append offers not verified in 60 days
         run: |
-          npm run --silent validate | sed -n '/没核实/,$p' > .watch/stale.txt || true
-          if [ -s .watch/stale.txt ]; then printf '\n\n## 待重新核实\n\n```\n' >> .watch/radar.md; cat .watch/stale.txt >> .watch/radar.md; printf '```\n' >> .watch/radar.md; fi
-      - run: gh issue create --title "每周雷达 $(date -u +%F)" --body-file .watch/radar.md --label radar || gh issue create --title "每周雷达 $(date -u +%F)" --body-file .watch/radar.md
+          npm run --silent validate | sed -n '/not verified/,$p' > .watch/stale.txt || true
+          if [ -s .watch/stale.txt ]; then printf '\n\n## Needs re-verification\n\n```\n' >> .watch/radar.md; cat .watch/stale.txt >> .watch/radar.md; printf '```\n' >> .watch/radar.md; fi
+      - run: gh issue create --title "Weekly radar $(date -u +%F)" --body-file .watch/radar.md --label radar || gh issue create --title "Weekly radar $(date -u +%F)" --body-file .watch/radar.md
         env:
           GH_TOKEN: ${{ github.token }}

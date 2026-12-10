@@ -1,24 +1,24 @@
-name: 推荐新服务
-description: 推荐一个给独立开发者的额度、创业项目或长期免费档
+name: Suggest a new offer
+description: Credits, a startup program or a long-term free tier useful to indie developers
 labels: [new-offer]
 body:
   - type: input
     id: name
-    attributes: { label: 服务名称 }
+    attributes: { label: Name }
     validations: { required: true }
   - type: input
     id: url
-    attributes: { label: 官方页面链接 }
+    attributes: { label: Official page }
     validations: { required: true }
   - type: dropdown
     id: kind
     attributes:
-      label: 类型
-      options: [创业额度（要申请）, 长期免费档]
+      label: Type
+      options: [Startup credits (application required), Long-term free tier]
     validations: { required: true }
   - type: textarea
     id: details
     attributes:
-      label: 内容
-      description: 额度多少、门槛是什么、超额以后会怎样。请贴官方原文。
+      label: Details
+      description: Amount, eligibility, and what happens when you exceed the limit. Please quote the official page.
     validations: { required: true }

@@ -3,18 +3,27 @@ name: Railway Free
 provider: Railway
 kind: free-tier
 category: hosting
-summary: 每月 5 美元用量额度，不用绑卡；闲置会休眠
+summary: $5 of usage a month, no credit card; idle services sleep
 self_apply: true
 needs_card: false
 over_limit: unknown
 details:
+- $5 of usage credit a month
+- Up to 3 services per project, each up to 1 vCPU and 0.5 GB RAM, 0.5 GB volume storage
+- New accounts get a 30-day trial with higher limits
+gotchas:
+- Idle services sleep and wake on request
+- The page doesn't say whether this credit expires
+url: https://railway.com/pricing
+sources:
+- url: https://railway.com/pricing
+last_verified: 2026-12-08
+zh:
+  summary: 每月 5 美元用量额度，不用绑卡；闲置会休眠
+  details:
   - 每月 5 美元用量额度
   - 一个项目最多 3 个服务，每个服务最多 1 vCPU、0.5 GB 内存，卷存储 0.5 GB
   - 新账号前 30 天是试用，有更高限额
-gotchas:
+  gotchas:
   - 闲置会休眠，有请求时唤醒
   - 页面没写这个额度会不会到期
-url: https://railway.com/pricing
-sources:
-  - url: https://railway.com/pricing
-last_verified: 2026-12-08

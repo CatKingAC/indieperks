@@ -2,7 +2,7 @@
   "name": "indieperks",
   "private": true,
   "type": "module",
-  "description": "独立开发者能拿的云额度、免费档和创业项目，持续追踪。",
+  "description": "Cloud credits, startup programs and free tiers for indie developers, verified daily.",
   "license": "MIT",
   "scripts": {
     "build": "node scripts/build.mjs",

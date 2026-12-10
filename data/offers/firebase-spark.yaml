@@ -3,16 +3,23 @@ name: Firebase Spark
 provider: Firebase
 kind: free-tier
 category: database
-summary: Firestore 1 GiB，每天读 5 万次；不用绑支付方式，但不能用 Cloud Functions
+summary: Firestore 1 GiB and 50K reads a day, no payment method needed, but no Cloud Functions
 self_apply: true
 needs_card: false
 over_limit: unknown
 details:
-  - Firestore 共 1 GiB 存储，每天读 5 万次、写 2 万次、删 2 万次
-  - Hosting 存 10 GB，每天传输 360 MB
+- 'Firestore: 1 GiB storage, 50K reads, 20K writes and 20K deletes a day'
+- 'Hosting: 10 GB storage, 360 MB transfer a day'
 gotchas:
-  - Cloud Functions 和 Cloud Storage 在 Spark 上不可用
+- Cloud Functions and Cloud Storage are not available on Spark
 url: https://firebase.google.com/pricing
 sources:
-  - url: https://firebase.google.com/pricing
+- url: https://firebase.google.com/pricing
 last_verified: 2026-12-08
+zh:
+  summary: Firestore 1 GiB，每天读 5 万次；不用绑支付方式，但不能用 Cloud Functions
+  details:
+  - Firestore 共 1 GiB 存储，每天读 5 万次、写 2 万次、删 2 万次
+  - Hosting 存 10 GB，每天传输 360 MB
+  gotchas:
+  - Cloud Functions 和 Cloud Storage 在 Spark 上不可用

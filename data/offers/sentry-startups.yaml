@@ -3,15 +3,21 @@ name: Sentry for Startups
 provider: Sentry
 kind: credits
 category: devtools
-summary: 最高 5000 美元，12 个月有效，可以自己申请
+summary: Up to $5,000 for 12 months; you can apply yourself
 max_usd: 5000
 self_apply: true
 over_limit: unknown
 details:
+- Up to $5,000, valid for 12 months
+- 'Requirements: founded within 2 years, raised under $5M in VC, never paid Sentry before'
+- The page says they usually reply within 2–3 days
+url: https://sentry.io/for/startups/apply/
+sources:
+- url: https://sentry.io/for/startups/apply/
+last_verified: 2026-12-08
+zh:
+  summary: 最高 5000 美元，12 个月有效，可以自己申请
+  details:
   - 最高 5000 美元，12 个月有效
   - 条件：成立 2 年内，风投融资不到 500 万美元，以前没付过费
   - 页面写一般 2 到 3 天回复
-url: https://sentry.io/for/startups/apply/
-sources:
-  - url: https://sentry.io/for/startups/apply/
-last_verified: 2026-12-08

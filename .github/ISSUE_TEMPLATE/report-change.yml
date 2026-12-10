@@ -1,22 +1,22 @@
-name: 报告变化或错误
-description: 某条数据过期了、写错了，或者官方改了规则
+name: Report a change or mistake
+description: An offer is outdated, wrong, or the provider changed its rules
 labels: [data]
 body:
   - type: input
     id: offer
     attributes:
-      label: 哪一条
-      description: 网站上的名字，或者 data/offers 下的文件名
+      label: Which offer
+      description: The name on the site, or the file name in data/offers
     validations: { required: true }
   - type: input
     id: url
     attributes:
-      label: 官方页面链接
-      description: 只接受官方来源
+      label: Official source
+      description: Link to the provider's own page. Third-party posts are not accepted.
     validations: { required: true }
   - type: textarea
     id: what
     attributes:
-      label: 哪里变了
-      description: 请贴上官方页面的原文
+      label: What changed
+      description: Quote the relevant text from the official page.
     validations: { required: true }

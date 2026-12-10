@@ -3,24 +3,36 @@ name: Vercel for Startups
 provider: Vercel
 kind: credits
 category: hosting
-summary: 最高 3 万美元，必须通过 Vercel 认可的风投或孵化器申请
+summary: Up to $30K; you must apply through a Vercel-approved VC or accelerator
 max_usd: 30000
 self_apply: false
 needs_card: true
 over_limit: bill-after
 details:
+- Teams approved after Aug 6, 2026 get a "flexible commitment" inside an Enterprise contract, valid one year, under Enterprise terms
+- 'Requirements: Series A or earlier, applying within 12 months of your latest round'
+- You must upload a screenshot from the partner's portal as proof
+- The page says review takes 5–7 days
+gotchas:
+- A payment method is required; standard pricing applies when credits run out or expire
+- At most 50% of credits can be spent on AI Gateway
+- You need a website, and your email must match its domain
+url: https://vercel.com/startups/credits
+sources:
+- url: https://vercel.com/startups/credits
+last_verified: 2026-12-08
+changes:
+- date: 2026-08-06
+  note: Switched to a flexible commitment inside an Enterprise contract; AI Gateway capped at 50%
+  note_zh: 改成企业合同里的灵活承诺额度，AI Gateway 最多用 50%
+zh:
+  summary: 最高 3 万美元，必须通过 Vercel 认可的风投或孵化器申请
+  details:
   - 2026 年 8 月 6 日以后通过的团队，拿到的是企业合同里的「灵活承诺额度」，有效一年，按 Enterprise 条款走
   - 条件：A 轮或更早，并且在最近一轮融资后 12 个月内申请
   - 要上传合作方后台的截图当证明
   - 页面写审核 5 到 7 天
-gotchas:
+  gotchas:
   - 必须绑付款方式，额度用完或到期后按标准价计费
   - 额度里最多 50% 能用在 AI Gateway 上
   - 官网要有，邮箱要和官网域名一致
-url: https://vercel.com/startups/credits
-sources:
-  - url: https://vercel.com/startups/credits
-last_verified: 2026-12-08
-changes:
-  - date: 2026-08-06
-    note: 改成企业合同里的灵活承诺额度，AI Gateway 最多用 50%

@@ -1,20 +1,29 @@
 id: github-actions-free
-name: GitHub Actions 和 Codespaces 免费额度
+name: GitHub Actions & Codespaces Free
 provider: GitHub
 kind: free-tier
 category: devtools
-summary: 每月 12 美元 Actions 额度（约 2000 分钟），公开仓库标准 runner 免费；Codespaces 每月 120 小时
+summary: $12 a month of Actions compute (about 2,000 minutes), free for public repos on standard runners; Codespaces 120 hours a month
 self_apply: true
 needs_card: false
 over_limit: stop-no-card
 details:
+- Free accounts include $12 of Actions compute a month; standard runners on public repositories are free and don't count
+- At $0.006 per minute for a standard Linux runner, that's about 2,000 minutes (our estimate; the page only lists dollars)
+- 'Codespaces: 120 core-hours and 15 GB storage a month for personal free accounts'
+gotchas:
+- Codespaces stops when you run out if no payment method is set
+url: https://docs.github.com/en/billing/concepts/product-billing/github-actions
+sources:
+- url: https://docs.github.com/en/billing/concepts/product-billing/github-actions
+- url: https://docs.github.com/en/billing/concepts/product-billing/github-codespaces
+last_verified: 2026-12-08
+zh:
+  name: GitHub Actions 和 Codespaces 免费额度
+  summary: 每月 12 美元 Actions 额度（约 2000 分钟），公开仓库标准 runner 免费；Codespaces 每月 120 小时
+  details:
   - 免费账号每月含 12 美元 Actions 计算额度，公开仓库用标准 runner 免费，不占这份额度
   - 按标准 Linux runner 每分钟 0.006 美元算约 2000 分钟（推算值，页面只写美元）
   - Codespaces 个人免费账号每月 120 小时计算、15 GB 存储
-gotchas:
+  gotchas:
   - Codespaces 没绑支付方式的话，用完就停
-url: https://docs.github.com/en/billing/concepts/product-billing/github-actions
-sources:
-  - url: https://docs.github.com/en/billing/concepts/product-billing/github-actions
-  - url: https://docs.github.com/en/billing/concepts/product-billing/github-codespaces
-last_verified: 2026-12-08

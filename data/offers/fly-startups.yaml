@@ -3,18 +3,27 @@ name: Fly.io for Startups
 provider: Fly.io
 kind: credits
 category: hosting
-summary: 最高 1.5 万美元，限有风投或孵化器背书的种子轮或 A 轮公司
+summary: Up to $15K, only for VC- or accelerator-backed seed or Series A companies
 max_usd: 15000
 self_apply: false
 over_limit: unknown
 details:
+- Seed or Series A companies backed by a VC or accelerator
+- Credits are valid for one year
+- The page says review takes up to a week
+gotchas:
+- The page explicitly says bootstrapped companies don't qualify
+- Does not cover support plans or machine reservations
+url: https://fly.io/startups
+sources:
+- url: https://fly.io/startups
+last_verified: 2026-12-08
+zh:
+  summary: 最高 1.5 万美元，限有风投或孵化器背书的种子轮或 A 轮公司
+  details:
   - 限种子轮或 A 轮、有风投或孵化器背书的公司
   - 额度一年有效
   - 页面写审核最多一周
-gotchas:
+  gotchas:
   - 页面明确写了自筹的公司不符合
   - 不覆盖支持套餐和机器预留
-url: https://fly.io/startups
-sources:
-  - url: https://fly.io/startups
-last_verified: 2026-12-08

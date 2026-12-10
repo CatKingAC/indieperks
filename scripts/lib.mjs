@@ -1,4 +1,4 @@
-// 共享的数据加载和格式定义。所有脚本都从这里读数据。
+// Shared data loading and schema. Every script reads data through this module.
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -8,34 +8,35 @@ import { z } from 'zod';
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const OFFERS_DIR = join(ROOT, 'data', 'offers');
 
+// Display labels, per language. Data files use the keys.
 export const CATEGORIES = {
-  hosting: '托管和计算',
-  database: '数据库',
-  ai: 'AI 模型',
-  devtools: '开发工具',
-  email: '邮件',
-  company: '公司注册',
+  hosting: { en: 'Hosting & compute', zh: '托管和计算' },
+  database: { en: 'Databases', zh: '数据库' },
+  ai: { en: 'AI models', zh: 'AI 模型' },
+  devtools: { en: 'Dev tools', zh: '开发工具' },
+  email: { en: 'Email', zh: '邮件' },
+  company: { en: 'Incorporation', zh: '公司注册' },
 };
 
 export const KINDS = {
-  credits: '创业额度（要申请）',
-  'free-tier': '长期免费档',
+  credits: { en: 'Startup credits (apply)', zh: '创业额度（要申请）' },
+  'free-tier': { en: 'Long-term free tiers', zh: '长期免费档' },
 };
 
-// 超额或到期以后会怎样：这是本站最重要的字段之一
+// What happens when you exceed the limit or the credits expire. One of the most important fields.
 export const OVER_LIMIT = {
-  'stop-no-charge': '只停服务，不扣钱',
-  suspend: '可能被暂停或回收',
-  'stop-no-card': '没绑支付方式就直接停',
-  'bill-after': '用完或到期后转标准计费',
-  'paid-upgrade': '超出后需要升级付费',
-  unknown: '页面没写',
+  'stop-no-charge': { en: 'Stops, never charges', zh: '只停服务，不扣钱' },
+  suspend: { en: 'May be paused or reclaimed', zh: '可能被暂停或回收' },
+  'stop-no-card': { en: 'Stops if no card on file', zh: '没绑支付方式就直接停' },
+  'bill-after': { en: 'Standard billing afterwards', zh: '用完或到期后转标准计费' },
+  'paid-upgrade': { en: 'Needs a paid upgrade', zh: '超出后需要升级付费' },
+  unknown: { en: 'Not stated', zh: '页面没写' },
 };
 
-const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, '日期格式应为 YYYY-MM-DD');
+const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'date must be YYYY-MM-DD');
 
 export const OfferSchema = z.strictObject({
-  id: z.string().regex(/^[a-z0-9-]+$/, 'id 只能用小写字母、数字和连字符'),
+  id: z.string().regex(/^[a-z0-9-]+$/, 'id may only contain lowercase letters, digits and hyphens'),
   name: z.string().min(2),
   provider: z.string().min(1),
   kind: z.enum(Object.keys(KINDS)),
@@ -43,7 +44,7 @@ export const OfferSchema = z.strictObject({
   status: z.enum(['active', 'paused', 'ending', 'ended']).default('active'),
   summary: z.string().min(4),
   max_usd: z.number().nonnegative().nullable().optional(),
-  self_apply: z.boolean().nullable().describe('能否自己直接申请（不需要风投或孵化器背书）'),
+  self_apply: z.boolean().nullable().describe('Can an indie developer apply directly, without VC or accelerator backing?'),
   needs_card: z.boolean().nullable().optional(),
   commercial_ok: z.boolean().nullable().optional(),
   over_limit: z.enum(Object.keys(OVER_LIMIT)),
@@ -56,7 +57,18 @@ export const OfferSchema = z.strictObject({
     note: z.string().optional(),
   })).min(1),
   last_verified: isoDate,
-  changes: z.array(z.strictObject({ date: isoDate, note: z.string() })).default([]),
+  changes: z.array(z.strictObject({
+    date: isoDate,
+    note: z.string(),
+    note_zh: z.string().optional(),
+  })).default([]),
+  // Simplified Chinese translation for the /zh/ site. English is the source of truth.
+  zh: z.strictObject({
+    name: z.string().optional(),
+    summary: z.string(),
+    details: z.array(z.string()).optional(),
+    gotchas: z.array(z.string()).optional(),
+  }).optional(),
 });
 
 export function loadOffers() {
@@ -71,7 +83,7 @@ export function loadOffers() {
       continue;
     }
     if (`${parsed.data.id}.yaml` !== file) {
-      errors.push({ file, issues: [`文件名应为 ${parsed.data.id}.yaml`] });
+      errors.push({ file, issues: [`file name must be ${parsed.data.id}.yaml`] });
       continue;
     }
     offers.push(parsed.data);

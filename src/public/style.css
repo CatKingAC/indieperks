@@ -7,8 +7,8 @@
   --fg: #e6e9ee;
   --muted: #8a93a1;
   --dim: #5b6472;
-  --accent: #3ef0a0;      /* 终端绿 */
-  --accent-2: #5cc8ff;    /* 冷蓝 */
+  --accent: #3ef0a0;      /* terminal green */
+  --accent-2: #5cc8ff;    /* cool blue */
   --warn: #ffb547;
   --bad: #ff6b6b;
   --mono: ui-monospace, "JetBrains Mono", "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
@@ -27,7 +27,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .small { font-size: 13px; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; position: relative; }
 
-/* 背景：网格 + 两团柔光 */
+/* Background: grid + two soft glows */
 .bg { position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background:
     radial-gradient(600px 400px at 15% -5%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%),
@@ -38,7 +38,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   opacity: .55;
 }
 
-/* 顶栏 */
+/* Top bar */
 .top { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(12px); background: color-mix(in srgb, var(--bg) 75%, transparent); border-bottom: 1px solid var(--line); }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; gap: 16px; }
 .logo { font-family: var(--mono); font-weight: 700; color: var(--fg); font-size: 16px; letter-spacing: -.02em; }
@@ -50,7 +50,7 @@ nav a { font-family: var(--mono); font-size: 13px; color: var(--muted); padding:
 nav a:hover { color: var(--fg); background: var(--bg-2); text-decoration: none; }
 nav a[aria-current="page"] { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
 
-/* 首屏 */
+/* Hero */
 .hero { padding: 64px 0 28px; }
 .term { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
 .term .prompt { color: var(--accent); }
@@ -64,12 +64,12 @@ nav a[aria-current="page"] { color: var(--accent); background: color-mix(in srgb
 .stats dt { color: var(--dim); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
 .stats dd { margin: 2px 0 0; font-size: 22px; font-weight: 700; color: var(--fg); font-variant-numeric: tabular-nums; }
 
-/* 小节标题 */
+/* Section headings */
 .sec { font-size: 18px; margin: 44px 0 16px; font-weight: 700; display: flex; align-items: baseline; gap: 6px; }
 .sec .mono { color: var(--accent); font-weight: 400; }
 .sec .count { margin-left: auto; font-size: 12px; color: var(--dim); font-weight: 400; }
 
-/* 最近变化 */
+/* Recent changes */
 .log { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 2px 22px 16px; margin-top: 12px; }
 .log .sec { margin-top: 18px; }
 .log ul { list-style: none; margin: 0; padding: 0; }
@@ -78,7 +78,7 @@ nav a[aria-current="page"] { color: var(--accent); background: color-mix(in srgb
 .more { font-size: 13px; display: inline-block; margin-top: 10px; }
 time { color: var(--dim); font-size: 13px; font-variant-numeric: tabular-nums; }
 
-/* 筛选栏 */
+/* Filter bar */
 .filters { position: sticky; top: 58px; z-index: 5; margin: 36px -22px 0; padding: 14px 22px 10px; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
 .search { display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--line-2); border-radius: 10px; padding: 0 14px; transition: border-color .2s, box-shadow .2s; }
 .search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 15%, transparent); }
@@ -87,7 +87,7 @@ time { color: var(--dim); font-size: 13px; font-variant-numeric: tabular-nums; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .result { font-size: 12px; color: var(--dim); margin: 8px 0 0; }
 
-/* tag 和 chip：独立开发者熟悉的 #hashtag 风格 */
+/* Tags and chips: the #hashtag style indie devs know */
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tag, .chip { font-family: var(--mono); font-size: 12px; line-height: 1; padding: 6px 9px; border-radius: 6px; border: 1px solid var(--line-2); color: var(--muted); background: var(--bg-2); white-space: nowrap; }
 .tag.good { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 30%, transparent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
@@ -97,12 +97,12 @@ time { color: var(--dim); font-size: 13px; font-variant-numeric: tabular-nums; }
 .chip:active { transform: scale(.96); }
 .chip[aria-pressed="true"] { color: var(--bg); background: var(--accent); border-color: var(--accent); }
 
-/* 卡片 */
+/* Cards */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
 .card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px; overflow: hidden; view-transition-class: card;
   transition: border-color .25s, transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s; }
 .card[hidden] { display: none; }
-/* 跟随鼠标的光斑 */
+/* Spotlight that follows the pointer */
 .card::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
   background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--accent) 12%, transparent), transparent 45%); }
 .card:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); transform: translateY(-3px); box-shadow: 0 12px 40px -18px color-mix(in srgb, var(--accent) 45%, transparent); }
@@ -113,7 +113,7 @@ time { color: var(--dim); font-size: 13px; font-variant-numeric: tabular-nums; }
 .amount.free { color: var(--accent-2); background: color-mix(in srgb, var(--accent-2) 10%, transparent); }
 .card h3 { font-size: 17px; margin: 0; line-height: 1.35; letter-spacing: -.01em; }
 .card h3 a { color: var(--fg); }
-.card h3 a::after { content: ""; position: absolute; inset: 0; } /* 整张卡片可点 */
+.card h3 a::after { content: ""; position: absolute; inset: 0; } /* whole card is clickable */
 .summary { margin: 0; font-size: 14px; color: var(--muted); }
 .meta { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; font-size: 12px; margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--line); }
 .fresh { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
@@ -121,7 +121,7 @@ time { color: var(--dim); font-size: 13px; font-variant-numeric: tabular-nums; }
 .fresh.stale { color: var(--warn); }
 .fresh.stale i { background: var(--warn); animation: none; }
 
-/* 详情页 */
+/* Offer detail page */
 .crumbs { font-size: 13px; color: var(--dim); margin: 36px 0 10px; }
 .crumbs b { color: var(--muted); font-weight: 400; }
 .page-title { font-size: clamp(28px, 4vw, 42px); letter-spacing: -.025em; line-height: 1.15; margin: 8px 0 12px; }
@@ -141,7 +141,7 @@ time { color: var(--dim); font-size: 13px; font-variant-numeric: tabular-nums; }
 .btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line-2); }
 .btn.ghost:hover { border-color: var(--accent); box-shadow: none; }
 
-/* 笔记 */
+/* Notes */
 .notes { display: grid; gap: 14px; margin-top: 24px; }
 .note-card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; color: var(--fg); transition: border-color .2s, transform .2s; }
 .note-card:hover { text-decoration: none; border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); transform: translateX(4px); }
@@ -172,7 +172,7 @@ pre code { border: 0; padding: 0; background: none; }
   .logo { font-size: 15px; }
 }
 
-/* ---------------- 动画 ---------------- */
+/* ---------------- Animation ---------------- */
 @keyframes blink { 50% { opacity: 0; } }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent); } 70%, 100% { box-shadow: 0 0 0 7px transparent; } }
 @keyframes typing { from { width: 0; } }
@@ -186,7 +186,7 @@ pre code { border: 0; padding: 0; background: none; }
   .hero .lede { animation-delay: .12s; }
   .stats { animation-delay: .24s; }
 
-  /* 元素进入视口时浮现：原生滚动驱动动画 */
+  /* Reveal on entering the viewport: native scroll-driven animation */
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
     .reveal {
       animation: fade-up linear both;
@@ -194,18 +194,18 @@ pre code { border: 0; padding: 0; background: none; }
       animation-range: entry 0% entry 60%;
     }
   }
-  /* 不支持滚动驱动动画的浏览器：由 site.js 用 IntersectionObserver 加 .in */
+  /* Browsers without scroll-driven animations: site.js adds .in via IntersectionObserver */
   .reveal.js-reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i, 0) * 30ms); }
   .reveal.js-reveal.in { opacity: 1; transform: none; }
 
-  /* 页面之间切换：卡片标题平滑变成详情页标题 */
+  /* Cross-page: card title morphs into the detail page title */
   @view-transition { navigation: auto; }
   ::view-transition-old(root) { animation: .22s ease-in both vt-out; }
   ::view-transition-new(root) { animation: .32s ease-out both vt-in; }
   @keyframes vt-out { to { opacity: 0; transform: translateY(-8px); } }
   @keyframes vt-in { from { opacity: 0; transform: translateY(10px); } }
 
-  /* 筛选时卡片重新排列 */
+  /* Cards re-flow when filtering */
   ::view-transition-group(.card) { animation-duration: .38s; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
   ::view-transition-new(.card):only-child { animation: .3s ease-out both card-in; }
   ::view-transition-old(.card):only-child { animation: .2s ease-in both card-out; }
@@ -218,3 +218,4 @@ pre code { border: 0; padding: 0; background: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+nav a.lang { border: 1px solid var(--line-2); }

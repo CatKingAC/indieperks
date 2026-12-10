@@ -3,16 +3,23 @@ name: Cloudflare Email Routing / Sending
 provider: Cloudflare
 kind: free-tier
 category: email
-summary: 收件转发免费可用；发信还在 beta，免费档只能发给已验证地址
+summary: Inbound forwarding is free; sending is in beta and the free plan only sends to verified addresses
 self_apply: true
 needs_card: false
 over_limit: paid-upgrade
 details:
-  - 收件转发（Email Routing）在免费档可用
-  - 发信（Email Sending）还在 beta
+- Email Routing (inbound forwarding) is available on the free plan
+- Email Sending is still in beta
 gotchas:
-  - 免费档只能发给账号里已验证的地址，发给别人要 Workers Paid
+- On the free plan you can only send to verified addresses on your account; sending to others needs Workers Paid
 url: https://developers.cloudflare.com/email-service/
 sources:
-  - url: https://developers.cloudflare.com/email-service/
+- url: https://developers.cloudflare.com/email-service/
 last_verified: 2026-12-08
+zh:
+  summary: 收件转发免费可用；发信还在 beta，免费档只能发给已验证地址
+  details:
+  - 收件转发（Email Routing）在免费档可用
+  - 发信（Email Sending）还在 beta
+  gotchas:
+  - 免费档只能发给账号里已验证的地址，发给别人要 Workers Paid

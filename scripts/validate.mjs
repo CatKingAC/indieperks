@@ -1,12 +1,12 @@
-// 校验 data/offers 下的所有 YAML。CI 在每个 PR 上运行。
+// Validate every YAML file in data/offers. CI runs this on every pull request.
 import { loadOffers, daysSince, STALE_DAYS } from './lib.mjs';
 
 const { offers, errors } = loadOffers();
 const ids = new Set();
 for (const o of offers) {
-  if (ids.has(o.id)) errors.push({ file: `${o.id}.yaml`, issues: ['id 重复'] });
+  if (ids.has(o.id)) errors.push({ file: `${o.id}.yaml`, issues: ['duplicate id'] });
   ids.add(o.id);
-  if (daysSince(o.last_verified) < 0) errors.push({ file: `${o.id}.yaml`, issues: ['last_verified 是未来的日期'] });
+  if (daysSince(o.last_verified) < 0) errors.push({ file: `${o.id}.yaml`, issues: ['last_verified is in the future'] });
 }
 
 if (errors.length) {
@@ -18,8 +18,8 @@ if (errors.length) {
 }
 
 const stale = offers.filter((o) => daysSince(o.last_verified) > STALE_DAYS);
-console.log(`✓ ${offers.length} 条数据格式正确`);
+console.log(`✓ ${offers.length} offers are valid`);
 if (stale.length) {
-  console.log(`! ${stale.length} 条超过 ${STALE_DAYS} 天没核实：`);
+  console.log(`! ${stale.length} offers not verified in the last ${STALE_DAYS} days:`);
   for (const o of stale) console.log(`    ${o.id}（${o.last_verified}）`);
 }

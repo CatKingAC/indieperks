@@ -3,24 +3,37 @@ name: Google for Startups Cloud Program
 provider: Google Cloud
 kind: credits
 category: hosting
-summary: 最高 35 万美元分两年；另有 2000 美元的 Start 档，页面没写必须已融资
+summary: Up to $350K over two years; a $2,000 Start tier doesn't say funding is required
 max_usd: 350000
 self_apply: true
 over_limit: unknown
 details:
+- 'AI startups: up to $250K in year one, plus up to $100K in year two'
+- 'Other startups: up to $100K in year one, plus up to $100K in year two'
+- Funded tiers ($200K–$350K) require verifiable Pre-Seed to Series A funding from known investors
+- 'Start tier, $2,000: founded within two years, a working MVP, a clear business model, planning to raise VC soon'
+- The page says review usually takes 5–7 days, 10+ if materials are incomplete
+gotchas:
+- You need your 18-character Google Cloud billing account ID
+- Email domain must match the website domain
+- The page says websites with too much AI-generated content are screened out
+url: https://cloud.google.com/startup
+sources:
+- url: https://cloud.google.com/startup
+last_verified: 2026-12-08
+changes:
+- date: 2026-12-08
+  note: The page now leads with the funded tiers; the Start tier is still there, in the FAQ
+  note_zh: 页面把融资档放在最前面，Start 档还在，写在常见问题里
+zh:
+  summary: 最高 35 万美元分两年；另有 2000 美元的 Start 档，页面没写必须已融资
+  details:
   - AI 创业公司第一年最高 25 万美元，第二年再最高 10 万美元
   - 其他创业公司第一年最高 10 万美元，第二年再最高 10 万美元
   - 融资档（20 万到 35 万美元）要有可核实的 Pre-Seed 到 A 轮融资，来自知名投资人
   - Start 档 2000 美元：成立两年内、有可用的 MVP、有清晰商业模式、打算近期找风投
   - 页面写审核一般 5 到 7 天，材料不全可能 10 天以上
-gotchas:
+  gotchas:
   - 申请要 18 位的 Google Cloud 账单账号 ID
   - 邮箱域名要和官网域名一致
   - 页面说会筛查 AI 生成内容太多的官网
-url: https://cloud.google.com/startup
-sources:
-  - url: https://cloud.google.com/startup
-last_verified: 2026-12-08
-changes:
-  - date: 2026-12-08
-    note: 页面把融资档放在最前面，Start 档还在，写在常见问题里

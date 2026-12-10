@@ -3,18 +3,27 @@ name: AWS Activate
 provider: AWS
 kind: credits
 category: hosting
-summary: 创始人档自己申请，起步 1000 美元；投资组合档最高 20 万美元
+summary: Founders tier you can apply for yourself, starting at $1,000; Portfolio tier up to $200K
 max_usd: 200000
 self_apply: true
 over_limit: unknown
 details:
+- 'Founders tier (bootstrapped): starts at $1,000, up to $5,000 for some teams'
+- 'Portfolio tier: up to $200K; requires an organization ID from a VC, accelerator or angel'
+- 'General requirements: pre-Series B, founded within 10 years'
+gotchas:
+- Your AWS account must already be on a paid plan
+- Must be your first claim, or a request for more credit than before
+url: https://aws.amazon.com/startups/credits
+sources:
+- url: https://aws.amazon.com/startups/credits
+last_verified: 2026-12-08
+zh:
+  summary: 创始人档自己申请，起步 1000 美元；投资组合档最高 20 万美元
+  details:
   - 创始人档（自筹）：起步 1000 美元，部分团队最高 5000 美元
   - 投资组合档：最高 20 万美元，要填风投、孵化器或天使投资人的机构 ID
   - 通用条件：B 轮前，成立 10 年内
-gotchas:
+  gotchas:
   - AWS 账号必须已经是付费计划
   - 要是第一次领，或申请比以前更多的额度
-url: https://aws.amazon.com/startups/credits
-sources:
-  - url: https://aws.amazon.com/startups/credits
-last_verified: 2026-12-08

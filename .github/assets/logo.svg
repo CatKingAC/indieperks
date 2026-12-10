@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="120" viewBox="0 0 560 120">
+  <rect width="560" height="120" rx="18" fill="#0a0b0d"/>
+  <g transform="translate(36 30)">
+    <rect width="60" height="60" rx="13" fill="#12151a" stroke="#1f242c"/>
+    <path d="M15 20l12 10-12 10" fill="none" stroke="#3ef0a0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="31" y="36" width="16" height="5" rx="2.5" fill="#3ef0a0"/>
+  </g>
+  <text x="120" y="68" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="38" font-weight="700" fill="#e6e9ee"><tspan fill="#3ef0a0">~/</tspan>indieperks<tspan fill="#3ef0a0">_</tspan></text>
+  <text x="122" y="94" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" fill="#8a93a1">credits · free tiers · startup programs — verified daily</text>
+</svg>

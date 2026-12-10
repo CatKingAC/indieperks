@@ -1,7 +1,7 @@
-name: 每日检测官方页面
+name: Daily watch
 on:
   schedule:
-    - cron: '17 1 * * *'   # 每天 UTC 01:17（北京时间 09:17）
+    - cron: '17 1 * * *'   # daily at 01:17 UTC
   workflow_dispatch:
 permissions:
   contents: write
@@ -16,13 +16,13 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run watch-sources
-      - name: 大模型整理改动
+      - name: Draft data updates with an LLM
         run: npm run propose
         env:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
           LLM_MODEL: ${{ vars.LLM_MODEL }}
-      - name: 有变化就开 PR
+      - name: Check for changes
         id: changes
         run: |
           if [ "$(jq '.changed | length' .watch/report.json)" -gt 0 ]; then echo "has=true" >> "$GITHUB_OUTPUT"; fi
@@ -34,14 +34,14 @@ jobs:
           add-paths: |
             data/offers/*.yaml
             snapshots/**
-          commit-message: '每日检测：官方页面有变化'
-          title: '每日检测：官方页面有变化'
+          commit-message: 'watch: official pages changed'
+          title: 'watch: official pages changed'
           body-path: .watch/pr-body.md
           labels: bot
-      - name: 只有新快照时直接提交
+      - name: Commit first-time snapshots directly
         if: steps.changes.outputs.has != 'true'
         run: |
           git config user.name "indieperks-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add snapshots
-          git diff --cached --quiet || (git commit -m "更新首次快照" && git push)
+          git diff --cached --quiet || (git commit -m "watch: add first snapshots" && git push)

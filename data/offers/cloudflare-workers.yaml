@@ -1,20 +1,29 @@
 id: cloudflare-workers
-name: Cloudflare Workers 免费档
+name: Cloudflare Workers Free
 provider: Cloudflare
 kind: free-tier
 category: hosting
-summary: 每天 10 万次请求，静态资源请求免费不限量；用完返回错误，不扣钱
+summary: 100K requests a day, unlimited free static asset requests; over the limit requests fail, no charge
 self_apply: true
 needs_card: false
 commercial_ok: true
 over_limit: stop-no-charge
 details:
+- 100,000 requests a day, 10 ms CPU time per invocation
+- Static asset requests are free and unlimited
+- Pages is included in this free plan, with 500 builds a month
+gotchas:
+- Once the daily quota is used up, extra requests return error 1027; the quota resets at 00:00 UTC
+url: https://developers.cloudflare.com/workers/platform/pricing/
+sources:
+- url: https://developers.cloudflare.com/workers/platform/pricing/
+last_verified: 2026-12-08
+zh:
+  name: Cloudflare Workers 免费档
+  summary: 每天 10 万次请求，静态资源请求免费不限量；用完返回错误，不扣钱
+  details:
   - 每天 10 万次请求，每次调用 10 毫秒 CPU 时间
   - 静态资源请求免费且不限量
   - Pages 也在这个免费档里，每月 500 次构建
-gotchas:
+  gotchas:
   - 当天额度用完后超出的请求返回 1027 错误，每天 UTC 零点重置
-url: https://developers.cloudflare.com/workers/platform/pricing/
-sources:
-  - url: https://developers.cloudflare.com/workers/platform/pricing/
-last_verified: 2026-12-08

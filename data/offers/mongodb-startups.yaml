@@ -3,18 +3,27 @@ name: MongoDB for Startups
 provider: MongoDB
 kind: credits
 category: database
-summary: Atlas 额度最高 1.5 万美元，有面向自筹团队的档位
+summary: Up to $15K in Atlas credit, including a tier for bootstrapped teams
 max_usd: 15000
 self_apply: true
 over_limit: unknown
 details:
+- Amount depends on stage and investors; there is a bootstrapped tier, but the page doesn't state its amount
+- 'Requirements: founded within 7 years, Series B or earlier, a single software product, a website and a LinkedIn page'
+- $500 credits last 6 months; anything above $500 lasts 12 months, counted from code activation
+gotchas:
+- You must activate the promo code within 30 days of approval
+- Agencies and outsourcing shops are not accepted
+url: https://www.mongodb.com/solutions/startups
+sources:
+- url: https://www.mongodb.com/solutions/startups
+last_verified: 2026-12-08
+zh:
+  summary: Atlas 额度最高 1.5 万美元，有面向自筹团队的档位
+  details:
   - 金额取决于阶段和投资方，有自筹档，但页面没写这一档的具体金额
   - 条件：成立 7 年内，B 轮及以前，做单一软件产品，要有官网和 LinkedIn 主页
   - 500 美元额度有效 6 个月，超过 500 美元的是 12 个月，从激活优惠码那天算起
-gotchas:
+  gotchas:
   - 批准后 30 天内必须激活优惠码
   - 外包和代理公司不收
-url: https://www.mongodb.com/solutions/startups
-sources:
-  - url: https://www.mongodb.com/solutions/startups
-last_verified: 2026-12-08

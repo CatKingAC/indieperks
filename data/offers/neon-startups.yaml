@@ -1,16 +1,22 @@
 id: neon-startups
-name: Neon（Databricks Startup Program）
+name: Neon (Databricks Startup Program)
 provider: Neon
 kind: credits
 category: database
-summary: 自筹且融资不到 100 万美元可直接申请 1000 美元；风投档最高 20 万美元
+summary: 'Bootstrapped and under $1M raised: apply directly for $1,000; VC tier up to $200K'
 max_usd: 200000
 self_apply: true
 over_limit: unknown
 details:
-  - 自筹且融资不到 100 万美元：最高 1000 美元 Neon 额度，可以直接申请
-  - 风投支持且融资至少 100 万美元，或在认可的孵化器里：最高 20 万美元，含 Neon 和 Databricks 额度
+- 'Bootstrapped and raised under $1M: up to $1,000 in Neon credit, apply directly'
+- 'VC-backed with at least $1M raised, or in an approved accelerator: up to $200K in Neon and Databricks credit'
 url: https://neon.com/startups
 sources:
-  - url: https://neon.com/startups
+- url: https://neon.com/startups
 last_verified: 2026-12-08
+zh:
+  name: Neon（Databricks Startup Program）
+  summary: 自筹且融资不到 100 万美元可直接申请 1000 美元；风投档最高 20 万美元
+  details:
+  - 自筹且融资不到 100 万美元：最高 1000 美元 Neon 额度，可以直接申请
+  - 风投支持且融资至少 100 万美元，或在认可的孵化器里：最高 20 万美元，含 Neon 和 Databricks 额度

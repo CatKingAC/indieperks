@@ -1,7 +1,8 @@
-// 每日变化检测：抓取每条数据 sources 里 watch 不为 false 的官方页面，
-// 提取正文后和 snapshots/ 下的上一次快照比对，结果写到 .watch/report.json。
+// Daily change detection: fetch every official page listed in an offer's `sources`
+// (unless `watch: false`), extract the main text, diff it against the previous
+// snapshot in snapshots/, and write the result to .watch/report.json.
 //
-// 用法：node scripts/watch.mjs [--only id1,id2] [--base-url http://localhost:8080]
+// Usage: node scripts/watch.mjs [--only id1,id2] [--base-url http://localhost:8080]
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, loadOffers } from './lib.mjs';
@@ -11,7 +12,7 @@ const SNAP_DIR = join(ROOT, 'snapshots');
 const OUT_DIR = join(ROOT, '.watch');
 const args = process.argv.slice(2);
 const only = args.includes('--only') ? new Set(args[args.indexOf('--only') + 1].split(',')) : null;
-// 测试用：把所有请求改发到本地服务器
+// For tests: redirect every request to a local fixture server
 const baseOverride = args.includes('--base-url') ? args[args.indexOf('--base-url') + 1] : null;
 
 export function slugForUrl(url) {
@@ -21,7 +22,7 @@ export function slugForUrl(url) {
 
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', mdash: '—', ndash: '–', hellip: '…', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', middot: '·', times: '×', copy: '©', reg: '®', trade: '™' };
 
-// 把 HTML 变成稳定的纯文本：去掉脚本、导航、页眉页脚，每个块元素一行
+// Turn HTML into stable plain text: drop scripts, nav, header and footer; one line per block element
 export function extractText(html) {
   let s = html;
   const m = s.match(/<main[\s\S]*?<\/main>/i);
@@ -38,7 +39,7 @@ export function extractText(html) {
     .split('\n')
     .map((l) => l.replace(/\s+/g, ' ').trim())
     .filter((l) => l.length > 1)
-    // 去掉常见的噪音行：版权年份、纯数字、cookie 提示
+    // Drop common noise: copyright lines, bare numbers, cookie banners
     .filter((l) => !/^(©|copyright)\s/i.test(l) && !/^\d+$/.test(l) && !/cookie/i.test(l))
     .join('\n');
 }
@@ -69,7 +70,7 @@ async function allowedByRobots(url) {
           else if (applies && /^disallow$/i.test(k) && v) rules.push(v);
         }
       }
-    } catch { /* robots.txt 打不开就按允许处理 */ }
+    } catch { /* if robots.txt can't be fetched, treat it as allowed */ }
     robotsCache.set(u.origin, rules);
   }
   return !robotsCache.get(u.origin).some((p) => u.pathname.startsWith(p.replace(/\*.*$/, '')));
@@ -77,7 +78,7 @@ async function allowedByRobots(url) {
 
 async function fetchText(url) {
   const target = baseOverride ? `${baseOverride}/${slugForUrl(url)}.html` : url;
-  if (!baseOverride && !(await allowedByRobots(url))) return { error: 'robots.txt 不允许抓取' };
+  if (!baseOverride && !(await allowedByRobots(url))) return { error: 'disallowed by robots.txt' };
   try {
     const res = await fetch(target, {
       headers: { 'user-agent': UA, 'accept-language': 'en-US,en;q=0.9' },
@@ -86,12 +87,12 @@ async function fetchText(url) {
     });
     if (!res.ok) return { error: `HTTP ${res.status}` };
     const finalUrl = new URL(res.url || target);
-    if (!baseOverride && /(signin|login|auth)/i.test(finalUrl.pathname + finalUrl.hostname)) return { error: `跳转到了登录页 ${finalUrl.href}` };
+    if (!baseOverride && /(signin|login|auth)/i.test(finalUrl.pathname + finalUrl.hostname)) return { error: `redirected to a login page: ${finalUrl.href}` };
     const text = extractText(await res.text());
-    if (text.length < 200) return { error: `正文太短（${text.length} 字符），可能需要 JS 渲染` };
+    if (text.length < 200) return { error: `page text too short (${text.length} chars); it may need JS rendering` };
     return { text };
   } catch (e) {
-    return { error: e.name === 'TimeoutError' ? '超时' : e.message };
+    return { error: e.name === 'TimeoutError' ? 'timed out' : e.message };
   }
 }
 
@@ -116,7 +117,7 @@ async function main() {
       if (!existsSync(file)) {
         writeFileSync(file, result.text);
         report.created += 1;
-        console.log(`+ ${o.id} ${src.url}：首次快照`);
+        console.log(`+ ${o.id} ${src.url}: first snapshot`);
         continue;
       }
       const old = readFileSync(file, 'utf8');
@@ -126,18 +127,18 @@ async function main() {
       }
       const diff = lineDiff(old, result.text);
       if (!diff.added.length && !diff.removed.length) {
-        writeFileSync(file, result.text); // 只是行的顺序变了
+        writeFileSync(file, result.text); // only the line order changed
         continue;
       }
       writeFileSync(file, result.text);
       report.changed.push({ id: o.id, url: src.url, snapshot: file.replace(`${ROOT}/`, ''), ...diff });
-      console.log(`~ ${o.id} ${src.url}：+${diff.added.length} -${diff.removed.length} 行`);
+      console.log(`~ ${o.id} ${src.url}: +${diff.added.length} -${diff.removed.length} lines`);
     }
-    await new Promise((r) => setTimeout(r, 500)); // 对各家网站友好一点
+    await new Promise((r) => setTimeout(r, 500)); // be polite to providers' servers
   }
 
   writeFileSync(join(OUT_DIR, 'report.json'), JSON.stringify(report, null, 2));
-  console.log(`\n变化 ${report.changed.length}，失败 ${report.failed.length}，未变 ${report.unchanged}，新快照 ${report.created}`);
+  console.log(`\nchanged ${report.changed.length}, failed ${report.failed.length}, unchanged ${report.unchanged}, new snapshots ${report.created}`);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) main();

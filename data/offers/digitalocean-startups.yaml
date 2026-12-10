@@ -4,17 +4,23 @@ provider: DigitalOcean
 kind: credits
 category: hosting
 status: paused
-summary: 申请暂停中，官方说 2027 年初推出新版本
+summary: Applications paused; DigitalOcean says a new version launches in early 2027
 max_usd: null
 self_apply: null
 over_limit: unknown
 details:
-  - 申请暂停中，官方说 2027 年初推出新版本
-  - 已有成员不受影响
+- Applications are paused; a new version is planned for early 2027
+- Existing members are not affected
 url: https://www.digitalocean.com/hatch
 sources:
-  - url: https://www.digitalocean.com/hatch
+- url: https://www.digitalocean.com/hatch
 last_verified: 2026-12-08
 changes:
-  - date: 2026-12-08
-    note: 申请暂停，2027 年初推出新版本
+- date: 2026-12-08
+  note: Applications paused; new version in early 2027
+  note_zh: 申请暂停，2027 年初推出新版本
+zh:
+  summary: 申请暂停中，官方说 2027 年初推出新版本
+  details:
+  - 申请暂停中，官方说 2027 年初推出新版本
+  - 已有成员不受影响

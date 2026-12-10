@@ -3,14 +3,20 @@ name: Google Cloud Always Free
 provider: Google Cloud
 kind: free-tier
 category: hosting
-summary: 一台 e2-micro 虚拟机（限美国三个区域）+ Cloud Run 每月 200 万次请求
+summary: One e2-micro VM (three US regions only) plus 2M Cloud Run requests a month
 self_apply: true
 over_limit: unknown
 details:
+- One e2-micro VM in Oregon, Iowa or South Carolina
+- 30 GB standard persistent disk, 1 GB North America egress a month
+- 'Cloud Run: 2M requests a month'
+url: https://docs.cloud.google.com/free/docs/free-cloud-features
+sources:
+- url: https://docs.cloud.google.com/free/docs/free-cloud-features
+last_verified: 2026-12-08
+zh:
+  summary: 一台 e2-micro 虚拟机（限美国三个区域）+ Cloud Run 每月 200 万次请求
+  details:
   - 一台 e2-micro 虚拟机，限俄勒冈、爱荷华、南卡罗来纳三个区域
   - 30 GB 标准持久盘，北美出站流量每月 1 GB
   - Cloud Run 每月 200 万次请求
-url: https://docs.cloud.google.com/free/docs/free-cloud-features
-sources:
-  - url: https://docs.cloud.google.com/free/docs/free-cloud-features
-last_verified: 2026-12-08

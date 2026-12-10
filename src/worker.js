@@ -1,6 +1,7 @@
-// Cloudflare Worker：静态页面由 assets 直接提供，这里只处理定时任务。
-// 定时任务：把 devto.json 里列出、但 dev.to 上还没有的笔记发到 dev.to（canonical_url 指回本站，不影响 SEO）。
-// 需要在 Cloudflare 后台给这个 Worker 加一个 Secret：DEVTO_API_KEY。没设置就什么都不做。
+// Cloudflare Worker. Static pages are served straight from assets; this script only adds a cron job.
+// Cron: cross-post notes listed in devto.json that are not on dev.to yet. canonical_url points back
+// to indieperks.dev, so SEO credit stays with the site.
+// Requires the Worker secret DEVTO_API_KEY. Without it the job does nothing.
 const SITE = 'https://indieperks.dev';
 
 export default {
@@ -21,7 +22,7 @@ async function crosspostToDevto(env) {
 
   const headers = { 'api-key': env.DEVTO_API_KEY, 'content-type': 'application/json', accept: 'application/vnd.forem.api-v1+json' };
   const mine = await fetch('https://dev.to/api/articles/me/all?per_page=1000', { headers });
-  if (!mine.ok) { console.log(`dev.to 读取失败：${mine.status}`); return; }
+  if (!mine.ok) { console.log(`dev.to: failed to list articles: ${mine.status}`); return; }
   const existing = new Set((await mine.json()).map((a) => a.canonical_url));
 
   for (const note of wanted) {
@@ -33,7 +34,7 @@ async function crosspostToDevto(env) {
       body: JSON.stringify({
         article: {
           title: note.title,
-          body_markdown: `${markdown}\n\n---\n*原文发表在 [IndiePerks](${note.canonical_url})*`,
+          body_markdown: `${markdown}\n\n---\n*Originally published on [IndiePerks](${note.canonical_url})*`,
           published: true,
           canonical_url: note.canonical_url,
           description: note.description,
@@ -41,6 +42,6 @@ async function crosspostToDevto(env) {
         },
       }),
     });
-    console.log(`dev.to ${note.slug}：${res.status}`);
+    console.log(`dev.to ${note.slug}: ${res.status}`);
   }
 }

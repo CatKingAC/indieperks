@@ -1,22 +1,32 @@
 id: gemini-api-free
-name: Gemini API 免费档
+name: Gemini API Free Tier
 provider: Google
 kind: free-tier
 category: ai
-summary: 一批 Gemini 模型免费可用；免费档的数据会被用来改进 Google 产品
+summary: A set of Gemini models is free to use; free-tier content is used to improve Google products
 self_apply: true
 needs_card: false
 over_limit: unknown
 details:
-  - 免费模型包括 Gemini 4 Hydrogen、Gemini 3.8 Flash、Gemini 3.5 Flash-Lite、Gemini 3.1 Flash-Lite
-  - Gemini 4 Carbon、Gemini 4 Neon 和 3.1 Pro Preview 不在免费档
+- Free models include Gemini 4 Hydrogen, Gemini 3.8 Flash, Gemini 3.5 Flash-Lite and Gemini 3.1 Flash-Lite
+- Gemini 4 Carbon, Gemini 4 Neon and 3.1 Pro Preview are not in the free tier
 gotchas:
-  - 具体请求次数文档里没列，要登录 AI Studio 看自己的账号
-  - 免费档的内容会被用来改进 Google 的产品，付费档不会
+- Exact rate limits aren't in the docs; sign in to AI Studio to see your own
+- Free-tier content is used to improve Google products; paid-tier content is not
 url: https://ai.google.dev/gemini-api/docs/pricing
 sources:
-  - url: https://ai.google.dev/gemini-api/docs/pricing
+- url: https://ai.google.dev/gemini-api/docs/pricing
 last_verified: 2026-12-08
 changes:
-  - date: 2026-12-08
-    note: 免费档模型名单换了一批，Gemini 4 Hydrogen 在免费档，Carbon 和 Neon 不在
+- date: 2026-12-08
+  note: 'Free model lineup changed: Gemini 4 Hydrogen is free, Carbon and Neon are not'
+  note_zh: 免费档模型名单换了一批，Gemini 4 Hydrogen 在免费档，Carbon 和 Neon 不在
+zh:
+  name: Gemini API 免费档
+  summary: 一批 Gemini 模型免费可用；免费档的数据会被用来改进 Google 产品
+  details:
+  - 免费模型包括 Gemini 4 Hydrogen、Gemini 3.8 Flash、Gemini 3.5 Flash-Lite、Gemini 3.1 Flash-Lite
+  - Gemini 4 Carbon、Gemini 4 Neon 和 3.1 Pro Preview 不在免费档
+  gotchas:
+  - 具体请求次数文档里没列，要登录 AI Studio 看自己的账号
+  - 免费档的内容会被用来改进 Google 的产品，付费档不会

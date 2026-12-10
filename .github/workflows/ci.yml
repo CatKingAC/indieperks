@@ -1,4 +1,4 @@
-name: 校验和构建
+name: Validate and build
 on:
   pull_request:
   push:

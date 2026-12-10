@@ -1,19 +1,19 @@
 ---
-title: 为什么做 IndiePerks
+title: Why I built IndiePerks
 date: 2026-12-10
-summary: 把各家给独立开发者的额度和免费档做成一个每天自动核对的开源网站。
-tags: [公告]
-# 设成 true，Worker 会在第二天把这篇转发到 dev.to（canonical 指回本站）
+summary: An open-source site that tracks the credits and free tiers indie developers can get, checked against official pages every day.
+tags: [announcement]
+# Set to true and the Worker cross-posts this note to dev.to the next day (canonical points back here)
 devto: false
 devto_tags: [indiehackers, cloud, startup]
 ---
 
-前几天我在 X 上写了一篇《2026 年 12 月独立开发者能拿的云额度和免费档》，把 Cloudflare、Google、AWS、Vercel、Supabase 和几家 AI 平台的政策挨个核对了一遍。反响比我预想的好，但问题也很明显：**这类信息改得太快了**，文章发出去第二天可能就过期。
+A few days ago I wrote a post on X listing the cloud credits and free tiers indie developers can get as of December 2026. I went through Cloudflare, Google, AWS, Vercel, Supabase and several AI platforms one by one. It got far more attention than I expected, but it also showed the problem: **this stuff changes fast**. A post like that can be out of date the day after it goes out.
 
-所以我把它做成了这个网站：
+So I turned it into this site:
 
-- 每一条都写明**哪天核实的**、**能不能自己申请**、**超额以后会怎样**。
-- 机器人每天去各家官方页面看一眼，页面变了就自动开 PR，我核对后合并。
-- 整个项目开源在 [GitHub](https://github.com/CatKingAC/indieperks)，发现过期或者有新项目，直接开 PR 就行。
+- Every entry says **when it was last verified**, **whether you can apply on your own**, and **what happens when you go over the limit**.
+- A bot checks each official page every day. When a page changes, it opens a pull request, and I review and merge it.
+- The whole project is open source on [GitHub](https://github.com/CatKingAC/indieperks). If something is stale or missing, open a PR.
 
-如果你在用哪家的免费档时踩过坑，欢迎来补充。
+If a free tier has ever bitten you, I'd love to hear about it.

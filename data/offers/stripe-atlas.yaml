@@ -3,17 +3,25 @@ name: Stripe Atlas
 provider: Stripe
 kind: credits
 category: company
-summary: 500 美元注册美国公司，附带 2500 美元 Stripe 额度和 20 万美元以上合作方优惠
+summary: $500 to incorporate in the US, with $2,500 in Stripe credit and $200K+ in partner perks
 max_usd: 2500
 self_apply: true
 over_limit: unknown
 details:
+- Incorporating a US company costs $500
+- Includes $2,500 in Stripe product credit
+- Partner perks include $100K from Cloudflare, $5,000 AWS Activate (new users), $50K PostHog and $500 OpenRouter
+gotchas:
+- You pay to incorporate first, so it only makes sense if you already plan to open a US company
+url: https://stripe.com/atlas
+sources:
+- url: https://stripe.com/atlas
+last_verified: 2026-12-08
+zh:
+  summary: 500 美元注册美国公司，附带 2500 美元 Stripe 额度和 20 万美元以上合作方优惠
+  details:
   - 在美国注册公司收 500 美元
   - 附带 2500 美元 Stripe 产品额度
   - 合作方优惠包括 Cloudflare 10 万美元、AWS Activate 5000 美元（新用户）、PostHog 5 万美元、OpenRouter 500 美元
-gotchas:
+  gotchas:
   - 要先花钱注册公司，只适合本来就打算在美国开公司的人
-url: https://stripe.com/atlas
-sources:
-  - url: https://stripe.com/atlas
-last_verified: 2026-12-08

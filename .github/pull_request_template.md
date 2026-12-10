@@ -1,14 +1,14 @@
-## 改了什么
+## What changed
 
-<!-- 一句话说明 -->
+<!-- One sentence -->
 
-## 官方来源
+## Official source
 
-- 链接：
-- 原文：
+- Link:
+- Quote:
 
-## 检查
+## Checklist
 
-- [ ] 只依据官方页面，没有凭印象或第三方网站
-- [ ] 更新了 `last_verified`
-- [ ] 规则有变化的话，在 `changes` 里加了一条
+- [ ] Based only on the provider's official page (no memory, blogs or AI answers)
+- [ ] Updated `last_verified`
+- [ ] Added an entry to `changes` if the rules changed

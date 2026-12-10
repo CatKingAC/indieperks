@@ -1,18 +1,26 @@
 id: google-cloud-trial
-name: Google Cloud 免费试用
+name: Google Cloud Free Trial
 provider: Google Cloud
 kind: credits
 category: hosting
-summary: 新用户 300 美元，90 天内有效，个人账号就能领
+summary: $300 for new users, valid 90 days; a personal account is enough
 max_usd: 300
 self_apply: true
 over_limit: unknown
 details:
-  - 新用户 300 美元，90 天内有效
-  - 升级成付费账号后，没用完的额度保留到 90 天到期
+- $300 for new users, valid for 90 days
+- After upgrading to a paid account, unused credit stays until the 90 days run out
 gotchas:
-  - 这是免费试用，不是创业额度，90 天就到期
+- 'This is a free trial, not a startup program: it expires after 90 days'
 url: https://cloud.google.com/free
 sources:
-  - url: https://cloud.google.com/free
+- url: https://cloud.google.com/free
 last_verified: 2026-12-08
+zh:
+  name: Google Cloud 免费试用
+  summary: 新用户 300 美元，90 天内有效，个人账号就能领
+  details:
+  - 新用户 300 美元，90 天内有效
+  - 升级成付费账号后，没用完的额度保留到 90 天到期
+  gotchas:
+  - 这是免费试用，不是创业额度，90 天就到期

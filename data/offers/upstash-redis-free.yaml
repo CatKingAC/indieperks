@@ -1,15 +1,21 @@
 id: upstash-redis-free
-name: Upstash Redis 免费档
+name: Upstash Redis Free
 provider: Upstash
 kind: free-tier
 category: database
-summary: 1 个免费数据库，250 MB 数据，每月 50 万条命令
+summary: One free database, 250 MB of data, 500K commands a month
 self_apply: true
 over_limit: unknown
 details:
-  - 1 个免费数据库，250 MB 数据
-  - 每月 50 万条命令、10 GB 带宽
+- One free database with 250 MB of data
+- 500K commands and 10 GB bandwidth a month
 url: https://upstash.com/pricing
 sources:
-  - url: https://upstash.com/pricing
+- url: https://upstash.com/pricing
 last_verified: 2026-12-08
+zh:
+  name: Upstash Redis 免费档
+  summary: 1 个免费数据库，250 MB 数据，每月 50 万条命令
+  details:
+  - 1 个免费数据库，250 MB 数据
+  - 每月 50 万条命令、10 GB 带宽

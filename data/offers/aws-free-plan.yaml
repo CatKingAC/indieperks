@@ -1,18 +1,27 @@
 id: aws-free-plan
-name: AWS 免费计划
+name: AWS Free Plan
 provider: AWS
 kind: free-tier
 category: hosting
-summary: 新账号最多 6 个月、最多 200 美元额度，到期或用完账号自动关闭
+summary: New accounts get up to 6 months and up to $200 in credit; the account closes when either runs out
 self_apply: true
 over_limit: suspend
 details:
-  - 开户给 100 美元，再通过使用服务最多赚 100 美元
-  - 新账号最多 6 个月
+- $100 at sign-up, plus up to $100 more earned by trying services
+- New accounts get up to 6 months
 gotchas:
-  - 页面写账号 6 个月后自动关闭，或者额度用完时关闭，先到为准
-  - 有期限，严格说不算长期免费档
+- AWS says the account closes after 6 months or when credits run out, whichever comes first
+- It's time-limited, so strictly speaking not a long-term free tier
 url: https://aws.amazon.com/free/
 sources:
-  - url: https://aws.amazon.com/free/
+- url: https://aws.amazon.com/free/
 last_verified: 2026-12-08
+zh:
+  name: AWS 免费计划
+  summary: 新账号最多 6 个月、最多 200 美元额度，到期或用完账号自动关闭
+  details:
+  - 开户给 100 美元，再通过使用服务最多赚 100 美元
+  - 新账号最多 6 个月
+  gotchas:
+  - 页面写账号 6 个月后自动关闭，或者额度用完时关闭，先到为准
+  - 有期限，严格说不算长期免费档

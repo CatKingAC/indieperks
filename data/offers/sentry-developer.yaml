@@ -3,14 +3,20 @@ name: Sentry Developer
 provider: Sentry
 kind: free-tier
 category: devtools
-summary: 免费 1 个用户，5000 个错误和 500 万个 span；不能加购
+summary: Free for 1 user with 5,000 errors and 5M spans; no add-ons
 self_apply: true
 over_limit: stop-no-charge
 details:
-  - 限 1 个用户，含 5000 个错误和 500 万个 span
+- 1 user, 5,000 errors and 5M spans
 gotchas:
-  - 免费档不能加购超出的量
+- You can't buy extra volume on the free plan
 url: https://sentry.io/pricing/
 sources:
-  - url: https://sentry.io/pricing/
+- url: https://sentry.io/pricing/
 last_verified: 2026-12-08
+zh:
+  summary: 免费 1 个用户，5000 个错误和 500 万个 span；不能加购
+  details:
+  - 限 1 个用户，含 5000 个错误和 500 万个 span
+  gotchas:
+  - 免费档不能加购超出的量

@@ -1,19 +1,29 @@
 id: render-free
-name: Render 免费档
+name: Render Free
 provider: Render
 kind: free-tier
 category: hosting
-summary: 免费 web 服务每月 750 小时，15 分钟无流量就休眠；免费 Postgres 30 天过期
+summary: 750 hours a month for free web services, which sleep after 15 idle minutes; free Postgres expires after 30 days
 self_apply: true
 over_limit: stop-no-card
 details:
+- Free web services get 750 instance hours a month; static sites deploy free
+- 'Free Postgres: 1 GB'
+gotchas:
+- Services sleep after 15 minutes without traffic; the next request takes about a minute to wake them
+- Local files are lost on sleep, restart or redeploy
+- Free Postgres expires 30 days after creation and is deleted after a 14-day grace period
+url: https://render.com/docs/free
+sources:
+- url: https://render.com/docs/free
+last_verified: 2026-12-08
+zh:
+  name: Render 免费档
+  summary: 免费 web 服务每月 750 小时，15 分钟无流量就休眠；免费 Postgres 30 天过期
+  details:
   - 免费 web 服务每月 750 实例小时，静态站免费部署
   - 免费 Postgres 1 GB
-gotchas:
+  gotchas:
   - 15 分钟没流量就休眠，下次请求约一分钟才能起来
   - 休眠、重启或重新部署时本地文件会丢
   - 免费 Postgres 建好 30 天后过期，14 天宽限期后删库
-url: https://render.com/docs/free
-sources:
-  - url: https://render.com/docs/free
-last_verified: 2026-12-08

@@ -1,10 +1,10 @@
-// IndiePerks 前端交互：筛选、动画、复制链接。没有依赖。
+// IndiePerks front-end: filters, animations, copy link. No dependencies.
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  // 卡片光斑跟随鼠标
+  // Card spotlight follows the pointer
   document.addEventListener('pointermove', (e) => {
     const card = e.target.closest?.('.card');
     if (!card) return;
@@ -13,7 +13,7 @@
     card.style.setProperty('--my', `${e.clientY - r.top}px`);
   });
 
-  // 不支持滚动驱动动画时，用 IntersectionObserver 做浮现效果
+  // Fallback reveal with IntersectionObserver when scroll-driven animations are unsupported
   if (!reduce && !CSS.supports('(animation-timeline: view()) and (animation-range: entry)') && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       for (const en of entries) if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
@@ -21,7 +21,7 @@
     for (const el of $$('.reveal')) { el.classList.add('js-reveal'); io.observe(el); }
   }
 
-  // 数字从 0 滚动到目标值
+  // Count numbers up from 0
   if (!reduce) {
     for (const el of $$('[data-countup]')) {
       const target = +el.dataset.countup;
@@ -36,23 +36,23 @@
     }
   }
 
-  // 复制链接
+  // Copy link
   for (const b of $$('[data-copy]')) {
     b.addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(b.dataset.copy); } catch { return; }
       const old = b.textContent;
-      b.textContent = '#已复制 ✓';
+      b.textContent = b.dataset.copied || '#copied ✓';
       setTimeout(() => { b.textContent = old; }, 1500);
     });
   }
 
-  // ---------- 首页筛选 ----------
+  // ---------- Home page filters ----------
   const q = $('#q');
   if (!q) return;
   const cards = $$('.card');
   const state = { cat: '', self: false, nocard: false, safe: false, showended: false };
 
-  // 从网址恢复筛选（方便分享）
+  // Restore filters from the URL (shareable)
   const params = new URLSearchParams(location.search);
   q.value = params.get('q') || '';
   state.cat = params.get('cat') || '';
@@ -81,9 +81,10 @@
     for (const sec of $$('[data-kind-section]')) {
       const n = counts[sec.dataset.kindSection] || 0;
       sec.hidden = n === 0;
-      $('[data-count-for]', sec).textContent = `${n} items`;
+      $('[data-count-for]', sec).textContent = `${n} ${$('#filters').dataset.items}`;
     }
-    $('.result').textContent = shown === cards.length ? `// 共 ${shown} 条` : `// 筛出 ${shown} / ${cards.length} 条`;
+    const F = $('#filters');
+    $('.result').textContent = (shown === cards.length ? F.dataset.resultAll : F.dataset.resultSome).replace('{n}', shown).replace('{t}', cards.length);
     syncButtons();
     const p = new URLSearchParams();
     if (q.value.trim()) p.set('q', q.value.trim());
@@ -93,7 +94,7 @@
     history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
   }
 
-  // 用 View Transition 让卡片平滑重新排列
+  // Use a View Transition so cards re-flow smoothly
   function update(fn, animate = true) {
     if (!animate || reduce || !document.startViewTransition) { fn(); render(); return; }
     document.startViewTransition(() => { fn(); render(); });
