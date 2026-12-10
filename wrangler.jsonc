@@ -9,7 +9,9 @@
     "not_found_handling": "404-page"
   },
   // Daily at 03:00 UTC: IndexNow ping for changed pages, cross-post new blog posts to dev.to
-  "triggers": { "crons": ["0 3 * * *"] }
+  "triggers": { "crons": ["0 3 * * *"] },
+  // Branch builds run `wrangler preview`, which needs this block (crons don't run in previews)
+  "previews": {}
   // Secrets (Cloudflare dashboard → Worker → Settings → Variables and Secrets):
   //   DEVTO_API_KEY  your dev.to API key (dev.to → Settings → Extensions → DEV Community API Keys)
 }
