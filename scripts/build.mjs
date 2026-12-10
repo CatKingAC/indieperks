@@ -749,9 +749,35 @@ ${email}
   return layout({ lang, title: t.subTitle, description: t.subDesc, path: '/subscribe/', body, active: 'subscribe' });
 }
 
+// Feeds carry a CSS stylesheet plus a few XHTML elements (namespace h:) so that opening one in a browser shows a
+// readable "this is a feed, here's how to subscribe" page instead of a raw XML tree. Chrome removed XSLT in 2026,
+// so CSS is the way that works in every browser. Feed readers ignore the h: elements.
+const FEED_INTRO = {
+  en: {
+    kicker: 'rss feed', what: 'This is an RSS feed. Paste its address into a feed reader and new items show up there automatically. Nothing to install on this page, and you can unsubscribe any time.',
+    address: 'Feed address', open: 'Subscribe in', all: 'All ways to subscribe (incl. monthly email)', site: 'Back to IndiePerks', read: 'read', latest: 'Latest items',
+  },
+  zh: {
+    kicker: 'rss 订阅源', what: '这是一个 RSS 订阅源。把下面的地址粘贴到 RSS 阅读器里，有新内容会自动推送给你。这个页面不用装任何东西，随时可以取消订阅。',
+    address: '订阅地址', open: '一键订阅：', all: '所有订阅方式（包括每月邮件）', site: '返回 IndiePerks', read: '阅读', latest: '最新内容',
+  },
+};
+
 function rss({ title, link, self, description, lang, items }) {
+  const f = FEED_INTRO[lang];
+  const u = encodeURIComponent(self);
   return `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<?xml-stylesheet type="text/css" href="/rss.css"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:h="http://www.w3.org/1999/xhtml"><channel>
+<h:div class="intro" lang="${HTML_LANG[lang]}">
+  <h:p class="kicker">$ ${f.kicker}</h:p>
+  <h:p class="what">${esc(f.what)}</h:p>
+  <h:p class="label">${f.address}</h:p>
+  <h:p class="url">${self}</h:p>
+  <h:p class="actions">${f.open} <h:a href="https://feedly.com/i/subscription/feed/${u}">Feedly</h:a> <h:a href="https://www.inoreader.com/?add_feed=${u}">Inoreader</h:a></h:p>
+  <h:p class="links"><h:a href="${SITE}${PREFIX[lang]}/subscribe/">${f.all} →</h:a> <h:a href="${SITE}${PREFIX[lang]}/">${f.site}</h:a></h:p>
+  <h:p class="latest">// ${f.latest}</h:p>
+</h:div>
 <title>${esc(title)}</title>
 <link>${link}</link>
 <atom:link href="${self}" rel="self" type="application/rss+xml"/>
@@ -763,6 +789,7 @@ ${items.map((i) => `<item>
   <guid isPermaLink="${i.guid ? 'false' : 'true'}">${esc(i.guid || i.link)}</guid>
   <pubDate>${new Date(`${i.date}T00:00:00Z`).toUTCString()}</pubDate>${i.category ? `\n  <category>${esc(i.category)}</category>` : ''}
   <description>${esc(i.description)}</description>
+  <h:p class="meta">${i.date}${i.category ? ` · #${esc(i.category)}` : ''} · <h:a href="${i.link}">${f.read} →</h:a></h:p>
 </item>`).join('\n')}
 </channel></rss>`;
 }
