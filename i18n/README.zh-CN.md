@@ -146,6 +146,7 @@ src/worker.js       Cloudflare Worker (serves the site, IndexNow pings, cross-po
 2. Build command 填 `npm run build`，Deploy command 填 `npx wrangler deploy`。
 3. Worker → Settings → Domains & Routes → 添加 `indieperks.dev`。
 4. 可选：添加 Secret `DEVTO_API_KEY`，把标了 `devto: true` 的笔记转发到 dev.to。
+5. 可选：用 [Kit](https://kit.com) 发每月邮件。添加 Secret `KIT_API_KEY`，把两个 Kit 表单 id 填进 `scripts/build.mjs` 的 `KIT_FORMS`，再建两个分组（segment），名字叫 `IndiePerks EN` 和 `IndiePerks ZH`。标了 `newsletter: true` 的文章会由每日定时任务按语言各发一次。
 
 **GitHub**
 - Settings → Actions → General → 勾选 *Allow GitHub Actions to create and approve pull requests*。
