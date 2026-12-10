@@ -2,6 +2,7 @@
 // English is served at /, Simplified Chinese at /zh/, linked with hreflang.
 import { mkdirSync, writeFileSync, rmSync, cpSync, existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { createHash } from 'node:crypto';
 import YAML from 'yaml';
 import { marked } from 'marked';
 import { markSvg } from './brand.mjs';
@@ -18,6 +19,8 @@ const ABOUT_UPDATED = '2026-12-10'; // bump when the About page text changes (si
 // Kit (kit.com) form ids for the monthly email, one form per language. They are public by design (Kit's own embed
 // code shows them). While an id is null the email box is hidden and only the RSS feeds are offered.
 const KIT_FORMS = { en: process.env.KIT_FORM_EN || '10315875', zh: process.env.KIT_FORM_ZH || '10315879' };
+// Static files are cached for a day, so links carry a content hash: a changed file gets a new URL at once.
+const asset = (file) => `/${file}?v=${createHash('sha256').update(readFileSync(join(ROOT, 'src', 'public', file))).digest('hex').slice(0, 10)}`;
 const INDEXNOW_KEY = '5f0c3a9e2b7d4e81a6c94f2d7b3e1a08';
 const LANGS = ['en', 'zh'];
 const PREFIX = { en: '', zh: '/zh' };
@@ -290,7 +293,7 @@ ${alt ? `<meta property="og:locale:alternate" content="${lang === 'en' ? 'zh_CN'
 <meta name="twitter:image" content="${ogImage}">
 <meta name="twitter:site" content="@${X_HANDLE}">
 <meta name="twitter:creator" content="@${X_HANDLE}">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="${asset('style.css')}">
 ${head}
 </head>
 <body data-lang="${lang}">
@@ -308,7 +311,7 @@ ${body}
   <p>${esc(t.footer)}</p>
   <p class="mono">MIT (code) · CC BY 4.0 (data) · <a href="${REPO}">github</a> · <a href="${p}/about/">about</a> · <a href="${p}/subscribe/">subscribe</a> · <a href="${p}/feed.xml">rss</a> · <a href="/data.json">data.json</a> · <a href="https://x.com/${X_HANDLE}">@${X_HANDLE}</a> · <a href="mailto:${CONTACT}">${CONTACT}</a></p>
 </footer>
-<script src="/site.js" defer></script>
+<script src="${asset('site.js')}" defer></script>
 </body>
 </html>`;
 }
@@ -767,7 +770,7 @@ function rss({ title, link, self, description, lang, items }) {
   const f = FEED_INTRO[lang];
   const u = encodeURIComponent(self);
   return `<?xml version="1.0" encoding="UTF-8"?>
-<?xml-stylesheet type="text/css" href="/rss.css"?>
+<?xml-stylesheet type="text/css" href="${asset('rss.css')}"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:h="http://www.w3.org/1999/xhtml"><channel>
 <h:div class="intro" lang="${HTML_LANG[lang]}">
   <h:p class="kicker">$ ${f.kicker}</h:p>
