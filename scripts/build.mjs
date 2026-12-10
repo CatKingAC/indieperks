@@ -80,7 +80,7 @@ const T = {
     aboutDesc: 'IndiePerks 如何整理独立开发者的云额度和免费档、每天如何核实数据，以及如何参与贡献。',
     offerTitle: (name, kind) => `${name}：${kind === 'credits' ? '额度、申请条件和限制' : '免费档额度和规则'}`,
     offerDesc: (v, o) => `${v.summary}。${o.last_verified} 核实。${o.self_apply ? '可以自己申请。' : o.self_apply === false ? '需要风投或孵化器推荐。' : ''}`.replace('。。', '。'),
-    catTitle: (c) => `独立开发者能用的${c}额度和免费档`,
+    catTitle: (c) => `${c}：独立开发者能用的额度和免费档`,
     catLede: (c, n) => `共 ${n} 条${c}相关的额度和免费档，每条都写明申请门槛、额度限制和最近一次对照官方页面核实的日期。`,
     catDesc: (c, n) => `${n} 条独立开发者能用的${c}额度和免费档，附申请门槛、超额规则和核实日期。`,
     related: '同类的其他项目', home: '首页', categories: '按类别浏览',
@@ -247,7 +247,7 @@ ${body}
 </html>`;
 }
 
-function card(o, i, lang) {
+function card(o, i, lang, hl = 'h3') {
   const t = T[lang];
   const v = view(o, lang);
   const p = PREFIX[lang];
@@ -257,7 +257,7 @@ function card(o, i, lang) {
     <a class="cat mono" href="${p}/c/${o.category}/">${esc(o.category)}</a>
     ${o.max_usd ? `<span class="amount mono">${usd(o.max_usd)}</span>` : o.kind === 'free-tier' ? `<span class="amount free mono">${t.free}</span>` : ''}
   </div>
-  <h3><a href="${p}/o/${o.id}/" style="view-transition-name:t-${o.id}">${esc(v.name)}</a></h3>
+  <${hl}><a href="${p}/o/${o.id}/" style="view-transition-name:t-${o.id}">${esc(v.name)}</a></${hl}>
   <p class="summary">${esc(v.summary)}</p>
   <div class="tags">${tagList(o, lang)}</div>
   <div class="meta mono">${freshness(o, t)}<a href="${esc(o.url)}" rel="noopener" aria-label="${esc(`${v.name}: ${t.official}`)}">${t.official}</a></div>
@@ -321,7 +321,7 @@ function categoryPage(cat, lang) {
   const body = `<p class="crumbs mono"><a href="${p}/">~/perks</a> / <b>${esc(cat)}</b></p>
 <h1 class="page-title">${esc(t.catTitle(label))}</h1>
 <p class="lede">${esc(t.catLede(label, list.length))}</p>
-<div class="grid">${list.map((o, i) => card(o, i, lang)).join('\n')}</div>
+<div class="grid">${list.map((o, i) => card(o, i, lang, 'h2')).join('\n')}</div>
 <nav class="cats mono" aria-label="${esc(t.categories)}">${Object.entries(CATEGORIES).filter(([k]) => k !== cat).map(([k, v]) => `<a class="chip" href="${p}/c/${k}/">#${esc(v[lang])}</a>`).join('')}</nav>
 ${breadcrumbs([[t.home, `${p}/`], [label, `${p}/c/${cat}/`]])}`;
   return layout({ lang, title: t.catTitle(label), description: t.catDesc(label, list.length), path: `/c/${cat}/`, body, active: 'perks' });

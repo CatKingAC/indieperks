@@ -53,6 +53,41 @@ export function lineDiff(oldText, newText) {
   };
 }
 
+// robots.txt per RFC 9309: groups of consecutive user-agent lines, our own group wins over "*",
+// Allow/Disallow with "*" and "$" wildcards, the longest matching rule wins, Allow wins a tie.
+export function parseRobots(text, agent = 'indieperksbot') {
+  const groups = [];
+  let current = null;
+  let lastWasAgent = false;
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.split('#')[0].trim();
+    const i = line.indexOf(':');
+    if (i < 0) continue;
+    const k = line.slice(0, i).trim().toLowerCase();
+    const v = line.slice(i + 1).trim();
+    if (k === 'user-agent') {
+      if (!lastWasAgent) groups.push((current = { agents: [], rules: [] }));
+      current.agents.push(v.toLowerCase());
+      lastWasAgent = true;
+    } else {
+      lastWasAgent = false;
+      if (current && (k === 'allow' || k === 'disallow')) current.rules.push({ allow: k === 'allow', path: v });
+    }
+  }
+  const mine = groups.filter((g) => g.agents.some((a) => a !== '*' && agent.includes(a)));
+  const chosen = mine.length ? mine : groups.filter((g) => g.agents.includes('*'));
+  return chosen.flatMap((g) => g.rules).filter((r) => r.path);
+}
+export function robotsAllows(rules, pathAndQuery) {
+  let best = null;
+  for (const r of rules) {
+    const re = new RegExp(`^${r.path.replace(/[.+?^{}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\\\$$|\$$/, '$')}`);
+    if (!re.test(pathAndQuery)) continue;
+    if (!best || r.path.length > best.path.length || (r.path.length === best.path.length && r.allow)) best = r;
+  }
+  return !best || best.allow;
+}
+
 const robotsCache = new Map();
 async function allowedByRobots(url) {
   const u = new URL(url);
@@ -60,20 +95,11 @@ async function allowedByRobots(url) {
     let rules = [];
     try {
       const res = await fetch(`${u.origin}/robots.txt`, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(15000) });
-      if (res.ok) {
-        let applies = false;
-        for (const raw of (await res.text()).split('\n')) {
-          const line = raw.split('#')[0].trim();
-          const [k, ...rest] = line.split(':');
-          const v = rest.join(':').trim();
-          if (/^user-agent$/i.test(k)) applies = v === '*' || /indieperks/i.test(v);
-          else if (applies && /^disallow$/i.test(k) && v) rules.push(v);
-        }
-      }
+      if (res.ok) rules = parseRobots(await res.text());
     } catch { /* if robots.txt can't be fetched, treat it as allowed */ }
     robotsCache.set(u.origin, rules);
   }
-  return !robotsCache.get(u.origin).some((p) => u.pathname.startsWith(p.replace(/\*.*$/, '')));
+  return robotsAllows(robotsCache.get(u.origin), u.pathname + u.search);
 }
 
 async function fetchText(url) {
