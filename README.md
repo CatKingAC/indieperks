@@ -121,7 +121,7 @@ No framework, no database: a ~300-line Node script turns YAML into static HTML. 
 
 ```
 data/offers/        one YAML file per offer  ← most contributions go here
-content/notes/      blog posts (Markdown)
+content/blog/       blog posts (Markdown)
 snapshots/          text snapshots of official pages, written by the bot
 scripts/
   build.mjs         YAML + Markdown → static site
@@ -130,7 +130,7 @@ scripts/
   propose.mjs       LLM drafts updates, with evidence checks
   radar.mjs         weekly discovery
 src/public/         CSS, JS, favicon
-src/worker.js       Cloudflare Worker (serves the site, cross-posts notes to dev.to)
+src/worker.js       Cloudflare Worker (serves the site, IndexNow pings, cross-posts blog posts to dev.to)
 ```
 </details>
 
@@ -141,7 +141,7 @@ src/worker.js       Cloudflare Worker (serves the site, cross-posts notes to dev
 1. Cloudflare dashboard → Workers & Pages → Create → Import a repository → pick this repo.
 2. Build command `npm run build`, deploy command `npx wrangler deploy`.
 3. Worker → Settings → Domains & Routes → add `indieperks.dev`.
-4. Optional: add the secret `DEVTO_API_KEY` to cross-post notes marked `devto: true` to dev.to.
+4. Optional: add the secret `DEVTO_API_KEY` to cross-post blog posts marked `devto: true` to dev.to.
 
 **GitHub**
 - Settings → Actions → General → enable *Allow GitHub Actions to create and approve pull requests*.

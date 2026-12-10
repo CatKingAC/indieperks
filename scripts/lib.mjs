@@ -53,6 +53,8 @@ export const OfferSchema = z.strictObject({
   url: z.url(),
   sources: z.array(z.strictObject({
     url: z.url(),
+    // Optional machine-readable copy of the same page (for example a .md.txt export) that the daily watch fetches instead
+    fetch: z.url().optional(),
     watch: z.boolean().default(true),
     note: z.string().optional(),
   })).min(1),

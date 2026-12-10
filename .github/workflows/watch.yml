@@ -6,12 +6,24 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: write
 concurrency: { group: watch, cancel-in-progress: false }
 jobs:
   watch:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+      # Snapshots live on their own unprotected branch, so the bot never pushes to main.
+      - name: Check out snapshots branch
+        run: |
+          if git ls-remote --exit-code --heads origin snapshots >/dev/null; then
+            git clone --depth 1 --branch snapshots "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" snapshots
+          else
+            mkdir -p snapshots && git -C snapshots init -b snapshots
+            git -C snapshots remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          fi
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
@@ -24,26 +36,34 @@ jobs:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
           LLM_MODEL: ${{ vars.LLM_MODEL }}
-      - name: Check for changes
-        id: changes
+      - name: Save snapshots
         run: |
-          if [ "$(jq '.changed | length' .watch/report.json)" -gt 0 ]; then echo "has=true" >> "$GITHUB_OUTPUT"; fi
+          cd snapshots
+          git config user.name "indieperks-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -q -m "snapshots $(date -u +%F)"
+          git push -q origin snapshots
+      - name: Decide what to open
+        id: what
+        run: |
+          cat .watch/counts.env >> "$GITHUB_OUTPUT"
+          if [ -n "$(git status --porcelain data/offers)" ]; then echo "data=true" >> "$GITHUB_OUTPUT"; fi
+      # Data edits go through a pull request for a human to review.
       - uses: peter-evans/create-pull-request@v7
-        if: steps.changes.outputs.has == 'true'
+        if: steps.what.outputs.data == 'true'
         with:
           branch: bot/daily-watch
           delete-branch: true
-          add-paths: |
-            data/offers/*.yaml
-            snapshots/**
-          commit-message: 'watch: official pages changed'
+          add-paths: data/offers/*.yaml
+          commit-message: 'watch: update data from official pages'
           title: 'watch: official pages changed'
           body-path: .watch/pr-body.md
-          labels: bot
-      - name: Commit first-time snapshots directly
-        if: steps.changes.outputs.has != 'true'
+      # Pages changed or failed but nothing was edited: keep one rolling issue for a human look.
+      - name: Open or update the review issue
+        if: steps.what.outputs.data != 'true' && (steps.what.outputs.review != '0' || steps.what.outputs.failed != '0')
         run: |
-          git config user.name "indieperks-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add snapshots
-          git diff --cached --quiet || (git commit -m "watch: add first snapshots" && git push)
+          title="Daily watch: pages to check by hand"
+          num=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number')
+          if [ -n "$num" ]; then gh issue comment "$num" --body-file .watch/pr-body.md
+          else gh issue create --title "$title" --body-file .watch/pr-body.md; fi

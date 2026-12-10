@@ -5,8 +5,8 @@
   --line: #1f242c;
   --line-2: #2a313b;
   --fg: #e6e9ee;
-  --muted: #8a93a1;
-  --dim: #5b6472;
+  --muted: #9aa3b0;
+  --dim: #7d8696;
   --accent: #3ef0a0;      /* terminal green */
   --accent-2: #5cc8ff;    /* cool blue */
   --warn: #ffb547;
@@ -108,12 +108,13 @@ time { color: var(--dim); font-size: 13px; font-variant-numeric: tabular-nums; }
 .card:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); transform: translateY(-3px); box-shadow: 0 12px 40px -18px color-mix(in srgb, var(--accent) 45%, transparent); }
 .card:hover::before { opacity: 1; }
 .card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.cat { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: .08em; }
+.cat { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: .08em; position: relative; z-index: 1; }
+a.cat:hover { color: var(--accent); text-decoration: none; }
 .amount { font-size: 13px; font-weight: 700; color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); padding: 3px 8px; border-radius: 6px; }
 .amount.free { color: var(--accent-2); background: color-mix(in srgb, var(--accent-2) 10%, transparent); }
-.card h3 { font-size: 17px; margin: 0; line-height: 1.35; letter-spacing: -.01em; }
-.card h3 a { color: var(--fg); }
-.card h3 a::after { content: ""; position: absolute; inset: 0; } /* whole card is clickable */
+.card h2, .card h3 { font-size: 17px; margin: 0; line-height: 1.35; letter-spacing: -.01em; }
+.card h2 a, .card h3 a { color: var(--fg); }
+.card h2 a::after, .card h3 a::after { content: ""; position: absolute; inset: 0; } /* whole card is clickable */
 .summary { margin: 0; font-size: 14px; color: var(--muted); }
 .meta { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; font-size: 12px; margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--line); }
 .fresh { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
@@ -145,7 +146,7 @@ time { color: var(--dim); font-size: 13px; font-variant-numeric: tabular-nums; }
 .notes { display: grid; gap: 14px; margin-top: 24px; }
 .note-card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; color: var(--fg); transition: border-color .2s, transform .2s; }
 .note-card:hover { text-decoration: none; border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); transform: translateX(4px); }
-.note-card h3 { margin: 6px 0; font-size: 19px; }
+.note-card h2, .note-card h3 { margin: 6px 0; font-size: 19px; }
 .note-card p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
 .prose { max-width: 720px; }
 .prose h2 { font-size: 20px; margin: 36px 0 10px; }
@@ -160,6 +161,14 @@ pre code { border: 0; padding: 0; background: none; }
 
 .foot { color: var(--dim); font-size: 13px; border-top: 1px solid var(--line); margin-top: 72px; padding-top: 20px; padding-bottom: 48px; }
 .foot a { color: var(--muted); }
+.foot .cats { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 14px; }
+main .cats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+main .cats a:hover { text-decoration: none; color: var(--fg); }
+.related { list-style: none; padding: 0; display: grid; gap: 10px; }
+.related li { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.related .muted, .muted { color: var(--muted); font-size: 14px; }
+.skip { position: absolute; left: -9999px; top: 8px; z-index: 100; background: var(--accent); color: #000; padding: 8px 12px; border-radius: 6px; }
+.skip:focus { left: 8px; }
 
 @media (max-width: 720px) {
   .stats { grid-template-columns: repeat(2, 1fr); }
@@ -219,3 +228,5 @@ pre code { border: 0; padding: 0; background: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
 nav a.lang { border: 1px solid var(--line-2); }
+/* Links inside running text are underlined so they don't rely on color alone */
+.prose a, .lede a, .bullets a, .related a, .log li a, .timeline a { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: 3px; }
