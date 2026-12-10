@@ -21,9 +21,29 @@ const PREFIX = { en: '', zh: '/zh' };
 const HTML_LANG = { en: 'en', zh: 'zh-CN' };
 
 // ---------- UI strings ----------
+// Category page titles, written around what people search for
+const CAT_TITLES = {
+  en: {
+    hosting: 'Free hosting and cloud credits for side projects and startups',
+    database: 'Free database hosting: Postgres, MongoDB and Redis free tiers',
+    ai: 'Free AI API credits and LLM free tiers for developers',
+    devtools: 'Free dev tools for startups: analytics, error tracking and CI',
+    email: 'Free email API and email hosting for developers',
+    company: 'Incorporation perks for indie founders',
+  },
+  zh: {
+    hosting: '免费服务器和云托管：独立开发者能用的云额度',
+    database: '免费数据库：Postgres、MongoDB、Redis 免费额度',
+    ai: '免费 AI API 和大模型额度：开发者能用的免费档',
+    devtools: '免费开发工具：数据分析、错误监控和 CI',
+    email: '免费邮件 API 和域名邮箱',
+    company: '注册公司优惠：独立开发者出海开公司',
+  },
+};
+
 const T = {
   en: {
-    siteTitle: 'IndiePerks · Cloud credits and free tiers for indie developers',
+    siteTitle: 'IndiePerks · Startup credits and free tiers for indie developers',
     switchLabel: '中文', heroCmd: 'indieperks --for indie-devs --verified',
     heroH1: 'Cloud <em>credits</em> and <em>free tiers</em><br>indie developers can actually get',
     heroLede: (n) => `Cloudflare, Google, AWS, Vercel, Supabase and the AI platforms. Every entry tells you <b>whether you can apply on your own</b>, <b>what happens when you go over</b>, and <b>when it was last verified</b>. ${n} entries, open source, and a bot checks the official pages every day.`,
@@ -45,20 +65,20 @@ const T = {
     share: 'share:', copy: 'copy link', copied: 'copied ✓', allPosts: '← all posts', enOnly: 'English',
     aboutTitle: 'About & contributing',
     aboutDesc: 'How IndiePerks tracks cloud credits and free tiers for indie developers, how the data is verified every day, and how to contribute.',
-    offerTitle: (name, kind) => `${name}: ${kind === 'credits' ? 'credits, eligibility and limits' : 'free tier limits and rules'}`,
+    offerTitle: (name, kind) => (kind === 'credits' ? `How to apply for ${name}: eligibility and credits` : `${name}: free tier limits and rules`),
     offerDesc: (v, o) => `${v.summary} Verified ${o.last_verified}. ${o.self_apply ? 'You can apply on your own.' : o.self_apply === false ? 'Needs a VC or accelerator referral.' : ''}`.trim(),
-    catTitle: (c) => `${c}: credits and free tiers for indie developers`,
+    catTitle: (c, cat) => CAT_TITLES.en[cat] ?? `${c}: credits and free tiers for indie developers`,
     catLede: (c, n) => `${n} ${c.toLowerCase()} programs and free tiers, each with eligibility, limits and the date it was last checked against the official page.`,
     catDesc: (c, n) => `${n} ${c.toLowerCase()} credits and free tiers for indie developers, with eligibility, over-limit behavior and verification dates.`,
     related: 'More in this category', home: 'Home', categories: 'Browse by category',
     data: 'data', contact: 'contact',
     footer: 'Data comes from official pages, and every entry shows when it was verified. Programs change often, so confirm on the official page before applying.',
-    homeDesc: (n) => `${n} cloud credits, startup programs and free tiers for indie developers, each with eligibility, over-limit rules and the date it was last verified.`,
+    homeDesc: (n) => `${n} startup credits and free tiers for indie developers and bootstrapped founders: who can apply without a VC, how to apply, and when each was last verified.`,
     notFound: 'no such file or directory', backHome: 'Back to home',
     rssChanges: 'IndiePerks changes', rssBlog: 'IndiePerks blog',
   },
   zh: {
-    siteTitle: 'IndiePerks · 独立开发者能拿的云额度和免费档',
+    siteTitle: 'IndiePerks · 独立开发者创业优惠和云服务免费额度',
     switchLabel: 'English', heroCmd: 'indieperks --lang zh --verified',
     heroH1: '独立开发者能拿的<br><em>云额度</em>和<em>免费档</em>',
     heroLede: (n) => `Cloudflare、Google、AWS、Vercel、Supabase、各家 AI 平台。每一条都写清楚<b>能不能自己申请</b>、<b>超额以后会怎样</b>，以及<b>哪天核实的</b>。共 ${n} 条，开源维护，机器人每天盯着官方页面。`,
@@ -80,15 +100,15 @@ const T = {
     share: '分享：', copy: '复制链接', copied: '已复制 ✓', allPosts: '← 所有文章', enOnly: '英文',
     aboutTitle: '关于和贡献',
     aboutDesc: 'IndiePerks 如何整理独立开发者的云额度和免费档、每天如何核实数据，以及如何参与贡献。',
-    offerTitle: (name, kind) => `${name}：${kind === 'credits' ? '额度、申请条件和限制' : '免费档额度和规则'}`,
+    offerTitle: (name, kind) => (kind === 'credits' ? `${name} 怎么申请：申请条件和额度` : `${name} 免费额度：限制和规则`),
     offerDesc: (v, o) => `${v.summary}。${o.last_verified} 核实。${o.self_apply ? '可以自己申请。' : o.self_apply === false ? '需要风投或孵化器推荐。' : ''}`.replace('。。', '。'),
-    catTitle: (c) => `${c}：独立开发者能用的额度和免费档`,
+    catTitle: (c, cat) => CAT_TITLES.zh[cat] ?? `${c}：独立开发者能用的额度和免费档`,
     catLede: (c, n) => `共 ${n} 条${c}相关的额度和免费档，每条都写明申请门槛、额度限制和最近一次对照官方页面核实的日期。`,
     catDesc: (c, n) => `${n} 条独立开发者能用的${c}额度和免费档，附申请门槛、超额规则和核实日期。`,
     related: '同类的其他项目', home: '首页', categories: '按类别浏览',
     data: '数据', contact: '联系',
     footer: '数据来自各家官方页面，每条都标了核实日期。额度和条件经常调整，申请前请点开官方链接确认。',
-    homeDesc: (n) => `独立开发者能拿的云额度、创业项目和长期免费档，共 ${n} 条，每条标注核实日期、申请门槛和超额后果。`,
+    homeDesc: (n) => `独立开发者创业优惠和云服务免费额度大全，共 ${n} 条：不靠风投能不能申请、怎么申请、超额会怎样，每条标注核实日期。`,
     notFound: '没有这个页面', backHome: '回到首页',
     rssChanges: 'IndiePerks 变更', rssBlog: 'IndiePerks 博客',
   },
@@ -252,7 +272,7 @@ ${head}
 ${body}
 </main>
 <footer class="wrap foot">
-  <nav class="cats mono" aria-label="${esc(t.categories)}">${Object.entries(CATEGORIES).map(([k, v]) => `<a href="${p}/c/${k}/">#${esc(v[lang])}</a>`).join('')}</nav>
+  <nav class="cats mono" aria-label="${esc(t.categories)}">${Object.keys(GUIDES).map((g) => `<a href="${p}/${g}/">#${g}</a>`).join('')}${Object.entries(CATEGORIES).map(([k, v]) => `<a href="${p}/c/${k}/">#${esc(v[lang])}</a>`).join('')}</nav>
   <p>${esc(t.footer)}</p>
   <p class="mono">MIT (code) · CC BY 4.0 (data) · <a href="${REPO}">github</a> · <a href="${p}/changes.xml">rss</a> · <a href="/data.json">data.json</a> · <a href="https://x.com/${X_HANDLE}">@${X_HANDLE}</a> · <a href="mailto:${CONTACT}">${CONTACT}</a></p>
 </footer>
@@ -304,6 +324,7 @@ function indexPage(lang) {
   <p class="term mono" aria-hidden="true"><span class="prompt">$</span> <span class="typed">${t.heroCmd}</span></p>
   <h1>${t.heroH1}</h1>
   <p class="lede">${t.heroLede(offers.length)}</p>
+  <p class="guides mono">${Object.keys(GUIDES).map((g) => `<a class="chip" href="${p}/${g}/">#${esc(GUIDES[g][lang].h1)}</a>`).join('')}</p>
   <dl class="stats mono">
     <div><dt>${t.stats[0]}</dt><dd data-countup="${offers.length}">${offers.length}</dd></div>
     <div><dt>${t.stats[1]}</dt><dd data-countup="${selfApply}">${selfApply}</dd></div>
@@ -327,18 +348,145 @@ ${lang === 'en' ? ld({ '@context': 'https://schema.org', '@type': 'WebSite', nam
   return layout({ lang, title: '', description: t.homeDesc(offers.length), path: '/', body, active: 'perks' });
 }
 
+// Landing pages for the two big search intents: startup credits, and free tiers
+const GUIDES = {
+  'startup-credits': {
+    kind: 'credits',
+    en: {
+      title: 'Startup credits without a VC: what you can apply for and how',
+      h1: 'Startup credits you can apply for without a VC',
+      desc: (n) => `${n} cloud, database and AI startup credit programs, split into the ones bootstrapped founders can apply for on their own and the ones that need a VC or accelerator. How to apply, and what happens when credits run out.`,
+      lede: (n) => `Cloud providers hand out startup credits to win you early. ${n} of the programs below accept bootstrapped and indie founders directly. The rest need a referral from a VC, an accelerator or a partner. Every entry links to the official page and shows the date we last checked it.`,
+      self: 'Apply on your own', vc: 'Needs a VC, accelerator or referral',
+      howH: 'How to apply for startup credits',
+      how: [
+        'Start with the self-apply programs below. They usually ask for a company website and an email on your company domain, and some ask for a registered company.',
+        'Apply to the larger programs once you have a live product. Reviewers look for a real website and a clear description of what you build.',
+        'Read what happens when the credits expire. Some programs move you to normal billing, so set a budget alert before you deploy anything big.',
+        'Credits change often. Every entry here shows the date it was last checked against the official page.',
+      ],
+      other: 'Looking for things that stay free? See the',
+      otherLink: 'long-term free tiers',
+    },
+    zh: {
+      title: '独立开发者创业优惠：不靠风投也能申请的云额度和申请方法',
+      h1: '不靠风投也能申请的创业额度',
+      desc: (n) => `共 ${n} 个云服务、数据库和 AI 创业扶持项目，分成独立开发者能自己申请的和需要风投或孵化器推荐的，附申请方法和额度用完后的规则。`,
+      lede: (n) => `各家云厂商都用创业额度来吸引早期团队。下面有 ${n} 个项目接受自筹资金的独立开发者直接申请，其余的需要风投、孵化器或合作方推荐。每一条都链接到官方页面，并写明最近一次核实的日期。`,
+      self: '可以自己申请', vc: '需要风投、孵化器或推荐码',
+      howH: '创业额度怎么申请',
+      how: [
+        '先申请下面“可以自己申请”的项目。通常需要公司官网和公司域名邮箱，有些还要求注册公司。',
+        '产品上线后再申请额度更大的项目，审核会看有没有真实的网站和清楚的产品介绍。',
+        '看清楚额度到期后会怎样。有些项目到期后直接转成正常计费，部署大东西之前先设好预算提醒。',
+        '各家政策变化很快，每一条都标了最近一次对照官方页面核实的日期。',
+      ],
+      other: '想找长期免费、不会过期的？看看',
+      otherLink: '云服务免费额度大全',
+    },
+  },
+  'free-tiers': {
+    kind: 'free-tier',
+    en: {
+      title: 'Free tiers for developers: hosting, databases and AI APIs',
+      h1: 'The best long-term free tiers for side projects',
+      desc: (n) => `${n} free tiers for hosting, databases, AI APIs, email and dev tools that don't expire. Which need no credit card, which stop instead of charging you, and which can't be used commercially.`,
+      lede: (n) => `${n} free tiers that don't expire, grouped by what you need. The column that matters most is what happens when you hit the limit: some services stop, some pause your project, and some start charging your card.`,
+      self: '', vc: '',
+      howH: 'How to pick a free tier',
+      how: [
+        'Prefer tiers that stop at the limit instead of charging. A traffic spike then costs you downtime, not money.',
+        'Check whether a credit card is required. Tiers without one can never bill you by surprise.',
+        'Check the commercial-use rules. Some hobby plans forbid paid products.',
+        'Watch for projects that pause or get reclaimed when idle, which matters for demos and low-traffic apps.',
+      ],
+      other: 'Need more than a free tier? See the',
+      otherLink: 'startup credits you can apply for without a VC',
+    },
+    zh: {
+      title: '云服务免费额度大全：免费服务器、数据库和 AI API',
+      h1: '适合独立开发者的长期免费档',
+      desc: (n) => `共 ${n} 个不会过期的免费档，覆盖服务器托管、数据库、AI API、邮件和开发工具：哪些不用绑卡、哪些超额只停不扣钱、哪些不能商用。`,
+      lede: (n) => `共 ${n} 个不会过期的免费档，按用途分类。最重要的一点是超额后会怎样：有的直接停，有的暂停项目，有的开始从你的卡里扣钱。`,
+      self: '', vc: '',
+      howH: '怎么选免费档',
+      how: [
+        '优先选“到上限就停”而不是“到上限就扣费”的，流量突然暴涨时损失的是服务，不是钱。',
+        '看是否要绑信用卡。不绑卡的免费档永远不会突然扣费。',
+        '看能不能商用。有些 Hobby 计划不允许拿来做收费产品。',
+        '注意闲置会被暂停或回收的项目，对演示和低流量应用影响很大。',
+      ],
+      other: '免费档不够用？看看',
+      otherLink: '不靠风投也能申请的创业额度',
+    },
+  },
+};
+
+function guidePage(slug, lang) {
+  const g = GUIDES[slug];
+  const c = g[lang];
+  const p = PREFIX[lang];
+  const t = T[lang];
+  const list = sortOffers(offers.filter((o) => o.kind === g.kind));
+  const other = Object.keys(GUIDES).find((k) => k !== slug);
+  let i = 0;
+  const grid = (items, hl = 'h3') => `<div class="grid">${items.map((o) => card(o, i++, lang, hl)).join('\n')}</div>`;
+  const sec = (h, inner) => `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${esc(h)}</h2>${inner}`;
+  const groups = g.kind === 'credits'
+    ? sec(c.self, grid(list.filter((o) => o.self_apply))) + sec(c.vc, grid(list.filter((o) => !o.self_apply)))
+    : Object.entries(CATEGORIES).map(([k, v]) => [k, v, list.filter((o) => o.category === k)]).filter(([, , l]) => l.length)
+      .map(([k, v, l]) => sec(v[lang], grid(l)) + `<p class="mono small"><a href="${p}/c/${k}/">${esc(CAT_TITLES[lang][k])} →</a></p>`).join('');
+  const nSelf = list.filter((o) => o.self_apply && o.status === 'active').length;
+  const n = g.kind === 'credits' ? nSelf : list.length;
+  const body = `<p class="crumbs mono"><a href="${p}/">~/perks</a> / <b>${slug}</b></p>
+<h1 class="page-title">${esc(c.h1)}</h1>
+<p class="lede">${esc(c.lede(n))}</p>
+${sec(c.howH, `<ol class="bullets steps">${c.how.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>`)}
+${groups}
+<p class="lede">${esc(c.other)} <a href="${p}/${other}/">${esc(c.otherLink)}</a>.</p>
+${ld({ '@context': 'https://schema.org', '@type': 'ItemList', name: c.h1, itemListElement: list.map((o, k) => ({ '@type': 'ListItem', position: k + 1, url: `${SITE}${p}/o/${o.id}/`, name: view(o, lang).name })) })}
+${breadcrumbs([[t.home, `${p}/`], [c.h1, `${p}/${slug}/`]])}`;
+  return layout({ lang, title: c.title, description: c.desc(list.length), path: `/${slug}/`, body, active: 'perks' });
+}
+
 function categoryPage(cat, lang) {
   const t = T[lang];
   const p = PREFIX[lang];
   const label = CATEGORIES[cat][lang];
   const list = sortOffers(offers.filter((o) => o.category === cat));
   const body = `<p class="crumbs mono"><a href="${p}/">~/perks</a> / <b>${esc(cat)}</b></p>
-<h1 class="page-title">${esc(t.catTitle(label))}</h1>
+<h1 class="page-title">${esc(t.catTitle(label, cat))}</h1>
 <p class="lede">${esc(t.catLede(label, list.length))}</p>
 <div class="grid">${list.map((o, i) => card(o, i, lang, 'h2')).join('\n')}</div>
 <nav class="cats mono" aria-label="${esc(t.categories)}">${Object.entries(CATEGORIES).filter(([k]) => k !== cat).map(([k, v]) => `<a class="chip" href="${p}/c/${k}/">#${esc(v[lang])}</a>`).join('')}</nav>
 ${breadcrumbs([[t.home, `${p}/`], [label, `${p}/c/${cat}/`]])}`;
-  return layout({ lang, title: t.catTitle(label), description: t.catDesc(label, list.length), path: `/c/${cat}/`, body, active: 'perks' });
+  return layout({ lang, title: t.catTitle(label, cat), description: t.catDesc(label, list.length), path: `/c/${cat}/`, body, active: 'perks' });
+}
+
+// "How to apply" / "How to get started" steps, built only from the entry's own fields
+function howTo(o, v, lang) {
+  const zh = lang === 'zh';
+  const credits = o.kind === 'credits';
+  const link = `<a href="${esc(o.url)}" rel="noopener">${zh ? '官方页面' : 'the official page'}</a>`;
+  const steps = [];
+  if (credits) {
+    steps.push(o.self_apply
+      ? (zh ? '确认条件：这个项目可以自己申请，不需要风投或孵化器推荐。下面的“详情”里列了具体门槛。' : 'Check that you qualify: you can apply on your own, no VC or accelerator referral needed. The exact requirements are under Details below.')
+      : o.self_apply === false
+        ? (zh ? '确认条件：这个项目需要风投、孵化器或合作方的推荐码或机构 ID，没有的话可以先看看能自己申请的项目。' : 'Check that you qualify: this program needs a referral code or organization ID from a VC, accelerator or partner. Without one, look at the programs you can apply for yourself.')
+        : (zh ? '确认条件：官方没写清楚是否需要融资背景，申请前先看下面的“详情”。' : 'Check that you qualify: the official page doesn\'t say clearly whether funding is required, so read Details below first.'));
+    steps.push(zh ? '准备材料：大多数创业项目会看公司官网和公司域名邮箱，有些还要求注册公司。' : 'Get ready: most startup programs look at your company website and an email on your company domain, and some ask for a registered company.');
+    steps.push(zh ? `在${link}提交申请。` : `Apply on ${link}.`);
+  } else {
+    steps.push(zh ? `在${link}注册账号${o.needs_card === false ? '，不需要绑信用卡' : o.needs_card ? '，需要绑支付方式' : ''}。` : `Sign up on ${link}${o.needs_card === false ? '; no credit card needed' : o.needs_card ? '; a payment method is required' : ''}.`);
+    if (o.commercial_ok === false) steps.push(zh ? '注意：免费档不允许商用，收费产品要换付费计划。' : 'Note: the free tier is not for commercial use, so a paid product needs a paid plan.');
+  }
+  steps.push(o.over_limit === 'unknown'
+    ? (zh ? '超额或到期后会怎样，官方页面没写，正式用之前最好先问清楚。' : 'The official page doesn\'t say what happens when you go over or the credits run out, so check before you rely on it.')
+    : (zh ? `超额或到期后：${OVER_LIMIT[o.over_limit].zh}。` : `When you go over or the credits run out: ${OVER_LIMIT[o.over_limit].en.toLowerCase()}.`));
+  if (o.status !== 'active') steps.unshift(zh ? `目前状态：${{ paused: '暂停申请', ending: '即将结束', ended: '已结束' }[o.status]}。` : `Current status: ${o.status}.`);
+  const h = credits ? (zh ? `${v.name} 怎么申请` : `How to apply for ${v.name}`) : (zh ? `怎么开始用 ${v.name}` : `How to get started with ${v.name}`);
+  return `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${esc(h)}</h2><ol class="bullets steps">${steps.map((x) => `<li>${x}</li>`).join('')}</ol>`;
 }
 
 function offerPage(o, lang) {
@@ -362,6 +510,7 @@ function offerPage(o, lang) {
   <dt>${t.facts.verified}</dt><dd><time datetime="${o.last_verified}">${o.last_verified}</time> ${freshness(o, t)}</dd>
   <dt>${t.facts.official}</dt><dd><a href="${esc(o.url)}" rel="noopener">${esc(o.url)}</a></dd>
 </dl>
+${howTo(o, v, lang)}
 <h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${t.details}</h2>
 ${list(v.details)}
 ${v.gotchas.length ? `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${t.gotchas}</h2>${list(v.gotchas)}` : ''}
@@ -548,6 +697,7 @@ const pages = [
   { path: '/about/', langs: LANGS, lastmod: maxDate([ABOUT_UPDATED, allOffersUpdated]) },
   { path: '/blog/', langs: LANGS, lastmod: maxDate([...posts.en.map((n) => n.updated), ABOUT_UPDATED]) },
   ...posts.en.map((n) => ({ path: `/blog/${n.slug}/`, langs: n.hasZh ? LANGS : ['en'], lastmod: maxDate([n.updated, posts.zh.find((z) => z.slug === n.slug)?.updated]) })),
+  ...Object.keys(GUIDES).map((g) => ({ path: `/${g}/`, langs: LANGS, lastmod: maxDate(offers.filter((o) => o.kind === GUIDES[g].kind).map(offerUpdated)) })),
   ...Object.keys(CATEGORIES).map((c) => ({ path: `/c/${c}/`, langs: LANGS, lastmod: maxDate(offers.filter((o) => o.category === c).map(offerUpdated)) })),
   ...offers.map((o) => ({ path: `/o/${o.id}/`, langs: LANGS, lastmod: offerUpdated(o) })),
 ];
@@ -561,6 +711,7 @@ for (const lang of LANGS) {
   write(at('blog/index.html'), blogIndex(lang));
   for (const n of posts[lang]) if (lang === 'en' || n.hasZh) write(at(`blog/${n.slug}/index.html`), postPage(n, lang));
   for (const c of Object.keys(CATEGORIES)) write(at(`c/${c}/index.html`), categoryPage(c, lang));
+  for (const g of Object.keys(GUIDES)) write(at(`${g}/index.html`), guidePage(g, lang));
   for (const o of offers) write(at(`o/${o.id}/index.html`), offerPage(o, lang));
   write(at('changes.xml'), rss({
     title: T[lang].rssChanges, link: `${SITE}${PREFIX[lang]}/changes/`, self: `${SITE}${PREFIX[lang]}/changes.xml`, description: T[lang].changesDesc, lang,
