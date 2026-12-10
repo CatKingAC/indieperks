@@ -1,4 +1,4 @@
-// Build the static site from data/offers and content/notes into dist/. No framework.
+// Build the static site from data/offers and content/blog into dist/. No framework.
 // English is served at /, Simplified Chinese at /zh/, linked with hreflang.
 import { mkdirSync, writeFileSync, rmSync, cpSync, existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -10,7 +10,10 @@ export const SITE = 'https://indieperks.dev';
 const REPO = 'https://github.com/CatKingAC/indieperks';
 const X_HANDLE = 'CatKingAC';
 const DIST = join(ROOT, 'dist');
-const NOTES_DIR = join(ROOT, 'content', 'notes');
+const BLOG_DIR = join(ROOT, 'content', 'blog');
+const CONTACT = 'support@indieperks.dev';
+const ABOUT_UPDATED = '2026-12-10'; // bump when the About page text changes (sitemap lastmod)
+const INDEXNOW_KEY = '5f0c3a9e2b7d4e81a6c94f2d7b3e1a08';
 const LANGS = ['en', 'zh'];
 const PREFIX = { en: '', zh: '/zh' };
 const HTML_LANG = { en: 'en', zh: 'zh-CN' };
@@ -35,14 +38,22 @@ const T = {
     report: 'Report a change or mistake', edit: 'Edit on GitHub ↗',
     changesTitle: 'Recent changes', changesLede: 'Adjustments, shutdowns and new rules across credits and free tiers, newest first. Subscribe via <a href="/changes.xml">RSS</a>.',
     changesDesc: 'Latest changes to cloud credits and free tiers for indie developers.',
-    notesTitle: 'Notes', notesLede: 'Occasional write-ups: applying for credits, combining free tiers, lessons learned.', noNotes: '// no posts yet',
-    notesDesc: 'IndiePerks notes: applying for credits, combining free tiers, and lessons learned.',
-    share: 'share:', copy: 'copy link', copied: 'copied ✓', allNotes: '← all notes',
+    blogTitle: 'Blog', blogLede: 'Occasional write-ups for indie developers: monthly roundups, applying for credits, combining free tiers, lessons learned.', noPosts: '// no posts yet',
+    blogDesc: 'The IndiePerks blog: monthly roundups of cloud credits and free tiers, how to apply, and lessons learned by indie developers.',
+    share: 'share:', copy: 'copy link', copied: 'copied ✓', allPosts: '← all posts', enOnly: 'English',
     aboutTitle: 'About & contributing',
+    aboutDesc: 'How IndiePerks tracks cloud credits and free tiers for indie developers, how the data is verified every day, and how to contribute.',
+    offerTitle: (name, kind) => `${name}: ${kind === 'credits' ? 'credits, eligibility and limits' : 'free tier limits and rules'}`,
+    offerDesc: (v, o) => `${v.summary} Verified ${o.last_verified}. ${o.self_apply ? 'You can apply on your own.' : o.self_apply === false ? 'Needs a VC or accelerator referral.' : ''}`.trim(),
+    catTitle: (c) => `${c}: credits and free tiers for indie developers`,
+    catLede: (c, n) => `${n} ${c.toLowerCase()} programs and free tiers, each with eligibility, limits and the date it was last checked against the official page.`,
+    catDesc: (c, n) => `${n} ${c.toLowerCase()} credits and free tiers for indie developers, with eligibility, over-limit behavior and verification dates.`,
+    related: 'More in this category', home: 'Home', categories: 'Browse by category',
+    data: 'data', contact: 'contact',
     footer: 'Data comes from official pages, and every entry shows when it was verified. Programs change often, so confirm on the official page before applying.',
-    homeDesc: (n) => `Cloud credits, startup programs and long-term free tiers for indie developers. ${n} entries, each with verification date, eligibility and what happens when you exceed the limit.`,
+    homeDesc: (n) => `${n} cloud credits, startup programs and free tiers for indie developers, each with eligibility, over-limit rules and the date it was last verified.`,
     notFound: 'no such file or directory', backHome: 'Back to home',
-    rssChanges: 'IndiePerks changes', rssNotes: 'IndiePerks notes',
+    rssChanges: 'IndiePerks changes', rssBlog: 'IndiePerks blog',
   },
   zh: {
     siteTitle: 'IndiePerks · 独立开发者能拿的云额度和免费档',
@@ -61,15 +72,23 @@ const T = {
     manual: '需手动核实', watched: '每日自动检测',
     report: '报告变化或错误', edit: '在 GitHub 上修改 ↗',
     changesTitle: '最近变化', changesLede: '各家额度和免费档的调整、下线和新规则，按时间倒序。可以用 <a href="/zh/changes.xml">RSS</a> 订阅。',
-    changesDesc: '独立开发者云额度、免费档的最新调整和下线记录。',
-    notesTitle: '笔记', notesLede: '偶尔写写：额度怎么申请、免费档怎么搭、踩过的坑。', noNotes: '// 还没有文章',
-    notesDesc: 'IndiePerks 笔记：独立开发者的额度申请、免费档组合和踩坑记录。',
-    share: '分享：', copy: '复制链接', copied: '已复制 ✓', allNotes: '← 所有笔记',
+    changesDesc: '独立开发者云额度、创业项目和免费档的最新调整、暂停和下线记录，按时间倒序，每条都附官方来源和核实日期。',
+    blogTitle: '博客', blogLede: '给独立开发者的不定期文章：每月合集、额度怎么申请、免费档怎么搭、踩过的坑。', noPosts: '// 还没有文章',
+    blogDesc: 'IndiePerks 博客：每月整理独立开发者能拿的云额度和免费档，以及申请方法和踩坑记录。',
+    share: '分享：', copy: '复制链接', copied: '已复制 ✓', allPosts: '← 所有文章', enOnly: '英文',
     aboutTitle: '关于和贡献',
+    aboutDesc: 'IndiePerks 如何整理独立开发者的云额度和免费档、每天如何核实数据，以及如何参与贡献。',
+    offerTitle: (name, kind) => `${name}：${kind === 'credits' ? '额度、申请条件和限制' : '免费档额度和规则'}`,
+    offerDesc: (v, o) => `${v.summary}。${o.last_verified} 核实。${o.self_apply ? '可以自己申请。' : o.self_apply === false ? '需要风投或孵化器推荐。' : ''}`.replace('。。', '。'),
+    catTitle: (c) => `独立开发者能用的${c}额度和免费档`,
+    catLede: (c, n) => `共 ${n} 条${c}相关的额度和免费档，每条都写明申请门槛、额度限制和最近一次对照官方页面核实的日期。`,
+    catDesc: (c, n) => `${n} 条独立开发者能用的${c}额度和免费档，附申请门槛、超额规则和核实日期。`,
+    related: '同类的其他项目', home: '首页', categories: '按类别浏览',
+    data: '数据', contact: '联系',
     footer: '数据来自各家官方页面，每条都标了核实日期。额度和条件经常调整，申请前请点开官方链接确认。',
     homeDesc: (n) => `独立开发者能拿的云额度、创业项目和长期免费档，共 ${n} 条，每条标注核实日期、申请门槛和超额后果。`,
     notFound: '没有这个页面', backHome: '回到首页',
-    rssChanges: 'IndiePerks 变更', rssNotes: 'IndiePerks 笔记',
+    rssChanges: 'IndiePerks 变更', rssBlog: 'IndiePerks 博客',
   },
 };
 
@@ -80,7 +99,7 @@ if (errors.length) {
 }
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const linkify = (s) => esc(s).replace(/https?:\/\/[^\s）)，,]+/g, (u) => `<a href="${u}" rel="nofollow noopener">${u}</a>`);
+const linkify = (s) => esc(s).replace(/https?:\/\/[^\s）)，,]+/g, (u) => `<a href="${u}" rel="noopener">${u}</a>`);
 const usd = (n) => (n == null ? '' : n >= 10000 ? `$${n / 1000}K` : `$${n.toLocaleString('en-US')}`);
 const usdLong = (n, lang) => (n == null ? '' : lang === 'zh' ? (n >= 10000 ? `${n / 10000} 万美元` : `${n.toLocaleString('en-US')} 美元`) : `$${n.toLocaleString('en-US')}`);
 const today = new Date().toISOString().slice(0, 10);
@@ -98,34 +117,42 @@ function view(o, lang) {
   };
 }
 
-// ---------- notes (blog) ----------
-// content/notes/YYYY-MM-DD-slug.md is English; an optional YYYY-MM-DD-slug.zh.md is the Chinese version.
-function parseNote(file) {
-  const raw = readFileSync(join(NOTES_DIR, file), 'utf8');
+// ---------- blog ----------
+// content/blog/YYYY-MM-DD-slug.md is English; an optional YYYY-MM-DD-slug.zh.md is the Chinese version.
+// A post without a Chinese file is listed on /zh/blog/ but links to the English page (no duplicate /zh/ copy).
+function parsePost(file) {
+  const raw = readFileSync(join(BLOG_DIR, file), 'utf8');
   const m = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
   if (!m) throw new Error(`${file}: missing front matter`);
   const meta = YAML.parse(m[1]);
-  for (const k of ['title', 'date']) if (!meta[k]) throw new Error(`${file}: missing ${k}`);
-  const date = meta.date instanceof Date ? meta.date.toISOString().slice(0, 10) : String(meta.date);
-  return { ...meta, date, tags: meta.tags ?? [], markdown: m[2], html: marked.parse(m[2]) };
+  for (const k of ['title', 'date', 'summary']) if (!meta[k]) throw new Error(`${file}: missing ${k}`);
+  const asDate = (d) => (d instanceof Date ? d.toISOString().slice(0, 10) : d ? String(d) : undefined);
+  const date = asDate(meta.date);
+  return { ...meta, date, updated: asDate(meta.updated) ?? date, tags: meta.tags ?? [], markdown: m[2], html: marked.parse(m[2]) };
 }
-function loadNotes() {
-  if (!existsSync(NOTES_DIR)) return { en: [], zh: [] };
-  const files = readdirSync(NOTES_DIR).filter((f) => f.endsWith('.md'));
+function loadPosts() {
+  if (!existsSync(BLOG_DIR)) return { en: [], zh: [] };
+  const files = readdirSync(BLOG_DIR).filter((f) => f.endsWith('.md'));
   const out = { en: [], zh: [] };
   for (const file of files.filter((f) => !f.endsWith('.zh.md'))) {
     const slug = file.replace(/\.md$/, '').replace(/^\d{4}-\d{2}-\d{2}-/, '');
-    const en = { ...parseNote(file), slug, file };
-    if (en.draft) continue;
+    const en = { ...parsePost(file), slug, file };
+    if (en.draft && !process.env.DRAFTS) continue;
     const zhFile = file.replace(/\.md$/, '.zh.md');
-    const zh = files.includes(zhFile) ? { ...parseNote(zhFile), slug, file: zhFile, hasZh: true } : { ...en, hasZh: false };
-    out.en.push({ ...en, hasZh: zh.hasZh });
-    out.zh.push(zh);
+    const hasZh = files.includes(zhFile);
+    out.en.push({ ...en, hasZh });
+    out.zh.push(hasZh ? { ...parsePost(zhFile), slug, file: zhFile, hasZh } : { ...en, hasZh });
   }
   for (const l of LANGS) out[l].sort((a, b) => b.date.localeCompare(a.date));
   return out;
 }
-const notes = loadNotes();
+const posts = loadPosts();
+const postUrl = (n, lang) => `${lang === 'zh' && n.hasZh ? '/zh' : ''}/blog/${n.slug}/`;
+
+// ---------- dates for sitemap lastmod ----------
+const maxDate = (ds) => ds.filter(Boolean).sort().at(-1);
+const offerUpdated = (o) => maxDate([o.last_verified, ...o.changes.map((c) => c.date)]);
+const allOffersUpdated = maxDate(offers.map(offerUpdated));
 
 // ---------- components ----------
 function freshness(o, t) {
@@ -146,18 +173,28 @@ function tagList(o, lang) {
   return t.map(([c, l]) => `<span class="tag ${c}">#${esc(l)}</span>`).join('');
 }
 
-// path is language-neutral, e.g. "/o/x/"; alternates are generated from it.
-function layout({ lang, title, description, path, body, active = '', head = '', alt = true }) {
+const ld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
+const breadcrumbs = (items) => ld({
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: items.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE}${url}` })),
+});
+
+// path is language-neutral, e.g. "/o/x/". alt=false: page exists in this language only (no hreflang).
+// noindex: keep out of search (404). ogType: "website" or "article".
+function layout({ lang, title, description, path, body, active = '', head = '', alt = true, noindex = false, ogType = 'website', fullTitle }) {
   const t = T[lang];
   const p = PREFIX[lang];
-  const full = title ? `${title} · IndiePerks` : t.siteTitle;
+  // Brand suffix only while the whole title stays short; Google shows the site name separately anyway.
+  const full = fullTitle ?? (!title ? t.siteTitle : `${title} · IndiePerks`.length <= 65 ? `${title} · IndiePerks` : title);
   const other = lang === 'en' ? 'zh' : 'en';
-  const nav = [['/', 'perks'], ['/changes/', 'changes'], ['/notes/', 'notes'], ['/about/', 'about']];
+  const nav = [['/', 'perks'], ['/changes/', 'changes'], ['/blog/', 'blog'], ['/about/', 'about']];
+  const url = `${SITE}${p}${path}`;
   const hreflang = alt
     ? `<link rel="alternate" hreflang="en" href="${SITE}${path}">
 <link rel="alternate" hreflang="zh-Hans" href="${SITE}/zh${path}">
 <link rel="alternate" hreflang="x-default" href="${SITE}${path}">`
     : '';
+  const ogImage = `${SITE}/og${lang === 'zh' ? '-zh' : ''}.png`;
   return `<!doctype html>
 <html lang="${HTML_LANG[lang]}">
 <head>
@@ -165,34 +202,45 @@ function layout({ lang, title, description, path, body, active = '', head = '', 
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(full)}</title>
 <meta name="description" content="${esc(description)}">
-<meta name="theme-color" content="#0a0b0d">
-<link rel="canonical" href="${SITE}${p}${path}">
+${noindex ? '<meta name="robots" content="noindex">' : `<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="${url}">`}
 ${hreflang}
+<meta name="theme-color" content="#0a0b0d">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="${esc(t.rssChanges)}" href="${SITE}${p}/changes.xml">
-<link rel="alternate" type="application/rss+xml" title="${esc(t.rssNotes)}" href="${SITE}${p}/notes.xml">
-<meta property="og:title" content="${esc(full)}">
+<link rel="alternate" type="application/rss+xml" title="${esc(t.rssBlog)}" href="${SITE}${p}/blog.xml">
+<meta property="og:site_name" content="IndiePerks">
+<meta property="og:title" content="${esc(title || t.siteTitle)}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:url" content="${SITE}${p}${path}">
-<meta property="og:type" content="website">
+<meta property="og:url" content="${url}">
+<meta property="og:type" content="${ogType}">
 <meta property="og:locale" content="${lang === 'en' ? 'en_US' : 'zh_CN'}">
-<meta name="twitter:card" content="summary">
+${alt ? `<meta property="og:locale:alternate" content="${lang === 'en' ? 'zh_CN' : 'en_US'}">` : ''}
+<meta property="og:image" content="${ogImage}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(t.siteTitle)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@${X_HANDLE}">
 <meta name="twitter:creator" content="@${X_HANDLE}">
 <link rel="stylesheet" href="/style.css">
 ${head}
 </head>
 <body data-lang="${lang}">
+<a class="skip" href="#main">${lang === 'zh' ? '跳到正文' : 'Skip to content'}</a>
 <div class="bg" aria-hidden="true"></div>
 <header class="top"><div class="wrap">
-  <a class="logo" href="${p}/"><span class="prompt">~/</span>indieperks<span class="cursor">_</span></a>
-  <nav>${nav.map(([href, key]) => `<a href="${p}${href}"${active === key ? ' aria-current="page"' : ''}>${key}</a>`).join('')}<a href="${REPO}" class="gh">github ↗</a><a class="lang" href="${PREFIX[other]}${alt ? path : '/'}" hreflang="${other === 'zh' ? 'zh-Hans' : 'en'}" lang="${HTML_LANG[other]}">${t.switchLabel}</a></nav>
+  <a class="logo" href="${p}/" aria-label="IndiePerks home"><span class="prompt">~/</span>indieperks<span class="cursor" aria-hidden="true">_</span></a>
+  <nav aria-label="${lang === 'zh' ? '主导航' : 'Main'}">${nav.map(([href, key]) => `<a href="${p}${href}"${active === key ? ' aria-current="page"' : ''}>${key}</a>`).join('')}<a href="${REPO}" class="gh">github ↗</a><a class="lang" href="${PREFIX[other]}${alt ? path : '/'}" hreflang="${other === 'zh' ? 'zh-Hans' : 'en'}" lang="${HTML_LANG[other]}">${t.switchLabel}</a></nav>
 </div></header>
-<main class="wrap">
+<main class="wrap" id="main">
 ${body}
 </main>
 <footer class="wrap foot">
+  <nav class="cats mono" aria-label="${esc(t.categories)}">${Object.entries(CATEGORIES).map(([k, v]) => `<a href="${p}/c/${k}/">#${esc(v[lang])}</a>`).join('')}</nav>
   <p>${esc(t.footer)}</p>
-  <p class="mono">MIT (code) · CC BY 4.0 (data) · <a href="${REPO}">github</a> · <a href="${p}/changes.xml">rss</a> · <a href="/data.json">data.json</a> · <a href="https://x.com/${X_HANDLE}">@${X_HANDLE}</a></p>
+  <p class="mono">MIT (code) · CC BY 4.0 (data) · <a href="${REPO}">github</a> · <a href="${p}/changes.xml">rss</a> · <a href="/data.json">data.json</a> · <a href="https://x.com/${X_HANDLE}">@${X_HANDLE}</a> · <a href="mailto:${CONTACT}">${CONTACT}</a></p>
 </footer>
 <script src="/site.js" defer></script>
 </body>
@@ -206,13 +254,13 @@ function card(o, i, lang) {
   const search = [o.name, v.name, o.provider, o.summary, v.summary, CATEGORIES[o.category].en, CATEGORIES[o.category].zh, o.id].join(' ').toLowerCase();
   return `<article class="card reveal" style="view-transition-name:c-${o.id};--i:${i % 12}" data-kind="${o.kind}" data-cat="${o.category}" data-self="${o.self_apply}" data-card="${o.needs_card}" data-status="${o.status}" data-over="${o.over_limit}" data-q="${esc(search)}">
   <div class="card-head">
-    <span class="cat mono">${esc(o.category)}</span>
+    <a class="cat mono" href="${p}/c/${o.category}/">${esc(o.category)}</a>
     ${o.max_usd ? `<span class="amount mono">${usd(o.max_usd)}</span>` : o.kind === 'free-tier' ? `<span class="amount free mono">${t.free}</span>` : ''}
   </div>
   <h3><a href="${p}/o/${o.id}/" style="view-transition-name:t-${o.id}">${esc(v.name)}</a></h3>
   <p class="summary">${esc(v.summary)}</p>
   <div class="tags">${tagList(o, lang)}</div>
-  <div class="meta mono">${freshness(o, t)}<a href="${esc(o.url)}" rel="nofollow noopener">${t.official}</a></div>
+  <div class="meta mono">${freshness(o, t)}<a href="${esc(o.url)}" rel="noopener" aria-label="${esc(`${v.name}: ${t.official}`)}">${t.official}</a></div>
 </article>`;
 }
 
@@ -220,15 +268,17 @@ function allChanges(lang) {
   return offers.flatMap((o) => view(o, lang).changes.map((c) => ({ ...c, offer: view(o, lang) }))).sort((a, b) => b.date.localeCompare(a.date));
 }
 
+const statusOrder = (o) => ({ active: 0, paused: 1, ending: 2, ended: 3 })[o.status];
+const sortOffers = (list) => [...list].sort((a, b) => statusOrder(a) - statusOrder(b) || (b.max_usd ?? 0) - (a.max_usd ?? 0) || a.name.localeCompare(b.name));
+
 // ---------- pages ----------
 function indexPage(lang) {
   const t = T[lang];
   const p = PREFIX[lang];
-  const order = (o) => ({ active: 0, paused: 1, ending: 2, ended: 3 })[o.status];
-  const sorted = [...offers].sort((a, b) => order(a) - order(b) || (b.max_usd ?? 0) - (a.max_usd ?? 0) || a.name.localeCompare(b.name));
+  const sorted = sortOffers(offers);
   let n = 0;
   const section = (kind) => `<section class="kind" data-kind-section="${kind}">
-  <h2 class="sec"><span class="mono">// </span>${KINDS[kind][lang]}<span class="count mono" data-count-for="${kind}"></span></h2>
+  <h2 class="sec"><span class="mono" aria-hidden="true">// </span>${KINDS[kind][lang]}<span class="count mono" data-count-for="${kind}"></span></h2>
   <div class="grid">${sorted.filter((o) => o.kind === kind).map((o) => card(o, n++, lang)).join('\n')}</div>
 </section>`;
   const selfApply = offers.filter((o) => o.self_apply && o.status === 'active').length;
@@ -237,19 +287,19 @@ function indexPage(lang) {
   const chip = (id) => `<button type="button" class="chip" data-filter="${id}" aria-pressed="false">#${t.chips[id]}</button>`;
   const body = `
 <section class="hero">
-  <p class="term mono"><span class="prompt">$</span> <span class="typed">${t.heroCmd}</span></p>
+  <p class="term mono" aria-hidden="true"><span class="prompt">$</span> <span class="typed">${t.heroCmd}</span></p>
   <h1>${t.heroH1}</h1>
   <p class="lede">${t.heroLede(offers.length)}</p>
   <dl class="stats mono">
     <div><dt>${t.stats[0]}</dt><dd data-countup="${offers.length}">${offers.length}</dd></div>
     <div><dt>${t.stats[1]}</dt><dd data-countup="${selfApply}">${selfApply}</dd></div>
     <div><dt>${t.stats[2]}</dt><dd data-countup="${recent90}">${recent90}</dd></div>
-    <div><dt>${t.stats[3]}</dt><dd>${esc(offers.map((o) => o.last_verified).sort().at(-1))}</dd></div>
+    <div><dt>${t.stats[3]}</dt><dd>${esc(maxDate(offers.map((o) => o.last_verified)))}</dd></div>
   </dl>
 </section>
-${recent.length ? `<section class="log reveal"><h2 class="sec"><span class="mono">// </span>${t.recent}</h2><ul>${recent.map((c) => `<li><time class="mono">${c.date}</time><a href="${p}/o/${c.offer.id}/">${esc(c.offer.name)}</a><span>${esc(c.note)}</span></li>`).join('')}</ul><a class="more mono" href="${p}/changes/">${t.allChanges}</a></section>` : ''}
+${recent.length ? `<section class="log reveal"><h2 class="sec"><span class="mono" aria-hidden="true">// </span>${t.recent}</h2><ul>${recent.map((c) => `<li><time class="mono" datetime="${c.date}">${c.date}</time><a href="${p}/o/${c.offer.id}/">${esc(c.offer.name)}</a><span>${esc(c.note)}</span></li>`).join('')}</ul><a class="more mono" href="${p}/changes/">${t.allChanges}</a></section>` : ''}
 <section class="filters" id="filters" aria-label="filters" data-result-all="${esc(t.resultAll('{n}'))}" data-result-some="${esc(t.resultSome('{n}', '{t}'))}" data-items="${esc(t.items)}">
-  <div class="search"><span class="mono">&gt;</span><input type="search" id="q" placeholder="${esc(t.search)}" aria-label="search" autocomplete="off"></div>
+  <div class="search"><span class="mono" aria-hidden="true">&gt;</span><input type="search" id="q" placeholder="${esc(t.search)}" aria-label="search" autocomplete="off"></div>
   <div class="chips" role="group" aria-label="category">
     <button type="button" class="chip cat-chip" data-cat="" aria-pressed="true">#${t.all}</button>
     ${Object.entries(CATEGORIES).map(([k, v]) => `<button type="button" class="chip cat-chip" data-cat="${k}" aria-pressed="false">#${v[lang]}</button>`).join('')}
@@ -258,19 +308,36 @@ ${recent.length ? `<section class="log reveal"><h2 class="sec"><span class="mono
   <p class="result mono" aria-live="polite"></p>
 </section>
 ${section('credits')}
-${section('free-tier')}`;
+${section('free-tier')}
+${lang === 'en' ? ld({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'IndiePerks', alternateName: ['Indie Perks', 'indieperks.dev'], url: `${SITE}/`, inLanguage: ['en', 'zh-Hans'] }) : ''}`;
   return layout({ lang, title: '', description: t.homeDesc(offers.length), path: '/', body, active: 'perks' });
+}
+
+function categoryPage(cat, lang) {
+  const t = T[lang];
+  const p = PREFIX[lang];
+  const label = CATEGORIES[cat][lang];
+  const list = sortOffers(offers.filter((o) => o.category === cat));
+  const body = `<p class="crumbs mono"><a href="${p}/">~/perks</a> / <b>${esc(cat)}</b></p>
+<h1 class="page-title">${esc(t.catTitle(label))}</h1>
+<p class="lede">${esc(t.catLede(label, list.length))}</p>
+<div class="grid">${list.map((o, i) => card(o, i, lang)).join('\n')}</div>
+<nav class="cats mono" aria-label="${esc(t.categories)}">${Object.entries(CATEGORIES).filter(([k]) => k !== cat).map(([k, v]) => `<a class="chip" href="${p}/c/${k}/">#${esc(v[lang])}</a>`).join('')}</nav>
+${breadcrumbs([[t.home, `${p}/`], [label, `${p}/c/${cat}/`]])}`;
+  return layout({ lang, title: t.catTitle(label), description: t.catDesc(label, list.length), path: `/c/${cat}/`, body, active: 'perks' });
 }
 
 function offerPage(o, lang) {
   const t = T[lang];
   const p = PREFIX[lang];
   const v = view(o, lang);
+  const catLabel = CATEGORIES[o.category][lang];
   const list = (items) => `<ul class="bullets">${items.map((i) => `<li>${linkify(i)}</li>`).join('')}</ul>`;
   const editUrl = `${REPO}/edit/main/data/offers/${o.id}.yaml`;
   const issueUrl = `${REPO}/issues/new?template=report-change.yml&title=${encodeURIComponent(`[change] ${o.name}`)}`;
+  const related = sortOffers(offers.filter((x) => x.category === o.category && x.id !== o.id)).slice(0, 6);
   const body = `
-<p class="crumbs mono"><a href="${p}/">~/perks</a> / ${esc(o.kind)} / ${esc(o.category)} / <b>${esc(o.id)}</b></p>
+<p class="crumbs mono"><a href="${p}/">~/perks</a> / <a href="${p}/c/${o.category}/">${esc(o.category)}</a> / <b>${esc(o.id)}</b></p>
 <h1 class="page-title" style="view-transition-name:t-${o.id}">${esc(v.name)}</h1>
 <p class="lede">${esc(v.summary)}</p>
 <div class="tags">${tagList(o, lang)}</div>
@@ -278,18 +345,21 @@ function offerPage(o, lang) {
   <dt>${t.facts.provider}</dt><dd>${esc(o.provider)}</dd>
   ${o.max_usd ? `<dt>${t.facts.max}</dt><dd class="hl">${usdLong(o.max_usd, lang)}</dd>` : ''}
   <dt>${t.facts.over}</dt><dd>${esc(OVER_LIMIT[o.over_limit][lang])}</dd>
-  <dt>${t.facts.verified}</dt><dd>${o.last_verified} ${freshness(o, t)}</dd>
-  <dt>${t.facts.official}</dt><dd><a href="${esc(o.url)}" rel="nofollow noopener">${esc(o.url)}</a></dd>
+  <dt>${t.facts.verified}</dt><dd><time datetime="${o.last_verified}">${o.last_verified}</time> ${freshness(o, t)}</dd>
+  <dt>${t.facts.official}</dt><dd><a href="${esc(o.url)}" rel="noopener">${esc(o.url)}</a></dd>
 </dl>
-<h2 class="sec reveal"><span class="mono">// </span>${t.details}</h2>
+<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${t.details}</h2>
 ${list(v.details)}
-${v.gotchas.length ? `<h2 class="sec reveal"><span class="mono">// </span>${t.gotchas}</h2>${list(v.gotchas)}` : ''}
-${v.changes.length ? `<h2 class="sec reveal"><span class="mono">// </span>${t.changelog}</h2><ul class="timeline">${[...v.changes].sort((a, b) => b.date.localeCompare(a.date)).map((c) => `<li class="reveal"><time class="mono">${c.date}</time><span>${esc(c.note)}</span></li>`).join('')}</ul>` : ''}
-<h2 class="sec reveal"><span class="mono">// </span>${t.sources}</h2>
-<ul class="bullets mono small">${o.sources.map((s) => `<li><a href="${esc(s.url)}" rel="nofollow noopener">${esc(s.url)}</a>${s.note ? ` (${esc(s.note)})` : ''} ${s.watch === false ? `<span class="tag warn">#${t.manual}</span>` : `<span class="tag good">#${t.watched}</span>`}</li>`).join('')}</ul>
+${v.gotchas.length ? `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${t.gotchas}</h2>${list(v.gotchas)}` : ''}
+${v.changes.length ? `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${t.changelog}</h2><ul class="timeline">${[...v.changes].sort((a, b) => b.date.localeCompare(a.date)).map((c) => `<li class="reveal"><time class="mono" datetime="${c.date}">${c.date}</time><span>${esc(c.note)}</span></li>`).join('')}</ul>` : ''}
+<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${t.sources}</h2>
+<ul class="bullets mono small">${o.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.url)}</a>${s.note ? ` (${esc(s.note)})` : ''} ${s.watch === false ? `<span class="tag warn">#${t.manual}</span>` : `<span class="tag good">#${t.watched}</span>`}</li>`).join('')}</ul>
 <p class="actions"><a class="btn" href="${issueUrl}">${t.report}</a><a class="btn ghost" href="${editUrl}">${t.edit}</a></p>
-<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: v.name, description: v.summary, inLanguage: HTML_LANG[lang], dateModified: o.last_verified, url: `${SITE}${p}/o/${o.id}/` })}</script>`;
-  return layout({ lang, title: v.name, description: `${v.name}: ${v.summary} (${o.last_verified})`, path: `/o/${o.id}/`, body, active: 'perks' });
+${related.length ? `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${t.related}: <a href="${p}/c/${o.category}/">${esc(catLabel)}</a></h2><ul class="related">${related.map((r) => `<li><a href="${p}/o/${r.id}/">${esc(view(r, lang).name)}</a> <span class="muted">${esc(view(r, lang).summary)}</span></li>`).join('')}</ul>` : ''}
+${ld({ '@context': 'https://schema.org', '@type': 'WebPage', name: v.name, description: v.summary, inLanguage: HTML_LANG[lang], dateModified: offerUpdated(o), url: `${SITE}${p}/o/${o.id}/`, isPartOf: { '@type': 'WebSite', name: 'IndiePerks', url: `${SITE}/` } })}
+${breadcrumbs([[t.home, `${p}/`], [catLabel, `${p}/c/${o.category}/`], [v.name, `${p}/o/${o.id}/`]])}`;
+  const title = t.offerTitle(v.name, o.kind);
+  return layout({ lang, title, description: t.offerDesc(v, o), path: `/o/${o.id}/`, body, active: 'perks' });
 }
 
 function changesPage(lang) {
@@ -297,28 +367,28 @@ function changesPage(lang) {
   const p = PREFIX[lang];
   const body = `<h1 class="page-title">${t.changesTitle}</h1>
 <p class="lede">${t.changesLede}</p>
-<ul class="timeline">${allChanges(lang).map((c) => `<li class="reveal"><time class="mono">${c.date}</time><span><a href="${p}/o/${c.offer.id}/">${esc(c.offer.name)}</a>: ${esc(c.note)}</span></li>`).join('')}</ul>`;
+<ul class="timeline">${allChanges(lang).map((c) => `<li class="reveal"><time class="mono" datetime="${c.date}">${c.date}</time><span><a href="${p}/o/${c.offer.id}/">${esc(c.offer.name)}</a>: ${esc(c.note)}</span></li>`).join('')}</ul>`;
   return layout({ lang, title: t.changesTitle, description: t.changesDesc, path: '/changes/', body, active: 'changes' });
 }
 
-function notesIndex(lang) {
+function blogIndex(lang) {
   const t = T[lang];
   const p = PREFIX[lang];
-  const body = `<h1 class="page-title">${t.notesTitle}</h1>
-<p class="lede">${t.notesLede} <a href="${p}/notes.xml">RSS</a></p>
-<div class="notes">${notes[lang].map((n) => `<a class="note-card reveal" href="${p}/notes/${n.slug}/">
-  <time class="mono">${n.date}</time>
-  <h3 style="view-transition-name:n-${n.slug}">${esc(n.title)}</h3>
-  ${n.summary ? `<p>${esc(n.summary)}</p>` : ''}
+  const body = `<h1 class="page-title">${t.blogTitle}</h1>
+<p class="lede">${t.blogLede} <a href="${p}/blog.xml">RSS</a></p>
+<div class="notes">${posts[lang].map((n) => `<a class="note-card reveal" href="${postUrl(n, lang)}"${lang === 'zh' && !n.hasZh ? ' hreflang="en"' : ''}>
+  <time class="mono" datetime="${n.date}">${n.date}</time>${lang === 'zh' && !n.hasZh ? ` <span class="tag">#${t.enOnly}</span>` : ''}
+  <h2 style="view-transition-name:n-${n.slug}">${esc(n.title)}</h2>
+  <p>${esc(n.summary)}</p>
   <div class="tags">${n.tags.map((g) => `<span class="tag">#${esc(g)}</span>`).join('')}</div>
-</a>`).join('') || `<p class="mono">${t.noNotes}</p>`}</div>`;
-  return layout({ lang, title: t.notesTitle, description: t.notesDesc, path: '/notes/', body, active: 'notes' });
+</a>`).join('') || `<p class="mono">${t.noPosts}</p>`}</div>`;
+  return layout({ lang, title: t.blogTitle, description: t.blogDesc, path: '/blog/', body, active: 'blog' });
 }
 
-function notePage(n, lang) {
+function postPage(n, lang) {
   const t = T[lang];
   const p = PREFIX[lang];
-  const url = `${SITE}${p}/notes/${n.slug}/`;
+  const url = `${SITE}${p}/blog/${n.slug}/`;
   const u = encodeURIComponent(url);
   const ti = encodeURIComponent(n.title);
   const shares = [
@@ -330,10 +400,11 @@ function notePage(n, lang) {
     ['Weibo', `https://service.weibo.com/share/share.php?url=${u}&title=${ti}`],
     ['Telegram', `https://t.me/share/url?url=${u}&text=${ti}`],
   ];
-  const body = `<p class="crumbs mono"><a href="${p}/notes/">~/notes</a> / <b>${esc(n.slug)}</b></p>
-<article class="prose" lang="${lang === 'zh' && !n.hasZh ? 'en' : HTML_LANG[lang]}">
+  const author = { '@type': 'Person', name: X_HANDLE, url: `https://x.com/${X_HANDLE}` };
+  const body = `<p class="crumbs mono"><a href="${p}/blog/">~/blog</a> / <b>${esc(n.slug)}</b></p>
+<article class="prose">
   <h1 class="page-title" style="view-transition-name:n-${n.slug}">${esc(n.title)}</h1>
-  <p class="mono muted">${n.date}${n.tags.length ? ` · ${n.tags.map((g) => `#${esc(g)}`).join(' ')}` : ''}</p>
+  <p class="mono muted"><time datetime="${n.date}">${n.date}</time>${n.updated !== n.date ? ` · updated <time datetime="${n.updated}">${n.updated}</time>` : ''} · <a href="https://x.com/${X_HANDLE}" rel="author">@${X_HANDLE}</a>${n.tags.length ? ` · ${n.tags.map((g) => `#${esc(g)}`).join(' ')}` : ''}</p>
   ${n.html}
 </article>
 <div class="share" aria-label="share">
@@ -341,8 +412,13 @@ function notePage(n, lang) {
   ${shares.map(([name, href]) => `<a class="chip" href="${href}" target="_blank" rel="noopener">#${name}</a>`).join('')}
   <button type="button" class="chip" data-copy="${url}" data-copied="${esc(t.copied)}">#${t.copy}</button>
 </div>
-<p class="actions"><a class="btn ghost" href="${p}/notes/">${t.allNotes}</a></p>`;
-  return layout({ lang, title: n.title, description: n.summary || n.title, path: `/notes/${n.slug}/`, body, active: 'notes', head: `<meta property="article:published_time" content="${n.date}">` });
+<p class="actions"><a class="btn ghost" href="${p}/blog/">${t.allPosts}</a></p>
+${ld({ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: n.title, description: n.summary, inLanguage: HTML_LANG[lang], datePublished: `${n.date}T00:00:00Z`, dateModified: `${n.updated}T00:00:00Z`, author: [author], publisher: { '@type': 'Organization', name: 'IndiePerks', url: `${SITE}/`, logo: { '@type': 'ImageObject', url: `${SITE}/apple-touch-icon.png` } }, image: [`${SITE}/og${lang === 'zh' ? '-zh' : ''}.png`], mainEntityOfPage: url })}
+${breadcrumbs([[t.home, `${p}/`], [t.blogTitle, `${p}/blog/`], [n.title, `${p}/blog/${n.slug}/`]])}`;
+  return layout({
+    lang, title: n.title, description: n.summary, path: `/blog/${n.slug}/`, body, active: 'blog', alt: n.hasZh, ogType: 'article',
+    head: `<meta property="article:published_time" content="${n.date}T00:00:00Z">\n<meta property="article:modified_time" content="${n.updated}T00:00:00Z">\n<meta property="article:author" content="https://x.com/${X_HANDLE}">`,
+  });
 }
 
 const ABOUT = {
@@ -361,9 +437,12 @@ const ABOUT = {
   <li>Edit directly: every entry is one YAML file in <code>data/offers/</code>. Edit it and open a PR with the official link and a quote.</li>
   <li>Suggest a new service: <a href="${REPO}/issues/new?template=new-offer.yml">submit it here</a>.</li>
 </ul>
+<h2>Open data</h2>
+<p>The full dataset is available as <a href="/data.json">data.json</a> (${offers.length} entries, updated with every change) under the CC BY 4.0 license. Code is MIT licensed. Please credit IndiePerks with a link when you reuse it.</p>
+<h2>Contact</h2>
+<p>Email <a href="mailto:${CONTACT}">${CONTACT}</a>, or reach out on X at <a href="https://x.com/${X_HANDLE}">@${X_HANDLE}</a>.</p>
 <h2>Disclaimer</h2>
-<p>Content is summarized from public official pages and is for reference only; the official page always wins. Sponsorships, if any, will be clearly labeled and never affect the data or the ordering.</p>
-<p>Code is MIT licensed; data is CC BY 4.0. Please credit IndiePerks with a link when you reuse it.</p>`,
+<p>Content is summarized from public official pages and is for reference only; the official page always wins. Sponsorships, if any, will be clearly labeled and never affect the data or the ordering.</p>`,
   zh: () => `<p>IndiePerks 收集各家云平台、数据库、AI 平台和开发工具给独立开发者的额度、创业项目和长期免费档。和别的清单不同的是，每一条都写明：</p>
 <ul>
   <li><strong>核实日期</strong>：哪天读过官方页面。超过 ${STALE_DAYS} 天没核实的会标黄。</li>
@@ -379,22 +458,40 @@ const ABOUT = {
   <li>直接修改：每条数据是 <code>data/offers/</code> 下的一个 YAML 文件，改完开 PR 即可，请附上官方链接和原文。</li>
   <li>推荐新服务：<a href="${REPO}/issues/new?template=new-offer.yml">提交新服务</a>。</li>
 </ul>
+<h2>开放数据</h2>
+<p>完整数据可以直接下载 <a href="/data.json">data.json</a>（共 ${offers.length} 条，每次变更都会更新），使用 CC BY 4.0 许可证。代码使用 MIT 许可证。引用请注明来自 IndiePerks 并附链接。</p>
+<h2>联系</h2>
+<p>邮件 <a href="mailto:${CONTACT}">${CONTACT}</a>，或者在 X 上找 <a href="https://x.com/${X_HANDLE}">@${X_HANDLE}</a>。</p>
 <h2>声明</h2>
-<p>本站内容整理自官方公开页面，仅供参考，以官方页面为准。赞助（如有）不会影响数据内容和排序，并会明确标注。</p>
-<p>代码使用 MIT 许可证，数据使用 CC BY 4.0，引用请注明来自 IndiePerks 并附链接。</p>`,
+<p>本站内容整理自官方公开页面，仅供参考，以官方页面为准。赞助（如有）不会影响数据内容和排序，并会明确标注。</p>`,
 };
 
 function aboutPage(lang) {
   const t = T[lang];
-  const body = `<h1 class="page-title">${t.aboutTitle}</h1><div class="prose">${ABOUT[lang]()}</div>`;
-  return layout({ lang, title: t.aboutTitle, description: t.notesDesc, path: '/about/', body, active: 'about' });
+  const p = PREFIX[lang];
+  const dataset = ld({
+    '@context': 'https://schema.org', '@type': 'Dataset',
+    name: lang === 'zh' ? 'IndiePerks：独立开发者云额度和免费档数据集' : 'IndiePerks: cloud credits and free tiers for indie developers',
+    description: lang === 'zh'
+      ? `独立开发者能申请的云额度、创业项目和长期免费档，共 ${offers.length} 条。每条包含提供方、最高额度、是否能自己申请、是否需要绑卡、超额后的处理方式、官方链接、核实日期和变更记录，每天对照官方页面自动检测。`
+      : `Cloud credits, startup programs and long-term free tiers available to indie developers, ${offers.length} entries. Each entry lists the provider, maximum value, whether you can apply on your own, whether a card is required, what happens when you exceed the limit, the official link, the verification date and a changelog. Official pages are checked automatically every day.`,
+    url: `${SITE}${p}/about/`,
+    license: 'https://creativecommons.org/licenses/by/4.0/',
+    isAccessibleForFree: true,
+    dateModified: allOffersUpdated,
+    creator: { '@type': 'Organization', name: 'IndiePerks', url: `${SITE}/` },
+    distribution: [{ '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${SITE}/data.json` }],
+  });
+  const body = `<h1 class="page-title">${t.aboutTitle}</h1><div class="prose">${ABOUT[lang]()}</div>\n${dataset}`;
+  return layout({ lang, title: t.aboutTitle, description: t.aboutDesc, path: '/about/', body, active: 'about' });
 }
 
-function rss({ title, link, description, lang, items }) {
+function rss({ title, link, self, description, lang, items }) {
   return `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>${esc(title)}</title>
 <link>${link}</link>
+<atom:link href="${self}" rel="self" type="application/rss+xml"/>
 <description>${esc(description)}</description>
 <language>${HTML_LANG[lang]}</language>
 ${items.map((i) => `<item>
@@ -417,43 +514,97 @@ function write(path, content) {
 rmSync(DIST, { recursive: true, force: true });
 if (existsSync(join(ROOT, 'src', 'public'))) cpSync(join(ROOT, 'src', 'public'), DIST, { recursive: true });
 
-const paths = ['/', '/changes/', '/about/', '/notes/', ...notes.en.map((n) => `/notes/${n.slug}/`), ...offers.map((o) => `/o/${o.id}/`)];
+// Every indexable page: path, the languages it exists in, and its lastmod date.
+const pages = [
+  { path: '/', langs: LANGS, lastmod: allOffersUpdated },
+  { path: '/changes/', langs: LANGS, lastmod: allOffersUpdated },
+  { path: '/about/', langs: LANGS, lastmod: maxDate([ABOUT_UPDATED, allOffersUpdated]) },
+  { path: '/blog/', langs: LANGS, lastmod: maxDate([...posts.en.map((n) => n.updated), ABOUT_UPDATED]) },
+  ...posts.en.map((n) => ({ path: `/blog/${n.slug}/`, langs: n.hasZh ? LANGS : ['en'], lastmod: maxDate([n.updated, posts.zh.find((z) => z.slug === n.slug)?.updated]) })),
+  ...Object.keys(CATEGORIES).map((c) => ({ path: `/c/${c}/`, langs: LANGS, lastmod: maxDate(offers.filter((o) => o.category === c).map(offerUpdated)) })),
+  ...offers.map((o) => ({ path: `/o/${o.id}/`, langs: LANGS, lastmod: offerUpdated(o) })),
+];
+
 for (const lang of LANGS) {
   const p = PREFIX[lang].slice(1);
   const at = (rel) => (p ? `${p}/${rel}` : rel);
   write(at('index.html'), indexPage(lang));
   write(at('changes/index.html'), changesPage(lang));
   write(at('about/index.html'), aboutPage(lang));
-  write(at('notes/index.html'), notesIndex(lang));
-  for (const n of notes[lang]) write(at(`notes/${n.slug}/index.html`), notePage(n, lang));
+  write(at('blog/index.html'), blogIndex(lang));
+  for (const n of posts[lang]) if (lang === 'en' || n.hasZh) write(at(`blog/${n.slug}/index.html`), postPage(n, lang));
+  for (const c of Object.keys(CATEGORIES)) write(at(`c/${c}/index.html`), categoryPage(c, lang));
   for (const o of offers) write(at(`o/${o.id}/index.html`), offerPage(o, lang));
   write(at('changes.xml'), rss({
-    title: T[lang].rssChanges, link: `${SITE}${PREFIX[lang]}/changes/`, description: T[lang].changesDesc, lang,
+    title: T[lang].rssChanges, link: `${SITE}${PREFIX[lang]}/changes/`, self: `${SITE}${PREFIX[lang]}/changes.xml`, description: T[lang].changesDesc, lang,
     items: allChanges(lang).slice(0, 50).map((c) => ({ title: `${c.offer.name}: ${c.note}`, link: `${SITE}${PREFIX[lang]}/o/${c.offer.id}/`, guid: `${lang}-${c.offer.id}-${c.date}-${c.note.slice(0, 20)}`, date: c.date, description: c.note })),
   }));
-  write(at('notes.xml'), rss({
-    title: T[lang].rssNotes, link: `${SITE}${PREFIX[lang]}/notes/`, description: T[lang].notesDesc, lang,
-    items: notes[lang].map((n) => ({ title: n.title, link: `${SITE}${PREFIX[lang]}/notes/${n.slug}/`, date: n.date, description: n.summary || n.title })),
+  write(at('blog.xml'), rss({
+    title: T[lang].rssBlog, link: `${SITE}${PREFIX[lang]}/blog/`, self: `${SITE}${PREFIX[lang]}/blog.xml`, description: T[lang].blogDesc, lang,
+    items: posts[lang].map((n) => ({ title: n.title, link: `${SITE}${postUrl(n, lang)}`, date: n.date, description: n.summary })),
   }));
-  write(at('404.html'), layout({ lang, title: '404', description: '404', path: '/404', alt: false, body: `<section class="hero"><p class="term mono"><span class="prompt">$</span> cd this-page</p><h1>404<br><em>${T[lang].notFound}</em></h1><p><a class="btn" href="${PREFIX[lang]}/">${T[lang].backHome}</a></p></section>` }));
+  write(at('404.html'), layout({ lang, title: '404', description: T[lang].notFound, path: '/404', alt: false, noindex: true, body: `<section class="hero"><p class="term mono"><span class="prompt">$</span> cd this-page</p><h1>404<br><em>${T[lang].notFound}</em></h1><p><a class="btn" href="${PREFIX[lang]}/">${T[lang].backHome}</a></p></section>` }));
 }
 
 // Raw Markdown (absolute links) and the dev.to manifest, for the Worker's cross-posting job
-for (const n of notes.en) write(`notes/${n.slug}/index.md`, n.markdown.replace(/\]\((\/[^)]*)\)/g, `](${SITE}$1)`));
-write('devto.json', JSON.stringify(notes.en.filter((n) => n.devto).map((n) => ({
+for (const n of posts.en) write(`blog/${n.slug}/index.md`, n.markdown.replace(/\]\((\/[^)]*)\)/g, `](${SITE}$1)`));
+write('devto.json', JSON.stringify(posts.en.filter((n) => n.devto).map((n) => ({
   slug: n.slug, title: n.title, description: n.summary || '', tags: (n.devto_tags || []).slice(0, 4),
-  canonical_url: `${SITE}/notes/${n.slug}/`, markdown_path: `/notes/${n.slug}/index.md`,
+  canonical_url: `${SITE}/blog/${n.slug}/`, markdown_path: `/blog/${n.slug}/index.md`,
 })), null, 2));
 
 write('data.json', JSON.stringify({ generated: today, license: 'CC BY 4.0', source: SITE, offers }, null, 2));
-// Sitemap with hreflang alternates for every page
+
+// Sitemap: canonical URLs only, real lastmod dates, hreflang alternates when both languages exist.
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${paths.flatMap((u) => LANGS.map((lang) => `<url><loc>${SITE}${PREFIX[lang]}${u}</loc>
-  <xhtml:link rel="alternate" hreflang="en" href="${SITE}${u}"/>
-  <xhtml:link rel="alternate" hreflang="zh-Hans" href="${SITE}/zh${u}"/>
-  <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${u}"/>
+${pages.flatMap((pg) => pg.langs.map((lang) => `<url><loc>${SITE}${PREFIX[lang]}${pg.path}</loc><lastmod>${pg.lastmod}</lastmod>${pg.langs.length > 1 ? `
+  <xhtml:link rel="alternate" hreflang="en" href="${SITE}${pg.path}"/>
+  <xhtml:link rel="alternate" hreflang="zh-Hans" href="${SITE}/zh${pg.path}"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${pg.path}"/>` : ''}
 </url>`)).join('\n')}
 </urlset>`);
-write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
-console.log(`✓ built ${paths.length * LANGS.length} pages into dist/ (${offers.length} offers, ${notes.en.length} notes, ${LANGS.length} languages)`);
+write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+
+// Old /notes/ URLs (the blog's first name) redirect permanently to /blog/.
+write('_redirects', `/notes/ /blog/ 301
+/notes/* /blog/:splat 301
+/zh/notes/ /zh/blog/ 301
+/zh/notes/* /zh/blog/:splat 301
+/notes.xml /blog.xml 301
+/zh/notes.xml /zh/blog.xml 301
+`);
+
+// IndexNow key file (public by design) and the list of URLs changed per day, read by the Worker's cron.
+write(`${INDEXNOW_KEY}.txt`, INDEXNOW_KEY);
+write('indexnow.json', JSON.stringify({ key: INDEXNOW_KEY, urls: pages.flatMap((pg) => pg.langs.map((lang) => ({ url: `${SITE}${PREFIX[lang]}${pg.path}`, lastmod: pg.lastmod }))) }));
+
+// llms.txt (https://llmstxt.org/): a plain map of the site for AI tools. Google doesn't use it; others may.
+write('llms.txt', `# IndiePerks
+
+> Cloud credits, startup programs and long-term free tiers for indie developers. ${offers.length} entries, each with eligibility (self-apply or VC-backed), whether a card is required, what happens when you exceed the limit, the official link and the date it was last verified. Official pages are checked automatically every day. Data is CC BY 4.0.
+
+Base URL: ${SITE}/
+
+## Data
+
+- [data.json](/data.json): every entry as JSON, the source of truth for this site
+- [Recent changes](/changes/): adjustments and shutdowns, newest first
+
+## Categories
+
+${Object.entries(CATEGORIES).map(([k, v]) => `- [${v.en}](/c/${k}/): ${offers.filter((o) => o.category === k).length} entries`).join('\n')}
+
+## Entries
+
+${sortOffers(offers).map((o) => `- [${o.name}](/o/${o.id}/): ${o.summary} (verified ${o.last_verified})`).join('\n')}
+
+## Optional
+
+- [About](/about/): how the data is collected and verified, and how to contribute
+- [Blog](/blog/): roundups and guides
+- [中文版](/zh/): Simplified Chinese edition
+`);
+
+const htmlCount = pages.reduce((n, pg) => n + pg.langs.length, 0);
+console.log(`✓ built ${htmlCount} indexable pages into dist/ (${offers.length} offers, ${Object.keys(CATEGORIES).length} categories, ${posts.en.length} posts, ${LANGS.length} languages)`);

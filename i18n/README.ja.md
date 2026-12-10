@@ -125,7 +125,7 @@ npx serve dist       # http://localhost:3000 でプレビュー
 
 ```
 data/offers/        one YAML file per offer
-content/notes/      blog posts (Markdown)
+content/blog/       blog posts (Markdown)
 snapshots/          text snapshots of official pages, written by the bot
 scripts/
   build.mjs         YAML + Markdown → static site
@@ -134,7 +134,7 @@ scripts/
   propose.mjs       LLM drafts updates, with evidence checks
   radar.mjs         weekly discovery
 src/public/         CSS, JS, favicon
-src/worker.js       Cloudflare Worker (serves the site, cross-posts notes to dev.to)
+src/worker.js       Cloudflare Worker (serves the site, IndexNow pings, cross-posts blog posts to dev.to)
 ```
 </details>
 

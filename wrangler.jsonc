@@ -8,7 +8,7 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page"
   },
-  // Daily at 03:00 UTC: cross-post new notes to dev.to
+  // Daily at 03:00 UTC: IndexNow ping for changed pages, cross-post new blog posts to dev.to
   "triggers": { "crons": ["0 3 * * *"] }
   // Secrets (Cloudflare dashboard → Worker → Settings → Variables and Secrets):
   //   DEVTO_API_KEY  your dev.to API key (dev.to → Settings → Extensions → DEV Community API Keys)
