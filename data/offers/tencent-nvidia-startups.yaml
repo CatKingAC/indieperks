@@ -1,0 +1,38 @@
+id: tencent-nvidia-startups
+name: Tencent Cloud × NVIDIA Startup Acceleration
+provider: Tencent Cloud
+hq: CN
+region_limit:
+  kind: cn-id
+  note: China site (cloud.tencent.com) only, for accounts with Chinese enterprise real-name verification; personal accounts can't join
+  note_zh: 只在腾讯云国内站，必须完成企业实名认证；个人认证账号不能参加
+status: ending
+kind: credits
+category: hosting
+summary: Up to ¥100,000 in vouchers for AI startups that are NVIDIA Inception members; the current round ends 2026-12-31
+max_usd: null
+self_apply: true
+over_limit: unknown
+details:
+- Up to ¥100,000 in Tencent Cloud vouchers depending on company stage, plus NVIDIA DLI course discounts and free GPU technical support
+- Applying counts as applying for both the Tencent Cloud startup support plan and NVIDIA Inception (free membership)
+- Aimed at AI agents, model training and inference, and image processing; results within 15 business days
+gotchas:
+- This round runs 2026-08-01 to 2026-12-31
+- The standalone "云+创业" startup plan page on the China site now redirects to a sales campaign, and the international site's startup program page returns 404
+- Tencent may reclaim resources left idle for a long time
+url: https://cloud.tencent.com/act/pro/nvidia
+sources:
+- url: https://cloud.tencent.com/act/pro/nvidia
+last_verified: 2026-12-11
+zh:
+  name: 腾讯云 × NVIDIA 初创加速计划
+  summary: AI 初创企业最高 10 万元代金券，需同时加入 NVIDIA 初创加速计划；本期 2026 年 12 月 31 日结束
+  details:
+  - 按企业资质和阶段发代金券，最高 10 万元；另有 NVIDIA DLI 课程优惠和免费 GPU 技术支持
+  - 申请即同时申请“腾讯云创业扶持计划”和 NVIDIA Inception（免费会员制）
+  - 面向 AI Agent、大模型训练推理、图像处理等方向，15 个工作日内反馈结果
+  gotchas:
+  - 本期活动时间 2026 年 8 月 1 日到 12 月 31 日
+  - 国内站原来的“云+创业”扶持计划页面现在跳转到促销活动，国际站的创业计划页面 404
+  - 长期闲置的资源腾讯云有权收回
