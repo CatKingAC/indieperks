@@ -1,0 +1,43 @@
+Cloudflare Email Service
+Send transactional email and route incoming email with Cloudflare Email Service. Both are available on the Workers Free and Workers Paid plans.
+Cloudflare Email Service sends transactional email and handles incoming email.
+Email Sending Beta sends outbound transactional emails.
+Available on Free and Paid plans
+Email Routing processes incoming emails with Workers or forwards them to destination addresses.
+Available on Free and Paid plans
+Note
+On the Workers Free plan, Email Sending sends only to verified destination addresses in your account. Sending to any other recipient requires the Workers Paid plan. Sends to verified destination addresses are free on both plans, even when only Email Routing is configured.
+Use Email Sending for account emails, order confirmations, and alerts. Use Email Routing to process or forward incoming messages.
+Send email through the Workers binding , REST API , or authenticated SMTP .
+Get started
+Features
+Email Sending Send transactional emails from Workers or other applications.
+Use Email Sending
+Email Routing Route incoming emails to custom addresses, Workers, or external destinations.
+Use Email Routing
+Deliverability Review email authentication and sender reputation factors.
+Use Deliverability
+Analytics & Observability Review sending and routing activity, metrics, and analytics.
+Use Analytics & Observability
+API Send and route emails using the REST
+API , Workers
+binding , or
+SMTP .
+Use API
+Related products
+Workers Send and process email from Workers.
+Queues Send Email Sending events to a queue.
+Analytics Engine Store custom metrics from email Workers.
+More resources
+*]:my-0!">
+Platform limits
+Review Email Service limits and quotas.
+Pricing
+Review Email Service pricing and plans.
+Examples
+View Email Service code examples.
+Discord
+Ask questions and discuss Email Service with other developers.
+Twitter
+Follow product announcements and developer updates.
+Was this helpful?

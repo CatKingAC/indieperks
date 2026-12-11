@@ -1,0 +1,347 @@
+Pricing | Railway Introducing Railway Websites: free static hosting on Railway CDN.
+Learn more →
+Pay only for what your app uses, by the second
+Say goodbye to overprovisioning and optimizing box sizes. Railway only charges you for what your app uses .
+$5 of monthly usage credits, services wake on request
+Always-on static websites on Railway CDN
+Postgres, Redis, MySQL, MongoDB, and more
+Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume storage
+No credit card required
+Deploy a new project
+Includes $5 of monthly usage credits
+After credits are used, you'll only be charged for extra resource usage
+Up to 48 vCPU / 48 GB RAM per service
+Up to 5 replicas, at 8 vCPU / 8 GB RAM per replica
+Up to 5 GB storage
+Single developer workspace
+Community support
+99.9% Availability Target
+7-Day Log History
+Global regions
+Deploy with Hobby
+Includes $20 of monthly usage credits
+After credits are used, you'll only be charged for extra resource usage
+Up to 1,000 vCPU / 1 TB RAM per service
+Up to 42 replicas, at 24 vCPU / 24 GB RAM per replica
+Up to 1 TB storage
+Unlimited workspace seats included
+Railway Support
+99.99% Availability Target
+30-Day Log History
+Concurrent global regions
+Deploy with Pro
+90-Day Log History
+Single Sign-On
+SCIM Directory Provisioning
+18-Month Audit Log Retention
+Role-Based Access Control
+HIPAA BAAs
+Support SLOs
+99.999% Availability Target
+Highest compute limits
+Dedicated VMs
+Bring your own cloud
+Up to 2,400 vCPU / 2,4 TB RAM per service
+Up to 50 replicas, at 48 vCPU / 48 GB RAM per service
+Contact Sales
+Memory
+$ 0.00000386 per GB / sec
+CPU
+$ 0.00000772 per vCPU / sec
+Volumes
+$ 0.00000006 per GB / sec
+Egress
+$ 0.05 per GB
+for services
+Object Storage
+$ 0.015 per GB-month
+free egress
+Sandboxes & VMs
+Isolated Linux VMs for agents, builds, and untrusted code. Billed only for the CPU your sandbox actually uses and the memory it holds while running, never for the time it spends waiting. Learn more
+Memory
+$ 0.00001929 per GB / sec
+about $ 50 per GB-month, while running
+CPU
+$ 0.00001929 per vCPU / sec
+about $ 50 per vCPU-month, active use only
+Egress
+$ 0.05 per GB
+for sandboxes
+Commonly Asked Questions
+Free is for trying Railway and running a small app at no cost. Hobby is for indie hackers and developers to build and deploy personal projects. Pro is for professional developers and their teams shipping to production. Enterprise is for dev teams building and deploying production applications with large replica size, SLA, and/or compliance needs.
+The Free plan costs $0 per month and includes $5 of usage credits every month, with no credit card required. Services sleep after a few minutes without outbound traffic and wake on the next request. You get 1 project with up to 3 services, up to 1 vCPU and 0.5 GB of RAM per service, 0.5 GB of volume storage, and one-click Postgres, Redis, MySQL and MongoDB. The Free plan does not expire.
+Container services on the Free plan are serverless: after 5 to 10 minutes without outbound traffic they sleep, and the next request wakes them. Sleep is based on outbound traffic, so a bot holding a WebSocket or a worker polling a queue keeps itself awake. Static Websites run zero containers and never sleep. Hobby and above run always-on.
+Every new account starts with a 30-day trial that includes a one-time grant of $5 in credits, with no credit card required. The credits apply to any usage on the platform. When the trial ends or the credits run out, running deployments are stopped. You can then downgrade to the Free plan from the Plans page and redeploy within its limits, or upgrade to Hobby or Pro. If you upgrade while you still have trial credits, the remaining balance carries over to your new plan.
+Your Hobby plan subscription includes $5 of usage per month. If your total usage at the end of your billing period is $5 or less, you will not be charged extra for usage. If your total usage exceeds $5 in any given billing period, you will be charged total usage.
+Included usage is reset at the end of every billing cycle and does not accumulate over time.
+Static Websites and global edge bandwidth across 28 Railway CDN locations are free on every plan, with zero running containers and no sleeping on Free. Dynamic Websites (SSR apps like Next.js, Astro, SvelteKit, or TanStack Start) run behind Railway CDN and bill at standard per-second container rates for CPU, RAM, and origin egress, drawing from the same included plan credits.
+Sandboxes run on Railway's VM primitive and bill on VM rates: $50 per GB of memory per month and $50 per vCPU per month, metered per second, plus $0.05 per GB of egress. You pay for the CPU a sandbox actually uses and the memory it holds while running, not for wall-clock uptime, so a sandbox waiting on a model or a user costs almost nothing. Destroyed sandboxes cost nothing, and an idle timeout destroys forgotten ones automatically. Sandbox usage draws from the same included credit as the rest of your plan.
+When you make a payment, you will receive an email with your invoice and receipt attached. You can also find your billing history in Account > Billing.
+Head to Account > Billing and click 'Manage Subscription'. From there, you can update your billing information, including billing address and Tax ID.
+Railway accepts credit cards for plan subscriptions and usage. We support invoice payments for customers on the Enterprise plan.
+Yes. Neither the trial nor the Free plan requires a credit card. You only need to add a card to upgrade to Hobby or Pro.
+You can upgrade at any time. You get access to the new plan's features and resource limits as soon as the upgrade completes. A downgrade from Pro to Hobby takes effect immediately. Railway prorates the subscription fees for the rest of the cycle.
+When you cancel your subscription, if you're on Hobby or Pro, your plan will remain active through the end of your current billing period, and any usage will be charged at the end of the period. If you are on the Hobby plan and using prepaid credits as your payment method, your subscription will be canceled immediately and any credit balance you may have will be forfeited.
+For more information, check out the docs. .
+Compare features
+Free
+Deploy Now
+Hobby
+Deploy with Hobby
+Pro
+Deploy with Pro
+Enterprise
+Contact Sales
+Resources & limits
+Always-on compute
+Sleeps when idle, wakes on request
+Credit card required
+Projects
+Unlimited
+Services per project
+Unlimited
+CPU per service
+Up to 1 vCPU
+Up to 48 vCPU
+Up to 1,000 vCPU
+Up to 2,400 vCPU
+RAM per service
+Up to 0.5 GB
+Up to 48 GB
+Up to 1 TB
+Up to 2.4 TB
+Ephemeral disk
+1 GB
+100 GB
+100 GB
+100 GB
+Volume storage
+0.5 GB
+Up to 5 GB
+Up to 1 TB
+Up to 5 TB
+Volumes per project
+20, can be increased
+Unlimited
+Buckets per project
+100, can be increased
+Unlimited
+Cron jobs per project
+Trial only
+Unlimited
+Build image size
+4 GB
+100 GB
+Unlimited
+Unlimited
+Scaling
+Replicas per service
+Up to 6
+Up to 42
+Highest compute limits
+Vertical autoscaling
+Horizontal scaling via replicas
+AI
+Railway Agent
+Default agent spend limit
+$5 / month
+$20 / month
+Custom
+Sandboxes
+Sandboxes
+Running sandboxes per environment
+100, can be increased
+Default sandbox size
+2 vCPU / 2 GB
+4 vCPU / 4 GB
+8 vCPU / 8 GB
+8 vCPU / 8 GB
+Maximum sandbox size
+2 vCPU / 2 GB
+8 vCPU / 8 GB
+32 vCPU / 32 GB
+Custom
+Idle timeout
+Up to 5 minutes
+Up to 2 hours, or never
+Up to 2 hours, or never
+Up to 2 hours, or never
+Checkpoints, forks, and templates
+Private networking and public domains
+Collaboration
+Team members
+Unlimited
+Unlimited
+Project members
+Unlimited
+Unlimited
+Team roles
+Admin, Member, Deployer
+Admin, Member, Deployer
+Real-time project canvas
+Build & Deploy
+Preview environments
+GitHub repo deployment
+Docker Image deployment
+Local repo deployment with the Railway CLI
+Custom Dockerfile support
+Concurrent builds
+10+
+Config as code (TOML/JSON)
+Build timeout
+10 mins
+40 mins
+90 mins
+90+ mins
+Service variables and secrets management
+One-click rollbacks
+Redeploy or restart
+Configurable restart policy
+Healthcheck endpoints
+Databases & Storage
+Managed databases
+No
+Managed Postgres, Redis, and more
+Managed Postgres, Redis, and more
+Managed Postgres, Redis, and more
+Deploy any open-source database
+Built-in database and volume backups
+IOPS
+3,000 read/write operations per second
+3,000 read/write operations per second
+3,000 read/write operations per second
+custom
+Disk usage metrics
+Object Storage
+Class A operations
+Free
+Free
+Free
+Free
+Class B operations
+Free
+Free
+Free
+Free
+Bucket egress
+Free
+Free
+Free
+Free
+Max storage
+10 GB
+1 TB
+Unlimited
+Unlimited
+Websites & CDN
+Static Websites
+Free
+Free
+Free
+Free
+Dynamic Websites (SSR)
+Usage-based
+Usage-based
+Usage-based
+Usage-based
+Global edge bandwidth (28 PoPs)
+Free
+Free
+Free
+Free
+Static file / release limit
+25 MiB / 1 GiB
+25 MiB / 1 GiB
+25 MiB / 1 GiB
+25 MiB / 1 GiB
+Routing config (vercel.json, _redirects, _headers)
+Up to 2,048 rules
+Up to 2,048 rules
+Up to 2,048 rules
+Up to 2,048 rules
+Edge rules per workspace
+Custom
+Networking
+Free Railway domains
+Custom domains
+Trial only
+Unlimited
+Service domains
+Unlimited
+Global regions
+Trial only
+Concurrent regions
+Private networking
+Wildcard domains
+Trial only
+Up to 100 Gbps private transfer
+Up to 10 Gbps public transfer
+Multiple IPv6 protocols
+TCP proxy
+HTTP proxy
+DDoS protection
+SMTP
+Observability
+Build/Deploy logs
+CPU/RAM/Disk/Network metrics
+Log retention
+3 days
+7 days
+30 days
+90 days
+Log filtering, querying and structured logging
+Webhooks
+Configurable alerts
+Email alerts
+Hard and soft limits
+Compliance & Security
+Audit logs
+48 hours
+48 hours
+30 days
+18 months
+SOC 2 compliance
+Granular access control
+SSO
+SCIM directory provisioning
+HIPAA BAA
+Dedicated VMs
+Bring your own cloud
+Support
+Community support
+Priority support
+HIPAA BAAs
+HIPAA Business Associate Agreements for compliant health data handling.
+$1,000
+Log History, RBAC, SSO & SCIM, Audit Logs
+Control access to your workspace resources with role-based permissions, single sign-on with SCIM directory provisioning, and extended audit log retention.
+$2,000
+Enterprise Support, Higher Resource Limits
+Everything above, plus prioritized support with SLOs, a dedicated Slack Connect channel, and services with 48vCPU/48GB RAM per replica.
+$5,000
+Dedicated VMs
+Everything above, plus custom dedicated infrastructure for enhanced performance and control.
+$10,000
+Want it now? Unlock instantly with a monthly commitment.
+Enterprise Plan Details
+“ We cut our hosting costs by 75% migrating from Heroku to Railway. This was possible with auto-scaling and transient PR environments. ”
+Dillon Chen
+Founder at Common
+“ I've moved $4.5k per month from AWS and $1k per month from Heroku in the past month and my railway bill is like $300 per month. ”
+John Nunemaker
+Founder at BoxOutSports
+“ We went from a $1600 Heroku bill to a $300 Railway bill. ”
+Brandon Gell
+Head of Consulting at Every
+“ We cut our hosting costs by 75% migrating from Heroku to Railway. This was possible with auto-scaling and transient PR environments. ”
+Dillon Chen
+Founder at Common
+“ I've moved $4.5k per month from AWS and $1k per month from Heroku in the past month and my railway bill is like $300 per month. ”
+John Nunemaker
+Founder at BoxOutSports
+“ We went from a $1600 Heroku bill to a $300 Railway bill. ”
+Brandon Gell
+Head of Consulting at Every
+“ We cut our hosting costs by 75% migrating from Heroku to Railway. This was possible with auto-scaling and transient PR environments. ”
+Dillon Chen
+Founder at Common

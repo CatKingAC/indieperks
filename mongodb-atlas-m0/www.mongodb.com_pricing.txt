@@ -1,0 +1,189 @@
+Pricing | MongoDB
+BLOG Run AI wherever your compliance framework demands. Read blog > Run AI wherever your compliance framework demands. >>
+BLOG Retrieval accuracy is now a competitive advantage Read blog > Retrieval accuracy is now a competitive advantage >>
+MongoDB Pricing
+The intelligent data platform for the AI era
+Atlas Core
+Fully managed cloud deployment option built to scale from early prototype to mission-critical production.
+For unpredictable AI demand, try Atlas Infinite .
+Free
+$0/hour
+Explore Atlas Free forever
+For learning and exploring MongoDB in a cloud environment.
+512MB of storage Shared RAM Shared vCPU
+Flex
+$0.011/hour
+Build a Prototype Up to $30/month
+For application development and testing, with on-demand burst capacity for unpredictable traffic.
+5GB of storage Shared RAM Shared vCPU View flex pricing
+Dedicated
+$0.08/hour
+Scale Your Project Starts at $56.94/month
+For production applications with sophisticated workload requirements.
+10GB to 4TB of storage
+2GB to 768GB RAM
+2vCPUs to 96vCPUs
+View dedicated pricing
+Get Help Choosing a Product
+Estimate your monthly Atlas Core costs with our new Pricing Calculator.
+Atlas Infinite
+High-performance Atlas deployment option built for extreme elasticity, AI-scale workloads, and independent scaling of compute and storage.
+PUBLIC PREVIEW
+Atlas Infinite
+$0.09/hour
+Deploy Atlas Infinite
+Enhanced performance for dedicated workloads: architected with decoupled compute and storage for modern agentic workloads. Rapidly scale storage up to 128TB per HA shard with sub-second scaling triggers. Available on M10+ dedicated clusters.
+Storage: 128TB per HA shard capacity Throughput: 1M + IOPS burst performance View Infinite pricing
+Customize your deployment with tools & services
+MongoDB Search on Atlas
+Build scalable full-text and semantic search apps across any cloud.
+See pricing →
+MongoDB Vector Search on Atlas
+Build scalable full-text and semantic search apps across any cloud.
+See pricing →
+Atlas Stream Processing
+Build event-driven applications with data-in-motion and data-at-rest.
+See pricing →
+Atlas Data Federation
+Query application and cloud data together with a serverless query engine.
+See pricing →
+Atlas Charts
+Spot trends and uncover insights with visualizations built into Atlas. Charts are included on all Atlas clusters, with premium features available on Dedicated and Flex clusters.
+See pricing →
+Atlas SQL Interface
+Analyze application and cloud data together through a single SQL interface.
+See pricing →
+Online Archive
+Tier data automatically to scale storage, reduce costs, and keep it accessible.
+See pricing →
+Support
+Free and Flex include free Basic Support. Dedicated includes free Developer Support starting Jan 2027.
+Upgrade for faster response times and more security features. Pro and higher include select security features that are add-ons for Developer.
+See pricing →
+Get Help Choosing a Product
+Talk to us for more information about features, sizing, support plans, and consulting.
+MongoDB Enterprise Advanced
+The best way to self-manage MongoDB
+Featured Highlights
+MongoDB Enterprise Server
+Ops Manager and Cloud Manager
+Kubernetes Operator
+Enterprise security features
+Business intelligence integration and visualization
+Commercial license
+Self-serve training content
+Consultative support
+Fast initial response goals
+Rich onboarding and regular check-ins
+MongoDB Enterprise Server
+Ops Manager and Cloud Manager
+Kubernetes Operator
+Enterprise security features
+Business intelligence integration and visualization
+Commercial license
+Self-serve training content
+Consultative support
+Fast initial response goals
+Rich onboarding and regular check-ins
+Learn More Talk to a Solutions Advisor
+Get Help Choosing a Product
+Talk to us for more information about features, sizing, support plans, and consulting.
+Customize your deployment with tools & services
+30-minute initial response goal add-on
+MongoDB support engineers provide a helpful first response to Severity 1 issues in 30 minutes instead of the default one hour.
+Learn more →
+MongoDB Search and Vector Search Add-on
+Full-text and vector search for your EA clusters.
+Learn more →
+Named Technical Support Engineers
+MongoDB NTSE assigns a dedicated engineer to your team based on their skill set.
+View plans →
+Extended Lifecycle Support
+The ELS add-on provides ongoing technical support for versions after their EOL.
+View plans →
+FAQ
+Is there a free tier available for MongoDB Atlas? What does it include?
+Yes, MongoDB Atlas offers a free-forever tier, the M0. Atlas’s free tier includes 512 MB of storage, 32MB of sort memory, and up to 100 operations per second. The free tier is a great starting point to learn about MongoDB and explore its capabilities in a fully managed cloud environment.
+Get started with a free tier →
+Atlas Free tier features and limitations →
+Guide: How to deploy a free tier cluster →
+How do I choose the right cluster tier for my application?
+Choosing the right MongoDB Atlas cluster tier for your application involves considering the application's workload, data size, and performance needs. Key considerations include:
+Free Tier (M0): Best for learning and exploring, with limited resources .
+Flex: Ideal for development and testing, offering the lowest cost option with certain feature limitations .
+Dedicated (M10 & M20): Suitable for pre-production and small, non-critical workloads. These tiers utilize shared vCPUs and support replica set deployments offering fully featured access to Atlas.
+Dedicated (M30+): Recommended for performance-critical and high-traffic workloads, supporting both replica sets and sharded clusters with fully featured access to Atlas with dedicated vCPUs.
+Clusters can always be scaled up from any tier as requirements expand. If unsure, MongoDB recommends starting with a lower tier and monitoring performance before adjusting. For all Dedicated tiers, use auto-scaling to adjust cluster tier and storage as workloads evolve.
+How to select your cluster tier →
+Atlas cluster sizing and tier selection →
+Learn more about dedicated clusters →
+What factors influence my MongoDB Atlas costs?
+MongoDB Atlas costs are based on a pay-as-you-go model, influenced by several key factors:
+Cluster tier and type: The selected tier is the foundational cost driver. Higher tiers provide more dedicated resources and capabilities.
+Cloud provider and region: Costs vary slightly across AWS, Google Cloud, and Azure, and between different geographic regions.
+Data storage: Includes the size of your data and indexes.
+Data transfer (networking): Charges mainly apply to data moving out of your Atlas cluster (egress) or between different regions/cloud providers. Inbound data transfers are typically free. Free and Flex tiers are not charged for outgoing data.
+Backup services: Costs are based on the region and the monthly storage consumed by snapshots and oplogs for continuous backups. Note that backup services are not available for the Free tier.
+Add-on tools and services: Additional add-on tools and services contribute to the overall cost. Examples include but are not limited to:
+Atlas Stream Processing
+Dedicated MongoDB Search on Atlas Nodes
+Support subscriptions
+Premium Atlas Charts features
+Additional factors that can influence cost over time include:
+Fluctuations in usage
+Configuration adjustments
+Auto-scaling behavior
+New features
+Cloud provider price changes
+Atlas cluster configuration costs →
+Understand Your MongoDB Invoice →
+How do I manage and reduce MongoDB Atlas costs?
+Right-size clusters: Pause development or testing clusters when not in use. Alternatively, terminate them if no longer required. For Dedicated clusters, use auto-scaling to adjust cluster storage and/or tier based on real-time CPU and memory utilization.
+Optimize data management: Design efficient schemas and use strategic indexing to improve query performance while minimizing resource consumption. Regularly review clusters, databases, and collections to eliminate duplication, outdated data, and unused sample datasets. For Dedicated clusters, use Atlas Online Archive to tier infrequently accessed data, which will reduce primary storage costs.
+Minimize data transfer: Reduce data transfer costs by heeding the following best practices:
+Avoid queries that re-read client data or re-write existing cluster data.
+Use query projections to only retrieve necessary fields.
+Deploy applications in the same cloud region as the Atlas cluster.
+Enable network compression in client drivers to reduce data volume.
+Monitor & alerts: Regularly review spending patterns using the Billing Cost Explorer tool in Atlas. Additionally, set up billing alerts to be notified of unexpected cost spikes or when usage approaches predefined thresholds.
+Billing breakdown and optimization →
+How do I view a breakdown of costs and charges?
+The MongoDB Atlas UI's billing page includes a breakdown of costs. It provides:
+Invoices: Detailed historical breakdowns of charges including
+Cluster usage
+Storage
+Data transfer
+Backups
+Current balance: Outstanding balance and payment history
+Cost by project: A high-level overview of cost distribution across Atlas projects
+Cost visualizations: The following tools enable visualization and grouping of spend categories:
+Year-to-date usage chart
+Invoice charts
+Billing Cost Explorer
+Manage billing in Atlas →
+Does MongoDB Atlas offer any discounts?
+MongoDB Atlas offers discounts through free credits for startups, educators, and students.
+MongoDB for Startups: Designed for founders ready to build and scale fast, our program provides:
+Free MongoDB Atlas credits to power your growth
+1:1 technical guidance from our experts
+MongoDB for Educators: Empowering educators to teach practical database skills, this program includes:
+$500 in Atlas credits
+Free MongoDB certifications, valued at $150
+Access to MongoDB’s global educator community via exclusive forums and events
+Educator resources curated by MongoDB experts to prepare students with high-demand database knowledge
+Educator qualifications:
+Be an educator, faculty member, or researcher at an accredited educational institution, such as a high school, junior college, college, university, or technical school
+Have a verifiable school-issued email address or upload documents that prove your school affiliation
+GitHub Student Developer Pack: Helping students gain hands-on database expertise, this program provides:
+$50 in Atlas Credits
+Free MongoDB certifications, valued at $150
+Student qualifications:
+Are enrolled in a degree- or diploma-granting program, such as a high school, college, university, or homeschool
+Have a verifiable school-issued email or documents proving your student status
+Own a GitHub personal account
+Are at least 13 years old
+Apply for MongoDB for Startups →
+Apply for MongoDB for Educators →
+Access GitHub Student Developer Pack →
+Ready to get started?
+Launch a new cluster or migrate to MongoDB Atlas with zero downtime.

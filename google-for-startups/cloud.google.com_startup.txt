@@ -1,0 +1,117 @@
+Google for Startups Cloud Program | Google Cloud
+Google for Startups Cloud Program
+Build faster. Go further.
+Run your startup on the same cloud trusted by nearly all generative AI unicorns. Accelerate your roadmap with a unified AI stack, dedicated technical support, and up to $350,000 in credits to keep your momentum moving forward—further and faster.
+Apply now
+Strategic support from MVP to scale
+Access the credits, AI models, and technical guidance built for where you are today
+Stage: Prototyping
+Build your MVP
+Momentum starts with a catalyst. Get instant access to our rapid prototyping environment to validate your vision.
+Instant access
+Start building in AI Studio
+Key benefits
+Get and manage API keys in one place.
+Experiment with state-of-the-art Google models, like Gemini, Gemini Omni, Nano Banana, and more.
+Bring anything to life with a prompt in Build mode.
+Criteria
+For pre-funded builders and new Google Cloud customers founding digital-native products.
+Stage: Pre-Seed to Series A
+Grow and scale
+Build and secure your stack on the platform where compute, data, and AI integrate seamlessly.
+Up to $350k in Cloud credits
+Apply to the program
+Key benefits
+Up to $350,000 in Cloud credits over two years.¹
+Credits for frontier models like Gemini and Gemma.²
+Technical and product training and how-to-guides such as Google Skills.
+12 months of Google Workspace Business Plus at no extra cost.³
+Monthly Google Maps Platform credits. 4
+As you grow unlock dedicated help from Google, with Startup Success Managers and Customer Engineering teams to help you grow.⁵
+Criteria
+For startups with Pre-Seed to Series A funding, founded within the last 3-5 years. 6
+Why build on Google Cloud?
+Build a full-stack agent
+Ship faster by reducing the infrastructure plumbing of agent development. Build on the only unified, secure-by-design AI stack where models, data, and memory work together from day one. Deploy working agents in under 100 lines of code, connect directly to your live database, and scale with up to 80% better performance per dollar.
+Learn more
+Freedom to develop your way
+Shape your tech stack on your terms without vendor lock-in. Deploy open-weight models like Gemma, or choose from over 200 models, including Claude, via a single API.
+Connect agents to your tools with open MCP, and ground directly on your live data wherever it lives.
+Learn more
+Innovate with cutting-edge AI
+Build with the same models and infrastructure that power Google. Gain a direct pipeline to production-ready innovation with our flagship Gemini models and integrated multimodal stack.
+Learn more
+Build faster
+Secure your runway with up to $350,000 in credits to build your product. As you scale, reach enterprise buyers and sell alongside Google sales teams by listing on Google Cloud Marketplace, where buyers can draw down from existing committed spend.
+Learn more
+One unified AI tech stack
+Build a full-stack agent
+Ship faster by reducing the infrastructure plumbing of agent development. Build on the only unified, secure-by-design AI stack where models, data, and memory work together from day one. Deploy working agents in under 100 lines of code, connect directly to your live database, and scale with up to 80% better performance per dollar.
+Learn more
+Radically open architecture
+Freedom to develop your way
+Shape your tech stack on your terms without vendor lock-in. Deploy open-weight models like Gemma, or choose from over 200 models, including Claude, via a single API.
+Connect agents to your tools with open MCP, and ground directly on your live data wherever it lives.
+Learn more
+Build with Google DeepMind
+Innovate with cutting-edge AI
+Build with the same models and infrastructure that power Google. Gain a direct pipeline to production-ready innovation with our flagship Gemini models and integrated multimodal stack.
+Learn more
+Fuel your runway and revenue
+Build faster
+Secure your runway with up to $350,000 in credits to build your product. As you scale, reach enterprise buyers and sell alongside Google sales teams by listing on Google Cloud Marketplace, where buyers can draw down from existing committed spend.
+Learn more
+Startups building with Cloud
+Discover success stories
+Programs and opportunities
+Online events and trainings
+Sharpen your execution with on-demand AI curriculums designed to turn prototypes into production-ready businesses.
+Start learning
+Gemini Startup Forum
+Get best-practices, technical insights and a community of fellow founders and Google experts building the future of AI at the Gemini Startup Forum.
+Join the forum
+Equity-free accelerators
+Join specialized cohorts for intensive technical residency, mentorship, and direct access to Google research labs.
+Find accelerators
+Questions? We have answers.
+Frequently asked questions from startups to help you on your journey.
+What are the different program tiers available?
+Start ($2k) tier is designed for startups founded in the past 2 years, with a working MVP, a clear business model, and plans to seek venture funding soon.
+Our Funded program tiers (Scale, and Scale AI) range from $200K - $350k in credits, and are designed for growing startups with verifiable Pre-Seed to Series A funding. Explore the complete eligibility criteria and tier-specific benefits here.
+Are there any restrictions for acceptance into the program?
+We are unable to accept companies that have IPO’d or been acquired, educational institutions, government entities, nonprofits, personal blogs or content, dev shops, consultancies or agencies, cryptocurrency mining companies, or a company distributing tokens contrary to regulatory guidance in its jurisdiction. Acceptance to this program may also be determined by company age, company stage, past or present Google Cloud credit usage, as well as total amount and type of funding. Customers must be located in a region where Google Cloud is available in GA, and available through self-service purchasing (for example, without any specialized contracts or terms of sale). Customers are not eligible for credits if they operate a business outside of Google Acceptable Use Policy (AUP) or a business that involves any regulated industry or sector. Credits may only be used by the original applicant and cannot be shared, split, or resold; doing so will result in termination of credits and program enrollment.
+What do I need before I apply?
+To streamline the application process please ensure you have the following:
+Billing account ID : This is the 18-character Google Cloud billing account ID which can be found in your console here. Upon approval credits will be issued directly to this account so please be sure you select the correct one for your startup in the application process.
+Business email : Be sure your email address matches your startup public website domain. If these do not match, you may be asked to provide additional supporting information.
+Active business website : Your website should be active and reachable, and describe your company, team/founder, and product(s). We screen for sites that are AI generated, and may reject your application if it contains a high volume of AI generated text, image, or other content. Empty sites or placeholder sites will not be considered, but you can always apply when your site is ready.
+Which billing account ID do I apply with?
+We auto-populate your billing account ID based on the Google Cloud account associated with the business email address you provided. Some companies may have multiple billing IDs attached to each account. Upon approval, credits will be deposited into the Google Cloud billing account you have selected in your application, so please double check this is the right account and is attached to the GCP Projects you want to use your credits with.
+In order to be approved for credits, your company website domain must match your email domain (for example, if your company is coolstartup.com you must be applying and communicating from a @ coolstartup.com email address). Your GCP Account and Billing ID must also be owned and Administrated by a user with a @ coolstartup.com domain, to ensure the account receiving credits is the same as the company applying. Please check to ensure you are using the right email address and billing account before you submit your application.
+How does Google Cloud decide whether my startup gets accepted and how many credits it receives?
+Google Cloud assesses startups based on funding stage, funding type, business model, founder experience, and product usage. We also consider additional information like your company vertical, age, growth trajectory, and so on. Our program eligibility criteria changes over time, and we will email you regarding your application status if additional information is needed. As outlined in our Terms of Service, acceptance to this program is at the sole discretion of Google Cloud.
+Please note that non-venture funding like private equity, bank loans government innovation programs, grants, crowdfunding, or friends and family do not qualify for the Scale tier. However, the startup may be evaluated for other program tiers.
+When will I be informed about whether or not my startup has been accepted?
+In most cases, you will receive an acceptance or rejection email from Google within 5-7 days. Applications with missing information or specialized processing may take 10 days or more. Please check your Spam or Bulk folders, depending on your email settings, as responses are automated and can land in these folders for some users.
+Can my credits be applied to Google Cloud products like Google Workspace, Google Maps Platform, or Google Ads?
+The Google Cloud credits you receive as part of the program can be used for most Google Cloud platform products that are owned and built by Google, and used in a pay-as-you-go (PayG) or consumption billed format. Google Cloud platform products billed on a subscription basis are not included in this offer. Please remember that Startup credits cannot be applied to any third-party products purchased through Model Garden or Google Cloud Marketplace.
+Other Google products outside of Cloud, like Google Workspace, Google Maps platform, and Google Ads are issued as separate credits or discounts. Details about these other offers will be provided in your Program welcome email.
+I have multiple emails for my business. What email should I use when applying?
+Ensure that the business email you use in your application matches your startup website domain. If needed, you can create a matching business email account with Google Workspace or use Google Cloud Identity to set up your Google Cloud account.
+I cannot find my billing account ID. Where do I access this?
+You create this ID when you sign up as a new Google Cloud account user. If you already have a Google Cloud account, access your console, navigate to 'Billing', then 'Manage your billing account' to view your 18-character ID.
+Can I re-apply if I participated in this program a few years ago but did not use my credits?
+You may still be eligible for credits if you did not use your credits in a previous enrollment, and still meet all in-year program eligibility requirements. Please check your Google Cloud Console where you can review your past and current credits. Program qualifications change annually, and enrollment in a previous year does not guarantee re-enrollment or eligibility for the current year.
+What can I do if my application is rejected?
+If rejected, you will receive a response email from Google outlining the steps you can take next. For some customers, the step will be a quick fix to your account settings or identity records. For others, you will be redirected to other Google Cloud programs like our $300 Free Trial or getting started with AI Studio. Most tiers of the Google for Startups Cloud Program require verifiable Pre-Seed to Series A funding, from a known investor. If you are rejected because your company does not yet meet a funding threshold, we encourage you to re-apply in the future as you continue to raise and grow.
+How to proceed if I am a stealth startup?
+Currently, we support Stealth founders through investor referrals. If your company is funded but operating in Stealth, please ask your Accelerator or VC to help verify your status with Google. To expedite Stealth processing times, please be sure to enter your VCs, investors, or Accelerator affiliations in your application form. For founders who are Stealth and unfunded, please wait to apply for credits until your product launches, as a working website describing your business, team, and product(s) will be required to be considered for this program.
+1. AI startups: Year 1: 100% up to $250,000 USD in Google Cloud credits; Year 2: 20% up to an additional $100,000 USD in Google Cloud credits.
+Other startups: Year 1: 100% up to $100,000 USD in Google Cloud credits; Year 2: 20% up to an additional $100,000 USD in Google Cloud credits.
+2. Third-party models are billed directly and are not covered by the program credits.
+3. Company domain must not have been subscribed to a paid Google Workspace plan from within 90 days of applying to the Google for Startups Cloud Program, to the day the benefit is requested. Separate application required .
+4. Separate application required for Maps benefit.
+5. Terms apply depending on your assigned tier .
+6. Pre-Seed to Series A funding within the last 3-5 years (depending on program tier).
+*Acceptance into this program is at the sole discretion of Google Cloud. We are unable to accept companies that have IPO’d or been acquired, educational institutions, government entities, nonprofits, personal blogs or content, dev shops, consultancies or agencies, cryptocurrency mining companies, or a company distributing tokens contrary to regulatory guidance in its jurisdiction. Acceptance to this program may also be determined by company age, company stage, past or present Google Cloud credit usage, as well as total amount and type of funding. Credits may only be used by the original applicant and cannot be shared, split, or resold; doing so will result in termination of credits and program enrollment.
+*Credits can be applied toward eligible products in the Google Cloud Services catalog . Offer applies solely to Google-owned and built first-party (1P) Google Cloud Platform products billed on a pay-as-you-go (PayG) or consumption basis. All 1P products billed through subscription, pre-pay, or annual license are excluded, as are all third-party (3P) products and services, including any 3P offerings listed in Google Cloud Marketplace or Model Garden.

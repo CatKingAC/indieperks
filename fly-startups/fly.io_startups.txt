@@ -1,0 +1,47 @@
+Infrastructure That Won't Scare Your Runway
+Credits go straight to your Fly.io organization and apply to your usage. Here's what you get:
+Fix problems faster : A shared Slack channel with our engineers for venture- and accelerator-backed startups
+Cut idle spend : Machines billed by the second that stop when idle and start on the next request
+Ship what you already have : Hardware-isolated microVMs that run anything you can put in a Docker image
+Less infrastructure to manage : Managed Postgres, volumes, and private networking between your apps
+Never re-platform : A platform you won’t have to migrate off as you grow
+Apply for Credits
+How It Works
+Include your Fly.io organization slug in the application. No org yet?
+Sign up
+before you apply.
+We'll review your application and follow up by email in about one week.
+If we approve your application, we'll add credits to your organization once it has a payment method on file.
+Startup Credit Tiers
+Bootstrapped
+Up to $1,000
+For self-funded companies registered as a business with an EIN or local equivalent.
+Venture-backed
+Up to $25,000
+For startups that raised a pre-seed, seed, or Series A round from a VC firm or are backed by a qualifying accelerator.
+Top-tier VC or accelerator
+Up to $100,000
+For startups backed by a qualifying top-tier VC or enrolled in a qualifying accelerator.
+Apply for Credits
+Tell us who you are and what you're building. The more we know, the faster we can say yes.
+We'll only use this to review your application and follow up about the program. See our privacy policy .
+Frequently Asked Questions
+Who's eligible for Fly.io startup credits?
+Registered bootstrapped companies and startups backed by a VC or accelerator can apply. Angel or friends-and-family funding alone doesn't qualify for the venture-backed tier. See the tiers above for details. You must not have received Fly.io startup credits before.
+How do you verify my application?
+If you're bootstrapped, enter your company's EIN or local equivalent, such as a VAT number or company registration number. We check that the registered business name matches your website or product. If you're backed by a VC or accelerator, name them in the form. We may ask you to verify the backing.
+What can I spend the credits on?
+Usage. Credits are added to your Fly.io organization and apply to usage across Machines, Sprites, Managed Postgres, volumes, and bandwidth. They don't cover support plans or Machine reservations, which are billed separately.
+Do the credits expire?
+Yes, one year after they're added to your organization.
+How long does review take?
+About one week. We'll follow up by email.
+Do I need a Fly.io organization to apply?
+Yes. Include your organization slug in the application. If we approve your application, the organization needs a payment method on file before we can add credits.
+Which tiers include a shared Slack channel?
+If we approve you for either funded tier, we'll invite you to a shared Slack channel with the Fly.io team. That includes both VC- and accelerator-backed startups. The bootstrapped tier doesn't include a channel.
+What happens when my credits run out?
+Nothing dramatic. Your apps keep running and you pay standard Fly.io pricing, billed by the second for what you use.
+Stretch Your Runway. Ship Your Product.
+Tell us what you're building and apply for Fly.io startup credits.
+Apply for Credits

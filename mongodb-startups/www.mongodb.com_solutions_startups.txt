@@ -1,0 +1,64 @@
+MongoDB For Startups | MongoDB Gartner MongoDB named a Leader in the 2026 Gartner® Magic Quadrant™ for Cloud Databases. Read the Gartner report > MongoDB named a Leader in the 2026 Gartner® Magic Quadrant™ for Cloud Databases. >>
+MongoDB for Startups
+Build, scale, and succeed with MongoDB for Startups
+Build faster and scale smarter with MongoDB for Startups. Get started with Atlas credits and Voyage AI tokens, technical expertise, and dedicated support on the world’s leading modern, AI-ready data platform.
+Apply Now
+MongoDB for Startups companies represent more than $200 billion in combined valuation
+MongoDB is the AI-ready foundation and partner for modern startup success. *
+A program tailored for every stage of your startup’s journey
+MongoDB for Startups offers a tier of support for founders at every stage, from MVP to global scale.
+Inspire For bootstrapped startups
+Kickstart your journey with baseline credits to validate your idea and bring your product to life.
+Grow For early-funded startups
+Access expanded credits and hands-on technical support to help you strengthen your foundation and accelerate early growth.
+Innovate For rising VC-backed startups
+Unlock additional credits and access to expanded expertise to accelerate product innovation and adoption.
+Scale For rapidly scaling startups
+Receive maximum credits, priority support, and expert guidance to help your startup scale globally.
+Why startups choose MongoDB
+Your partner in growth
+MongoDB invests in your success by providing credits, technical expertise, and go-to-market opportunities, making us not just infrastructure, but a true partner in your journey.
+AI-native by design
+With built-in vector search, real-time data streaming, and Voyage AI’s high-accuracy embeddings, founders can build intelligent applications that deliver smarter, faster results.
+Run anywhere
+With built-in global and multi-region clusters, you can reach users anywhere and scale seamlessly as your startup grows.
+Learn how to run anywhere
+Future-proof from day one
+Startups that build on MongoDB gain a lasting edge—scaling faster, innovating sooner, and avoiding costly re-platforming as they grow from idea to IPO.
+Hear directly from founders
+Learn how founders shipped faster and scaled globally using MongoDB.
+Read more startup stories
+Vanta Automates Security and Compliance for Fast-Growing Businesses
+Read the story
+Factory AI CTO Eno Reyes talks Agent-Native Development on MongoDB’s People Who Ship podcast.
+Watch video
+Enterprise-Level, Scalable AI with Morphik and MongoDB
+Learn more
+Supercharge your stack with Voyage AI
+MongoDB for Startups now includes access to Voyage AI, giving startups advanced embedding and reranker models for high-performance retrieval. Gain efficiency, use domain-specific models, and access state-of-the-art AI that outperforms other leading solutions.
+Apply now
+Build AI You Can Trust. Build AI That Scales. Build on MongoDB
+Rigid legacy systems weren't built for AI. They create friction, drain budgets, and block innovation. Stop integrating. Start innovating.
+Learn More
+Partner with MongoDB for Startups
+Give your portfolio a competitive edge by partnering with MongoDB for Startups. Provide your founders with direct access to exclusive benefits, expert technical guidance, and go-to-market opportunities, empowering them to build faster and scale smarter.
+Learn more
+FAQ
+Founders can apply to MongoDB for Startups if their startup meets the following requirements:
+7 years old or younger
+Series B or earlier
+Building a single software product (agencies and dev shops aren’t eligible)
+Has an active company website and LinkedIn profile
+Not previously accepted for the maximum credit offer. Startups accepted in the past may receive top-up credits, awarded case by case.
+Accepted startups receive up to $15,000 in MongoDB Atlas credits. The amount depends on the startup’s stage and investment partner, such as a VC or accelerator.
+Yes. MongoDB for Startups accepts both new and existing MongoDB Atlas users.
+Startups already in MongoDB for Startups may qualify for additional credits based on their growth and funding stage. To request them, submit a new application. The MongoDB for Startups team will review your eligibility for a higher credit tier.
+The MongoDB for Startups team reviews your application and emails you a decision. If you’re accepted, your welcome email includes your MongoDB for Startups promo code. If you haven’t heard back within five business days, contact startups@mongodb.com .
+Log in at account.mongodb.com , go to Billing, select Apply Code, enter your promo code and submit. You must be an Organization Owner or Organization Billing Admin to apply a code.
+Activate your promo code within 30 days of receiving it. Codes that aren’t activated within 30 days expire. (If your code expires, contact startups@mongodb.com. )
+MongoDB Atlas credits are valid from the date you activate your promo code: six months for $500 credits and 12 months for credits above $500. To see your exact expiration date, log in at account.mongodb.com, go to Billing, and check Available Credits.
+Credits apply to MongoDB Atlas products only, and only to future charges, not past usage. MongoDB Atlas credits cover Voyage AI usage only when it goes through the Atlas API. Otherwise, Voyage AI tokens are provided separately.
+Request an extension by emailing startups@mongodb.com before your credits expire. MongoDB reviews every extension request case by case.
+Yes. MongoDB Atlas Developer Support is free for the first 30 days of your subscription. After that, you can pay for it with your MongoDB Atlas credits.
+* Based on Pitchbook valuation data from December 2025.
+Apply Now
