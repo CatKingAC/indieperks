@@ -1,6 +1,6 @@
 // Cloudflare Worker. Static pages are served straight from assets; this script only adds a daily cron:
-// 1. IndexNow: tell Bing, Yandex and other IndexNow engines about pages whose lastmod is in the last 2 days.
-//    The key is public by design (it is served as /<key>.txt), so it lives in the build, not in a secret.
+// 1. IndexNow is not here: .github/workflows/indexnow.yml submits changed pages after every deploy. Doing it
+//    from the cron as well only resubmitted the same URLs and got HTTP 429 from api.indexnow.org.
 // 2. dev.to: cross-post blog posts listed in devto.json that are not on dev.to yet. canonical_url points
 //    back to indieperks.dev, so SEO credit stays with the site. Needs the Worker secret DEVTO_API_KEY.
 // 3. Monthly email: posts listed in newsletter.json (front matter `newsletter: true`) become Kit broadcasts, one per
@@ -13,27 +13,12 @@ export default {
   },
 
   async scheduled(_event, env) {
-    const results = await Promise.allSettled([pingIndexNow(env), crosspostToDevto(env), sendNewsletter(env)]);
+    const results = await Promise.allSettled([crosspostToDevto(env), sendNewsletter(env)]);
     const failed = results.filter((r) => r.status === 'rejected').map((r) => r.reason);
     // Rethrow so the run shows as an error in Workers Observability and Issues
     if (failed.length) throw new AggregateError(failed, failed.map((e) => e?.message ?? String(e)).join('; '));
   },
 };
-
-async function pingIndexNow(env) {
-  const res = await env.ASSETS.fetch(new Request(`${SITE}/indexnow.json`));
-  if (!res.ok) return;
-  const { key, urls } = await res.json();
-  const since = new Date(Date.now() - 2 * 86400000).toISOString().slice(0, 10);
-  const urlList = urls.filter((u) => u.lastmod >= since).map((u) => u.url);
-  if (!urlList.length) return console.log('IndexNow: nothing changed in the last 2 days');
-  const r = await fetch('https://api.indexnow.org/indexnow', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json; charset=utf-8' },
-    body: JSON.stringify({ host: new URL(SITE).host, key, keyLocation: `${SITE}/${key}.txt`, urlList }),
-  });
-  console.log(`IndexNow: ${urlList.length} URLs, HTTP ${r.status}`);
-}
 
 async function crosspostToDevto(env) {
   if (!env.DEVTO_API_KEY) return;
@@ -41,7 +26,8 @@ async function crosspostToDevto(env) {
   const wanted = await (await asset('/devto.json')).json();
   if (!wanted.length) return;
 
-  const headers = { 'api-key': env.DEVTO_API_KEY, 'content-type': 'application/json', accept: 'application/vnd.forem.api-v1+json' };
+  // dev.to answers 403 to requests without a User-Agent, and Workers' fetch sends none by default
+  const headers = { 'user-agent': 'indieperks-worker (+https://indieperks.dev)', 'api-key': env.DEVTO_API_KEY, 'content-type': 'application/json', accept: 'application/vnd.forem.api-v1+json' };
   const mine = await fetch('https://dev.to/api/articles/me/all?per_page=1000', { headers });
   if (!mine.ok) throw new Error(`dev.to: failed to list articles: HTTP ${mine.status}`);
   const existing = new Set((await mine.json()).map((a) => a.canonical_url));
