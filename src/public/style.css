@@ -136,7 +136,9 @@ a.cat:hover { color: var(--accent); text-decoration: none; }
 .bullets li { position: relative; padding: 6px 0 6px 22px; border-bottom: 1px solid var(--line); }
 .bullets li::before { content: "›"; position: absolute; left: 4px; color: var(--accent); font-family: var(--mono); }
 .timeline { list-style: none; padding: 0 0 0 18px; margin: 0; border-left: 1px solid var(--line-2); }
-.timeline li { position: relative; padding: 8px 0 8px 10px; display: flex; gap: 14px; flex-wrap: wrap; }
+.timeline li { position: relative; padding: 8px 0 8px 10px; display: flex; gap: 14px; align-items: baseline; }
+.timeline li time { flex: none; }
+.timeline li > span { flex: 1; min-width: 0; }
 .timeline li::before { content: ""; position: absolute; left: -23px; top: 16px; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 36px 0; }
 .btn { display: inline-flex; align-items: center; padding: 10px 16px; border-radius: 9px; background: var(--accent); color: #04120b; font-size: 14px; font-weight: 600; transition: transform .15s, box-shadow .2s; }
@@ -175,6 +177,7 @@ main .cats a:hover { text-decoration: none; color: var(--fg); }
 @media (max-width: 720px) {
   .stats { grid-template-columns: repeat(2, 1fr); }
   .log li { grid-template-columns: 1fr; gap: 2px; }
+  .timeline li { flex-direction: column; gap: 2px; }
   .hero { padding-top: 40px; }
   nav a.gh { display: none; }
   .top .wrap { gap: 8px; }
