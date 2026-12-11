@@ -8,7 +8,7 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page"
   },
-  // Daily at 03:00 UTC: IndexNow ping for changed pages, cross-post new blog posts to dev.to, send the monthly email
+  // Daily at 03:00 UTC: cross-post new blog posts to dev.to, send the monthly email
   "triggers": { "crons": ["0 3 * * *"] },
   // Branch builds run `wrangler preview`, which needs this block (crons don't run in previews)
   "previews": {},
