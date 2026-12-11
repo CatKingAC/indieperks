@@ -51,12 +51,17 @@ export function inlineStyles(html) {
 
 const chip = (t) => `<span style="display:inline-block;margin:0 6px 6px 0;padding:3px 10px;border:1px solid ${C.line2};border-radius:999px;font-family:${MONO};font-size:12px;line-height:1.4;color:${C.muted};">#${esc(t)}</span>`;
 
+// Bulletproof buttons: the colour sits on a table cell (bgcolor + background-color), not on the link.
+// Gmail drops `background` on <a>, which left dark text on the dark page.
 function button(href, label, primary) {
-  const s = primary
-    ? `background:${C.accent};color:${C.ink};border:1px solid ${C.accent};`
-    : `background:transparent;color:${C.fg};border:1px solid ${C.line2};`;
-  return `<a href="${esc(href)}" style="display:inline-block;${s}border-radius:9px;padding:11px 18px;font-family:${MONO};font-size:14px;font-weight:700;line-height:1;text-decoration:none;margin:0 8px 8px 0;">${esc(label)}</a>`;
+  const bg = primary ? C.accent : C.bg;
+  const fg = primary ? C.ink : C.fg;
+  const border = primary ? C.accent : C.line2;
+  return `<td bgcolor="${bg}" style="background-color:${bg};border:1px solid ${border};border-radius:9px;mso-padding-alt:11px 18px;">
+  <a href="${esc(href)}" style="display:inline-block;padding:11px 18px;font-family:${MONO};font-size:14px;font-weight:700;line-height:1;color:${fg};text-decoration:none;border-radius:9px;"><span style="color:${fg};">${esc(label)}</span></a>
+</td>`;
 }
+const buttons = (...cells) => `<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>${cells.join('<td width="10" style="width:10px;font-size:0;line-height:0;">&nbsp;</td>')}</tr></table>`;
 
 /**
  * @param {object} o
@@ -124,7 +129,7 @@ ${changes.length ? `<!-- changes -->
 
 <!-- actions -->
 <tr><td style="padding:26px 4px 8px;">
-  ${button(url, `${t.read} →`, true)}${button(`${site}${prefix}/`, t.browse, false)}
+  ${buttons(button(url, `${t.read} →`, true), button(`${site}${prefix}/`, t.browse, false))}
 </td></tr>
 
 <!-- footer -->
