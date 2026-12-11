@@ -1,0 +1,35 @@
+id: scaleway-startups
+name: Scaleway Startup Program
+provider: Scaleway
+hq: FR
+kind: credits
+category: hosting
+summary: Founders tier gives €1,000 you can apply for yourself; Early Stage €9,000 and Growth Stage €36,000
+max_usd: null
+self_apply: true
+over_limit: unknown
+details:
+- 'Founders Program: up to €1,000 in credits for one year; entity under 5 years old, fewer than 50 employees, not already a Scaleway customer'
+- 'Early Stage: €1,500 a month for 6 months (€9,000) with a dedicated customer success manager; needs at least €500 a month of cloud spend'
+- 'Growth Stage: twelve monthly vouchers of €3,000 (€36,000)'
+- Applications are reviewed monthly on a rolling basis; no VC referral is required
+gotchas:
+- Founders credits are not renewable, and existing customers are not eligible
+- Amounts are in euros
+url: https://www.scaleway.com/en/startup-program/
+sources:
+- url: https://www.scaleway.com/en/startup-program/
+- url: https://www.scaleway.com/en/startup-program/founders-program/
+- url: https://www.scaleway.com/en/startup-program/early-stage-program/
+last_verified: 2026-12-11
+zh:
+  name: Scaleway 创业计划
+  summary: Founders 档 1000 欧元可以自己申请；Early Stage 9000 欧元，Growth Stage 3.6 万欧元
+  details:
+  - Founders 档：最多 1000 欧元额度，一年有效；要求公司成立不到 5 年、少于 50 人、不是 Scaleway 老客户
+  - Early Stage：每月 1500 欧元，连续 6 个月（共 9000 欧元），配客户成功经理；要求每月云消费至少 500 欧元
+  - Growth Stage：12 张每月 3000 欧元的代金券（共 3.6 万欧元）
+  - 每月滚动审核，不需要风投推荐
+  gotchas:
+  - Founders 额度不能续，老客户不能申请
+  - 金额单位是欧元

@@ -1,6 +1,7 @@
 id: railway-free
 name: Railway Free
 provider: Railway
+hq: US
 kind: free-tier
 category: hosting
 summary: $5 of usage credit a month plus free static website hosting, no credit card; container services sleep when idle but static sites don't

@@ -121,6 +121,7 @@ a.cat:hover { color: var(--accent); text-decoration: none; }
 .fresh { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
 .fresh i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 var(--accent); animation: pulse 2.4s infinite; }
 .fresh.stale { color: var(--warn); }
+.warn-text { color: var(--warn); }
 .fresh.stale i { background: var(--warn); animation: none; }
 
 /* Offer detail page */

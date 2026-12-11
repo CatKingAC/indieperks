@@ -1,6 +1,11 @@
 id: anthropic-startups
 name: Claude Startups
 provider: Anthropic
+hq: US
+region_limit:
+  kind: no-cn
+  note: Claude is not offered in mainland China or Hong Kong, and companies majority-owned or controlled from unsupported regions are excluded too
+  note_zh: Claude 不在中国大陆和香港提供服务；由不支持地区的个人或实体控股或控制的公司也不能用
 kind: credits
 category: ai
 status: paused
@@ -16,6 +21,8 @@ gotchas:
 url: https://www.anthropic.com/startups
 sources:
 - url: https://www.anthropic.com/startups
+- url: https://www.anthropic.com/legal/supported-regions
+  note: supported regions
 last_verified: 2026-12-08
 changes:
 - date: 2026-12-08

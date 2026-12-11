@@ -1,6 +1,7 @@
 id: neon-startups
 name: Neon (Databricks Startup Program)
 provider: Neon
+hq: US
 kind: credits
 category: database
 summary: 'Bootstrapped and under $1M raised: apply directly for $1,000; VC tier up to $200K'

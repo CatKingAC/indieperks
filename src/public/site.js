@@ -79,16 +79,18 @@
   const q = $('#q');
   if (!q) return;
   const cards = $$('.card');
-  const state = { cat: '', self: false, nocard: false, safe: false, showended: false };
+  const state = { cat: '', hq: '', self: false, nocard: false, safe: false, open: false, showended: false };
 
   // Restore filters from the URL (shareable)
   const params = new URLSearchParams(location.search);
   q.value = params.get('q') || '';
   state.cat = params.get('cat') || '';
-  for (const k of ['self', 'nocard', 'safe', 'showended']) state[k] = params.has(k);
+  state.hq = params.get('hq') || '';
+  for (const k of ['self', 'nocard', 'safe', 'open', 'showended']) state[k] = params.has(k);
 
   function syncButtons() {
     for (const b of $$('.cat-chip')) b.setAttribute('aria-pressed', String(b.dataset.cat === state.cat));
+    for (const b of $$('.hq-chip')) b.setAttribute('aria-pressed', String(b.dataset.hq === state.hq));
     for (const b of $$('[data-filter]')) b.setAttribute('aria-pressed', String(state[b.dataset.filter]));
   }
 
@@ -100,6 +102,8 @@
       const d = c.dataset;
       const ok = (!term || d.q.includes(term))
         && (!state.cat || d.cat === state.cat)
+        && (!state.hq || d.hq === state.hq)
+        && (!state.open || !d.region)
         && (!state.self || d.self === 'true')
         && (!state.nocard || d.card === 'false')
         && (!state.safe || d.over === 'stop-no-charge')
@@ -118,7 +122,8 @@
     const p = new URLSearchParams();
     if (q.value.trim()) p.set('q', q.value.trim());
     if (state.cat) p.set('cat', state.cat);
-    for (const k of ['self', 'nocard', 'safe', 'showended']) if (state[k]) p.set(k, '');
+    if (state.hq) p.set('hq', state.hq);
+    for (const k of ['self', 'nocard', 'safe', 'open', 'showended']) if (state[k]) p.set(k, '');
     const qs = p.toString().replace(/=(&|$)/g, '$1');
     history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
   }
@@ -130,6 +135,7 @@
   }
 
   for (const b of $$('.cat-chip')) b.addEventListener('click', () => update(() => { state.cat = b.dataset.cat; }));
+  for (const b of $$('.hq-chip')) b.addEventListener('click', () => update(() => { state.hq = b.dataset.hq; }));
   for (const b of $$('[data-filter]')) b.addEventListener('click', () => update(() => { state[b.dataset.filter] = !state[b.dataset.filter]; }));
   q.addEventListener('input', () => update(() => {}, false));
   document.addEventListener('keydown', (e) => {

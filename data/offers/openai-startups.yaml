@@ -1,6 +1,11 @@
 id: openai-startups
 name: OpenAI for Startups
 provider: OpenAI
+hq: US
+region_limit:
+  kind: no-cn
+  note: The OpenAI API is not offered in mainland China or Hong Kong
+  note_zh: OpenAI API 不在中国大陆和香港提供服务
 kind: credits
 category: ai
 summary: Only available through partner VCs with a referral code; the page lists no amount
@@ -15,6 +20,8 @@ gotchas:
 url: https://openai.com/startups/
 sources:
 - url: https://openai.com/startups/
+- url: https://developers.openai.com/api/docs/supported-countries
+  note: supported regions
 last_verified: 2026-12-08
 zh:
   summary: 只能通过合作风投领取，需要风投给的推荐码，页面没写金额

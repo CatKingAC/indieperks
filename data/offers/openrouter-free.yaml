@@ -1,6 +1,7 @@
 id: openrouter-free
 name: OpenRouter Free Models
 provider: OpenRouter
+hq: US
 kind: free-tier
 category: ai
 summary: 50 free requests a day without a purchase, 1,000 a day after buying at least 10 credits

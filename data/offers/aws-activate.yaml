@@ -1,6 +1,7 @@
 id: aws-activate
 name: AWS Activate
 provider: AWS
+hq: US
 kind: credits
 category: hosting
 summary: Founders tier you can apply for yourself, starting at $1,000; Portfolio tier up to $200K

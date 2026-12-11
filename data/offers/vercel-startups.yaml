@@ -1,6 +1,7 @@
 id: vercel-startups
 name: Vercel for Startups
 provider: Vercel
+hq: US
 kind: credits
 category: hosting
 summary: Up to $30K; you must apply through a Vercel-approved VC or accelerator

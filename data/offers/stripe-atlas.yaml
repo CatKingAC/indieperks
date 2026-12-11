@@ -1,6 +1,7 @@
 id: stripe-atlas
 name: Stripe Atlas
 provider: Stripe
+hq: US
 kind: credits
 category: company
 summary: $500 to incorporate in the US, with $2,500 in Stripe credit and $200K+ in partner perks

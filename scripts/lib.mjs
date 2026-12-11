@@ -33,6 +33,36 @@ export const OVER_LIMIT = {
   unknown: { en: 'Not stated', zh: '页面没写' },
 };
 
+// Where the provider is headquartered (ISO 3166-1 alpha-2). `group` drives the home page filter.
+export const COUNTRIES = {
+  US: { en: 'United States', zh: '美国', group: 'us' },
+  CN: { en: 'China', zh: '中国', group: 'cn' },
+  FR: { en: 'France', zh: '法国', group: 'eu' },
+  FI: { en: 'Finland', zh: '芬兰', group: 'eu' },
+  DE: { en: 'Germany', zh: '德国', group: 'eu' },
+  GB: { en: 'United Kingdom', zh: '英国', group: 'eu' },
+  CA: { en: 'Canada', zh: '加拿大', group: 'other' },
+  JP: { en: 'Japan', zh: '日本', group: 'other' },
+  KR: { en: 'South Korea', zh: '韩国', group: 'other' },
+  IN: { en: 'India', zh: '印度', group: 'other' },
+  SG: { en: 'Singapore', zh: '新加坡', group: 'other' },
+};
+
+export const HQ_GROUPS = {
+  us: { en: 'US', zh: '美国公司' },
+  cn: { en: 'China', zh: '中国公司' },
+  eu: { en: 'Europe', zh: '欧洲公司' },
+  other: { en: 'Elsewhere', zh: '其他地区' },
+};
+
+// Who can't use the offer because of where they or their company are. Only set this when the official page
+// says so; leaving it out means the provider states no regional restriction.
+export const REGION_LIMITS = {
+  'no-cn': { en: 'Not available in mainland China or Hong Kong', zh: '中国大陆和香港不可用' },
+  'cn-id': { en: 'Needs Chinese real-name verification', zh: '需要中国实名认证' },
+  partial: { en: 'Some regions restricted', zh: '部分地区受限' },
+};
+
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'date must be YYYY-MM-DD');
 
 export const OfferSchema = z.strictObject({
@@ -44,6 +74,12 @@ export const OfferSchema = z.strictObject({
   status: z.enum(['active', 'paused', 'ending', 'ended']).default('active'),
   summary: z.string().min(4),
   max_usd: z.number().nonnegative().nullable().optional(),
+  hq: z.enum(Object.keys(COUNTRIES)).describe('Country where the provider is headquartered'),
+  region_limit: z.strictObject({
+    kind: z.enum(Object.keys(REGION_LIMITS)),
+    note: z.string().min(4),
+    note_zh: z.string().min(2),
+  }).optional(),
   self_apply: z.boolean().nullable().describe('Can an indie developer apply directly, without VC or accelerator backing?'),
   needs_card: z.boolean().nullable().optional(),
   commercial_ok: z.boolean().nullable().optional(),

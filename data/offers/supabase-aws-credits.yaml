@@ -1,6 +1,7 @@
 id: supabase-aws-credits
 name: Supabase credits (via AWS Activate)
 provider: Supabase
+hq: US
 kind: credits
 category: database
 summary: Supabase has no standalone startup program; the official route is $300 through AWS Activate

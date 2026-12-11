@@ -8,7 +8,7 @@ import { marked } from 'marked';
 import { markSvg } from './brand.mjs';
 import { renderOg } from './og.mjs';
 import { renderEmail } from './email.mjs';
-import { ROOT, loadOffers, CATEGORIES, KINDS, OVER_LIMIT, daysSince, STALE_DAYS } from './lib.mjs';
+import { ROOT, loadOffers, CATEGORIES, KINDS, OVER_LIMIT, COUNTRIES, HQ_GROUPS, REGION_LIMITS, daysSince, STALE_DAYS } from './lib.mjs';
 
 export const SITE = 'https://indieperks.dev';
 const REPO = 'https://github.com/CatKingAC/indieperks';
@@ -53,15 +53,16 @@ const T = {
     siteTitle: 'IndiePerks · Startup credits and free tiers for indie developers',
     switchLabel: '中文', heroCmd: 'indieperks --for indie-devs --verified',
     heroH1: 'Cloud <em>credits</em> and <em>free tiers</em><br>indie developers can actually get',
-    heroLede: (n) => `Cloudflare, Google, AWS, Vercel, Supabase and the AI platforms. Every entry tells you <b>whether you can apply on your own</b>, <b>what happens when you go over</b>, and <b>when it was last verified</b>. ${n} entries, open source, and a bot checks the official pages every day.`,
+    heroLede: (n) => `Cloudflare, Google, AWS, Vercel, Supabase, the AI platforms, and providers from China and Europe. Every entry tells you <b>whether you can apply on your own</b>, <b>where the company is based and who it's open to</b>, <b>what happens when you go over</b>, and <b>when it was last verified</b>. ${n} entries, open source, and a bot checks the official pages every day.`,
     stats: ['offers', 'self-apply', 'changes / 90d', 'last check'],
     recent: 'Recent changes', allChanges: 'all changes →',
     search: 'Search Cloudflare, databases, AI…   press / to focus',
-    all: 'All', chips: { self: 'self-apply', nocard: 'no card', safe: 'never charges', showended: 'show retired' },
+    all: 'All', chips: { self: 'self-apply', nocard: 'no card', safe: 'never charges', open: 'no region limit', showended: 'show retired' },
+    hqAny: 'HQ anywhere', hqChip: (g) => `HQ ${g}`,
     resultAll: (n) => `// ${n} entries`, resultSome: (n, t) => `// showing ${n} of ${t}`, items: 'items',
-    tags: { paused: 'paused', ending: 'shutting down', ended: 'retired', self: 'self-apply', vc: 'needs VC', nocard: 'no card', card: 'card required', noncommercial: 'non-commercial', over: 'over limit' },
+    tags: { paused: 'paused', ending: 'shutting down', ended: 'retired', self: 'self-apply', vc: 'needs VC', nocard: 'no card', card: 'card required', noncommercial: 'non-commercial', over: 'over limit', hq: 'HQ' },
     fresh: (d) => (d <= 0 ? 'verified today' : `verified ${d}d ago`), official: 'official ↗', free: 'FREE',
-    facts: { provider: 'provider', max: 'max', over: 'over_limit', verified: 'last_verified', official: 'official' },
+    facts: { provider: 'provider', hq: 'hq', regions: 'regions', max: 'max', over: 'over_limit', verified: 'last_verified', official: 'official' },
     details: 'Details', gotchas: 'Gotchas', changelog: 'Changelog', sources: 'Sources',
     manual: 'manual check', watched: 'watched daily',
     report: 'Report a change or mistake', edit: 'Edit on GitHub ↗',
@@ -102,15 +103,16 @@ const T = {
     siteTitle: 'IndiePerks · 独立开发者创业优惠和云服务免费额度',
     switchLabel: 'English', heroCmd: 'indieperks --lang zh --verified',
     heroH1: '独立开发者能拿的<br><em>云额度</em>和<em>免费档</em>',
-    heroLede: (n) => `Cloudflare、Google、AWS、Vercel、Supabase、各家 AI 平台。每一条都写清楚<b>能不能自己申请</b>、<b>超额以后会怎样</b>，以及<b>哪天核实的</b>。共 ${n} 条，开源维护，机器人每天盯着官方页面。`,
+    heroLede: (n) => `Cloudflare、Google、AWS、Vercel、Supabase、各家 AI 平台，还有中国和欧洲的云厂商。每一条都写清楚<b>能不能自己申请</b>、<b>公司在哪、有没有地区限制</b>、<b>超额以后会怎样</b>，以及<b>哪天核实的</b>。共 ${n} 条，开源维护，机器人每天盯着官方页面。`,
     stats: ['offers', 'self-apply', 'changes / 90d', 'last check'],
     recent: '最近变化', allChanges: '全部变化 →',
     search: '搜索 Cloudflare、数据库、AI…   按 / 聚焦',
-    all: '全部', chips: { self: '可自己申请', nocard: '不用绑卡', safe: '超额不扣钱', showended: '显示已下线' },
+    all: '全部', chips: { self: '可自己申请', nocard: '不用绑卡', safe: '超额不扣钱', open: '无地区限制', showended: '显示已下线' },
+    hqAny: '总部不限', hqChip: (g) => g,
     resultAll: (n) => `// 共 ${n} 条`, resultSome: (n, t) => `// 筛出 ${n} / ${t} 条`, items: '条',
-    tags: { paused: '暂停申请', ending: '即将下线', ended: '已下线', self: '可自己申请', vc: '需风投背书', nocard: '不用绑卡', card: '要绑卡', noncommercial: '不能商用', over: '超额' },
+    tags: { paused: '暂停申请', ending: '即将下线', ended: '已下线', self: '可自己申请', vc: '需风投背书', nocard: '不用绑卡', card: '要绑卡', noncommercial: '不能商用', over: '超额', hq: '总部' },
     fresh: (d) => (d <= 0 ? '今天核实' : `${d} 天前核实`), official: '官方页面 ↗', free: 'FREE',
-    facts: { provider: '提供方', max: '最高额度', over: '超额后', verified: '上次核实', official: '官方页面' },
+    facts: { provider: '提供方', hq: '公司总部', regions: '地区限制', max: '最高额度', over: '超额后', verified: '上次核实', official: '官方页面' },
     details: '详情', gotchas: '要注意的坑', changelog: '变更记录', sources: '数据来源',
     manual: '需手动核实', watched: '每日自动检测',
     report: '报告变化或错误', edit: '在 GitHub 上修改 ↗',
@@ -221,6 +223,8 @@ function tagList(o, lang) {
   const g = T[lang].tags;
   const t = [];
   if (o.status !== 'active') t.push(['warn', g[o.status]]);
+  t.push(['', `${g.hq}${lang === 'zh' ? '：' : ': '}${COUNTRIES[o.hq][lang]}`]);
+  if (o.region_limit) t.push(['warn', REGION_LIMITS[o.region_limit.kind][lang]]);
   if (o.self_apply === true) t.push(['good', g.self]);
   if (o.self_apply === false) t.push(['', g.vc]);
   if (o.needs_card === false) t.push(['good', g.nocard]);
@@ -321,8 +325,8 @@ function card(o, i, lang, hl = 'h3') {
   const t = T[lang];
   const v = view(o, lang);
   const p = PREFIX[lang];
-  const search = [o.name, v.name, o.provider, o.summary, v.summary, CATEGORIES[o.category].en, CATEGORIES[o.category].zh, o.id].join(' ').toLowerCase();
-  return `<article class="card reveal" style="view-transition-name:c-${o.id};--i:${i % 12}" data-kind="${o.kind}" data-cat="${o.category}" data-self="${o.self_apply}" data-card="${o.needs_card}" data-status="${o.status}" data-over="${o.over_limit}" data-q="${esc(search)}">
+  const search = [o.name, v.name, o.provider, o.summary, v.summary, CATEGORIES[o.category].en, CATEGORIES[o.category].zh, COUNTRIES[o.hq].en, COUNTRIES[o.hq].zh, o.id].join(' ').toLowerCase();
+  return `<article class="card reveal" style="view-transition-name:c-${o.id};--i:${i % 12}" data-kind="${o.kind}" data-cat="${o.category}" data-self="${o.self_apply}" data-card="${o.needs_card}" data-status="${o.status}" data-over="${o.over_limit}" data-hq="${COUNTRIES[o.hq].group}" data-region="${o.region_limit?.kind ?? ''}" data-q="${esc(search)}">
   <div class="card-head">
     <a class="cat mono" href="${p}/c/${o.category}/">${esc(o.category)}</a>
     ${o.max_usd ? `<span class="amount mono">${usd(o.max_usd)}</span>` : o.kind === 'free-tier' ? `<span class="amount free mono">${t.free}</span>` : ''}
@@ -376,7 +380,11 @@ ${subscribeBox(lang, 'home-email')}
     <button type="button" class="chip cat-chip" data-cat="" aria-pressed="true">#${t.all}</button>
     ${Object.entries(CATEGORIES).map(([k, v]) => `<button type="button" class="chip cat-chip" data-cat="${k}" aria-pressed="false">#${v[lang]}</button>`).join('')}
   </div>
-  <div class="chips" role="group" aria-label="conditions">${chip('self')}${chip('nocard')}${chip('safe')}${chip('showended')}</div>
+  <div class="chips" role="group" aria-label="headquarters">
+    <button type="button" class="chip hq-chip" data-hq="" aria-pressed="true">#${t.hqAny}</button>
+    ${Object.entries(HQ_GROUPS).filter(([k]) => offers.some((o) => COUNTRIES[o.hq].group === k)).map(([k, v]) => `<button type="button" class="chip hq-chip" data-hq="${k}" aria-pressed="false">#${esc(t.hqChip(v[lang]))}</button>`).join('')}
+  </div>
+  <div class="chips" role="group" aria-label="conditions">${chip('self')}${chip('nocard')}${chip('safe')}${chip('open')}${chip('showended')}</div>
   <p class="result mono" aria-live="polite"></p>
 </section>
 ${section('credits')}
@@ -521,6 +529,7 @@ function howTo(o, v, lang) {
   steps.push(o.over_limit === 'unknown'
     ? (zh ? '超额或到期后会怎样，官方页面没写，正式用之前最好先问清楚。' : 'The official page doesn\'t say what happens when you go over or the credits run out, so check before you rely on it.')
     : (zh ? `超额或到期后：${OVER_LIMIT[o.over_limit].zh}。` : `When you go over or the credits run out: ${OVER_LIMIT[o.over_limit].en.toLowerCase()}.`));
+  if (o.region_limit) steps.unshift(zh ? `先看地区限制：${o.region_limit.note_zh}。` : `Check the regional limit first: ${o.region_limit.note}.`);
   if (o.status !== 'active') steps.unshift(zh ? `目前状态：${{ paused: '暂停申请', ending: '即将结束', ended: '已结束' }[o.status]}。` : `Current status: ${o.status}.`);
   const h = credits ? (zh ? `${v.name} 怎么申请` : `How to apply for ${v.name}`) : (zh ? `怎么开始用 ${v.name}` : `How to get started with ${v.name}`);
   return `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${esc(h)}</h2><ol class="bullets steps">${steps.map((x) => `<li>${x}</li>`).join('')}</ol>`;
@@ -542,6 +551,8 @@ function offerPage(o, lang) {
 <div class="tags">${tagList(o, lang)}</div>
 <dl class="facts mono reveal">
   <dt>${t.facts.provider}</dt><dd>${esc(o.provider)}</dd>
+  <dt>${t.facts.hq}</dt><dd>${esc(COUNTRIES[o.hq][lang])}</dd>
+  <dt>${t.facts.regions}</dt><dd>${o.region_limit ? `<span class="warn-text">${esc(REGION_LIMITS[o.region_limit.kind][lang])}</span>${lang === 'zh' ? '：' : ': '}${esc(lang === 'zh' ? o.region_limit.note_zh : o.region_limit.note)}` : esc(lang === 'zh' ? '官方页面没写地区限制' : 'None stated on the official page')}</dd>
   ${o.max_usd ? `<dt>${t.facts.max}</dt><dd class="hl">${usdLong(o.max_usd, lang)}</dd>` : ''}
   <dt>${t.facts.over}</dt><dd>${esc(OVER_LIMIT[o.over_limit][lang])}</dd>
   <dt>${t.facts.verified}</dt><dd><time datetime="${o.last_verified}">${o.last_verified}</time> ${freshness(o, t)}</dd>
@@ -920,7 +931,7 @@ ${Object.entries(CATEGORIES).map(([k, v]) => `- [${v.en}](/c/${k}/): ${offers.fi
 
 ## Entries
 
-${sortOffers(offers).map((o) => `- [${o.name}](/o/${o.id}/): ${o.summary} (verified ${o.last_verified})`).join('\n')}
+${sortOffers(offers).map((o) => `- [${o.name}](/o/${o.id}/): ${o.summary} (HQ ${COUNTRIES[o.hq].en}${o.region_limit ? `; ${REGION_LIMITS[o.region_limit.kind].en}` : ''}; verified ${o.last_verified})`).join('\n')}
 
 ## Optional
 

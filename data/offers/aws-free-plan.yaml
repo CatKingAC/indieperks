@@ -1,6 +1,7 @@
 id: aws-free-plan
 name: AWS Free Plan
 provider: AWS
+hq: US
 kind: free-tier
 category: hosting
 summary: New accounts get up to 6 months and up to $200 in credit; the account closes when either runs out

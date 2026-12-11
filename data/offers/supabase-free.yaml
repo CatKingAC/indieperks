@@ -1,6 +1,7 @@
 id: supabase-free
 name: Supabase Free
 provider: Supabase
+hq: US
 kind: free-tier
 category: database
 summary: Up to 2 active projects with a 500 MB database each; projects with too little activity in a week get paused

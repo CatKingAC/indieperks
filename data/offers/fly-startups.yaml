@@ -1,6 +1,7 @@
 id: fly-startups
 name: Fly.io for Startups
 provider: Fly.io
+hq: US
 kind: credits
 category: hosting
 summary: Up to $15K, only for VC- or accelerator-backed seed or Series A companies

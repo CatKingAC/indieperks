@@ -1,6 +1,7 @@
 id: cloudflare-workers
 name: Cloudflare Workers Free
 provider: Cloudflare
+hq: US
 kind: free-tier
 category: hosting
 summary: 100K requests a day, unlimited free static asset requests; over the limit requests fail, no charge

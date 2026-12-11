@@ -1,6 +1,7 @@
 id: neon-free
 name: Neon Free
 provider: Neon
+hq: US
 kind: free-tier
 category: database
 summary: 100 projects with 1 GB each, scale to zero after 5 idle minutes; no time limit, no credit card

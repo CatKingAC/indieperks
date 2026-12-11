@@ -1,0 +1,32 @@
+id: aiven-free
+name: Aiven Free Plans
+provider: Aiven
+hq: FI
+kind: free-tier
+category: database
+summary: Free managed PostgreSQL, Valkey, OpenSearch and Kafka with no card; idle services can be powered off
+self_apply: true
+needs_card: false
+over_limit: suspend
+details:
+- Free plans for PostgreSQL, Valkey, OpenSearch and Apache Kafka, usable indefinitely
+- No credit card needed to create a free service
+- Upgrade any time by adding a payment method
+gotchas:
+- Free services with no usage in the first hours, or no ongoing activity, can be powered off after a notice
+- Aiven picks the cloud provider and region for free services and may change them at any time
+url: https://aiven.io/free-tier
+sources:
+- url: https://aiven.io/free-tier
+- url: https://aiven.io/docs/platform/concepts/free-plan
+last_verified: 2026-12-11
+zh:
+  name: Aiven 免费档
+  summary: 免费托管 PostgreSQL、Valkey、OpenSearch、Kafka，不用绑卡；闲置的服务可能被关机
+  details:
+  - PostgreSQL、Valkey、OpenSearch、Apache Kafka 都有免费档，可以一直用
+  - 创建免费服务不需要信用卡
+  - 随时绑支付方式升级
+  gotchas:
+  - 免费服务开头几小时没人用、或长期没活动，会在通知后被关机
+  - 免费服务用哪家云、哪个地域由 Aiven 决定，随时可能调整

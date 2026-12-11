@@ -1,6 +1,7 @@
 id: groq-free
 name: Groq Free Tier
 provider: Groq
+hq: US
 kind: free-tier
 category: ai
 summary: gpt-oss-120b / 20b at 1,000 requests a day each, whisper-large-v3 at 2,000 a day

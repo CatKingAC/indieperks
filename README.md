@@ -79,6 +79,10 @@ Found something outdated, wrong or missing? You don't need to write code.
 id: cloudflare-startups
 name: Cloudflare for Startups
 provider: Cloudflare
+hq: US                        # ISO country code of the provider's headquarters
+# region_limit:               # only when the official page restricts by region
+#   kind: no-cn               # no-cn | cn-id | partial
+#   note: ...                 # English, plus note_zh in Chinese
 kind: credits                 # credits | free-tier
 category: hosting             # hosting | database | ai | devtools | email | company
 summary: Three tiers ($10K / $100K / $350K); bootstrapped teams can apply for $10K

@@ -1,0 +1,35 @@
+id: alibaba-model-studio-free
+name: Alibaba Cloud Model Studio Free Quota
+provider: Alibaba Cloud
+hq: CN
+kind: free-tier
+category: ai
+summary: New users get about 1M free tokens per Qwen model for 90 days; turn on "Free Quota Only" or you get billed after
+self_apply: true
+over_limit: bill-after
+details:
+- Each model has its own free quota, usually 1 million tokens, valid for 90 days
+- On the international site the quota is only in the Singapore region; on the China site (aliyun.com) it is only in Beijing
+- Covers real-time inference only, not batch calls, fine-tuning or deployment
+gotchas:
+- By default usage continues and is billed pay-as-you-go once the quota runs out; enable "Free Quota Only" per model in the console to stop instead (calls return HTTP 403)
+- Unused quota expires after 90 days and is not reissued
+- On the China site the quota is only issued after Chinese real-name verification
+url: https://www.alibabacloud.com/help/en/model-studio/new-free-quota
+sources:
+- url: https://www.alibabacloud.com/help/en/model-studio/new-free-quota
+  fetch: https://www.alibabacloud.com/help/en/model-studio/new-free-quota.md
+- url: https://help.aliyun.com/zh/model-studio/new-free-quota
+  note: China site
+last_verified: 2026-12-11
+zh:
+  name: 阿里云百炼新人免费额度
+  summary: 新用户每个通义千问模型约 100 万免费 token，90 天有效；要开“免费额度用完即停”，否则超出按量扣费
+  details:
+  - 每个模型单独一份免费额度，通常 100 万 token，有效期 90 天
+  - 国际站只有新加坡地域有免费额度；国内站（阿里云百炼）只有北京地域有
+  - 只抵扣实时推理，不含批量调用、微调和部署
+  gotchas:
+  - 默认额度用完后继续调用会按量计费；在控制台给每个模型打开“免费额度用完即停”才会停（返回 HTTP 403）
+  - 90 天没用完的额度直接作废，不补发
+  - 国内站要完成实名认证才发放免费额度

@@ -1,6 +1,7 @@
 id: fly-free
 name: Fly.io Free Plan
 provider: Fly.io
+hq: US
 kind: free-tier
 category: hosting
 summary: Without a card, a one-time $1 credit; with a card, $5 of usage a month and up to 3 machines

@@ -1,6 +1,7 @@
 id: microsoft-for-startups
 name: Microsoft for Startups
 provider: Microsoft Azure
+hq: US
 kind: credits
 category: hosting
 summary: Up to $150K in Azure credit; business verification unlocks the first $5,000

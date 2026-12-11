@@ -1,0 +1,31 @@
+id: zhipu-glm-flash-free
+name: Zhipu GLM Flash Models (free)
+provider: Zhipu AI
+hq: CN
+kind: free-tier
+category: ai
+summary: GLM-4.7-Flash (200K context) and GLM-4.6V-Flash vision are free to call, input, output and cache
+self_apply: true
+over_limit: stop-no-charge
+details:
+- 'Free on open.bigmodel.cn: GLM-4.7-Flash text model (200K context) and GLM-4.6V-Flash vision model; input, output and cache are all free'
+- The international platform Z.ai also lists GLM-4.7-Flash, GLM-4.5-Flash and GLM-4.6V-Flash as free
+gotchas:
+- Newer flagship and Flash models (GLM-5.x, GLM-5.3-Flash) are paid
+- Free models have their own rate limits; check the console before relying on them in production
+url: https://open.bigmodel.cn/pricing
+sources:
+- url: https://open.bigmodel.cn/pricing
+- url: https://docs.z.ai/guides/overview/pricing
+  fetch: https://docs.z.ai/guides/overview/pricing.md
+  note: international site
+last_verified: 2026-12-11
+zh:
+  name: 智谱 GLM Flash 免费模型
+  summary: GLM-4.7-Flash（200K 上下文）和视觉模型 GLM-4.6V-Flash 免费调用，输入、输出、缓存都不收钱
+  details:
+  - 智谱开放平台（open.bigmodel.cn）免费模型：文本 GLM-4.7-Flash（200K 上下文）、视觉 GLM-4.6V-Flash，输入、输出、缓存全免费
+  - 国际站 Z.ai 也把 GLM-4.7-Flash、GLM-4.5-Flash、GLM-4.6V-Flash 列为免费
+  gotchas:
+  - 新一代旗舰和 GLM-5.3-Flash 等新模型是收费的
+  - 免费模型有单独的限流，正式上线前先在控制台看清楚

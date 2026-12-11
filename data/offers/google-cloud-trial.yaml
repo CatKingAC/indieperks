@@ -1,6 +1,7 @@
 id: google-cloud-trial
 name: Google Cloud Free Trial
 provider: Google Cloud
+hq: US
 kind: credits
 category: hosting
 summary: $300 for new users, valid 90 days; a personal account is enough

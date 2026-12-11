@@ -1,6 +1,7 @@
 id: sentry-developer
 name: Sentry Developer
 provider: Sentry
+hq: US
 kind: free-tier
 category: devtools
 summary: Free for 1 user with 5,000 errors and 5M spans; no add-ons
