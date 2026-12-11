@@ -7,6 +7,7 @@ import YAML from 'yaml';
 import { marked } from 'marked';
 import { markSvg } from './brand.mjs';
 import { renderOg } from './og.mjs';
+import { renderEmail } from './email.mjs';
 import { ROOT, loadOffers, CATEGORIES, KINDS, OVER_LIMIT, daysSince, STALE_DAYS } from './lib.mjs';
 
 export const SITE = 'https://indieperks.dev';
@@ -856,13 +857,24 @@ write('devto.json', JSON.stringify(posts.en.filter((n) => n.devto).map((n) => ({
 })), null, 2));
 
 // Monthly email: posts with `newsletter: true` become Kit broadcasts, sent by the Worker cron (one per language,
-// to the subscribers of that language's form). Links are absolute so they work in an inbox.
+// to the subscribers of that language's form). The HTML is a full email in the site's style (scripts/email.mjs)
+// with the post and the data changes from the month before it. Links are absolute so they work in an inbox.
 const absLinks = (html) => html.replace(/(href|src)="\/(?!\/)/g, `$1="${SITE}/`);
-write('newsletter.json', JSON.stringify(LANGS.flatMap((lang) => posts[lang].filter((n) => n.newsletter && (lang === 'en' || n.hasZh)).map((n) => {
+function emailFor(n, lang) {
+  const since = new Date(Date.parse(`${n.date}T00:00:00Z`) - 31 * 86400000).toISOString().slice(0, 10);
+  const changes = allChanges(lang).filter((c) => c.date >= since && c.date <= n.date).slice(0, 8)
+    .map((c) => ({ date: c.date, name: c.offer.name, note: c.note, url: `${SITE}${PREFIX[lang]}/o/${c.offer.id}/` }));
   const url = `${SITE}${postUrl(n, lang)}`;
-  const web = lang === 'zh' ? `在网页上阅读：<a href="${url}">${url}</a>` : `Read it on the web: <a href="${url}">${url}</a>`;
-  return { key: `indieperks:${lang}:${n.slug}`, lang, slug: n.slug, date: n.date, subject: n.title, preview: n.summary, url, html: `${absLinks(n.html)}\n<hr>\n<p>${web}</p>` };
+  return { url, html: renderEmail({ lang, title: n.title, preview: n.summary, date: n.date, html: absLinks(n.html), url, site: SITE, tags: n.tags.slice(0, 3), changes }) };
+}
+write('newsletter.json', JSON.stringify(LANGS.flatMap((lang) => posts[lang].filter((n) => n.newsletter && (lang === 'en' || n.hasZh)).map((n) => {
+  const { url, html } = emailFor(n, lang);
+  return { key: `indieperks:${lang}:${n.slug}`, lang, slug: n.slug, date: n.date, subject: n.title, preview: n.summary, url, html };
 })), null, 2));
+// Local previews of every post as an email (not deployed): .email-preview/<lang>-<slug>.html
+rmSync(join(ROOT, '.email-preview'), { recursive: true, force: true });
+mkdirSync(join(ROOT, '.email-preview'), { recursive: true });
+for (const lang of LANGS) for (const n of posts[lang]) if (lang === 'en' || n.hasZh) writeFileSync(join(ROOT, '.email-preview', `${lang}-${n.slug}.html`), emailFor(n, lang).html);
 
 write('data.json', JSON.stringify({ generated: today, license: 'CC BY 4.0', source: SITE, offers }, null, 2));
 

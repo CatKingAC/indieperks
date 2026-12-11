@@ -77,6 +77,10 @@ async function sendNewsletter(env) {
   const { broadcasts } = await kit('/broadcasts?per_page=1000&slim=true');
   const sent = new Set(broadcasts.map((b) => b.description));
   const { segments } = await kit('/segments?per_page=1000');
+  // Our HTML is a complete designed email, so use Kit's plainest template ("Text only") to avoid a double frame.
+  // If there is none, Kit's default template is used.
+  const { email_templates: templates = [] } = await kit('/email_templates?per_page=1000').catch(() => ({}));
+  const plain = templates.find((t) => /text/i.test(t.name));
 
   for (const n of wanted) {
     if (sent.has(n.key)) continue;
@@ -95,6 +99,7 @@ async function sendNewsletter(env) {
         published_at: now,
         send_at: now,
         subscriber_filter: [{ all: [{ type: 'segment', ids: [segment.id] }], any: null, none: null }],
+        ...(plain ? { email_template_id: plain.id } : {}),
       }),
     });
     console.log(`Kit ${n.key}: broadcast ${broadcast.id} ${broadcast.status}`);
