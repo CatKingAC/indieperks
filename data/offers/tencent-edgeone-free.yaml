@@ -1,0 +1,32 @@
+id: tencent-edgeone-free
+name: Tencent EdgeOne Free Plan
+provider: Tencent Cloud
+hq: CN
+kind: free-tier
+category: hosting
+summary: Free CDN and security acceleration with unmetered traffic and requests; still a limited beta you claim with a code
+self_apply: true
+over_limit: stop-no-charge
+details:
+- Free plan with unmetered security acceleration traffic and requests, and no overage charges for basic usage
+- Aimed at individual developers, MVPs, nonprofit and education projects and early-stage sites
+- 'Two ways to claim it: run the speed test and share the result on X or Facebook, or redeem a code on the international site after account verification'
+gotchas:
+- Still in limited beta under a fair-use policy; abnormal high-frequency calls or suspected commercial abuse can be throttled
+- Video delivery and large-file distribution aren't supported on the free plan and can get the site restricted
+- Redemption codes expire 7 days after they are issued, one per account
+url: https://edgeone.ai/document/70405
+sources:
+- url: https://edgeone.ai/document/70405
+last_verified: 2026-12-11
+zh:
+  name: 腾讯云 EdgeOne 免费版
+  summary: 免费 CDN 和安全加速，流量和请求不计量；目前还是限量公测，要领兑换码或分享测速结果
+  details:
+  - 免费版安全加速流量和请求都不计量，基础用量不收超额费
+  - 面向个人开发者、MVP、非营利和教育项目、早期网站
+  - 两种领取方式：做测速并把结果分享到 X 或 Facebook；或在国际站完成认证后用兑换码
+  gotchas:
+  - 还是限量公测，要遵守合理使用；异常高频调用或疑似商业滥用会被限速
+  - 免费版不支持视频分发和大文件下载，分发这类内容可能被限制
+  - 兑换码发放后 7 天过期，每个账号限一个

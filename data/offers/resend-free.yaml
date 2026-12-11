@@ -1,6 +1,7 @@
 id: resend-free
 name: Resend Free
 provider: Resend
+hq: US
 kind: free-tier
 category: email
 summary: 3,000 emails a month, up to 100 a day, 3 custom domains

@@ -1,6 +1,7 @@
 id: upstash-redis-free
 name: Upstash Redis Free
 provider: Upstash
+hq: US
 kind: free-tier
 category: database
 summary: One free database, 250 MB of data, 500K commands a month

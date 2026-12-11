@@ -1,6 +1,7 @@
 id: google-cloud-always-free
 name: Google Cloud Always Free
 provider: Google Cloud
+hq: US
 kind: free-tier
 category: hosting
 summary: One e2-micro VM (three US regions only) plus 2M Cloud Run requests a month

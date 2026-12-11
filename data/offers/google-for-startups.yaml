@@ -1,6 +1,7 @@
 id: google-for-startups
 name: Google for Startups Cloud Program
 provider: Google Cloud
+hq: US
 kind: credits
 category: hosting
 summary: Up to $350K over two years; a $2,000 Start tier doesn't say funding is required

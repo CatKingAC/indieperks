@@ -1,6 +1,7 @@
 id: firebase-spark
 name: Firebase Spark
 provider: Firebase
+hq: US
 kind: free-tier
 category: database
 summary: Firestore 1 GiB and 50K reads a day, no payment method needed, but no Cloud Functions

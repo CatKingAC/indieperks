@@ -1,6 +1,7 @@
 id: netlify-free
 name: Netlify Free
 provider: Netlify
+hq: US
 kind: free-tier
 category: hosting
 summary: 300 credits a month as a hard cap with no charges; run out and every site on the account pauses until next cycle

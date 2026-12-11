@@ -1,6 +1,7 @@
 id: github-actions-free
 name: GitHub Actions & Codespaces Free
 provider: GitHub
+hq: US
 kind: free-tier
 category: devtools
 summary: $12 a month of Actions compute (about 2,000 minutes), free for public repos on standard runners; Codespaces 120 hours a month

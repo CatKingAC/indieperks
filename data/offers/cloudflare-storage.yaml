@@ -1,6 +1,7 @@
 id: cloudflare-storage
 name: Cloudflare R2 / D1 / KV Free
 provider: Cloudflare
+hq: US
 kind: free-tier
 category: database
 summary: 'R2: 10 GB a month with free egress; D1: 5 GB total; KV: 1 GB'

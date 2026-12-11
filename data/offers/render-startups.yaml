@@ -1,6 +1,7 @@
 id: render-startups
 name: Render for Startups
 provider: Render
+hq: US
 kind: credits
 category: hosting
 summary: Tiers from $500 to $100K; even the lowest tier requires at least $25K in seed funding

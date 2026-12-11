@@ -1,6 +1,7 @@
 id: digitalocean-startups
 name: DigitalOcean Hatch
 provider: DigitalOcean
+hq: US
 kind: credits
 category: hosting
 status: paused

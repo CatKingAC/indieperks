@@ -1,6 +1,7 @@
 id: cloudflare-email
 name: Cloudflare Email Routing / Sending
 provider: Cloudflare
+hq: US
 kind: free-tier
 category: email
 summary: Inbound forwarding is free; sending is in beta and the free plan only sends to verified addresses

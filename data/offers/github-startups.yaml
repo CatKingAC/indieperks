@@ -1,6 +1,7 @@
 id: github-startups
 name: GitHub for Startups
 provider: GitHub
+hq: US
 kind: credits
 category: devtools
 summary: $10K in platform credit; you must apply through a GitHub partner

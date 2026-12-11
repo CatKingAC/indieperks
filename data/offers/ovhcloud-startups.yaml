@@ -1,0 +1,33 @@
+id: ovhcloud-startups
+name: OVHcloud Startup Program
+provider: OVHcloud
+hq: FR
+kind: credits
+category: hosting
+summary: €10,000 in cloud credits for startups, up to €100,000 for scaleups, valid for 12 months
+max_usd: null
+self_apply: null
+over_limit: unknown
+details:
+- 'Start level: €10,000 in free cloud credits plus 6 hours of 1-on-1 time with an engineer'
+- 'Scale level: up to €100,000 in credits plus up to 20 hours with an engineer'
+- Credits are valid for 12 months and pay for products like Public Cloud and Hosted Private Cloud
+gotchas:
+- The page doesn't publish eligibility rules (age, funding or country); you apply with a form after creating an OVHcloud account and accept a contract in the console
+- Amounts are in euros
+url: https://startup.ovhcloud.com/
+sources:
+- url: https://startup.ovhcloud.com/
+- url: https://docs.ovhcloud.com/en/guides/account-and-service-management/startup-program/landing-page-startup-program
+  fetch: https://docs.ovhcloud.com/en/guides/account-and-service-management/startup-program/landing-page-startup-program.md
+last_verified: 2026-12-11
+zh:
+  name: OVHcloud 创业计划
+  summary: 初创公司 1 万欧元云额度，成长期公司最高 10 万欧元，有效期 12 个月
+  details:
+  - Start 档：1 万欧元免费云额度，加 6 小时工程师一对一支持
+  - Scale 档：最高 10 万欧元额度，加最多 20 小时工程师支持
+  - 额度 12 个月有效，可用于 Public Cloud、Hosted Private Cloud 等产品
+  gotchas:
+  - 页面没公布申请门槛（成立年限、融资、国家）；先注册 OVHcloud 账号再填表，通过后在控制台接受合同
+  - 金额单位是欧元

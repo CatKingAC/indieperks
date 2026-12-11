@@ -1,6 +1,7 @@
 id: github-pages
 name: GitHub Pages
 provider: GitHub
+hq: US
 kind: free-tier
 category: hosting
 summary: Free static hosting with 100 GB/month soft bandwidth limit; not for sites built around commercial transactions

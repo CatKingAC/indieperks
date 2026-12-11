@@ -1,6 +1,7 @@
 id: oracle-always-free
 name: Oracle Cloud Always Free
 provider: Oracle Cloud
+hq: US
 kind: free-tier
 category: hosting
 summary: Arm instances totaling 2 OCPUs and 12 GB RAM, 200 GB block storage; idle instances may be reclaimed

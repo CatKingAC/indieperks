@@ -1,0 +1,35 @@
+id: alibaba-cloud-startups
+name: Alibaba Cloud Startup Program
+provider: Alibaba Cloud
+hq: CN
+kind: credits
+category: hosting
+summary: Up to $120K in cloud credits plus up to 2B free Model Studio tokens; apply with an online form
+max_usd: 120000
+self_apply: null
+over_limit: unknown
+details:
+- Up to $120K in cloud credits, up to 2 billion free Model Studio (Qwen) tokens, and proof-of-concept coupons
+- Priority areas listed on the page include AI video and image creation, AI model aggregators and content moderation
+- Applications are reviewed and answered by email within 4-5 business days
+gotchas:
+- The page doesn't publish funding, age or tier requirements; the terms say the amount is set by internal criteria
+- Credits can't be used for domains, CDN, Marketplace or prepaid products
+- This is the international site (alibabacloud.com); the mainland China site (aliyun.com) runs separate programs
+url: https://www.alibabacloud.com/en/startup
+sources:
+- url: https://www.alibabacloud.com/en/startup
+- url: https://www.alibabacloud.com/ja/startup/terms-and-conditions
+  note: program terms
+last_verified: 2026-12-11
+zh:
+  name: 阿里云国际站创业扶持计划
+  summary: 最高 12 万美元云额度，外加最多 20 亿 Model Studio（通义千问）免费 token，网页表单申请
+  details:
+  - 最高 12 万美元云额度、最多 20 亿 Model Studio（通义千问）免费 token，以及 POC 代金券
+  - 页面列出的重点方向包括 AI 视频和图片生成、模型聚合平台、内容审核
+  - 提交后 4 到 5 个工作日内邮件通知结果
+  gotchas:
+  - 页面没写融资、成立年限或分档条件，条款说额度按内部标准定
+  - 额度不能用于域名、CDN、云市场和预付费产品
+  - 这是国际站（alibabacloud.com）；国内站（aliyun.com）的扶持计划是另一套

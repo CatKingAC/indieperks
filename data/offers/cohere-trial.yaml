@@ -1,0 +1,30 @@
+id: cohere-trial
+name: Cohere Trial API Key
+provider: Cohere
+hq: CA
+kind: free-tier
+category: ai
+summary: Free trial key with 1,000 API calls a month across Command, Embed and Rerank; production needs a paid key
+self_apply: true
+commercial_ok: false
+over_limit: paid-upgrade
+details:
+- Trial keys are free and limited to 1,000 API calls a month
+- 'Per-minute limits on trial keys: Chat 20, Embed 2,000 inputs, Rerank 10 requests'
+- Create a trial key on the dashboard's API keys page
+gotchas:
+- Cohere's docs say to upgrade to a production key to serve Cohere in production
+url: https://docs.cohere.com/docs/rate-limits
+sources:
+- url: https://docs.cohere.com/docs/rate-limits
+- url: https://docs.cohere.com/docs/going-live
+last_verified: 2026-12-11
+zh:
+  name: Cohere 试用 API Key
+  summary: 免费试用 key 每月 1000 次调用，Command、Embed、Rerank 都能用；上线生产要换付费 key
+  details:
+  - 试用 key 免费，每月最多 1000 次 API 调用
+  - 试用 key 每分钟限制：Chat 20 次、Embed 2000 条输入、Rerank 10 次
+  - 在控制台 API keys 页面创建试用 key
+  gotchas:
+  - 官方文档说生产环境要升级到 production key

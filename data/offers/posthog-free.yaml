@@ -1,6 +1,7 @@
 id: posthog-free
 name: PostHog Free
 provider: PostHog
+hq: US
 kind: free-tier
 category: devtools
 summary: 1M events and 5,000 session recordings a month; it stops at the limit instead of charging

@@ -1,6 +1,7 @@
 id: workers-ai-free
 name: Cloudflare Workers AI Free
 provider: Cloudflare
+hq: US
 kind: free-tier
 category: ai
 summary: 10K Neurons free a day; beyond that you need Workers Paid

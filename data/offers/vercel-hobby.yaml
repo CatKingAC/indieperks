@@ -1,6 +1,7 @@
 id: vercel-hobby
 name: Vercel Hobby
 provider: Vercel
+hq: US
 kind: free-tier
 category: hosting
 summary: Free, but personal and non-commercial use only; going over can pause your team for about 30 days

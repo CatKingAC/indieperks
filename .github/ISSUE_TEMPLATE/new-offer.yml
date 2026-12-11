@@ -10,6 +10,11 @@ body:
     id: url
     attributes: { label: Official page }
     validations: { required: true }
+  - type: input
+    id: hq
+    attributes:
+      label: Company headquarters
+      description: Country where the provider is based, and any regional limits the official page states (for example "not available in mainland China" or "needs Chinese real-name verification")
   - type: dropdown
     id: kind
     attributes:

@@ -1,6 +1,7 @@
 id: github-models
 name: GitHub Models
 provider: GitHub
+hq: US
 kind: free-tier
 category: ai
 status: ended

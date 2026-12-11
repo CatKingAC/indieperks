@@ -1,0 +1,34 @@
+id: volcengine-ark-free
+name: Volcengine Ark Free Inference Quota
+provider: Volcengine (ByteDance)
+hq: CN
+region_limit:
+  kind: cn-id
+  note: Volcengine is ByteDance's China cloud; continuing after the free quota needs Chinese real-name verification. Outside China the same models are sold as BytePlus ModelArk
+  note_zh: 火山引擎是字节跳动的国内云；免费额度用完后继续用需要实名认证。海外对应的是 BytePlus ModelArk
+kind: free-tier
+category: ai
+summary: New accounts get a free token quota for each Doubao and partner model; calls simply fail when it runs out
+self_apply: true
+over_limit: stop-no-charge
+details:
+- Register a Volcengine account to get a free inference quota for each model; the console shows the amount per model
+- Quotas are counted per model and shared across the main account and sub-accounts; a fine-tuned model shares its base model's quota
+- The free quota covers online pay-per-token inference, including cached tokens
+gotchas:
+- Batch inference, plugins and knowledge bases are not covered
+- "Once the quota is used up calls fail; to keep going you verify your identity and activate the model service, which is then billed. \"Worry-free mode\" keeps an account on the free quota only"
+url: https://docs.volcengine.com/docs/ark/free-inference-quota?lang=zh
+sources:
+- url: https://docs.volcengine.com/docs/ark/free-inference-quota?lang=zh
+last_verified: 2026-12-11
+zh:
+  name: 火山方舟免费推理额度
+  summary: 新账号每个豆包和合作模型都送一份免费 token 额度，用完调用直接失败，不会扣钱
+  details:
+  - 注册火山引擎账号即可获得每个模型的免费推理额度，具体数量在控制台“开通管理”里看
+  - 额度按模型分别计算，主账号和子账号共享；精调模型和基础模型共用一份
+  - 免费额度抵扣按 token 后付费的在线推理，包括上下文缓存命中的 token
+  gotchas:
+  - 不能抵扣批量推理、插件和知识库费用
+  - 额度用完调用会失败；要继续用得实名认证并手动开通模型服务，之后按量计费。可以开“安心体验模式”只用免费额度

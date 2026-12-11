@@ -1,6 +1,7 @@
 id: cloudflare-startups
 name: Cloudflare for Startups
 provider: Cloudflare
+hq: US
 kind: credits
 category: hosting
 summary: Three tiers ($10K / $100K / $350K); bootstrapped teams that raised under $1M can apply for $10K themselves

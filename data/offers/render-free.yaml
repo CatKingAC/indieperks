@@ -1,6 +1,7 @@
 id: render-free
 name: Render Free
 provider: Render
+hq: US
 kind: free-tier
 category: hosting
 summary: 750 hours a month for free web services, which sleep after 15 idle minutes; free Postgres expires after 30 days

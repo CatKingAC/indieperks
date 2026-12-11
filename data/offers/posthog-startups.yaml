@@ -1,6 +1,7 @@
 id: posthog-startups
 name: PostHog for Startups
 provider: PostHog
+hq: US
 kind: credits
 category: devtools
 summary: $50K in credit for 12 months; you can apply yourself

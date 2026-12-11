@@ -1,6 +1,7 @@
 id: turso-free
 name: Turso Free
 provider: Turso
+hq: US
 kind: free-tier
 category: database
 summary: 100 databases, 5 GB storage, 500M rows read a month; no credit card

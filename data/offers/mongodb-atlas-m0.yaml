@@ -1,6 +1,7 @@
 id: mongodb-atlas-m0
 name: MongoDB Atlas M0
 provider: MongoDB
+hq: US
 kind: free-tier
 category: database
 summary: 'MongoDB says it''s free forever: 512 MB storage, shared CPU and RAM'

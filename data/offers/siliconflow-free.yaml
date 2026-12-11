@@ -1,0 +1,36 @@
+id: siliconflow-free
+name: SiliconFlow Free Models
+provider: SiliconFlow
+hq: CN
+region_limit:
+  kind: cn-id
+  note: On siliconflow.cn the free models unlock after identity (real-name) verification; the international site siliconflow.com is a separate platform not checked here
+  note_zh: 国内站 siliconflow.cn 要完成实名认证才能用免费模型；国际站 siliconflow.com 是另一套平台，这里没核实
+kind: free-tier
+category: ai
+summary: A set of small open models is free to call, including GLM-Z1-9B, Hunyuan-MT-7B, BGE embeddings and Kolors images
+self_apply: true
+over_limit: stop-no-charge
+details:
+- 'Free models on the price page include GLM-Z1-9B-0414, Hunyuan-MT-7B, PaddleOCR-VL-1.5, BGE embedding and rerank models, Kolors image generation and SenseVoiceSmall'
+- Free models cost 0 on the bill and have fixed rate limits
+- Some models have a paid "Pro/" version with higher limits; the free one keeps the original name
+gotchas:
+- Rate limits for free models are fixed and don't rise with spending
+- The free list changes; large models like DeepSeek and Qwen 3.x are paid
+url: https://www.siliconflow.cn/pricing
+sources:
+- url: https://www.siliconflow.cn/pricing
+- url: https://docs.siliconflow.cn/en/userguide/rate-limits/rate-limit-and-upgradation
+  note: rate limits and verification
+last_verified: 2026-12-11
+zh:
+  name: 硅基流动免费模型
+  summary: 一批小型开源模型免费调用，包括 GLM-Z1-9B、混元 MT-7B、BGE 向量模型、可图 Kolors
+  details:
+  - 价格页标为免费的有 GLM-Z1-9B-0414、Hunyuan-MT-7B、PaddleOCR-VL-1.5、BGE 向量和重排模型、Kolors 生图、SenseVoiceSmall 等
+  - 免费模型账单记 0 元，限流是固定值
+  - 部分模型有带 “Pro/” 前缀的付费版，限流更高；免费版保留原名
+  gotchas:
+  - 免费模型的限流固定，不随消费提高
+  - 免费名单会变；DeepSeek、Qwen 3.x 这类大模型是收费的

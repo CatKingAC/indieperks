@@ -1,6 +1,7 @@
 id: deno-deploy
 name: Deno Deploy
 provider: Deno
+hq: US
 kind: free-tier
 category: hosting
 status: ending

@@ -1,6 +1,7 @@
 id: mongodb-startups
 name: MongoDB for Startups
 provider: MongoDB
+hq: US
 kind: credits
 category: database
 summary: Up to $15K in Atlas credit, including a tier for bootstrapped teams

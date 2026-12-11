@@ -1,0 +1,30 @@
+id: brevo-free
+name: Brevo Free Plan
+provider: Brevo
+hq: FR
+kind: free-tier
+category: email
+summary: 300 emails a day forever, transactional or marketing, with up to 100,000 contacts
+self_apply: true
+over_limit: stop-no-charge
+details:
+- 300 email sends a day with no time limit; the quota resets daily with no rollover
+- Store up to 100,000 contacts; up to 2,000 contacts in active automations
+- Transactional sends over the daily limit wait in a retry queue of up to 1,000; anything past that is not delivered
+gotchas:
+- Every email carries a "Sent with Brevo" badge until you pay
+- One user and basic statistics only
+url: https://help.brevo.com/hc/en-us/articles/208580669
+sources:
+- url: https://help.brevo.com/hc/en-us/articles/208580669
+last_verified: 2026-12-11
+zh:
+  name: Brevo 免费档
+  summary: 每天 300 封邮件，长期免费，事务邮件和营销邮件都能发，最多存 10 万联系人
+  details:
+  - 每天 300 封，没有期限；额度每天重置，不累计
+  - 最多存 10 万个联系人，自动化流程里最多 2000 个联系人
+  - 事务邮件超出当天额度会进最多 1000 封的重试队列，再多就不发了
+  gotchas:
+  - 免费档每封邮件都带 “Sent with Brevo” 标识，付费才能去掉
+  - 只能一个用户，统计数据是基础版
