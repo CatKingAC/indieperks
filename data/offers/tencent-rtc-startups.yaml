@@ -1,0 +1,29 @@
+id: tencent-rtc-startups
+name: Tencent RTC Startups Program
+provider: Tencent Cloud
+hq: CN
+kind: credits
+category: devtools
+summary: Up to $3,000 in Tencent RTC (real-time audio and video) credits; a 3-minute questionnaire, reply within 48 hours
+max_usd: 3000
+self_apply: null
+over_limit: unknown
+details:
+- Eligible startups can get free Tencent RTC credits worth up to $3,000
+- Open to startups in all fields; apply with a short online questionnaire and the team replies within 48 hours
+gotchas:
+- Credits only cover Tencent RTC, not general Tencent Cloud products
+- The page doesn't publish eligibility criteria or how long credits last
+url: https://trtc.tencentcloud.com/start-up
+sources:
+- url: https://trtc.tencentcloud.com/start-up
+last_verified: 2026-12-11
+zh:
+  name: 腾讯云实时音视频创业计划
+  summary: 最高 3000 美元 Tencent RTC（实时音视频）额度；填 3 分钟问卷，48 小时内回复
+  details:
+  - 符合条件的初创公司最多可获得价值 3000 美元的 Tencent RTC 免费额度
+  - 不限行业；在线填一份简短问卷，团队 48 小时内回复
+  gotchas:
+  - 额度只能用于实时音视频 TRTC，不能用于腾讯云其他产品
+  - 页面没公布具体门槛和额度有效期
