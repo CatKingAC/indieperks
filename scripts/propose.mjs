@@ -39,6 +39,7 @@ Rules:
 - Copy, navigation, marketing and date-stamp changes do not count: set relevant to false.
 - If something material changed: return the complete new YAML. Keep every existing field and only change what must change. Set last_verified to ${today} and append {date: ${today}, note: "<one English sentence>", note_zh: "<the same in Simplified Chinese>"} to changes.
 - English fields are the source of truth. Keep the zh block (name, summary, details, gotchas) in sync as faithful Simplified Chinese translations of whatever English text you change.
+- notes are first-hand reports written by people. Keep the notes field exactly as it is: never add, edit or remove a note.
 - evidence holds the official sentences you relied on. Each must appear verbatim in the added lines.
 Return JSON only: {"relevant": boolean, "summary": "one English sentence", "evidence": ["verbatim text", ...], "yaml": "the full new YAML, or an empty string"}`;
 
@@ -115,6 +116,9 @@ async function main() {
           const parsed = OfferSchema.safeParse(YAML.parse(r.yaml));
           if (!parsed.success || parsed.data.id !== change.id) {
             verdict = `The LLM's YAML failed validation and **was discarded**. Please edit by hand.\n\nIts summary: ${r.summary}`;
+         } else if (JSON.stringify(parsed.data.notes) !== JSON.stringify(OfferSchema.parse(YAML.parse(current)).notes)) {
+            // notes are first-hand reports written by people; the bot may never touch them
+            verdict = `The LLM changed the hand-written notes, so **its edit was discarded**. Please edit by hand.\n\nIts summary: ${r.summary}`;
           } else {
             writeFileSync(file, r.yaml.endsWith('\n') ? r.yaml : `${r.yaml}\n`);
             applied += 1;

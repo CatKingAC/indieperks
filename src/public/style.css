@@ -168,6 +168,8 @@ pre code { border: 0; padding: 0; background: none; }
 .foot .cats { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 14px; }
 main .cats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
 main .cats a:hover { text-decoration: none; color: var(--fg); }
+.faq h3 { font-size: 15.5px; margin: 18px 0 4px; }
+.faq p { margin: 0; color: var(--muted); max-width: 72ch; }
 .related { list-style: none; padding: 0; display: grid; gap: 10px; }
 .related li { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
 .related .muted, .muted { color: var(--muted); font-size: 14px; }
