@@ -178,6 +178,9 @@ main .cats a:hover { text-decoration: none; color: var(--fg); }
 .cmp tr.self { background: color-mix(in srgb, var(--accent) 7%, transparent); }
 .cmp .good-text { color: var(--accent); }
 .cmp time { white-space: nowrap; }
+.embed { margin: 18px 0; }
+.embed summary { cursor: pointer; color: var(--muted); }
+.embed .snippet { display: block; padding: 10px 12px; font-size: 12.5px; overflow-wrap: anywhere; color: var(--accent-2); }
 .faq h3 { font-size: 15.5px; margin: 18px 0 4px; }
 .faq p { margin: 0; color: var(--muted); max-width: 72ch; }
 .related { list-style: none; padding: 0; display: grid; gap: 10px; }
