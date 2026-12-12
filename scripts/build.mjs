@@ -409,7 +409,7 @@ function indexPage(lang) {
   <p class="term mono" aria-hidden="true"><span class="prompt">$</span> <span class="typed">${t.heroCmd}</span></p>
   <h1>${t.heroH1}</h1>
   <p class="lede">${t.heroLede(offers.length)}</p>
-  <p class="guides mono">${Object.keys(GUIDES).map((g) => `<a class="chip" href="${p}/${g}/">#${esc(GUIDES[g][lang].h1)}</a>`).join('')}${Object.keys(LISTS).map((g) => `<a class="chip" href="${p}/${g}/">#${esc(LISTS[g][lang].chip)}</a>`).join('')}<a class="chip" href="${p}/discontinued/">#${esc(DISCONTINUED[lang].chip)}</a></p>
+  <p class="guides mono">${Object.keys(GUIDES).map((g) => `<a class="chip" href="${p}/${g}/">#${esc(GUIDES[g][lang].h1)}</a>`).join('')}${Object.keys(LISTS).map((g) => `<a class="chip" href="${p}/${g}/">#${esc(LISTS[g][lang].chip)}</a>`).join('')}<a class="chip" href="${p}/discontinued/">#${esc(DISCONTINUED[lang].chip)}</a><a class="chip" href="${p}/alternatives/">#${lang === 'zh' ? '免费替代方案' : 'alternatives'}</a></p>
   <dl class="stats mono">
     <div><dt>${t.stats[0]}</dt><dd data-countup="${offers.length}">${offers.length}</dd></div>
     <div><dt>${t.stats[1]}</dt><dd data-countup="${selfApply}">${selfApply}</dd></div>
@@ -641,7 +641,7 @@ const DISCONTINUED = {
     desc: (n) => `${n} 个已经暂停、即将结束或已下线的免费档和创业额度项目，附日期和官方页面的说法。每日检测发现变化就更新。`,
     lede: (n) => `免费档说砍就砍，创业项目说停就停，往往没什么预告。这里是我们跟踪的条目里 ${n} 个已经不是“正常开放”的：暂停接受新申请、即将结束或下线，或者已经下线。每行是我们从官方页面记录到的最近一次变化；还没有记录的，显示条目摘要和我们上次核实的日期。`,
     groups: { ended: '已下线', ending: '即将结束或下线', paused: '暂停接受新申请' },
-    alt: '免费替代方案 →', verified: '核实于', follow: '新的缩水和下线会最先出现在变更记录里。',
+    alt: '免费替代方案 →', verified: '上次核实', follow: '新的缩水和下线会最先出现在变更记录里。',
   },
 };
 const discontinued = () => offers.filter((o) => o.status !== 'active');
@@ -656,7 +656,7 @@ function discontinuedPage(lang) {
   const line = (o) => {
     const v = view(o, lang);
     const last = [...v.changes].sort((a, b) => b.date.localeCompare(a.date))[0];
-    return `<li class="reveal"><time class="mono" datetime="${when(o)}">${last ? '' : `${c.verified} `}${when(o)}</time><span><a href="${p}/o/${o.id}/">${esc(v.name)}</a>: ${esc(last?.note ?? v.summary)}${ALTERNATIVES[o.id] ? ` <a class="mono small" href="${p}/alternatives/${o.id}/">${c.alt}</a>` : ''}</span></li>`;
+    return `<li class="reveal"><time class="mono" datetime="${when(o)}">${when(o)}${last ? '' : ` <span class="lbl muted">${c.verified}</span>`}</time><span><a href="${p}/o/${o.id}/">${esc(v.name)}</a>: ${esc(last?.note ?? v.summary)}${ALTERNATIVES[o.id] ? ` <a class="mono small" href="${p}/alternatives/${o.id}/">${c.alt}</a>` : ''}</span></li>`;
   };
   const groups = ['ended', 'ending', 'paused'].map((st) => [st, list.filter((o) => o.status === st).sort((a, b) => when(b).localeCompare(when(a)))]).filter(([, l]) => l.length)
     .map(([st, l]) => `<h2 class="sec"><span class="mono" aria-hidden="true">// </span>${c.groups[st]}</h2><ul class="timeline">${l.map(line).join('')}</ul>`).join('\n');
@@ -674,7 +674,7 @@ ${breadcrumbs([[t.home, `${p}/`], [c.h1, `${p}/discontinued/`]])}`;
 // ---------- badges ----------
 // /badge/<id>.svg: a small "IndiePerks | verified <date>" (or paused / ending / retired) badge a project can put in its README, linking back to
 // the entry. Built with every deploy, so the date follows last_verified. Widths are estimated per character.
-const badgeMarkdown = (o) => `[![IndiePerks](${SITE}/badge/${o.id}.svg)](${SITE}/o/${o.id}/)`;
+const badgeMarkdown = (o, lang) => `[![IndiePerks](${SITE}/badge/${o.id}.svg)](${SITE}${PREFIX[lang]}/o/${o.id}/)`;
 // The badge never says "verified" for an entry that is not simply open: it names the status instead
 const badgeLabel = (o) => ({ ended: 'retired', ending: 'ending', paused: 'paused' })[o.status] ?? `verified ${o.last_verified}`;
 const badgeWidth = (o) => Number(badgeSvg(o).match(/width="(\d+)"/)[1]);
@@ -767,7 +767,7 @@ function alternativesPage(o, lang) {
     ? `${label} 的 ${alts.length} 个免费替代方案对比：要不要绑卡、超额后会怎样、公司总部在哪，每条都标注核实日期。`
     : `${alts.length} free alternatives to ${label} compared: card required or not, what happens at the limit, where the company is based, and when each was verified.`;
   const cols = [zh ? '免费档' : 'Free tier', showCard && (zh ? '要绑卡吗' : 'Card required'), zh ? '超额后' : 'Over the limit', showCommercial && (zh ? '能商用吗' : 'Commercial use'), zh ? '公司总部' : 'Based in', zh ? '核实日期' : 'Verified'].filter(Boolean);
-  const body = `<p class="crumbs mono"><a href="${p}/">~/perks</a> / <a href="${p}/c/${o.category}/">${esc(o.category)}</a> / <a href="${p}/o/${o.id}/">${esc(o.id)}</a> / <b>alternatives</b></p>
+  const body = `<p class="crumbs mono"><a href="${p}/">~/perks</a> / <a href="${p}/alternatives/">alternatives</a> / <b>${esc(o.id)}</b></p>
 <h1 class="page-title">${esc(h1)}</h1>
 <p class="lede">${esc(lede)}</p>
 <div class="cmp-wrap" role="region" tabindex="0" aria-label="${esc(h1)}"><table class="cmp">
@@ -779,8 +779,38 @@ ${rows.map((x, i) => row(x, i === 0)).join('\n')}
 <p class="muted">${zh ? '“—”表示我们这里还没有记录，“页面没写”表示官方页面没有说明。第一行是本页的对比对象；后面的顺序是：没有地区限制的在前，其中超额不扣钱的排最前。每个名字都链接到详情页，里面有具体额度、要注意的坑和官方来源。' : 'A dash means we have not recorded it here; "Not stated" means the official page is silent. The first row is the service this page is about. After it, entries without a regional restriction come first, and among those the ones that never charge. Each name links to its page with the exact limits, the gotchas and the official sources.'}</p>
 <p class="actions"><a class="btn ghost" href="${p}/o/${o.id}/">${esc(zh ? `${v.name} 详情` : `${v.name} in detail`)}</a><a class="btn ghost" href="${p}/c/${o.category}/">${esc(t.catTitle(catLabel, o.category))}</a></p>
 ${ld({ '@context': 'https://schema.org', '@type': 'ItemList', name: h1, itemListElement: alts.map((x, k) => ({ '@type': 'ListItem', position: k + 1, url: `${SITE}${p}/o/${x.id}/`, name: view(x, lang).name })) })}
-${breadcrumbs([[t.home, `${p}/`], [catLabel, `${p}/c/${o.category}/`], [v.name, `${p}/o/${o.id}/`], [h1, `${p}/alternatives/${o.id}/`]])}`;
+${breadcrumbs([[t.home, `${p}/`], [zh ? '免费替代方案对比' : 'Free alternatives, compared', `${p}/alternatives/`], [h1, `${p}/alternatives/${o.id}/`]])}`;
   return layout({ lang, title, description: desc, path: `/alternatives/${o.id}/`, body, active: 'perks' });
+}
+
+// /alternatives/: the index of every "free alternatives to X" page, grouped by category
+function alternativesIndex(lang) {
+  const zh = lang === 'zh';
+  const t = T[lang];
+  const p = PREFIX[lang];
+  const subjects = Object.keys(ALTERNATIVES).map(byId);
+  const h1 = zh ? '免费替代方案对比' : 'Free alternatives, compared';
+  const title = zh ? '免费档的免费替代方案对比' : 'Free alternatives to free tiers, compared side by side';
+  const desc = zh
+    ? `${subjects.length} 个免费档各自的免费替代方案，每页一张对比表：要不要绑卡、超额后会怎样、公司总部在哪、核实日期。`
+    : `Free alternatives to ${subjects.length} free tiers, each in one comparison table: card required, what happens at the limit, where the company is based, verified date.`;
+  const lede = zh
+    ? '想换掉某个免费档，或者它已经缩水、下线？每页把它和我们挑出的同一类别的免费档放进同一张表，方便并排对比。'
+    : 'Thinking of moving off a free tier, or did it just get cut or retired? Each page puts it in one table with free tiers we picked from the same category, so you can compare them side by side.';
+  const cats = [...new Set(subjects.map((o) => o.category))];
+  const groups = cats.map((cat) => `<h2 class="sec"><span class="mono" aria-hidden="true">// </span>${esc(CATEGORIES[cat][lang])}</h2>
+<ul class="bullets">${subjects.filter((o) => o.category === cat).map((o) => {
+    const label = ALTERNATIVES[o.id][0];
+    const n = alternativesOf(o).length;
+    return `<li><a href="${p}/alternatives/${o.id}/">${esc(zh ? `${label} 的免费替代方案` : `Free alternatives to ${label}`)}</a> <span class="muted small">${zh ? `${n} 个替代方案` : `${n} alternatives`}</span>${o.status !== 'active' ? ` <span class="tag warn">#${esc(t.tags[o.status])}</span>` : ''}</li>`;
+  }).join('')}</ul>`).join('\n');
+  const body = `<p class="crumbs mono"><a href="${p}/">~/perks</a> / <b>alternatives</b></p>
+<h1 class="page-title">${esc(h1)}</h1>
+<p class="lede">${esc(lede)}</p>
+${groups}
+${ld({ '@context': 'https://schema.org', '@type': 'ItemList', name: h1, itemListElement: subjects.map((o, k) => ({ '@type': 'ListItem', position: k + 1, url: `${SITE}${p}/alternatives/${o.id}/`, name: zh ? `${ALTERNATIVES[o.id][0]} 的免费替代方案` : `Free alternatives to ${ALTERNATIVES[o.id][0]}` })) })}
+${breadcrumbs([[t.home, `${p}/`], [h1, `${p}/alternatives/`]])}`;
+  return layout({ lang, title, description: desc, path: '/alternatives/', body, active: 'perks' });
 }
 
 function categoryPage(cat, lang) {
@@ -928,12 +958,12 @@ ${o.notes.length ? `<h2 class="sec reveal"><span class="mono" aria-hidden="true"
 ${faq(o, v, lang)}
 <h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${t.sources}</h2>
 <p class="muted">${esc(verifiedNote(o, lang))}</p>
-<ul class="bullets mono small">${o.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.url)}</a>${s.note ? ` (${esc(s.note)})` : ''} ${s.watch === false ? `<span class="tag warn">#${t.manual}</span>` : `<span class="tag good">#${t.watched}</span>`}</li>`).join('')}</ul>
+<ul class="bullets mono small">${o.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.url)}</a>${s.note ? (lang === 'zh' ? `（${esc(s.note_zh)}）` : ` (${esc(s.note)})`) : ''} ${s.watch === false ? `<span class="tag warn">#${t.manual}</span>` : `<span class="tag good">#${t.watched}</span>`}</li>`).join('')}</ul>
 <details class="embed"><summary class="mono small">${t.badgeTitle}</summary>
 <p class="muted">${t.badgeText}</p>
 <p><img src="/badge/${o.id}.svg" alt="IndiePerks: ${badgeLabel(o)}" width="${badgeWidth(o)}" height="20" loading="lazy"></p>
-<code class="snippet">${esc(badgeMarkdown(o))}</code>
-<p><button type="button" class="chip" data-copy="${esc(badgeMarkdown(o))}" data-copied="${esc(t.copied)}">#${t.badgeCopy}</button></p>
+<code class="snippet">${esc(badgeMarkdown(o, lang))}</code>
+<p><button type="button" class="chip" data-copy="${esc(badgeMarkdown(o, lang))}" data-copied="${esc(t.copied)}">#${t.badgeCopy}</button></p>
 </details>
 ${ALTERNATIVES[o.id] ? `<p class="mono small"><a href="${p}/alternatives/${o.id}/">${esc(t.altLink(ALTERNATIVES[o.id][0]))}</a></p>` : ''}
 <p class="actions"><a class="btn" href="${issueUrl}">${t.report}</a><a class="btn ghost" href="${editUrl}">${t.edit}</a></p>
@@ -1209,6 +1239,7 @@ const pages = [
   ...Object.keys(GUIDES).map((g) => ({ path: `/${g}/`, langs: LANGS, lastmod: maxDate(offers.filter((o) => o.kind === GUIDES[g].kind).map(offerUpdated)) })),
   { path: '/discontinued/', langs: LANGS, lastmod: maxDate(discontinued().map(offerUpdated)) ?? allOffersUpdated },
   ...Object.keys(LISTS).map((k) => ({ path: `/${k}/`, langs: LANGS, lastmod: maxDate(offers.filter(LISTS[k].filter).map(offerUpdated)) })),
+  { path: '/alternatives/', langs: LANGS, lastmod: maxDate(Object.keys(ALTERNATIVES).map(byId).flatMap((o) => [o, ...alternativesOf(o)]).map(offerUpdated)) },
   ...Object.keys(ALTERNATIVES).map(byId).map((o) => ({ path: `/alternatives/${o.id}/`, langs: LANGS, lastmod: maxDate([o, ...alternativesOf(o)].map(offerUpdated)) })),
   ...Object.keys(CATEGORIES).map((c) => ({ path: `/c/${c}/`, langs: LANGS, lastmod: maxDate(offers.filter((o) => o.category === c).map(offerUpdated)) })),
   ...offers.map((o) => ({ path: `/o/${o.id}/`, langs: LANGS, lastmod: offerUpdated(o) })),
@@ -1226,6 +1257,7 @@ for (const lang of LANGS) {
   for (const g of Object.keys(GUIDES)) write(at(`${g}/index.html`), guidePage(g, lang));
   for (const k of Object.keys(LISTS)) write(at(`${k}/index.html`), listPage(k, lang));
   write(at('discontinued/index.html'), discontinuedPage(lang));
+  write(at('alternatives/index.html'), alternativesIndex(lang));
   for (const id of Object.keys(ALTERNATIVES)) write(at(`alternatives/${id}/index.html`), alternativesPage(byId(id), lang));
   for (const o of offers) write(at(`o/${o.id}/index.html`), offerPage(o, lang));
   write(at('subscribe/index.html'), subscribePage(lang));
@@ -1273,7 +1305,7 @@ mkdirSync(join(ROOT, '.email-preview'), { recursive: true });
 for (const lang of LANGS) for (const n of posts[lang]) if (lang === 'en' || n.hasZh) writeFileSync(join(ROOT, '.email-preview', `${lang}-${n.slug}.html`), emailFor(n, lang).html);
 
 for (const o of offers) write(`badge/${o.id}.svg`, badgeSvg(o));
-write('data.json', JSON.stringify({ generated: today, license: 'CC BY 4.0', source: SITE, offers }, null, 2));
+write('data.json', JSON.stringify({ generated: today, license: 'CC BY 4.0', source: SITE, offers: offers.map((o) => ({ ...o, sources: o.sources.map(({ watch_note, ...s }) => s) })) }, null, 2));
 
 // Sitemap: canonical URLs only, real lastmod dates, hreflang alternates when both languages exist.
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
@@ -1318,6 +1350,10 @@ ${Object.entries(CATEGORIES).map(([k, v]) => `- [${v.en}](/c/${k}/): ${offers.fi
 ## Entries
 
 ${sortOffers(offers).map((o) => `- [${o.name}](/o/${o.id}/): ${o.summary} (HQ ${COUNTRIES[o.hq].en}${o.region_limit ? `; ${REGION_LIMITS[o.region_limit.kind].en}` : ''}; verified ${o.last_verified})`).join('\n')}
+
+## Free alternatives
+
+${Object.entries(ALTERNATIVES).map(([id, [label]]) => `- [Free alternatives to ${label}](/alternatives/${id}/): ${alternativesOf(byId(id)).length} free tiers compared side by side`).join('\n')}
 
 ## Optional
 

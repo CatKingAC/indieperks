@@ -96,6 +96,8 @@ gotchas:
 url: https://www.cloudflare.com/startups/
 sources:
   - url: https://www.cloudflare.com/startups/   # the daily watch checks this page
+    # optional: note + note_zh (shown next to the link, both required together),
+    # watch: false (check by hand), watch_note (for maintainers only, not rendered)
 last_verified: 2026-12-08
 changes:
   - date: 2026-12-08

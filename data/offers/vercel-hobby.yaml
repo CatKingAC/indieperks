@@ -19,6 +19,7 @@ sources:
 - url: https://vercel.com/docs/plans/hobby
 - url: https://vercel.com/legal/terms
   note: The commercial-use restriction is in the terms
+  note_zh: 商用限制写在服务条款里
 last_verified: 2026-12-08
 zh:
   summary: 免费但只限个人或非商业用途，超额可能被暂停约 30 天

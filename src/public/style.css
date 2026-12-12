@@ -138,6 +138,7 @@ a.cat:hover { color: var(--accent); text-decoration: none; }
 .timeline { list-style: none; padding: 0 0 0 18px; margin: 0; border-left: 1px solid var(--line-2); }
 .timeline li { position: relative; padding: 8px 0 8px 10px; display: flex; gap: 14px; align-items: baseline; }
 .timeline li time { flex: none; }
+.timeline li time .lbl { display: block; font-size: 0.85em; }
 .timeline li > span { flex: 1; min-width: 0; }
 .timeline li::before { content: ""; position: absolute; left: -23px; top: 16px; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 36px 0; }

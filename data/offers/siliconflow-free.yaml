@@ -23,6 +23,7 @@ sources:
 - url: https://www.siliconflow.cn/pricing
 - url: https://docs.siliconflow.cn/en/userguide/rate-limits/rate-limit-and-upgradation
   note: rate limits and verification
+  note_zh: 速率限制和实名认证
 last_verified: 2026-12-11
 zh:
   name: 硅基流动免费模型

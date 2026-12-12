@@ -23,6 +23,7 @@ sources:
 - url: https://www.anthropic.com/startups
 - url: https://www.anthropic.com/legal/supported-regions
   note: supported regions
+  note_zh: 支持的地区
 last_verified: 2026-12-08
 changes:
 - date: 2026-12-08
