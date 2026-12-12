@@ -579,43 +579,76 @@ function howTo(o, v, lang) {
   return `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${esc(h)}</h2><ol class="bullets steps">${steps.map((x) => `<li>${x}</li>`).join('')}</ol>`;
 }
 
-// Plain questions people search for, answered only from the entry's own fields. Visible text, no FAQPage markup
-// (Google retired FAQ rich results in 2026); it is here for readers and to say the facts in full sentences.
+// Plain questions people search for, answered only from the entry's own fields: nothing here may say more than
+// the data does. Visible text, no FAQPage markup (Google retired FAQ rich results in 2026).
+const OVER_SENTENCE = {
+  en: {
+    'stop-no-charge': 'The service stops at the limit. It never charges you.',
+    suspend: 'The project or account may be paused or reclaimed.',
+    'stop-no-card': 'It stops if you have no payment method on file.',
+    'bill-after': 'Standard billing applies afterwards.',
+    'paid-upgrade': 'You need to upgrade to a paid plan to keep going.',
+    unknown: 'The official page does not say. Check before you rely on it.',
+  },
+  zh: {
+    'stop-no-charge': '到上限就停止服务，不会扣钱。',
+    suspend: '项目或账号可能被暂停或回收。',
+    'stop-no-card': '没绑支付方式的话，到上限就直接停。',
+    'bill-after': '之后转为标准计费。',
+    'paid-upgrade': '要升级到付费计划才能继续用。',
+    unknown: '官方页面没有说明，正式依赖之前最好先确认。',
+  },
+};
+const STATUS_SENTENCE = {
+  en: { paused: 'Not right now. New applications are paused.', ending: 'Yes for now, but it is shutting down.', ended: 'No. It has been retired.' },
+  zh: { paused: '暂时不行，目前暂停接受新申请。', ending: '目前还可以，但即将下线。', ended: '不行，已经下线。' },
+};
+// End a sentence taken from data with the language's full stop, unless it already ends in punctuation
+const stop = (x, zh) => (/[.!?。！？]$/.test(x) ? x : `${x}${zh ? '。' : '.'}`);
+
 function faq(o, v, lang) {
   const zh = lang === 'zh';
   const n = v.name;
+  const q = (en, cn) => (zh ? `${n}：${cn}` : en);
   const qa = [];
-  if (o.kind === 'credits') {
-    qa.push([zh ? `没有风投能申请 ${n} 吗？` : `Can I apply for ${n} without VC funding?`,
-      o.self_apply === true ? (zh ? '可以。这个项目接受自己直接申请，不需要风投或孵化器推荐，具体门槛见上面的“详情”。' : 'Yes. You can apply on your own, with no VC or accelerator referral. The exact requirements are listed under Details above.')
-        : o.self_apply === false ? (zh ? '不行。需要风投、孵化器或合作方提供的推荐码或机构 ID。' : 'No. It needs a referral code or organization ID from a VC, an accelerator or a partner.')
-          : (zh ? '官方页面没有写清楚是否需要融资背景，申请前先看上面的“详情”。' : 'The official page does not say clearly whether funding is required. Read Details above before you apply.')]);
-    if (o.max_usd) qa.push([zh ? `${n} 最多能拿多少额度？` : `How much can I get from ${n}?`,
-      zh ? `最高 ${usdLong(o.max_usd, lang)}。这是最高档，实际额度取决于你符合哪一档的条件。` : `Up to ${usdLong(o.max_usd, lang)}. That is the top tier; what you get depends on which tier you qualify for.`]);
-  }
-  if (o.needs_card != null) qa.push([zh ? `${n} 要绑信用卡吗？` : `Does ${n} require a credit card?`,
-    o.needs_card ? (zh ? '要。需要先绑定支付方式。' : 'Yes. A payment method has to be on file.') : (zh ? '不用。不需要绑信用卡，所以不会被意外扣费。' : 'No. No credit card is needed, so it cannot bill you by surprise.')]);
-  qa.push([o.kind === 'credits' ? (zh ? `${n}：额度用完或到期后会怎样？` : `What happens when ${n} credits run out or expire?`) : (zh ? `${n}：超额后会怎样？` : `What happens when I go over the ${n} limits?`),
-    o.over_limit === 'unknown' ? (zh ? '官方页面没有说明，正式依赖之前最好先确认。' : 'The official page does not say. Check before you rely on it.') : `${OVER_LIMIT[o.over_limit][lang]}${zh ? '。' : '.'}`]);
-  if (o.commercial_ok != null) qa.push([zh ? `${n} 能用在商业项目上吗？` : `Can I use ${n} for a commercial product?`,
-    o.commercial_ok ? (zh ? '可以，允许商用。' : 'Yes. Commercial use is allowed.') : (zh ? '不行。只限个人或非商业用途，收费产品要换付费计划。' : 'No. It is for personal or non-commercial use only, so a paid product needs a paid plan.')]);
-  qa.push([zh ? `${n} 有地区限制吗？` : `Is ${n} available in my country?`,
-    o.region_limit ? `${REGION_LIMITS[o.region_limit.kind][lang]}${zh ? '：' : ': '}${zh ? o.region_limit.note_zh : o.region_limit.note}${zh ? '。' : '.'}`
-      : (zh ? `官方页面没有写地区限制。${o.provider} 的总部在${COUNTRIES[o.hq].zh}。` : `The official page states no regional restriction. ${o.provider} is based in ${/^United/.test(COUNTRIES[o.hq].en) ? 'the ' : ''}${COUNTRIES[o.hq].en}.`)]);
   const last = [...v.changes].sort((a, b) => b.date.localeCompare(a.date))[0];
+  if (o.status !== 'active') {
+    qa.push([q(`Is ${n} still available?`, '现在还能用吗？'), STATUS_SENTENCE[lang][o.status]]);
+  }
+  if (o.status !== 'ended') {
+    if (o.kind === 'credits') {
+      qa.push([q(`Do I need VC funding to get ${n}?`, '需要风投背书吗？'),
+        o.self_apply === true ? (zh ? '不需要。可以自己直接申请，不用风投或孵化器推荐，具体门槛见上面的“详情”。' : 'No. You can apply on your own, with no VC or accelerator referral. The exact requirements are listed under Details above.')
+          : o.self_apply === false ? (zh ? '需要。要有风投、孵化器或合作方提供的推荐码或机构 ID。' : 'Yes. It needs a referral code or organization ID from a VC, an accelerator or a partner.')
+            : (zh ? '官方页面没有写清楚是否需要融资背景，申请前先看上面的“详情”。' : 'The official page does not say clearly whether funding is required. Read Details above before you apply.')]);
+      if (o.max_usd) qa.push([q(`How much can I get from ${n}?`, '最多能拿多少？'),
+        zh ? `最高 ${usdLong(o.max_usd, lang)}，这是官方页面上列出的上限。` : `Up to ${usdLong(o.max_usd, lang)}, the maximum listed on the official page.`]);
+    }
+    if (o.needs_card != null) qa.push([q(`Does ${n} require a credit card?`, '要绑信用卡吗？'),
+      o.needs_card ? (zh ? '要。需要先绑定支付方式。' : 'Yes. A payment method has to be on file.') : (zh ? '不用。注册和使用都不需要绑信用卡。' : 'No. You can sign up and use it without a credit card.')]);
+    qa.push([o.kind === 'credits' ? q(`What happens after ${n} runs out or expires?`, '额度用完或到期后会怎样？') : q(`What happens when I go over the ${n} limits?`, '超额后会怎样？'), OVER_SENTENCE[lang][o.over_limit]]);
+    if (o.commercial_ok != null) qa.push([q(`Can I use ${n} for a commercial product?`, '能用在商业项目上吗？'),
+      o.commercial_ok ? (zh ? '可以，允许商用。' : 'Yes. Commercial use is allowed.') : (zh ? '不行。只限个人或非商业用途，收费产品要换付费计划。' : 'No. It is for personal or non-commercial use only, so a paid product needs a paid plan.')]);
+    qa.push([q(`Does ${n} have regional restrictions?`, '有地区限制吗？'),
+      o.region_limit ? `${zh ? '有。' : 'Yes. '}${stop(zh ? o.region_limit.note_zh : o.region_limit.note, zh)}`
+        : (zh ? `官方页面没有写地区限制。${o.provider} 的总部在${COUNTRIES[o.hq].zh}。` : `The official page states none. ${o.provider} is based in ${/^United/.test(COUNTRIES[o.hq].en) ? 'the ' : ''}${COUNTRIES[o.hq].en}.`)]);
+  }
+  const pages = o.sources.length === 1 ? 'the official page' : 'the official pages';
   qa.push([zh ? '这些信息是最新的吗？' : 'Is this information up to date?',
-    zh ? `上次对照官方页面核实是 ${o.last_verified}。${last ? `最近一次记录到的变化在 ${last.date}：${last.note}` : '开始跟踪以来没有记录到规则变化。'}` : `It was last checked against the official page on ${o.last_verified}. ${last ? `The latest recorded change was on ${last.date}: ${last.note}` : 'No rule change has been recorded since we started tracking it.'}`]);
+    zh ? `上次对照官方页面核实是 ${o.last_verified}。${last ? `最近一次记录到的变化在 ${last.date}：${stop(last.note, zh)}` : '开始跟踪以来没有记录到规则变化。'}` : `It was last checked against ${pages} on ${o.last_verified}. ${last ? `The latest recorded change was on ${last.date}: ${stop(last.note, zh)}` : 'No rule change has been recorded since we started tracking it.'}`]);
   const h = zh ? `${n} 常见问题` : `Common questions about ${n}`;
-  return `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${esc(h)}</h2><div class="faq">${qa.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}</div>`;
+  return `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${esc(h)}</h2><div class="faq">${qa.map(([question, a]) => `<h3>${esc(question)}</h3><p>${esc(a)}</p>`).join('')}</div>`;
 }
 
-// How the entry was verified, in a sentence: which pages, when, and what the daily bot does with them
+// How the entry was verified, in a sentence: which pages, when, and what the daily bot does with them.
+// The daily watch skips retired offers and sources marked watch: false (see scripts/watch.mjs).
 function verifiedNote(o, lang) {
   const zh = lang === 'zh';
   const total = o.sources.length;
-  const watched = o.sources.filter((s) => s.watch !== false).length;
-  if (zh) return `${o.last_verified} 对照下面 ${total} 个官方页面核实。${watched ? `机器人每天重新抓取${watched === total ? '这些页面' : `其中 ${watched} 个`}，页面文字有变化就开一个 Pull Request，由维护者核对后才更新这里。` : '这些页面机器抓不到，由维护者手动核对。'}`;
-  return `Checked against the ${total === 1 ? 'official page' : `${total} official pages`} below on ${o.last_verified}. ${watched ? `A bot fetches ${watched === total ? (total === 1 ? 'it' : 'all of them') : `${watched} of them`} again every day; when the text changes it opens a pull request, and a maintainer checks it before this page is updated.` : 'A bot cannot read these pages, so a maintainer checks them by hand.'}`;
+  const watched = o.status === 'ended' ? 0 : o.sources.filter((s) => s.watch !== false).length;
+  if (zh) return `${o.last_verified} 对照下面 ${total} 个官方页面核实。${watched ? `机器人每天重新抓取${watched === total ? (total === 1 ? '这个页面' : '这些页面') : `其中 ${watched} 个`}，页面文字有变化就开一个 Pull Request，由维护者核对后才更新这里。` : (o.status === 'ended' ? '项目已下线，不再每天自动检测。' : `${total === 1 ? '这个页面' : '这些页面'}机器抓不到，由维护者手动核对。`)}`;
+  const them = total === 1 ? 'it' : 'them';
+  return `Checked against the ${total === 1 ? 'official page' : `${total} official pages`} below on ${o.last_verified}. ${watched ? `A bot fetches ${watched === total ? (total === 1 ? 'it' : 'all of them') : `${watched} of them`} again every day; when the text changes it opens a pull request, and a maintainer checks it before this page is updated.` : (o.status === 'ended' ? 'The offer is retired, so it is no longer checked every day.' : `A bot cannot read ${total === 1 ? 'this page' : 'these pages'}, so a maintainer checks ${them} by hand.`)}`;
 }
 
 function offerPage(o, lang) {

@@ -106,7 +106,7 @@ export const OfferSchema = z.strictObject({
     date: isoDate,
     text: z.string().min(8),
     text_zh: z.string().min(4).optional(),
-    by: z.string().optional().describe('GitHub handle of the author, without @'),
+    by: z.string().regex(/^[A-Za-z0-9-]{1,39}$/, 'by must be a GitHub handle without @').optional(),
   })).default([]),
   // Simplified Chinese translation for the /zh/ site. English is the source of truth.
   zh: z.strictObject({
