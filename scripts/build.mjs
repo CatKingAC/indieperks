@@ -126,7 +126,7 @@ const T = {
     copyFeed: 'copy URL', moreWays: 'all ways to subscribe →',
     favTitle: 'Favorite on Google', favText: 'Add IndiePerks to your favorite sources in Google Search, and Google shows our pages more often in Top Stories and AI answers when they match what you search for.',
     favButton: 'Add to Google favorites ↗', favFoot: 'favorite on Google',
-    moreLists: 'More lists', badgeTitle: 'Badge for your README', badgeText: 'Using this in an open-source project? This badge shows the date we last verified it and links back here.', badgeCopy: 'copy Markdown', altLink: (n) => `Free alternatives to ${n}, compared →`,
+    moreLists: 'More lists', badgeTitle: 'Badge for your README', badgeText: 'Using this in an open-source project? This badge shows its current status (the date we last verified it, or that it is paused, ending or retired) and links to its entry on IndiePerks.', badgeCopy: 'copy Markdown', altLink: (n) => `Free alternatives to ${n}, compared →`,
   },
   zh: {
     siteTitle: 'IndiePerks · 独立开发者创业优惠和云服务免费额度',
@@ -179,7 +179,7 @@ const T = {
     copyFeed: '复制地址', moreWays: '所有订阅方式 →',
     favTitle: '在 Google 收藏', favText: '把 IndiePerks 加到 Google 搜索的收藏来源里，以后搜到相关内容时，Google 会在焦点新闻和 AI 回答里更多展示本站的页面。',
     favButton: '加入 Google 收藏 ↗', favFoot: '在 Google 收藏',
-    moreLists: '更多清单', badgeTitle: '放进 README 的徽章', badgeText: '在开源项目里用到了它？这个徽章会显示我们上次核实的日期，并链接回这个页面。', badgeCopy: '复制 Markdown', altLink: (n) => `${n} 的免费替代方案对比 →`,
+    moreLists: '更多清单', badgeTitle: '放进 README 的徽章', badgeText: '在开源项目里用到了它？这个徽章会显示它当前的状态（我们上次核实的日期，或者已暂停、即将结束、已下线），并链接到 IndiePerks 上的条目。', badgeCopy: '复制 Markdown', altLink: (n) => `${n} 的免费替代方案对比 →`,
   },
 };
 
@@ -628,20 +628,20 @@ const DISCONTINUED = {
   en: {
     chip: 'discontinued',
     title: 'Discontinued free tiers and paused startup programs',
-    h1: 'Free tiers and startup programs that were paused, cut or shut down',
-    desc: (n) => `${n} free tiers and startup credit programs that are paused, shutting down or retired, with the date and what the official page said. Updated when the daily check finds a change.`,
-    lede: (n) => `Free tiers get cut and startup programs close without much notice. These ${n} are the ones we track that are no longer simply open: paused for new applications, announced as shutting down, or retired. Each line shows the latest change we recorded from the official page, or the entry's summary when there is none yet.`,
-    groups: { ended: 'Retired', ending: 'Shutting down', paused: 'Paused for new applications' },
-    alt: 'free alternatives →', follow: 'New cuts and shutdowns show up in the change log first.',
+    h1: 'Free tiers and startup programs that were paused or shut down',
+    desc: (n) => `${n} free tiers and startup credit programs that are paused, ending or retired, with the date and what the official page said.`,
+    lede: (n) => `Free tiers get cut and startup programs close without much notice. These ${n} are the ones we track that are no longer simply open: paused for new applications, ending or shutting down, or retired. Each line shows the latest change we recorded from the official page. When there is none yet, it shows the entry's summary and the date we last verified it.`,
+    groups: { ended: 'Retired', ending: 'Ending or shutting down', paused: 'Paused for new applications' },
+    alt: 'free alternatives →', verified: 'verified', follow: 'New cuts and shutdowns show up in the change log first.',
   },
   zh: {
     chip: '已下线和暂停',
     title: '已下线的免费档和暂停申请的创业项目',
-    h1: '已经暂停、缩水或下线的免费档和创业项目',
-    desc: (n) => `${n} 个已经暂停、即将下线或已下线的免费档和创业额度项目，附日期和官方页面的说法。每日检测发现变化就更新。`,
-    lede: (n) => `免费档说砍就砍，创业项目说停就停，往往没什么预告。这里是我们跟踪的条目里 ${n} 个已经不是“正常开放”的：暂停接受新申请、宣布即将下线，或者已经下线。每行是我们从官方页面记录到的最近一次变化，还没有记录的就显示条目摘要。`,
-    groups: { ended: '已下线', ending: '即将下线', paused: '暂停接受新申请' },
-    alt: '免费替代方案 →', follow: '新的缩水和下线会最先出现在变更记录里。',
+    h1: '已经暂停或下线的免费档和创业项目',
+    desc: (n) => `${n} 个已经暂停、即将结束或已下线的免费档和创业额度项目，附日期和官方页面的说法。每日检测发现变化就更新。`,
+    lede: (n) => `免费档说砍就砍，创业项目说停就停，往往没什么预告。这里是我们跟踪的条目里 ${n} 个已经不是“正常开放”的：暂停接受新申请、即将结束或下线，或者已经下线。每行是我们从官方页面记录到的最近一次变化；还没有记录的，显示条目摘要和我们上次核实的日期。`,
+    groups: { ended: '已下线', ending: '即将结束或下线', paused: '暂停接受新申请' },
+    alt: '免费替代方案 →', verified: '核实于', follow: '新的缩水和下线会最先出现在变更记录里。',
   },
 };
 const discontinued = () => offers.filter((o) => o.status !== 'active');
@@ -651,12 +651,14 @@ function discontinuedPage(lang) {
   const p = PREFIX[lang];
   const t = T[lang];
   const list = discontinued();
+  const latest = (o) => [...o.changes].sort((a, b) => b.date.localeCompare(a.date))[0];
+  const when = (o) => latest(o)?.date ?? o.last_verified;
   const line = (o) => {
     const v = view(o, lang);
     const last = [...v.changes].sort((a, b) => b.date.localeCompare(a.date))[0];
-    return `<li class="reveal"><time class="mono" datetime="${last?.date ?? o.last_verified}">${last?.date ?? o.last_verified}</time><span><a href="${p}/o/${o.id}/">${esc(v.name)}</a>: ${esc(last?.note ?? v.summary)}${ALTERNATIVES[o.id] ? ` <a class="mono small" href="${p}/alternatives/${o.id}/">${c.alt}</a>` : ''}</span></li>`;
+    return `<li class="reveal"><time class="mono" datetime="${when(o)}">${last ? '' : `${c.verified} `}${when(o)}</time><span><a href="${p}/o/${o.id}/">${esc(v.name)}</a>: ${esc(last?.note ?? v.summary)}${ALTERNATIVES[o.id] ? ` <a class="mono small" href="${p}/alternatives/${o.id}/">${c.alt}</a>` : ''}</span></li>`;
   };
-  const groups = ['ended', 'ending', 'paused'].map((st) => [st, list.filter((o) => o.status === st)]).filter(([, l]) => l.length)
+  const groups = ['ended', 'ending', 'paused'].map((st) => [st, list.filter((o) => o.status === st).sort((a, b) => when(b).localeCompare(when(a)))]).filter(([, l]) => l.length)
     .map(([st, l]) => `<h2 class="sec"><span class="mono" aria-hidden="true">// </span>${c.groups[st]}</h2><ul class="timeline">${l.map(line).join('')}</ul>`).join('\n');
   const body = `<p class="crumbs mono"><a href="${p}/">~/perks</a> / <b>discontinued</b></p>
 <h1 class="page-title">${esc(c.h1)}</h1>
@@ -670,17 +672,19 @@ ${breadcrumbs([[t.home, `${p}/`], [c.h1, `${p}/discontinued/`]])}`;
 }
 
 // ---------- badges ----------
-// /badge/<id>.svg: a small "IndiePerks | verified <date>" badge a project can put in its README, linking back to
+// /badge/<id>.svg: a small "IndiePerks | verified <date>" (or paused / ending / retired) badge a project can put in its README, linking back to
 // the entry. Built with every deploy, so the date follows last_verified. Widths are estimated per character.
-const badgeMarkdown = (o) => `[![Verified on IndiePerks](${SITE}/badge/${o.id}.svg)](${SITE}/o/${o.id}/)`;
+const badgeMarkdown = (o) => `[![IndiePerks](${SITE}/badge/${o.id}.svg)](${SITE}/o/${o.id}/)`;
+// The badge never says "verified" for an entry that is not simply open: it names the status instead
+const badgeLabel = (o) => ({ ended: 'retired', ending: 'ending', paused: 'paused' })[o.status] ?? `verified ${o.last_verified}`;
 const badgeWidth = (o) => Number(badgeSvg(o).match(/width="(\d+)"/)[1]);
 function badgeSvg(o) {
   const left = 'IndiePerks';
-  const right = o.status === 'ended' ? 'retired' : `verified ${o.last_verified}`;
+  const right = badgeLabel(o);
   const w = (x) => Math.round(x.length * 6.6 + 14);
   const lw = w(left);
   const rw = w(right);
-  const color = o.status === 'ended' ? '#7d8696' : daysSince(o.last_verified) > STALE_DAYS ? '#b7791f' : '#17834f';
+  const color = o.status === 'ended' ? '#7d8696' : o.status !== 'active' || daysSince(o.last_verified) > STALE_DAYS ? '#b7791f' : '#17834f';
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${lw + rw}" height="20" role="img" aria-label="${left}: ${right}"><title>${left}: ${right}</title><clipPath id="r"><rect width="${lw + rw}" height="20" rx="4"/></clipPath><g clip-path="url(#r)"><rect width="${lw}" height="20" fill="#12151a"/><rect x="${lw}" width="${rw}" height="20" fill="${color}"/></g><g fill="#fff" text-anchor="middle" font-family="Verdana,DejaVu Sans,Geneva,sans-serif" font-size="11"><text x="${lw / 2}" y="14">${left}</text><text x="${lw + rw / 2}" y="14">${right}</text></g></svg>`;
 }
 
@@ -698,11 +702,10 @@ const ALTERNATIVES = {
   'render-free': ['Render', ['railway-free', 'fly-free', 'cloudflare-workers', 'vercel-hobby', 'netlify-free', 'oracle-always-free', 'google-cloud-always-free']],
   'railway-free': ['Railway', ['render-free', 'fly-free', 'cloudflare-workers', 'vercel-hobby', 'netlify-free']],
   'fly-free': ['Fly.io', ['render-free', 'railway-free', 'cloudflare-workers', 'oracle-always-free', 'google-cloud-always-free']],
-  'supabase-free': ['Supabase', ['neon-free', 'aiven-free', 'turso-free', 'firebase-spark', 'mongodb-atlas-m0', 'cloudflare-storage']],
-  'neon-free': ['Neon', ['supabase-free', 'aiven-free', 'turso-free', 'cloudflare-storage']],
+  'supabase-free': ['Supabase', ['neon-free', 'aiven-free', 'turso-free', 'firebase-spark']],
+  'neon-free': ['Neon', ['supabase-free', 'aiven-free', 'turso-free']],
   'turso-free': ['Turso', ['cloudflare-storage', 'neon-free', 'supabase-free', 'aiven-free']],
-  'mongodb-atlas-m0': ['MongoDB Atlas', ['firebase-spark', 'supabase-free', 'neon-free', 'turso-free']],
-  'firebase-spark': ['Firebase', ['supabase-free', 'mongodb-atlas-m0', 'cloudflare-storage', 'neon-free']],
+  'firebase-spark': ['Firebase', ['supabase-free', 'mongodb-atlas-m0']],
   'gemini-api-free': ['Gemini API', ['groq-free', 'openrouter-free', 'workers-ai-free', 'cohere-trial', 'siliconflow-free', 'zhipu-glm-flash-free']],
   'groq-free': ['Groq', ['gemini-api-free', 'openrouter-free', 'workers-ai-free', 'cohere-trial', 'siliconflow-free', 'zhipu-glm-flash-free']],
   'openrouter-free': ['OpenRouter', ['gemini-api-free', 'groq-free', 'workers-ai-free', 'cohere-trial', 'siliconflow-free', 'zhipu-glm-flash-free']],
@@ -714,12 +717,12 @@ for (const [id, [, alts]] of Object.entries(ALTERNATIVES)) for (const x of [id, 
 const COMPARE_HINT = {
   en: {
     hosting: 'For hosting, start with two columns: whether the free tier stops or bills when traffic spikes, and whether commercial projects are allowed. Whether idle apps sleep or get reclaimed is under Gotchas on each entry\'s page.',
-    database: 'For databases, the storage cap and what happens to an idle project matter most, and both are on each entry\'s page. The table shows what the official pages say about going over the limit, which for several is nothing.',
+    database: 'For databases, the storage cap and what happens to an idle project matter most. Where the official page states them, they are on each entry\'s page. These services do not all use the same data model (Postgres, SQLite, document store), so check that before you switch. The table shows what the official pages say about going over the limit, which for several is nothing.',
     ai: 'For AI APIs, free tiers differ most in rate limits, in which models are actually free, and in where they are available. Model lineups change often, so check the verification date and open the entry for the current limits.',
   },
   zh: {
     hosting: '选托管类免费档，先看两列：流量暴涨时是停服务还是扣费，以及能不能用于商业项目。闲置的应用会不会休眠或被回收，写在每条详情页的“要注意的坑”里。',
-    database: '选数据库免费档，最要紧的是存储上限和闲置项目会怎样，这两点都在每条的详情页里。表里列的是官方页面对超额的说法，其中好几个什么都没写。',
+    database: '选数据库免费档，最要紧的是存储上限和闲置项目会怎样，官方页面写了的，都在每条的详情页里。这些服务的数据模型并不都一样（Postgres、SQLite、文档数据库），换之前先确认。表里列的是官方页面对超额的说法，其中好几个什么都没写。',
     ai: 'AI API 的免费档差别主要在速率限制、哪些模型真的免费，以及哪些地区能用。模型阵容变化很快，注意看核实日期，具体限制点进详情页看。',
   },
 };
@@ -756,7 +759,7 @@ function alternativesPage(o, lang) {
   };
   const h1 = zh ? `${label} 的免费替代方案` : `Free alternatives to ${label}`;
   const title = zh ? `${label} 的免费替代方案：${alts.length} 个免费档对比` : `Free alternatives to ${label}: ${alts.length} free tiers compared`;
-  const status = o.status === 'active' ? '' : (zh ? `${v.name} ${{ paused: '目前暂停接受新申请', ending: '即将下线', ended: '已经下线' }[o.status]}。` : `${v.name} ${{ paused: 'is paused for new sign-ups', ending: 'is shutting down', ended: 'has been retired' }[o.status]}. `);
+  const status = o.status === 'active' ? '' : (zh ? `${v.name} ${{ paused: '目前暂停接受新申请', ending: '即将结束', ended: '已经下线' }[o.status]}。` : `${v.name} ${{ paused: 'is paused for new sign-ups', ending: 'is ending', ended: 'has been retired' }[o.status]}. `);
   const lede = zh
     ? `${status}这里挑了 ${alts.length} 个可以替代 ${v.name} 的免费档，和它放在一张表里对比。${COMPARE_HINT.zh[o.category]}`
     : `${status}${alts.length} free tiers that can stand in for ${v.name}, side by side with it in one table. ${COMPARE_HINT.en[o.category]}`;
@@ -928,7 +931,7 @@ ${faq(o, v, lang)}
 <ul class="bullets mono small">${o.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.url)}</a>${s.note ? ` (${esc(s.note)})` : ''} ${s.watch === false ? `<span class="tag warn">#${t.manual}</span>` : `<span class="tag good">#${t.watched}</span>`}</li>`).join('')}</ul>
 <details class="embed"><summary class="mono small">${t.badgeTitle}</summary>
 <p class="muted">${t.badgeText}</p>
-<p><img src="/badge/${o.id}.svg" alt="IndiePerks: verified ${o.last_verified}" width="${badgeWidth(o)}" height="20" loading="lazy"></p>
+<p><img src="/badge/${o.id}.svg" alt="IndiePerks: ${badgeLabel(o)}" width="${badgeWidth(o)}" height="20" loading="lazy"></p>
 <code class="snippet">${esc(badgeMarkdown(o))}</code>
 <p><button type="button" class="chip" data-copy="${esc(badgeMarkdown(o))}" data-copied="${esc(t.copied)}">#${t.badgeCopy}</button></p>
 </details>
