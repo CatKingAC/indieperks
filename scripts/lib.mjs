@@ -95,7 +95,7 @@ export const OfferSchema = z.strictObject({
     // Shown next to the link on the offer page; a public note needs its Chinese version too
     note: z.string().optional(),
     note_zh: z.string().optional(),
-    // For maintainers only (why the page is not watched, how to check it); never shown on the site
+    // For maintainers only (why the page is not watched, how to check it); not rendered on pages and left out of data.json
     watch_note: z.string().optional(),
   }).refine((s) => !s.note === !s.note_zh, { message: 'a source note needs both note and note_zh' })).min(1),
   last_verified: isoDate,
