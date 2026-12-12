@@ -111,7 +111,10 @@ Application Metrics
 Continuous Profiling
 UI Profiling
 Seer credit
-Included in Included in all plans all plans
+Included in
+Included in
+all plans
+all plans
 Unlimited projects
 Issue alerts
 PII management
@@ -282,7 +285,8 @@ $0.25
 Estimated monthly cost
 $26.00 /mo
 Annual total: $312.00/yr
-Start trial Team Plan $26.00
+Start trial
+Team Plan $26.00
 Errors $0.00
 Spans $0.00
 Replays $0.00

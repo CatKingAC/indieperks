@@ -370,6 +370,9 @@ $0.300 per M input tokens
 $1.000 per M output tokens
 27273 neurons per M input tokens
 90909 neurons per M output tokens
+@cf/cloudflare/clef-2
+$0.240 per M input tokens
+21818 neurons per M input tokens
 @cf/cloudflare/clef
 $0.240 per M input tokens
 21818 neurons per M input tokens

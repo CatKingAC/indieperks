@@ -1,0 +1,93 @@
+Alibaba Cloud AI Catalyst Program
+2B free tokens on Model Studio"},{"title":"Credits","desc":"Up to $120k AI credits support"},{"title":"AI Experts","desc":"Consultation with our AI experts "}],"btns":[]},"styles":{"box":{"h5":{"background":"#fff","padding":"24px 0"},"pc":{"background":"#fff","padding":"170px 0"}},"height":"620px"},"$root":{"moduleinfo":{"videoUrl":"https://acd-assets.alicdn.com/acd_work/tongyi-portal/assets/hero/tongyi_branding.mp4","bgImg":"","bgImgH5":"https://img.alicdn.com/imgextra/i3/O1CN012hkOL31ryec1Ehnwn_!!6000000005700-0-tps-750-440.jpg","title":"Alibaba Cloud AI Catalyst Program","desc":"We are updating the program, applications are closed temporarily","infoData":[{"title":"Free Trial","desc":"Up to 2B free tokens on Model Studio"},{"title":"Credits","desc":"Up to $120k AI credits support"},{"title":"AI Experts","desc":"Consultation with our AI experts "}],"btns":[]},"styles":{"box":{"h5":{"background":"#fff","padding":"24px 0"},"pc":{"background":"#fff","padding":"170px 0"}},"height":"620px"}},"$moduleId":"1089585470"}">
+Program Benefits
+Credits & Support
+Up to 2B free Model Studio tokens. Up to $120k cloud credits support. POC coupons.
+Technical Expertise
+1:1 Office Hours with our AI experts, covering products, solutions, and infrastructure.
+Go-to-market & Network Access
+Invitation to Alibaba Cloud's events globally. Tap on AI Alliance and our wide network of clients and partners.
+We're especially interested if you're working on any of the below
+AI Video / Image Creation
+Creating AI generated content for videos and sound. Video / film production with life-like AI characters.
+AI Model Aggregators
+AI Model distribution, platform for AI models
+Content Moderation
+Target deep-fakes, AI content moderation
+Trusted by thousands of companies globally
+Getting Started
+STEP1
+Apply for the program
+Submit the online form on this webpage.
+STEP2
+Application review
+You might receive an email requesting for additional information.
+STEP3
+Notification of program application
+Successful applicants will be notified via email within 4-5 business days.
+STEP4
+Join AI Catalyst Program
+Welcome to the Alibaba Cloud AI Catalyst Program!
+Why Alibaba Cloud
+About Alibaba Cloud
+Asia Accelerator
+Our Global Network
+Global Offices
+Trust Center
+Case Studies
+Analyst Reports
+Products & Pricings
+Pricing Calculator
+ECS
+SAS
+Model Studio
+Database
+Security
+SMS
+Solutions
+Financial Services
+Retail
+Media
+Gaming
+ISV Solutions
+Engage
+Developer Community
+Partner Network
+Startups
+Marketplace
+Join Alibaba Cloud
+Resources & Support
+Documentation Center
+Training & Certification
+Service Notices
+Health Dashboard
+Submit a Ticket
+Security Report
+QwenCloud
+QwenWork
+Careers
+About Us
+Privacy Policy
+Legal
+Integrity Compliance Reporting Channel
+Service Notices
+Careers
+About Us
+Privacy Policy
+Legal
+Integrity Compliance Reporting Channel
+Service Notices
+Contact Us
+Sales Support
+Live-chat with our sales team or get in touch with a business development professional in your region.
+Contact Sales
+Technical Support
+Open a ticket and get quick help from our technical team.
+Open a Ticket >
+Connect & Report Abuse
+We look forward to your suggestion.
+Post a Suggestion >
+Report Abuse >
+Chat now with Alibaba Cloud Customer Service to assist you in finding the right products and services to meet your needs.
+Hi, I'm Alibaba Cloud AI Assistant!
+I can help with questions and solutions.

@@ -1,0 +1,27 @@
+---
+title: "OVHcloud Startup Program"
+description: "All the OVHcloud Startup Program documentation: applying to the program, signing your contract, using your credits, and getting help from the Startup Program team."
+url: https://docs.ovhcloud.com/en/guides/account-and-service-management/startup-program/landing-page-startup-program
+lang: en
+lastUpdated: 2026-11-25
+---
+> For AI agents: the complete documentation index is available at https://docs.ovhcloud.com/en/llms.txt, the full documentation bundle is available at https://docs.ovhcloud.com/en/llms-full.txt.
+# OVHcloud Startup Program
+## OVHcloud Startup Program
+The [OVHcloud Startup Program](https://startup.ovhcloud.com/en-gb/) helps startups build and scale their server infrastructure on OVHcloud. Once your application is accepted and your contract signed, you receive free credits valid for 12 months, and our Startup Program Managers support you throughout the program.
+As a member of the Startup Program, you can:
+- Pay for eligible products with your credits, such as Public Cloud and Hosted Private Cloud
+- Request technical consultations to review and evolve your infrastructure
+- Contact a Startup Program Manager for advice at any stage
+- Meet our teams at startup events
+## Join the program
+- [Prepare your application](https://docs.ovhcloud.com/en/guides/account-and-service-management/startup-program/optimise-application.md): Set up your OVHcloud account and complete the application form to maximise your chances of acceptance.
+- [Sign your contract](https://docs.ovhcloud.com/en/guides/account-and-service-management/startup-program/sign-agreement.md): Accept your Startup Program contract in the OVHcloud Console to activate your credits.
+- [Subscribe to the newsletter](https://docs.ovhcloud.com/en/guides/account-and-service-management/startup-program/apply-to-newsletter.md): Receive monthly news about the Startup Program, our partners and upcoming events. Open to everyone.
+## Use your credits
+- [Check your credits](https://docs.ovhcloud.com/en/guides/account-and-service-management/startup-program/view-credits.md): Track the balance of your Startup credits and the movements of each voucher in the OVHcloud Console.
+- [Pay with your credits](https://docs.ovhcloud.com/en/guides/account-and-service-management/startup-program/pay-bill-with-credits.md): Use your credits for renewals, Public Cloud consumption and new orders.
+- [Eligible products](https://docs.ovhcloud.com/en/guides/account-and-service-management/startup-program/available-products.md): Find out which OVHcloud products you can pay for with your Startup Program credits.
+## Get support
+- [Contact a Startup Program Manager](https://docs.ovhcloud.com/en/guides/account-and-service-management/startup-program/contact-manager.md): Ask questions about the program or request a technical consultation for your infrastructure.
+- [Increase your Public Cloud quotas](https://docs.ovhcloud.com/en/guides/account-and-service-management/startup-program/increase-quota.md): Request a quota increase for your Public Cloud project as a Startup Program member.
