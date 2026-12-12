@@ -117,10 +117,10 @@ async function main() {
           const parsed = OfferSchema.safeParse(YAML.parse(r.yaml));
           if (!parsed.success || parsed.data.id !== change.id) {
             verdict = `The LLM's YAML failed validation and **was discarded**. Please edit by hand.\n\nIts summary: ${r.summary}`;
-         } else if (JSON.stringify(parsed.data.sources.map((s) => [s.url, s.fetch, s.watch, s.watch_note])) !== JSON.stringify(OfferSchema.parse(YAML.parse(current)).sources.map((s) => [s.url, s.fetch, s.watch, s.watch_note]))) {
+          } else if (JSON.stringify(parsed.data.sources.map((s) => [s.url, s.fetch, s.watch, s.watch_note])) !== JSON.stringify(OfferSchema.parse(YAML.parse(current)).sources.map((s) => [s.url, s.fetch, s.watch, s.watch_note]))) {
             // which pages are watched, and the maintainer notes on them, are set by hand
             verdict = `The LLM changed the source list or its watch settings, so **its edit was discarded**. Please edit by hand.\n\nIts summary: ${r.summary}`;
-         } else if (JSON.stringify(parsed.data.notes) !== JSON.stringify(OfferSchema.parse(YAML.parse(current)).notes)) {
+          } else if (JSON.stringify(parsed.data.notes) !== JSON.stringify(OfferSchema.parse(YAML.parse(current)).notes)) {
             // notes are first-hand reports written by people; the bot may never touch them
             verdict = `The LLM changed the hand-written notes, so **its edit was discarded**. Please edit by hand.\n\nIts summary: ${r.summary}`;
           } else {

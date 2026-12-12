@@ -632,7 +632,7 @@ const DISCONTINUED = {
     desc: (n) => `${n} free tiers and startup credit programs that are paused, ending or retired, with the date and what the official page said.`,
     lede: (n) => `Free tiers get cut and startup programs close without much notice. These ${n} are the ones we track that are no longer simply open: paused for new applications, ending or shutting down, or retired. Each line shows the latest change we recorded from the official page. When there is none yet, it shows the entry's summary and the date we last verified it.`,
     groups: { ended: 'Retired', ending: 'Ending or shutting down', paused: 'Paused for new applications' },
-    alt: 'free alternatives →', verified: 'last verified', follow: 'New cuts and shutdowns show up in the change log first.',
+    alt: 'free alternatives →', verified: 'verified', follow: 'New cuts and shutdowns show up in the change log first.',
   },
   zh: {
     chip: '已下线和暂停',
@@ -656,7 +656,7 @@ function discontinuedPage(lang) {
   const line = (o) => {
     const v = view(o, lang);
     const last = [...v.changes].sort((a, b) => b.date.localeCompare(a.date))[0];
-    return `<li class="reveal"><time class="mono" datetime="${when(o)}">${when(o)}${last ? '' : `<span class="lbl muted">${c.verified}</span>`}</time><span><a href="${p}/o/${o.id}/">${esc(v.name)}</a>: ${esc(last?.note ?? v.summary)}${ALTERNATIVES[o.id] ? ` <a class="mono small" href="${p}/alternatives/${o.id}/">${c.alt}</a>` : ''}</span></li>`;
+    return `<li class="reveal"><time class="mono" datetime="${when(o)}">${when(o)}${last ? '' : ` <span class="lbl muted">${c.verified}</span>`}</time><span><a href="${p}/o/${o.id}/">${esc(v.name)}</a>: ${esc(last?.note ?? v.summary)}${ALTERNATIVES[o.id] ? ` <a class="mono small" href="${p}/alternatives/${o.id}/">${c.alt}</a>` : ''}</span></li>`;
   };
   const groups = ['ended', 'ending', 'paused'].map((st) => [st, list.filter((o) => o.status === st).sort((a, b) => when(b).localeCompare(when(a)))]).filter(([, l]) => l.length)
     .map(([st, l]) => `<h2 class="sec"><span class="mono" aria-hidden="true">// </span>${c.groups[st]}</h2><ul class="timeline">${l.map(line).join('')}</ul>`).join('\n');
