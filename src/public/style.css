@@ -168,6 +168,16 @@ pre code { border: 0; padding: 0; background: none; }
 .foot .cats { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 14px; }
 main .cats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
 main .cats a:hover { text-decoration: none; color: var(--fg); }
+.cmp-wrap { overflow-x: auto; margin: 24px 0 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.cmp { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 14px; }
+.cmp th, .cmp td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.cmp thead th { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--dim); white-space: nowrap; }
+.cmp tbody tr:last-child th, .cmp tbody tr:last-child td { border-bottom: 0; }
+.cmp tbody th { font-weight: 600; min-width: 240px; }
+.cmp tbody th .muted, .cmp td .muted { display: block; font-weight: 400; font-size: 13px; margin-top: 3px; }
+.cmp tr.self { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+.cmp .good-text { color: var(--accent); }
+.cmp time { white-space: nowrap; }
 .faq h3 { font-size: 15.5px; margin: 18px 0 4px; }
 .faq p { margin: 0; color: var(--muted); max-width: 72ch; }
 .related { list-style: none; padding: 0; display: grid; gap: 10px; }

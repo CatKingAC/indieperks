@@ -126,6 +126,7 @@ const T = {
     copyFeed: 'copy URL', moreWays: 'all ways to subscribe →',
     favTitle: 'Favorite on Google', favText: 'Add IndiePerks to your favorite sources in Google Search, and Google shows our pages more often in Top Stories and AI answers when they match what you search for.',
     favButton: 'Add to Google favorites ↗', favFoot: 'favorite on Google',
+    moreLists: 'More lists', altLink: (n) => `Free alternatives to ${n}, compared →`,
   },
   zh: {
     siteTitle: 'IndiePerks · 独立开发者创业优惠和云服务免费额度',
@@ -178,6 +179,7 @@ const T = {
     copyFeed: '复制地址', moreWays: '所有订阅方式 →',
     favTitle: '在 Google 收藏', favText: '把 IndiePerks 加到 Google 搜索的收藏来源里，以后搜到相关内容时，Google 会在焦点新闻和 AI 回答里更多展示本站的页面。',
     favButton: '加入 Google 收藏 ↗', favFoot: '在 Google 收藏',
+    moreLists: '更多清单', altLink: (n) => `${n} 的免费替代方案对比 →`,
   },
 };
 
@@ -355,7 +357,7 @@ ${head}
 ${body}
 </main>
 <footer class="wrap foot">
-  <nav class="cats mono" aria-label="${esc(t.categories)}">${Object.keys(GUIDES).map((g) => `<a href="${p}/${g}/">#${g}</a>`).join('')}${Object.entries(CATEGORIES).map(([k, v]) => `<a href="${p}/c/${k}/">#${esc(v[lang])}</a>`).join('')}</nav>
+  <nav class="cats mono" aria-label="${esc(t.categories)}">${[...Object.keys(GUIDES), ...Object.keys(LISTS)].map((g) => `<a href="${p}/${g}/">#${g}</a>`).join('')}${Object.entries(CATEGORIES).map(([k, v]) => `<a href="${p}/c/${k}/">#${esc(v[lang])}</a>`).join('')}</nav>
   <p>${esc(t.footer)}</p>
   <p class="mono">MIT (code) · CC BY 4.0 (data) · <a href="${REPO}">github</a> · <a href="${p}/about/">about</a> · <a href="${p}/subscribe/">subscribe</a> · <a href="${p}/feed.xml">rss</a> · <a href="${GOOGLE_FAVORITE}" rel="noopener">${t.favFoot}</a> · <a href="/data.json">data.json</a> · <a href="https://x.com/${X_HANDLE}">@${X_HANDLE}</a> · <a href="mailto:${CONTACT}">${CONTACT}</a></p>
 </footer>
@@ -407,7 +409,7 @@ function indexPage(lang) {
   <p class="term mono" aria-hidden="true"><span class="prompt">$</span> <span class="typed">${t.heroCmd}</span></p>
   <h1>${t.heroH1}</h1>
   <p class="lede">${t.heroLede(offers.length)}</p>
-  <p class="guides mono">${Object.keys(GUIDES).map((g) => `<a class="chip" href="${p}/${g}/">#${esc(GUIDES[g][lang].h1)}</a>`).join('')}</p>
+  <p class="guides mono">${Object.keys(GUIDES).map((g) => `<a class="chip" href="${p}/${g}/">#${esc(GUIDES[g][lang].h1)}</a>`).join('')}${Object.keys(LISTS).map((g) => `<a class="chip" href="${p}/${g}/">#${esc(LISTS[g][lang].chip)}</a>`).join('')}</p>
   <dl class="stats mono">
     <div><dt>${t.stats[0]}</dt><dd data-countup="${offers.length}">${offers.length}</dd></div>
     <div><dt>${t.stats[1]}</dt><dd data-countup="${selfApply}">${selfApply}</dd></div>
@@ -536,6 +538,184 @@ ${groups}
 ${ld({ '@context': 'https://schema.org', '@type': 'ItemList', name: c.h1, itemListElement: list.map((o, k) => ({ '@type': 'ListItem', position: k + 1, url: `${SITE}${p}/o/${o.id}/`, name: view(o, lang).name })) })}
 ${breadcrumbs([[t.home, `${p}/`], [c.h1, `${p}/${slug}/`]])}`;
   return layout({ lang, title: c.title, description: c.desc(list.length), path: `/${slug}/`, body, active: 'perks' });
+}
+
+// ---------- filtered lists ----------
+// A few landing pages for filters people search for. Each has a hand-written intro; the list and every number in
+// the intro come from the data. Keep this short: a page belongs here only if the filter is a real question and
+// has enough entries. The copy may not say more than the listed entries support.
+const count = (list, f) => list.filter(f).length;
+const LISTS = {
+  'no-credit-card': {
+    filter: (o) => o.kind === 'free-tier' && o.needs_card === false && o.status !== 'ended',
+    en: {
+      chip: 'no credit card',
+      title: 'Free tiers with no credit card required',
+      h1: 'Free tiers you can use without a credit card',
+      desc: (l) => `${l.length} free tiers for hosting, databases, AI APIs and dev tools whose official pages say no credit card is needed, each with the date it was last verified.`,
+      lede: (l) => `${l.length} free tiers where the official page says you can sign up without a payment method. No card on file is the simplest protection against a surprise bill. It is still worth knowing what happens at the limit: ${count(l, (o) => o.over_limit === 'stop-no-charge')} of these stop without charging, and for ${count(l, (o) => o.over_limit === 'unknown')} the official page does not say. The tag on each entry shows which.`,
+      note: 'Only entries whose official page states that no card is needed are listed. A free tier that is missing here may simply not say.',
+    },
+    zh: {
+      chip: '不用绑卡',
+      title: '不用绑信用卡的免费档',
+      h1: '不用绑信用卡就能用的免费档',
+      desc: (l) => `${l.length} 个官方页面写明不用绑信用卡的免费档，覆盖托管、数据库、AI API 和开发工具，每条都标注核实日期。`,
+      lede: (l) => `共 ${l.length} 个免费档，官方页面写明注册不需要绑支付方式。不绑卡是防止意外扣费最简单的办法，但最好也弄清楚到上限后会怎样：其中 ${count(l, (o) => o.over_limit === 'stop-no-charge')} 个只停服务不扣钱，有 ${count(l, (o) => o.over_limit === 'unknown')} 个官方页面没写。每条上的标签会标明。`,
+      note: '只收录官方页面明确写了不用绑卡的条目。没出现在这里的免费档，可能只是官方没写。',
+    },
+  },
+  'never-charges': {
+    filter: (o) => o.kind === 'free-tier' && o.over_limit === 'stop-no-charge' && o.status !== 'ended',
+    en: {
+      chip: 'never charges',
+      title: 'Free tiers that stop instead of charging you',
+      h1: 'Free tiers that never charge when you go over',
+      desc: (l) => `${l.length} free tiers whose official pages say going over the free allowance is not billed, so a traffic spike costs downtime, not money.`,
+      lede: (l) => `${l.length} free tiers whose official pages say usage beyond the free allowance is not billed: the service stops or requests fail instead. A sudden spike in traffic or a runaway script then costs you downtime, not money. Check the regional tag on each entry, because ${count(l, (o) => o.region_limit)} of them have a regional restriction.`,
+      note: 'Listed only when the official page says you are not charged beyond the free allowance. Where the page is silent, the entry is marked "not stated" and left out.',
+    },
+    zh: {
+      chip: '超额不扣钱',
+      title: '超额只停服务、不扣钱的免费档',
+      h1: '超额也不会扣钱的免费档',
+      desc: (l) => `${l.length} 个官方页面写明超出免费额度不会计费的免费档：流量突然暴涨时损失的是服务，不是钱。每条都标注核实日期。`,
+      lede: (l) => `共 ${l.length} 个免费档，官方页面写明超出免费额度不会计费，而是停止服务或请求失败。流量突然暴涨或脚本跑飞时，损失的是可用性，不是钱。注意每条上的地区标签，其中 ${count(l, (o) => o.region_limit)} 个有地区限制。`,
+      note: '只收录官方页面明确写了超额不计费的条目。官方没写的标为“页面没写”，不在这里。',
+    },
+  },
+  'china-providers': {
+    filter: (o) => o.hq === 'CN' && o.status !== 'ended',
+    en: {
+      chip: 'Chinese providers',
+      title: 'Free tiers and startup credits from Chinese providers',
+      h1: 'Free tiers and startup credits from Chinese cloud and AI providers',
+      desc: (l) => `${l.length} free tiers and startup programs from Alibaba Cloud, Tencent Cloud, Volcengine, Zhipu and SiliconFlow, with regional restrictions and verification dates.`,
+      lede: (l) => `${l.length} free tiers and startup programs from companies headquartered in China: Alibaba Cloud, Tencent Cloud, Volcengine, Zhipu and SiliconFlow. Some are offered on a company's China site and some on its international site, and the two are usually separate platforms with different offers, so check which site an entry is about. ${count(l, (o) => o.region_limit)} of the ${l.length} carry a regional tag, such as Chinese real-name verification.`,
+      note: 'Grouped by where the company is headquartered. A regional tag is shown only when the official page states a restriction; read each entry for details.',
+    },
+    zh: {
+      chip: '国内厂商',
+      title: '国内云和大模型厂商的免费额度和创业扶持',
+      h1: '国内云和大模型厂商的免费额度和创业扶持',
+      desc: (l) => `${l.length} 个来自阿里云、腾讯云、火山引擎、智谱和硅基流动的免费档和创业扶持项目，标明地区限制和核实日期。`,
+      lede: (l) => `共 ${l.length} 个总部在中国的公司提供的免费档和创业扶持项目：阿里云、腾讯云、火山引擎、智谱和硅基流动。有的在国内站，有的在国际站，两边通常是两套平台，优惠也不一样，要看清每条说的是哪个站。${l.length} 个里有 ${count(l, (o) => o.region_limit)} 个带地区标签，比如需要实名认证。`,
+      note: '按公司总部所在地归类。只有官方页面写了限制才会有地区标签，细节请看每一条。',
+    },
+  },
+};
+
+function listPage(slug, lang) {
+  const L = LISTS[slug];
+  const c = L[lang];
+  const p = PREFIX[lang];
+  const t = T[lang];
+  const list = sortOffers(offers.filter(L.filter));
+  const body = `<p class="crumbs mono"><a href="${p}/">~/perks</a> / <b>${slug}</b></p>
+<h1 class="page-title">${esc(c.h1)}</h1>
+<p class="lede">${esc(c.lede(list))}</p>
+<div class="grid">${list.map((o, i) => card(o, i, lang, 'h2')).join('\n')}</div>
+<p class="muted">${esc(c.note)}</p>
+<nav class="cats mono" aria-label="${esc(t.moreLists)}">${[...Object.keys(GUIDES).map((g) => [g, g]), ...Object.keys(LISTS).filter((k) => k !== slug).map((k) => [k, LISTS[k][lang].chip])].map(([k, h]) => `<a class="chip" href="${p}/${k}/">#${esc(h)}</a>`).join('')}</nav>
+${ld({ '@context': 'https://schema.org', '@type': 'ItemList', name: c.h1, itemListElement: list.map((o, k) => ({ '@type': 'ListItem', position: k + 1, url: `${SITE}${p}/o/${o.id}/`, name: view(o, lang).name })) })}
+${breadcrumbs([[t.home, `${p}/`], [c.h1, `${p}/${slug}/`]])}`;
+  return layout({ lang, title: c.title, description: c.desc(list), path: `/${slug}/`, body, active: 'perks' });
+}
+
+// ---------- alternatives ----------
+// "Free alternatives to X": free tiers that can stand in for X, side by side with X on the fields that decide
+// whether a free tier is safe to build on. Subjects and their alternatives are picked by hand, because "same
+// category" is not "alternative" (a VM is no substitute for a static host, nor Postgres for Redis).
+// Do not generate one page per entry. [short name for titles, [ids of the alternatives]]
+const ALTERNATIVES = {
+  'vercel-hobby': ['Vercel', ['netlify-free', 'cloudflare-workers', 'github-pages', 'render-free', 'railway-free', 'fly-free']],
+  'netlify-free': ['Netlify', ['vercel-hobby', 'cloudflare-workers', 'github-pages', 'render-free', 'railway-free']],
+  'github-pages': ['GitHub Pages', ['cloudflare-workers', 'netlify-free', 'vercel-hobby', 'railway-free']],
+  'cloudflare-workers': ['Cloudflare Workers', ['vercel-hobby', 'netlify-free', 'render-free', 'railway-free', 'fly-free']],
+  'deno-deploy': ['Deno Deploy', ['cloudflare-workers', 'vercel-hobby', 'netlify-free', 'render-free', 'railway-free', 'fly-free']],
+  'render-free': ['Render', ['railway-free', 'fly-free', 'cloudflare-workers', 'vercel-hobby', 'netlify-free', 'oracle-always-free', 'google-cloud-always-free']],
+  'railway-free': ['Railway', ['render-free', 'fly-free', 'cloudflare-workers', 'vercel-hobby', 'netlify-free']],
+  'fly-free': ['Fly.io', ['render-free', 'railway-free', 'cloudflare-workers', 'oracle-always-free', 'google-cloud-always-free']],
+  'supabase-free': ['Supabase', ['neon-free', 'aiven-free', 'turso-free', 'firebase-spark', 'mongodb-atlas-m0', 'cloudflare-storage']],
+  'neon-free': ['Neon', ['supabase-free', 'aiven-free', 'turso-free', 'cloudflare-storage']],
+  'turso-free': ['Turso', ['cloudflare-storage', 'neon-free', 'supabase-free', 'aiven-free']],
+  'mongodb-atlas-m0': ['MongoDB Atlas', ['firebase-spark', 'supabase-free', 'neon-free', 'turso-free']],
+  'firebase-spark': ['Firebase', ['supabase-free', 'mongodb-atlas-m0', 'cloudflare-storage', 'neon-free']],
+  'gemini-api-free': ['Gemini API', ['groq-free', 'openrouter-free', 'workers-ai-free', 'cohere-trial', 'siliconflow-free', 'zhipu-glm-flash-free']],
+  'groq-free': ['Groq', ['gemini-api-free', 'openrouter-free', 'workers-ai-free', 'cohere-trial', 'siliconflow-free', 'zhipu-glm-flash-free']],
+  'openrouter-free': ['OpenRouter', ['gemini-api-free', 'groq-free', 'workers-ai-free', 'cohere-trial', 'siliconflow-free', 'zhipu-glm-flash-free']],
+  'github-models': ['GitHub Models', ['gemini-api-free', 'groq-free', 'openrouter-free', 'workers-ai-free', 'cohere-trial']],
+};
+const byId = (id) => offers.find((o) => o.id === id);
+for (const [id, [, alts]] of Object.entries(ALTERNATIVES)) for (const x of [id, ...alts]) if (!byId(x)) throw new Error(`ALTERNATIVES: unknown offer ${x}`);
+// What the table can and cannot tell you per category, written by hand
+const COMPARE_HINT = {
+  en: {
+    hosting: 'For hosting, start with two columns: whether the free tier stops or bills when traffic spikes, and whether commercial projects are allowed. Whether idle apps sleep or get reclaimed is under Gotchas on each entry\'s page.',
+    database: 'For databases, the storage cap and what happens to an idle project matter most, and both are on each entry\'s page. The table shows what the official pages say about going over the limit, which for several is nothing.',
+    ai: 'For AI APIs, free tiers differ most in rate limits, in which models are actually free, and in where they are available. Model lineups change often, so check the verification date and open the entry for the current limits.',
+  },
+  zh: {
+    hosting: '选托管类免费档，先看两列：流量暴涨时是停服务还是扣费，以及能不能用于商业项目。闲置的应用会不会休眠或被回收，写在每条详情页的“要注意的坑”里。',
+    database: '选数据库免费档，最要紧的是存储上限和闲置项目会怎样，这两点都在每条的详情页里。表里列的是官方页面对超额的说法，其中好几个什么都没写。',
+    ai: 'AI API 的免费档差别主要在速率限制、哪些模型真的免费，以及哪些地区能用。模型阵容变化很快，注意看核实日期，具体限制点进详情页看。',
+  },
+};
+// Retired offers drop out; entries with a regional restriction go last, then the ones that never charge first
+const alternativesOf = (o) => ALTERNATIVES[o.id][1].map(byId).filter((x) => x.status !== 'ended')
+  .map((x, i) => [x, i]).sort(([a, i], [b, k]) => (a.region_limit ? 1 : 0) - (b.region_limit ? 1 : 0) || (a.over_limit === 'stop-no-charge' ? 0 : 1) - (b.over_limit === 'stop-no-charge' ? 0 : 1) || i - k)
+  .map(([x]) => x);
+
+function alternativesPage(o, lang) {
+  const zh = lang === 'zh';
+  const t = T[lang];
+  const p = PREFIX[lang];
+  const v = view(o, lang);
+  const label = ALTERNATIVES[o.id][0];
+  const alts = alternativesOf(o);
+  const rows = [o, ...alts];
+  const catLabel = CATEGORIES[o.category][lang];
+  const dash = '<span class="muted">—</span>';
+  const yn = (b) => (b == null ? dash : b ? (zh ? '要' : 'Yes') : (zh ? '不用' : 'No'));
+  const ok = (b) => (b == null ? dash : b ? (zh ? '可以' : 'Yes') : (zh ? '不行' : 'No'));
+  // A column nobody has data for only shows dashes, so it is left out
+  const showCard = rows.some((x) => x.needs_card != null);
+  const showCommercial = rows.some((x) => x.commercial_ok != null);
+  const row = (x, self) => {
+    const xv = view(x, lang);
+    return `<tr${self ? ' class="self"' : ''}>
+  <th scope="row"><a href="${p}/o/${x.id}/">${esc(xv.name)}</a>${self ? ` <span class="tag">#${zh ? '本页对比对象' : 'compared here'}</span>` : ''}${x.status !== 'active' ? ` <span class="tag warn">#${esc(t.tags[x.status])}</span>` : ''}<span class="muted">${esc(xv.summary)}</span></th>
+  ${showCard ? `<td>${yn(x.needs_card)}</td>` : ''}
+  <td${x.over_limit === 'stop-no-charge' ? ' class="good-text"' : ''}>${esc(OVER_LIMIT[x.over_limit][lang])}</td>
+  ${showCommercial ? `<td>${ok(x.commercial_ok)}</td>` : ''}
+  <td>${esc(COUNTRIES[x.hq][lang])}${x.region_limit ? `<span class="muted">${esc(REGION_LIMITS[x.region_limit.kind][lang])}</span>` : ''}</td>
+  <td class="mono"><time datetime="${x.last_verified}">${x.last_verified}</time></td>
+</tr>`;
+  };
+  const h1 = zh ? `${label} 的免费替代方案` : `Free alternatives to ${label}`;
+  const title = zh ? `${label} 的免费替代方案：${alts.length} 个免费档对比` : `Free alternatives to ${label}: ${alts.length} free tiers compared`;
+  const status = o.status === 'active' ? '' : (zh ? `${v.name} ${{ paused: '目前暂停接受新申请', ending: '即将下线', ended: '已经下线' }[o.status]}。` : `${v.name} ${{ paused: 'is paused for new sign-ups', ending: 'is shutting down', ended: 'has been retired' }[o.status]}. `);
+  const lede = zh
+    ? `${status}这里挑了 ${alts.length} 个可以替代 ${v.name} 的免费档，和它放在一张表里对比。${COMPARE_HINT.zh[o.category]}`
+    : `${status}${alts.length} free tiers that can stand in for ${v.name}, side by side with it in one table. ${COMPARE_HINT.en[o.category]}`;
+  const desc = zh
+    ? `${label} 的 ${alts.length} 个免费替代方案对比：要不要绑卡、超额后会怎样、公司总部在哪，每条都标注核实日期。`
+    : `${alts.length} free alternatives to ${label} compared: card required or not, what happens at the limit, where the company is based, and when each was verified.`;
+  const cols = [zh ? '免费档' : 'Free tier', showCard && (zh ? '要绑卡吗' : 'Card required'), zh ? '超额后' : 'Over the limit', showCommercial && (zh ? '能商用吗' : 'Commercial use'), zh ? '公司总部' : 'Based in', zh ? '核实日期' : 'Verified'].filter(Boolean);
+  const body = `<p class="crumbs mono"><a href="${p}/">~/perks</a> / <a href="${p}/c/${o.category}/">${esc(o.category)}</a> / <a href="${p}/o/${o.id}/">${esc(o.id)}</a> / <b>alternatives</b></p>
+<h1 class="page-title">${esc(h1)}</h1>
+<p class="lede">${esc(lede)}</p>
+<div class="cmp-wrap" role="region" tabindex="0" aria-label="${esc(h1)}"><table class="cmp">
+<caption class="sr">${esc(zh ? `${v.name} 和 ${alts.length} 个免费替代方案的对比` : `${v.name} compared with ${alts.length} free alternatives`)}</caption>
+<thead><tr>${cols.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead>
+<tbody>
+${rows.map((x, i) => row(x, i === 0)).join('\n')}
+</tbody></table></div>
+<p class="muted">${zh ? '“—”表示我们这里还没有记录，“页面没写”表示官方页面没有说明。第一行是本页的对比对象；后面的顺序是：没有地区限制的在前，其中超额不扣钱的排最前。每个名字都链接到详情页，里面有具体额度、要注意的坑和官方来源。' : 'A dash means we have not recorded it here; "Not stated" means the official page is silent. The first row is the service this page is about. After it, entries without a regional restriction come first, and among those the ones that never charge. Each name links to its page with the exact limits, the gotchas and the official sources.'}</p>
+<p class="actions"><a class="btn ghost" href="${p}/o/${o.id}/">${esc(zh ? `${v.name} 详情` : `${v.name} in detail`)}</a><a class="btn ghost" href="${p}/c/${o.category}/">${esc(t.catTitle(catLabel, o.category))}</a></p>
+${ld({ '@context': 'https://schema.org', '@type': 'ItemList', name: h1, itemListElement: alts.map((x, k) => ({ '@type': 'ListItem', position: k + 1, url: `${SITE}${p}/o/${x.id}/`, name: view(x, lang).name })) })}
+${breadcrumbs([[t.home, `${p}/`], [catLabel, `${p}/c/${o.category}/`], [v.name, `${p}/o/${o.id}/`], [h1, `${p}/alternatives/${o.id}/`]])}`;
+  return layout({ lang, title, description: desc, path: `/alternatives/${o.id}/`, body, active: 'perks' });
 }
 
 function categoryPage(cat, lang) {
@@ -684,6 +864,7 @@ ${faq(o, v, lang)}
 <h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${t.sources}</h2>
 <p class="muted">${esc(verifiedNote(o, lang))}</p>
 <ul class="bullets mono small">${o.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.url)}</a>${s.note ? ` (${esc(s.note)})` : ''} ${s.watch === false ? `<span class="tag warn">#${t.manual}</span>` : `<span class="tag good">#${t.watched}</span>`}</li>`).join('')}</ul>
+${ALTERNATIVES[o.id] ? `<p class="mono small"><a href="${p}/alternatives/${o.id}/">${esc(t.altLink(ALTERNATIVES[o.id][0]))}</a></p>` : ''}
 <p class="actions"><a class="btn" href="${issueUrl}">${t.report}</a><a class="btn ghost" href="${editUrl}">${t.edit}</a></p>
 ${related.length ? `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${t.related}: <a href="${p}/c/${o.category}/">${esc(catLabel)}</a></h2><ul class="related">${related.map((r) => `<li><a href="${p}/o/${r.id}/">${esc(view(r, lang).name)}</a> <span class="muted">${esc(view(r, lang).summary)}</span></li>`).join('')}</ul>` : ''}
 ${ld({ '@context': 'https://schema.org', '@type': 'WebPage', name: v.name, description: v.summary, inLanguage: HTML_LANG[lang], dateModified: offerUpdated(o), url: `${SITE}${p}/o/${o.id}/`, isPartOf: { '@type': 'WebSite', name: 'IndiePerks', url: `${SITE}/` } })}
@@ -955,6 +1136,8 @@ const pages = [
   { path: '/blog/', langs: LANGS, lastmod: maxDate([...posts.en.map((n) => n.updated), ABOUT_UPDATED]) },
   ...posts.en.map((n) => ({ path: `/blog/${n.slug}/`, langs: n.hasZh ? LANGS : ['en'], lastmod: maxDate([n.updated, posts.zh.find((z) => z.slug === n.slug)?.updated]) })),
   ...Object.keys(GUIDES).map((g) => ({ path: `/${g}/`, langs: LANGS, lastmod: maxDate(offers.filter((o) => o.kind === GUIDES[g].kind).map(offerUpdated)) })),
+  ...Object.keys(LISTS).map((k) => ({ path: `/${k}/`, langs: LANGS, lastmod: maxDate(offers.filter(LISTS[k].filter).map(offerUpdated)) })),
+  ...Object.keys(ALTERNATIVES).map(byId).map((o) => ({ path: `/alternatives/${o.id}/`, langs: LANGS, lastmod: maxDate([o, ...alternativesOf(o)].map(offerUpdated)) })),
   ...Object.keys(CATEGORIES).map((c) => ({ path: `/c/${c}/`, langs: LANGS, lastmod: maxDate(offers.filter((o) => o.category === c).map(offerUpdated)) })),
   ...offers.map((o) => ({ path: `/o/${o.id}/`, langs: LANGS, lastmod: offerUpdated(o) })),
 ];
@@ -969,6 +1152,8 @@ for (const lang of LANGS) {
   for (const n of posts[lang]) if (lang === 'en' || n.hasZh) write(at(`blog/${n.slug}/index.html`), postPage(n, lang));
   for (const c of Object.keys(CATEGORIES)) write(at(`c/${c}/index.html`), categoryPage(c, lang));
   for (const g of Object.keys(GUIDES)) write(at(`${g}/index.html`), guidePage(g, lang));
+  for (const k of Object.keys(LISTS)) write(at(`${k}/index.html`), listPage(k, lang));
+  for (const id of Object.keys(ALTERNATIVES)) write(at(`alternatives/${id}/index.html`), alternativesPage(byId(id), lang));
   for (const o of offers) write(at(`o/${o.id}/index.html`), offerPage(o, lang));
   write(at('subscribe/index.html'), subscribePage(lang));
   // RSS: changes (one item per data change), blog, and both together (the one we promote)
