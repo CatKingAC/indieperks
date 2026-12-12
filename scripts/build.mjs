@@ -16,6 +16,8 @@ const X_HANDLE = 'CatKingAC';
 const DIST = join(ROOT, 'dist');
 const BLOG_DIR = join(ROOT, 'content', 'blog');
 const CONTACT = 'support@indieperks.dev';
+// Google "favorites" (formerly preferred sources): readers who add the site see it more often in Top Stories and AI answers
+const GOOGLE_FAVORITE = 'https://www.google.com/preferences/favorites?q=indieperks.dev';
 const ABOUT_UPDATED = '2026-12-10'; // bump when the About page text changes (sitemap lastmod)
 // Kit (kit.com) form ids for the monthly email, one form per language. They are public by design (Kit's own embed
 // code shows them). While an id is null the email box is hidden and only the RSS feeds are offered.
@@ -48,6 +50,26 @@ const CAT_TITLES = {
   },
 };
 
+// Category meta descriptions, written by hand per category (a template reads badly: "12 ai models credits")
+const CAT_DESCS = {
+  en: {
+    hosting: (n) => `${n} free hosting plans and cloud credit programs for side projects and startups, with eligibility, over-limit behavior and verification dates.`,
+    database: (n) => `${n} free database tiers and database startup credits (Postgres, MongoDB, Redis and more), with limits, over-limit behavior and verification dates.`,
+    ai: (n) => `${n} free AI API tiers and AI startup credit programs for developers, with rate limits, eligibility and verification dates.`,
+    devtools: (n) => `${n} free plans and startup programs for dev tools: analytics, error tracking and CI, with limits and verification dates.`,
+    email: (n) => `${n} free email API and email hosting plans for developers, with sending limits, over-limit behavior and verification dates.`,
+    company: (n) => `${n === 1 ? '1 incorporation perk' : `${n} incorporation perks`} for indie founders, with eligibility, costs and verification dates.`,
+  },
+  zh: {
+    hosting: (n) => `${n} 条独立开发者能用的免费服务器、云托管和云额度，附申请门槛、超额规则和核实日期。`,
+    database: (n) => `${n} 条免费数据库和数据库创业额度（Postgres、MongoDB、Redis 等），附额度限制、超额规则和核实日期。`,
+    ai: (n) => `${n} 条开发者能用的免费 AI API 和大模型创业额度，附速率限制、申请门槛和核实日期。`,
+    devtools: (n) => `${n} 条开发工具的免费档和创业优惠：数据分析、错误监控和 CI，附额度限制和核实日期。`,
+    email: (n) => `${n} 条免费邮件 API 和域名邮箱方案，附发信限制、超额规则和核实日期。`,
+    company: (n) => `${n} 条独立开发者注册公司的优惠，附申请条件、费用和核实日期。`,
+  },
+};
+
 const T = {
   en: {
     siteTitle: 'IndiePerks · Startup credits and free tiers for indie developers',
@@ -74,10 +96,10 @@ const T = {
     aboutTitle: 'About & contributing',
     aboutDesc: 'How IndiePerks tracks cloud credits and free tiers for indie developers, how the data is verified every day, and how to contribute.',
     offerTitle: (name, kind) => (kind === 'credits' ? `How to apply for ${name}: eligibility and credits` : `${name}: free tier limits and rules`),
-    offerDesc: (v, o) => `${v.summary} Verified ${o.last_verified}. ${o.self_apply ? 'You can apply on your own.' : o.self_apply === false ? 'Needs a VC or accelerator referral.' : ''}`.trim(),
+    offerDesc: (v, o) => `${/[.!?]$/.test(v.summary) ? v.summary : `${v.summary}.`} Verified ${o.last_verified}. ${o.self_apply ? 'You can apply on your own.' : o.self_apply === false ? 'Needs a VC or accelerator referral.' : ''}`.trim(),
     catTitle: (c, cat) => CAT_TITLES.en[cat] ?? `${c}: credits and free tiers for indie developers`,
     catLede: (c, n) => `${n} ${c.toLowerCase()} programs and free tiers, each with eligibility, limits and the date it was last checked against the official page.`,
-    catDesc: (c, n) => `${n} ${c.toLowerCase()} credits and free tiers for indie developers, with eligibility, over-limit behavior and verification dates.`,
+    catDesc: (c, n, cat) => CAT_DESCS.en[cat]?.(n) ?? `${n} credits and free tiers in ${c.toLowerCase()} for indie developers, with eligibility, over-limit behavior and verification dates.`,
     related: 'More in this category', home: 'Home', categories: 'Browse by category',
     data: 'data', contact: 'contact',
     footer: 'Data comes from official pages, and every entry shows when it was verified. Programs change often, so confirm on the official page before applying.',
@@ -98,6 +120,8 @@ const T = {
       changes: ['Changes only', 'One item for every change to an entry: new programs, cuts, shutdowns.'],
     },
     copyFeed: 'copy URL', moreWays: 'all ways to subscribe →',
+    favTitle: 'Favorite on Google', favText: 'Add IndiePerks to your favorite sources in Google Search, and Google shows our pages more often in Top Stories and AI answers when they match what you search for.',
+    favButton: 'Add to Google favorites ↗', favFoot: 'favorite on Google',
   },
   zh: {
     siteTitle: 'IndiePerks · 独立开发者创业优惠和云服务免费额度',
@@ -123,11 +147,11 @@ const T = {
     share: '分享：', copy: '复制链接', copied: '已复制 ✓', allPosts: '← 所有文章', enOnly: '英文',
     aboutTitle: '关于和贡献',
     aboutDesc: 'IndiePerks 如何整理独立开发者的云额度和免费档、每天如何核实数据，以及如何参与贡献。',
-    offerTitle: (name, kind) => (kind === 'credits' ? `${name} 怎么申请：申请条件和额度` : `${name} 免费额度：限制和规则`),
+    offerTitle: (name, kind) => (kind === 'credits' ? `${name} 怎么申请：申请条件和额度` : name.includes('免费') ? `${name}：额度限制和规则` : `${name} 免费额度：限制和规则`),
     offerDesc: (v, o) => `${v.summary}。${o.last_verified} 核实。${o.self_apply ? '可以自己申请。' : o.self_apply === false ? '需要风投或孵化器推荐。' : ''}`.replace('。。', '。'),
     catTitle: (c, cat) => CAT_TITLES.zh[cat] ?? `${c}：独立开发者能用的额度和免费档`,
     catLede: (c, n) => `共 ${n} 条${c}相关的额度和免费档，每条都写明申请门槛、额度限制和最近一次对照官方页面核实的日期。`,
-    catDesc: (c, n) => `${n} 条独立开发者能用的${c}额度和免费档，附申请门槛、超额规则和核实日期。`,
+    catDesc: (c, n, cat) => CAT_DESCS.zh[cat]?.(n) ?? `${n} 条独立开发者能用的额度和免费档（${c}），附申请门槛、超额规则和核实日期。`,
     related: '同类的其他项目', home: '首页', categories: '按类别浏览',
     data: '数据', contact: '联系',
     footer: '数据来自各家官方页面，每条都标了核实日期。额度和条件经常调整，申请前请点开官方链接确认。',
@@ -148,6 +172,8 @@ const T = {
       changes: ['只看变更', '每条数据变化一条：新项目、额度缩水、下线。'],
     },
     copyFeed: '复制地址', moreWays: '所有订阅方式 →',
+    favTitle: '在 Google 收藏', favText: '把 IndiePerks 加到 Google 搜索的收藏来源里，以后搜到相关内容时，Google 会在焦点新闻和 AI 回答里更多展示本站的页面。',
+    favButton: '加入 Google 收藏 ↗', favFoot: '在 Google 收藏',
   },
 };
 
@@ -235,6 +261,18 @@ function tagList(o, lang) {
 }
 
 const ld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
+// The site as an Organization: logo and profiles for Google's knowledge panel. Referenced by @id elsewhere.
+const ORG_ID = `${SITE}/#org`;
+const ORGANIZATION = {
+  '@context': 'https://schema.org', '@type': 'Organization', '@id': ORG_ID, name: 'IndiePerks', url: `${SITE}/`,
+  logo: { '@type': 'ImageObject', url: `${SITE}/icon-512.png`, width: 512, height: 512 },
+  email: CONTACT, sameAs: [REPO, `https://x.com/${X_HANDLE}`],
+};
+// A list page (changes, blog index, subscribe): CollectionPage/WebPage plus its breadcrumb trail
+const listPageLd = (lang, type, name, description, path, dateModified) => ld({
+  '@context': 'https://schema.org', '@type': type, name, description, inLanguage: HTML_LANG[lang], url: `${SITE}${PREFIX[lang]}${path}`,
+  ...(dateModified ? { dateModified } : {}), isPartOf: { '@type': 'WebSite', name: 'IndiePerks', url: `${SITE}/` },
+}) + breadcrumbs([[T[lang].home, `${PREFIX[lang]}/`], [name, `${PREFIX[lang]}${path}`]]);
 const breadcrumbs = (items) => ld({
   '@context': 'https://schema.org', '@type': 'BreadcrumbList',
   itemListElement: items.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE}${url}` })),
@@ -314,7 +352,7 @@ ${body}
 <footer class="wrap foot">
   <nav class="cats mono" aria-label="${esc(t.categories)}">${Object.keys(GUIDES).map((g) => `<a href="${p}/${g}/">#${g}</a>`).join('')}${Object.entries(CATEGORIES).map(([k, v]) => `<a href="${p}/c/${k}/">#${esc(v[lang])}</a>`).join('')}</nav>
   <p>${esc(t.footer)}</p>
-  <p class="mono">MIT (code) · CC BY 4.0 (data) · <a href="${REPO}">github</a> · <a href="${p}/about/">about</a> · <a href="${p}/subscribe/">subscribe</a> · <a href="${p}/feed.xml">rss</a> · <a href="/data.json">data.json</a> · <a href="https://x.com/${X_HANDLE}">@${X_HANDLE}</a> · <a href="mailto:${CONTACT}">${CONTACT}</a></p>
+  <p class="mono">MIT (code) · CC BY 4.0 (data) · <a href="${REPO}">github</a> · <a href="${p}/about/">about</a> · <a href="${p}/subscribe/">subscribe</a> · <a href="${p}/feed.xml">rss</a> · <a href="${GOOGLE_FAVORITE}" rel="noopener">${t.favFoot}</a> · <a href="/data.json">data.json</a> · <a href="https://x.com/${X_HANDLE}">@${X_HANDLE}</a> · <a href="mailto:${CONTACT}">${CONTACT}</a></p>
 </footer>
 <script src="${asset('site.js')}" defer></script>
 </body>
@@ -389,7 +427,8 @@ ${subscribeBox(lang, 'home-email')}
 </section>
 ${section('credits')}
 ${section('free-tier')}
-${lang === 'en' ? ld({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'IndiePerks', alternateName: ['Indie Perks', 'indieperks.dev'], url: `${SITE}/`, inLanguage: ['en', 'zh-Hans'] }) : ''}`;
+${ld({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'IndiePerks', alternateName: ['Indie Perks', 'indieperks.dev'], url: `${SITE}${p}/`, inLanguage: HTML_LANG[lang], publisher: { '@id': ORG_ID } })}
+${ld(ORGANIZATION)}`;
   return layout({ lang, title: '', description: t.homeDesc(offers.length), path: '/', body, active: 'perks' });
 }
 
@@ -505,7 +544,7 @@ function categoryPage(cat, lang) {
 <div class="grid">${list.map((o, i) => card(o, i, lang, 'h2')).join('\n')}</div>
 <nav class="cats mono" aria-label="${esc(t.categories)}">${Object.entries(CATEGORIES).filter(([k]) => k !== cat).map(([k, v]) => `<a class="chip" href="${p}/c/${k}/">#${esc(v[lang])}</a>`).join('')}</nav>
 ${breadcrumbs([[t.home, `${p}/`], [label, `${p}/c/${cat}/`]])}`;
-  return layout({ lang, title: t.catTitle(label, cat), description: t.catDesc(label, list.length), path: `/c/${cat}/`, body, active: 'perks' });
+  return layout({ lang, title: t.catTitle(label, cat), description: t.catDesc(label, list.length, cat), path: `/c/${cat}/`, body, active: 'perks' });
 }
 
 // "How to apply" / "How to get started" steps, built only from the entry's own fields
@@ -588,7 +627,8 @@ function changesPage(lang) {
   const body = `<h1 class="page-title">${t.changesTitle}</h1>
 <p class="lede">${t.changesLede}</p>
 <ul class="timeline">${allChanges(lang).map((c) => `<li class="reveal"><time class="mono" datetime="${c.date}">${c.date}</time><span><a href="${p}/o/${c.offer.id}/">${esc(c.offer.name)}</a>: ${esc(c.note)}</span></li>`).join('')}</ul>
-${subscribeBox(lang)}`;
+${subscribeBox(lang)}
+${listPageLd(lang, 'CollectionPage', t.changesTitle, t.changesDesc, '/changes/', allOffersUpdated)}`;
   return layout({ lang, title: t.changesTitle, description: t.changesDesc, path: '/changes/', body, active: 'changes' });
 }
 
@@ -603,7 +643,8 @@ function blogIndex(lang) {
   <p>${esc(n.summary)}</p>
   <div class="tags">${n.tags.map((g) => `<span class="tag">#${esc(g)}</span>`).join('')}</div>
 </a>`).join('') || `<p class="mono">${t.noPosts}</p>`}</div>
-${subscribeBox(lang)}`;
+${subscribeBox(lang)}
+${listPageLd(lang, 'CollectionPage', t.blogTitle, t.blogDesc, '/blog/', maxDate(posts[lang].map((n) => n.updated)))}`;
   return layout({ lang, title: t.blogTitle, description: t.blogDesc, path: '/blog/', body, active: 'blog' });
 }
 
@@ -760,7 +801,13 @@ ${email}
   <h2 class="sec"><span class="mono" aria-hidden="true">${email ? '02' : '01'} </span>${t.rssTitle}</h2>
   <p class="muted">${t.rssText}</p>
   <ul class="feeds">${feeds}</ul>
-</section>`;
+</section>
+<section class="subsec reveal">
+  <h2 class="sec"><span class="mono" aria-hidden="true">${email ? '03' : '02'} </span>${t.favTitle}</h2>
+  <p class="muted">${t.favText}</p>
+  <p><a class="btn ghost" href="${GOOGLE_FAVORITE}" rel="noopener">${t.favButton}</a></p>
+</section>
+${listPageLd(lang, 'WebPage', t.subTitle, t.subDesc, '/subscribe/')}`;
   return layout({ lang, title: t.subTitle, description: t.subDesc, path: '/subscribe/', body, active: 'subscribe' });
 }
 
