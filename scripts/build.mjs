@@ -126,7 +126,7 @@ const T = {
     copyFeed: 'copy URL', moreWays: 'all ways to subscribe →',
     favTitle: 'Favorite on Google', favText: 'Add IndiePerks to your favorite sources in Google Search, and Google shows our pages more often in Top Stories and AI answers when they match what you search for.',
     favButton: 'Add to Google favorites ↗', favFoot: 'favorite on Google',
-    moreLists: 'More lists', altLink: (n) => `Free alternatives to ${n}, compared →`,
+    moreLists: 'More lists', badgeTitle: 'Badge for your README', badgeText: 'Using this in an open-source project? This badge shows the date we last verified it and links back here.', badgeCopy: 'copy Markdown', altLink: (n) => `Free alternatives to ${n}, compared →`,
   },
   zh: {
     siteTitle: 'IndiePerks · 独立开发者创业优惠和云服务免费额度',
@@ -179,7 +179,7 @@ const T = {
     copyFeed: '复制地址', moreWays: '所有订阅方式 →',
     favTitle: '在 Google 收藏', favText: '把 IndiePerks 加到 Google 搜索的收藏来源里，以后搜到相关内容时，Google 会在焦点新闻和 AI 回答里更多展示本站的页面。',
     favButton: '加入 Google 收藏 ↗', favFoot: '在 Google 收藏',
-    moreLists: '更多清单', altLink: (n) => `${n} 的免费替代方案对比 →`,
+    moreLists: '更多清单', badgeTitle: '放进 README 的徽章', badgeText: '在开源项目里用到了它？这个徽章会显示我们上次核实的日期，并链接回这个页面。', badgeCopy: '复制 Markdown', altLink: (n) => `${n} 的免费替代方案对比 →`,
   },
 };
 
@@ -357,7 +357,7 @@ ${head}
 ${body}
 </main>
 <footer class="wrap foot">
-  <nav class="cats mono" aria-label="${esc(t.categories)}">${[...Object.keys(GUIDES), ...Object.keys(LISTS)].map((g) => `<a href="${p}/${g}/">#${g}</a>`).join('')}${Object.entries(CATEGORIES).map(([k, v]) => `<a href="${p}/c/${k}/">#${esc(v[lang])}</a>`).join('')}</nav>
+  <nav class="cats mono" aria-label="${esc(t.categories)}">${[...Object.keys(GUIDES), ...Object.keys(LISTS), 'discontinued'].map((g) => `<a href="${p}/${g}/">#${g}</a>`).join('')}${Object.entries(CATEGORIES).map(([k, v]) => `<a href="${p}/c/${k}/">#${esc(v[lang])}</a>`).join('')}</nav>
   <p>${esc(t.footer)}</p>
   <p class="mono">MIT (code) · CC BY 4.0 (data) · <a href="${REPO}">github</a> · <a href="${p}/about/">about</a> · <a href="${p}/subscribe/">subscribe</a> · <a href="${p}/feed.xml">rss</a> · <a href="${GOOGLE_FAVORITE}" rel="noopener">${t.favFoot}</a> · <a href="/data.json">data.json</a> · <a href="https://x.com/${X_HANDLE}">@${X_HANDLE}</a> · <a href="mailto:${CONTACT}">${CONTACT}</a></p>
 </footer>
@@ -409,7 +409,7 @@ function indexPage(lang) {
   <p class="term mono" aria-hidden="true"><span class="prompt">$</span> <span class="typed">${t.heroCmd}</span></p>
   <h1>${t.heroH1}</h1>
   <p class="lede">${t.heroLede(offers.length)}</p>
-  <p class="guides mono">${Object.keys(GUIDES).map((g) => `<a class="chip" href="${p}/${g}/">#${esc(GUIDES[g][lang].h1)}</a>`).join('')}${Object.keys(LISTS).map((g) => `<a class="chip" href="${p}/${g}/">#${esc(LISTS[g][lang].chip)}</a>`).join('')}</p>
+  <p class="guides mono">${Object.keys(GUIDES).map((g) => `<a class="chip" href="${p}/${g}/">#${esc(GUIDES[g][lang].h1)}</a>`).join('')}${Object.keys(LISTS).map((g) => `<a class="chip" href="${p}/${g}/">#${esc(LISTS[g][lang].chip)}</a>`).join('')}<a class="chip" href="${p}/discontinued/">#${esc(DISCONTINUED[lang].chip)}</a></p>
   <dl class="stats mono">
     <div><dt>${t.stats[0]}</dt><dd data-countup="${offers.length}">${offers.length}</dd></div>
     <div><dt>${t.stats[1]}</dt><dd data-countup="${selfApply}">${selfApply}</dd></div>
@@ -620,6 +620,68 @@ function listPage(slug, lang) {
 ${ld({ '@context': 'https://schema.org', '@type': 'ItemList', name: c.h1, itemListElement: list.map((o, k) => ({ '@type': 'ListItem', position: k + 1, url: `${SITE}${p}/o/${o.id}/`, name: view(o, lang).name })) })}
 ${breadcrumbs([[t.home, `${p}/`], [c.h1, `${p}/${slug}/`]])}`;
   return layout({ lang, title: c.title, description: c.desc(list), path: `/${slug}/`, body, active: 'perks' });
+}
+
+// ---------- discontinued ----------
+// Everything that is paused, shutting down or retired, in one place. The list is the data; nothing is inferred.
+const DISCONTINUED = {
+  en: {
+    chip: 'discontinued',
+    title: 'Discontinued free tiers and paused startup programs',
+    h1: 'Free tiers and startup programs that were paused, cut or shut down',
+    desc: (n) => `${n} free tiers and startup credit programs that are paused, shutting down or retired, with the date and what the official page said. Updated when the daily check finds a change.`,
+    lede: (n) => `Free tiers get cut and startup programs close without much notice. These ${n} are the ones we track that are no longer simply open: paused for new applications, announced as shutting down, or retired. Each line shows the latest change we recorded from the official page, or the entry's summary when there is none yet.`,
+    groups: { ended: 'Retired', ending: 'Shutting down', paused: 'Paused for new applications' },
+    alt: 'free alternatives →', follow: 'New cuts and shutdowns show up in the change log first.',
+  },
+  zh: {
+    chip: '已下线和暂停',
+    title: '已下线的免费档和暂停申请的创业项目',
+    h1: '已经暂停、缩水或下线的免费档和创业项目',
+    desc: (n) => `${n} 个已经暂停、即将下线或已下线的免费档和创业额度项目，附日期和官方页面的说法。每日检测发现变化就更新。`,
+    lede: (n) => `免费档说砍就砍，创业项目说停就停，往往没什么预告。这里是我们跟踪的条目里 ${n} 个已经不是“正常开放”的：暂停接受新申请、宣布即将下线，或者已经下线。每行是我们从官方页面记录到的最近一次变化，还没有记录的就显示条目摘要。`,
+    groups: { ended: '已下线', ending: '即将下线', paused: '暂停接受新申请' },
+    alt: '免费替代方案 →', follow: '新的缩水和下线会最先出现在变更记录里。',
+  },
+};
+const discontinued = () => offers.filter((o) => o.status !== 'active');
+
+function discontinuedPage(lang) {
+  const c = DISCONTINUED[lang];
+  const p = PREFIX[lang];
+  const t = T[lang];
+  const list = discontinued();
+  const line = (o) => {
+    const v = view(o, lang);
+    const last = [...v.changes].sort((a, b) => b.date.localeCompare(a.date))[0];
+    return `<li class="reveal"><time class="mono" datetime="${last?.date ?? o.last_verified}">${last?.date ?? o.last_verified}</time><span><a href="${p}/o/${o.id}/">${esc(v.name)}</a>: ${esc(last?.note ?? v.summary)}${ALTERNATIVES[o.id] ? ` <a class="mono small" href="${p}/alternatives/${o.id}/">${c.alt}</a>` : ''}</span></li>`;
+  };
+  const groups = ['ended', 'ending', 'paused'].map((st) => [st, list.filter((o) => o.status === st)]).filter(([, l]) => l.length)
+    .map(([st, l]) => `<h2 class="sec"><span class="mono" aria-hidden="true">// </span>${c.groups[st]}</h2><ul class="timeline">${l.map(line).join('')}</ul>`).join('\n');
+  const body = `<p class="crumbs mono"><a href="${p}/">~/perks</a> / <b>discontinued</b></p>
+<h1 class="page-title">${esc(c.h1)}</h1>
+<p class="lede">${esc(c.lede(list.length))}</p>
+${groups}
+<p class="muted">${esc(c.follow)} <a href="${p}/changes/">${t.allChanges}</a></p>
+${subscribeBox(lang)}
+${ld({ '@context': 'https://schema.org', '@type': 'ItemList', name: c.h1, itemListElement: list.map((o, k) => ({ '@type': 'ListItem', position: k + 1, url: `${SITE}${p}/o/${o.id}/`, name: view(o, lang).name })) })}
+${breadcrumbs([[t.home, `${p}/`], [c.h1, `${p}/discontinued/`]])}`;
+  return layout({ lang, title: c.title, description: c.desc(list.length), path: '/discontinued/', body, active: 'perks' });
+}
+
+// ---------- badges ----------
+// /badge/<id>.svg: a small "IndiePerks | verified <date>" badge a project can put in its README, linking back to
+// the entry. Built with every deploy, so the date follows last_verified. Widths are estimated per character.
+const badgeMarkdown = (o) => `[![Verified on IndiePerks](${SITE}/badge/${o.id}.svg)](${SITE}/o/${o.id}/)`;
+const badgeWidth = (o) => Number(badgeSvg(o).match(/width="(\d+)"/)[1]);
+function badgeSvg(o) {
+  const left = 'IndiePerks';
+  const right = o.status === 'ended' ? 'retired' : `verified ${o.last_verified}`;
+  const w = (x) => Math.round(x.length * 6.6 + 14);
+  const lw = w(left);
+  const rw = w(right);
+  const color = o.status === 'ended' ? '#7d8696' : daysSince(o.last_verified) > STALE_DAYS ? '#b7791f' : '#17834f';
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${lw + rw}" height="20" role="img" aria-label="${left}: ${right}"><title>${left}: ${right}</title><clipPath id="r"><rect width="${lw + rw}" height="20" rx="4"/></clipPath><g clip-path="url(#r)"><rect width="${lw}" height="20" fill="#12151a"/><rect x="${lw}" width="${rw}" height="20" fill="${color}"/></g><g fill="#fff" text-anchor="middle" font-family="Verdana,DejaVu Sans,Geneva,sans-serif" font-size="11"><text x="${lw / 2}" y="14">${left}</text><text x="${lw + rw / 2}" y="14">${right}</text></g></svg>`;
 }
 
 // ---------- alternatives ----------
@@ -864,6 +926,12 @@ ${faq(o, v, lang)}
 <h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${t.sources}</h2>
 <p class="muted">${esc(verifiedNote(o, lang))}</p>
 <ul class="bullets mono small">${o.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.url)}</a>${s.note ? ` (${esc(s.note)})` : ''} ${s.watch === false ? `<span class="tag warn">#${t.manual}</span>` : `<span class="tag good">#${t.watched}</span>`}</li>`).join('')}</ul>
+<details class="embed"><summary class="mono small">${t.badgeTitle}</summary>
+<p class="muted">${t.badgeText}</p>
+<p><img src="/badge/${o.id}.svg" alt="IndiePerks: verified ${o.last_verified}" width="${badgeWidth(o)}" height="20" loading="lazy"></p>
+<code class="snippet">${esc(badgeMarkdown(o))}</code>
+<p><button type="button" class="chip" data-copy="${esc(badgeMarkdown(o))}" data-copied="${esc(t.copied)}">#${t.badgeCopy}</button></p>
+</details>
 ${ALTERNATIVES[o.id] ? `<p class="mono small"><a href="${p}/alternatives/${o.id}/">${esc(t.altLink(ALTERNATIVES[o.id][0]))}</a></p>` : ''}
 <p class="actions"><a class="btn" href="${issueUrl}">${t.report}</a><a class="btn ghost" href="${editUrl}">${t.edit}</a></p>
 ${related.length ? `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${t.related}: <a href="${p}/c/${o.category}/">${esc(catLabel)}</a></h2><ul class="related">${related.map((r) => `<li><a href="${p}/o/${r.id}/">${esc(view(r, lang).name)}</a> <span class="muted">${esc(view(r, lang).summary)}</span></li>`).join('')}</ul>` : ''}
@@ -1136,6 +1204,7 @@ const pages = [
   { path: '/blog/', langs: LANGS, lastmod: maxDate([...posts.en.map((n) => n.updated), ABOUT_UPDATED]) },
   ...posts.en.map((n) => ({ path: `/blog/${n.slug}/`, langs: n.hasZh ? LANGS : ['en'], lastmod: maxDate([n.updated, posts.zh.find((z) => z.slug === n.slug)?.updated]) })),
   ...Object.keys(GUIDES).map((g) => ({ path: `/${g}/`, langs: LANGS, lastmod: maxDate(offers.filter((o) => o.kind === GUIDES[g].kind).map(offerUpdated)) })),
+  { path: '/discontinued/', langs: LANGS, lastmod: maxDate(discontinued().map(offerUpdated)) ?? allOffersUpdated },
   ...Object.keys(LISTS).map((k) => ({ path: `/${k}/`, langs: LANGS, lastmod: maxDate(offers.filter(LISTS[k].filter).map(offerUpdated)) })),
   ...Object.keys(ALTERNATIVES).map(byId).map((o) => ({ path: `/alternatives/${o.id}/`, langs: LANGS, lastmod: maxDate([o, ...alternativesOf(o)].map(offerUpdated)) })),
   ...Object.keys(CATEGORIES).map((c) => ({ path: `/c/${c}/`, langs: LANGS, lastmod: maxDate(offers.filter((o) => o.category === c).map(offerUpdated)) })),
@@ -1153,6 +1222,7 @@ for (const lang of LANGS) {
   for (const c of Object.keys(CATEGORIES)) write(at(`c/${c}/index.html`), categoryPage(c, lang));
   for (const g of Object.keys(GUIDES)) write(at(`${g}/index.html`), guidePage(g, lang));
   for (const k of Object.keys(LISTS)) write(at(`${k}/index.html`), listPage(k, lang));
+  write(at('discontinued/index.html'), discontinuedPage(lang));
   for (const id of Object.keys(ALTERNATIVES)) write(at(`alternatives/${id}/index.html`), alternativesPage(byId(id), lang));
   for (const o of offers) write(at(`o/${o.id}/index.html`), offerPage(o, lang));
   write(at('subscribe/index.html'), subscribePage(lang));
@@ -1199,6 +1269,7 @@ rmSync(join(ROOT, '.email-preview'), { recursive: true, force: true });
 mkdirSync(join(ROOT, '.email-preview'), { recursive: true });
 for (const lang of LANGS) for (const n of posts[lang]) if (lang === 'en' || n.hasZh) writeFileSync(join(ROOT, '.email-preview', `${lang}-${n.slug}.html`), emailFor(n, lang).html);
 
+for (const o of offers) write(`badge/${o.id}.svg`, badgeSvg(o));
 write('data.json', JSON.stringify({ generated: today, license: 'CC BY 4.0', source: SITE, offers }, null, 2));
 
 // Sitemap: canonical URLs only, real lastmod dates, hreflang alternates when both languages exist.
