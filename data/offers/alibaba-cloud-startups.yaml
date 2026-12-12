@@ -21,6 +21,7 @@ sources:
 - url: https://www.alibabacloud.com/en/startup
 - url: https://www.alibabacloud.com/ja/startup/terms-and-conditions
   note: program terms
+  note_zh: 项目条款
 last_verified: 2026-12-11
 zh:
   name: 阿里云国际站创业扶持计划

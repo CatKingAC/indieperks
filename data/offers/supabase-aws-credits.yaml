@@ -17,7 +17,7 @@ url: https://aws.amazon.com/startups/offers/supabase
 sources:
 - url: https://aws.amazon.com/startups/offers/supabase
   watch: false
-  note: Redirects to the AWS login page; verify manually
+  watch_note: Redirects to the AWS login page; verify manually
 last_verified: 2026-12-08
 zh:
   name: Supabase 额度（经 AWS Activate）

@@ -21,6 +21,7 @@ sources:
   fetch: https://www.alibabacloud.com/help/en/model-studio/new-free-quota.md
 - url: https://help.aliyun.com/zh/model-studio/new-free-quota
   note: China site
+  note_zh: 国内站
 last_verified: 2026-12-11
 zh:
   name: 阿里云百炼新人免费额度

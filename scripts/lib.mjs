@@ -92,8 +92,12 @@ export const OfferSchema = z.strictObject({
     // Optional machine-readable copy of the same page (for example a .md.txt export) that the daily watch fetches instead
     fetch: z.url().optional(),
     watch: z.boolean().default(true),
+    // Shown next to the link on the offer page; a public note needs its Chinese version too
     note: z.string().optional(),
-  })).min(1),
+    note_zh: z.string().optional(),
+    // For maintainers only (why the page is not watched, how to check it); never shown on the site
+    watch_note: z.string().optional(),
+  }).refine((s) => !s.note === !s.note_zh, { message: 'a source note needs both note and note_zh' })).min(1),
   last_verified: isoDate,
   changes: z.array(z.strictObject({
     date: isoDate,

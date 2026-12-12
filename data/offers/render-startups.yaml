@@ -20,7 +20,7 @@ url: https://render.com/startups
 sources:
 - url: https://render.com/startups
   watch: false
-  note: rendered with JavaScript; check by hand
+  watch_note: rendered with JavaScript; check by hand
 last_verified: 2026-12-08
 zh:
   summary: 500 美元到 10 万美元多档，最低档也要求至少 2.5 万美元种子融资

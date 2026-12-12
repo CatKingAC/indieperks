@@ -22,12 +22,14 @@ url: https://ai.google.dev/gemini-api/docs/pricing
 sources:
 - url: https://ai.google.dev/gemini-api/docs/pricing
   fetch: https://ai.google.dev/gemini-api/docs/pricing.md.txt
-  note: the HTML page renders with JavaScript, so the watch reads the Markdown export
+  watch_note: the HTML page renders with JavaScript, so the watch reads the Markdown export
 - url: https://ai.google.dev/gemini-api/docs/available-regions
   fetch: https://ai.google.dev/gemini-api/docs/available-regions.md.txt
   note: supported regions
+  note_zh: 支持的地区
 - url: https://ai.google.dev/gemini-api/terms
   note: EEA, Switzerland and UK must use paid services
+  note_zh: 欧洲经济区、瑞士和英国必须用付费服务
 last_verified: 2026-12-08
 changes:
 - date: 2026-12-08

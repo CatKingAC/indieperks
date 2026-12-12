@@ -19,6 +19,7 @@ sources:
 - url: https://docs.z.ai/guides/overview/pricing
   fetch: https://docs.z.ai/guides/overview/pricing.md
   note: international site
+  note_zh: 国际站
 last_verified: 2026-12-11
 zh:
   name: 智谱 GLM Flash 免费模型

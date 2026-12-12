@@ -22,6 +22,7 @@ sources:
 - url: https://openai.com/startups/
 - url: https://developers.openai.com/api/docs/supported-countries
   note: supported regions
+  note_zh: 支持的地区
 last_verified: 2026-12-08
 zh:
   summary: 只能通过合作风投领取，需要风投给的推荐码，页面没写金额
