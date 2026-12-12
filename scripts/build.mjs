@@ -96,7 +96,11 @@ const T = {
     aboutTitle: 'About & contributing',
     aboutDesc: 'How IndiePerks tracks cloud credits and free tiers for indie developers, how the data is verified every day, and how to contribute.',
     offerTitle: (name, kind) => (kind === 'credits' ? `How to apply for ${name}: eligibility and credits` : `${name}: free tier limits and rules`),
-    offerDesc: (v, o) => `${/[.!?]$/.test(v.summary) ? v.summary : `${v.summary}.`} Verified ${o.last_verified}. ${o.self_apply ? 'You can apply on your own.' : o.self_apply === false ? 'Needs a VC or accelerator referral.' : ''}`.trim(),
+    offerDesc: (v, o) => {
+      const base = `${/[.!?]$/.test(v.summary) ? v.summary : `${v.summary}.`} Verified ${o.last_verified}.`;
+      const full = `${base} ${o.self_apply ? 'You can apply on your own.' : o.self_apply === false ? 'Needs a VC or accelerator referral.' : ''}`.trim();
+      return full.length <= 160 ? full : base; // search results cut descriptions at about 160 characters
+    },
     catTitle: (c, cat) => CAT_TITLES.en[cat] ?? `${c}: credits and free tiers for indie developers`,
     catLede: (c, n) => `${n} ${c.toLowerCase()} programs and free tiers, each with eligibility, limits and the date it was last checked against the official page.`,
     catDesc: (c, n, cat) => CAT_DESCS.en[cat]?.(n) ?? `${n} credits and free tiers in ${c.toLowerCase()} for indie developers, with eligibility, over-limit behavior and verification dates.`,
@@ -147,7 +151,7 @@ const T = {
     share: '分享：', copy: '复制链接', copied: '已复制 ✓', allPosts: '← 所有文章', enOnly: '英文',
     aboutTitle: '关于和贡献',
     aboutDesc: 'IndiePerks 如何整理独立开发者的云额度和免费档、每天如何核实数据，以及如何参与贡献。',
-    offerTitle: (name, kind) => (kind === 'credits' ? `${name} 怎么申请：申请条件和额度` : name.includes('免费') ? `${name}：额度限制和规则` : `${name} 免费额度：限制和规则`),
+    offerTitle: (name, kind) => (kind === 'credits' ? `${name} 怎么申请：申请条件和额度` : name.endsWith('额度') ? `${name}：限制和规则` : name.includes('免费') ? `${name}：额度限制和规则` : `${name} 免费额度：限制和规则`),
     offerDesc: (v, o) => `${v.summary}。${o.last_verified} 核实。${o.self_apply ? '可以自己申请。' : o.self_apply === false ? '需要风投或孵化器推荐。' : ''}`.replace('。。', '。'),
     catTitle: (c, cat) => CAT_TITLES.zh[cat] ?? `${c}：独立开发者能用的额度和免费档`,
     catLede: (c, n) => `共 ${n} 条${c}相关的额度和免费档，每条都写明申请门槛、额度限制和最近一次对照官方页面核实的日期。`,
@@ -263,6 +267,7 @@ function tagList(o, lang) {
 const ld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
 // The site as an Organization: logo and profiles for Google's knowledge panel. Referenced by @id elsewhere.
 const ORG_ID = `${SITE}/#org`;
+const SITE_ID = `${SITE}/#website`; // one WebSite node (the root home), referenced from both languages
 const ORGANIZATION = {
   '@context': 'https://schema.org', '@type': 'Organization', '@id': ORG_ID, name: 'IndiePerks', url: `${SITE}/`,
   logo: { '@type': 'ImageObject', url: `${SITE}/icon-512.png`, width: 512, height: 512 },
@@ -271,7 +276,7 @@ const ORGANIZATION = {
 // A list page (changes, blog index, subscribe): CollectionPage/WebPage plus its breadcrumb trail
 const listPageLd = (lang, type, name, description, path, dateModified) => ld({
   '@context': 'https://schema.org', '@type': type, name, description, inLanguage: HTML_LANG[lang], url: `${SITE}${PREFIX[lang]}${path}`,
-  ...(dateModified ? { dateModified } : {}), isPartOf: { '@type': 'WebSite', name: 'IndiePerks', url: `${SITE}/` },
+  ...(dateModified ? { dateModified } : {}), isPartOf: { '@type': 'WebSite', '@id': SITE_ID, name: 'IndiePerks', url: `${SITE}/` },
 }) + breadcrumbs([[T[lang].home, `${PREFIX[lang]}/`], [name, `${PREFIX[lang]}${path}`]]);
 const breadcrumbs = (items) => ld({
   '@context': 'https://schema.org', '@type': 'BreadcrumbList',
@@ -427,7 +432,7 @@ ${subscribeBox(lang, 'home-email')}
 </section>
 ${section('credits')}
 ${section('free-tier')}
-${ld({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'IndiePerks', alternateName: ['Indie Perks', 'indieperks.dev'], url: `${SITE}${p}/`, inLanguage: HTML_LANG[lang], publisher: { '@id': ORG_ID } })}
+${ld({ '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE_ID, name: 'IndiePerks', alternateName: ['Indie Perks', 'indieperks.dev'], url: `${SITE}/`, inLanguage: ['en', 'zh-CN'], publisher: { '@id': ORG_ID } })}
 ${ld(ORGANIZATION)}`;
   return layout({ lang, title: '', description: t.homeDesc(offers.length), path: '/', body, active: 'perks' });
 }
@@ -628,7 +633,7 @@ function changesPage(lang) {
 <p class="lede">${t.changesLede}</p>
 <ul class="timeline">${allChanges(lang).map((c) => `<li class="reveal"><time class="mono" datetime="${c.date}">${c.date}</time><span><a href="${p}/o/${c.offer.id}/">${esc(c.offer.name)}</a>: ${esc(c.note)}</span></li>`).join('')}</ul>
 ${subscribeBox(lang)}
-${listPageLd(lang, 'CollectionPage', t.changesTitle, t.changesDesc, '/changes/', allOffersUpdated)}`;
+${listPageLd(lang, 'CollectionPage', t.changesTitle, t.changesDesc, '/changes/', allChanges(lang)[0]?.date)}`;
   return layout({ lang, title: t.changesTitle, description: t.changesDesc, path: '/changes/', body, active: 'changes' });
 }
 
