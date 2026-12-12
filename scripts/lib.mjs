@@ -100,6 +100,14 @@ export const OfferSchema = z.strictObject({
     note: z.string(),
     note_zh: z.string().optional(),
   })).default([]),
+  // First-hand notes from someone who actually used the offer (what applying was like, how a limit behaved).
+  // Never copy these from a provider page or generate them: they are the part of the entry nobody else has.
+  notes: z.array(z.strictObject({
+    date: isoDate,
+    text: z.string().min(8),
+    text_zh: z.string().min(4).optional(),
+    by: z.string().optional().describe('GitHub handle of the author, without @'),
+  })).default([]),
   // Simplified Chinese translation for the /zh/ site. English is the source of truth.
   zh: z.strictObject({
     name: z.string().optional(),

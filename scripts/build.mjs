@@ -85,7 +85,7 @@ const T = {
     tags: { paused: 'paused', ending: 'shutting down', ended: 'retired', self: 'self-apply', vc: 'needs VC', nocard: 'no card', card: 'card required', noncommercial: 'non-commercial', over: 'over limit', hq: 'HQ' },
     fresh: (d) => (d <= 0 ? 'verified today' : `verified ${d}d ago`), official: 'official ↗', free: 'FREE',
     facts: { provider: 'provider', hq: 'hq', regions: 'regions', max: 'max', over: 'over_limit', verified: 'last_verified', official: 'official' },
-    details: 'Details', gotchas: 'Gotchas', changelog: 'Changelog', sources: 'Sources',
+    details: 'Details', gotchas: 'Gotchas', notes: 'Hands-on notes', changelog: 'Changelog', sources: 'Sources',
     manual: 'manual check', watched: 'watched daily',
     report: 'Report a change or mistake', edit: 'Edit on GitHub ↗',
     changesTitle: 'Recent changes', changesLede: 'Adjustments, shutdowns and new rules across credits and free tiers, newest first. Follow them by <a href="/changes.xml">RSS</a> or <a href="/subscribe/">email</a>.',
@@ -141,7 +141,7 @@ const T = {
     tags: { paused: '暂停申请', ending: '即将下线', ended: '已下线', self: '可自己申请', vc: '需风投背书', nocard: '不用绑卡', card: '要绑卡', noncommercial: '不能商用', over: '超额', hq: '总部' },
     fresh: (d) => (d <= 0 ? '今天核实' : `${d} 天前核实`), official: '官方页面 ↗', free: 'FREE',
     facts: { provider: '提供方', hq: '公司总部', regions: '地区限制', max: '最高额度', over: '超额后', verified: '上次核实', official: '官方页面' },
-    details: '详情', gotchas: '要注意的坑', changelog: '变更记录', sources: '数据来源',
+    details: '详情', gotchas: '要注意的坑', notes: '实测笔记', changelog: '变更记录', sources: '数据来源',
     manual: '需手动核实', watched: '每日自动检测',
     report: '报告变化或错误', edit: '在 GitHub 上修改 ↗',
     changesTitle: '最近变化', changesLede: '各家额度和免费档的调整、下线和新规则，按时间倒序。可以用 <a href="/zh/changes.xml">RSS</a> 或<a href="/zh/subscribe/">邮件</a>订阅。',
@@ -579,6 +579,45 @@ function howTo(o, v, lang) {
   return `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${esc(h)}</h2><ol class="bullets steps">${steps.map((x) => `<li>${x}</li>`).join('')}</ol>`;
 }
 
+// Plain questions people search for, answered only from the entry's own fields. Visible text, no FAQPage markup
+// (Google retired FAQ rich results in 2026); it is here for readers and to say the facts in full sentences.
+function faq(o, v, lang) {
+  const zh = lang === 'zh';
+  const n = v.name;
+  const qa = [];
+  if (o.kind === 'credits') {
+    qa.push([zh ? `没有风投能申请 ${n} 吗？` : `Can I apply for ${n} without VC funding?`,
+      o.self_apply === true ? (zh ? '可以。这个项目接受自己直接申请，不需要风投或孵化器推荐，具体门槛见上面的“详情”。' : 'Yes. You can apply on your own, with no VC or accelerator referral. The exact requirements are listed under Details above.')
+        : o.self_apply === false ? (zh ? '不行。需要风投、孵化器或合作方提供的推荐码或机构 ID。' : 'No. It needs a referral code or organization ID from a VC, an accelerator or a partner.')
+          : (zh ? '官方页面没有写清楚是否需要融资背景，申请前先看上面的“详情”。' : 'The official page does not say clearly whether funding is required. Read Details above before you apply.')]);
+    if (o.max_usd) qa.push([zh ? `${n} 最多能拿多少额度？` : `How much can I get from ${n}?`,
+      zh ? `最高 ${usdLong(o.max_usd, lang)}。这是最高档，实际额度取决于你符合哪一档的条件。` : `Up to ${usdLong(o.max_usd, lang)}. That is the top tier; what you get depends on which tier you qualify for.`]);
+  }
+  if (o.needs_card != null) qa.push([zh ? `${n} 要绑信用卡吗？` : `Does ${n} require a credit card?`,
+    o.needs_card ? (zh ? '要。需要先绑定支付方式。' : 'Yes. A payment method has to be on file.') : (zh ? '不用。不需要绑信用卡，所以不会被意外扣费。' : 'No. No credit card is needed, so it cannot bill you by surprise.')]);
+  qa.push([o.kind === 'credits' ? (zh ? `${n}：额度用完或到期后会怎样？` : `What happens when ${n} credits run out or expire?`) : (zh ? `${n}：超额后会怎样？` : `What happens when I go over the ${n} limits?`),
+    o.over_limit === 'unknown' ? (zh ? '官方页面没有说明，正式依赖之前最好先确认。' : 'The official page does not say. Check before you rely on it.') : `${OVER_LIMIT[o.over_limit][lang]}${zh ? '。' : '.'}`]);
+  if (o.commercial_ok != null) qa.push([zh ? `${n} 能用在商业项目上吗？` : `Can I use ${n} for a commercial product?`,
+    o.commercial_ok ? (zh ? '可以，允许商用。' : 'Yes. Commercial use is allowed.') : (zh ? '不行。只限个人或非商业用途，收费产品要换付费计划。' : 'No. It is for personal or non-commercial use only, so a paid product needs a paid plan.')]);
+  qa.push([zh ? `${n} 有地区限制吗？` : `Is ${n} available in my country?`,
+    o.region_limit ? `${REGION_LIMITS[o.region_limit.kind][lang]}${zh ? '：' : ': '}${zh ? o.region_limit.note_zh : o.region_limit.note}${zh ? '。' : '.'}`
+      : (zh ? `官方页面没有写地区限制。${o.provider} 的总部在${COUNTRIES[o.hq].zh}。` : `The official page states no regional restriction. ${o.provider} is based in ${/^United/.test(COUNTRIES[o.hq].en) ? 'the ' : ''}${COUNTRIES[o.hq].en}.`)]);
+  const last = [...v.changes].sort((a, b) => b.date.localeCompare(a.date))[0];
+  qa.push([zh ? '这些信息是最新的吗？' : 'Is this information up to date?',
+    zh ? `上次对照官方页面核实是 ${o.last_verified}。${last ? `最近一次记录到的变化在 ${last.date}：${last.note}` : '开始跟踪以来没有记录到规则变化。'}` : `It was last checked against the official page on ${o.last_verified}. ${last ? `The latest recorded change was on ${last.date}: ${last.note}` : 'No rule change has been recorded since we started tracking it.'}`]);
+  const h = zh ? `${n} 常见问题` : `Common questions about ${n}`;
+  return `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${esc(h)}</h2><div class="faq">${qa.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}</div>`;
+}
+
+// How the entry was verified, in a sentence: which pages, when, and what the daily bot does with them
+function verifiedNote(o, lang) {
+  const zh = lang === 'zh';
+  const total = o.sources.length;
+  const watched = o.sources.filter((s) => s.watch !== false).length;
+  if (zh) return `${o.last_verified} 对照下面 ${total} 个官方页面核实。${watched ? `机器人每天重新抓取${watched === total ? '这些页面' : `其中 ${watched} 个`}，页面文字有变化就开一个 Pull Request，由维护者核对后才更新这里。` : '这些页面机器抓不到，由维护者手动核对。'}`;
+  return `Checked against the ${total === 1 ? 'official page' : `${total} official pages`} below on ${o.last_verified}. ${watched ? `A bot fetches ${watched === total ? (total === 1 ? 'it' : 'all of them') : `${watched} of them`} again every day; when the text changes it opens a pull request, and a maintainer checks it before this page is updated.` : 'A bot cannot read these pages, so a maintainer checks them by hand.'}`;
+}
+
 function offerPage(o, lang) {
   const t = T[lang];
   const p = PREFIX[lang];
@@ -607,7 +646,10 @@ ${howTo(o, v, lang)}
 ${list(v.details)}
 ${v.gotchas.length ? `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${t.gotchas}</h2>${list(v.gotchas)}` : ''}
 ${v.changes.length ? `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${t.changelog}</h2><ul class="timeline">${[...v.changes].sort((a, b) => b.date.localeCompare(a.date)).map((c) => `<li class="reveal"><time class="mono" datetime="${c.date}">${c.date}</time><span>${esc(c.note)}</span></li>`).join('')}</ul>` : ''}
+${o.notes.length ? `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${t.notes}</h2><ul class="timeline">${[...o.notes].sort((a, b) => b.date.localeCompare(a.date)).map((x) => `<li class="reveal"><time class="mono" datetime="${x.date}">${x.date}</time><span>${linkify(lang === 'zh' ? x.text_zh ?? x.text : x.text)}${x.by ? ` <a class="muted" href="https://github.com/${esc(x.by)}" rel="noopener">@${esc(x.by)}</a>` : ''}</span></li>`).join('')}</ul>` : ''}
+${faq(o, v, lang)}
 <h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${t.sources}</h2>
+<p class="muted">${esc(verifiedNote(o, lang))}</p>
 <ul class="bullets mono small">${o.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.url)}</a>${s.note ? ` (${esc(s.note)})` : ''} ${s.watch === false ? `<span class="tag warn">#${t.manual}</span>` : `<span class="tag good">#${t.watched}</span>`}</li>`).join('')}</ul>
 <p class="actions"><a class="btn" href="${issueUrl}">${t.report}</a><a class="btn ghost" href="${editUrl}">${t.edit}</a></p>
 ${related.length ? `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${t.related}: <a href="${p}/c/${o.category}/">${esc(catLabel)}</a></h2><ul class="related">${related.map((r) => `<li><a href="${p}/o/${r.id}/">${esc(view(r, lang).name)}</a> <span class="muted">${esc(view(r, lang).summary)}</span></li>`).join('')}</ul>` : ''}

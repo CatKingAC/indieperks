@@ -101,6 +101,10 @@ changes:
   - date: 2026-12-08
     note: Entry tier raised from $5K to $10K; top tier raised to $350K
     note_zh: 入门档从 $5K 提到 $10K，最高档提到 $350K   # optional Chinese for /zh/
+# notes:                        # optional first-hand notes from someone who used it; never copied or generated
+#   - date: 2026-12-08
+#     text: Approved in two days; they asked for a live website
+#     by: your-github-handle
 zh:                             # optional Simplified Chinese for the /zh/ site
   summary: 三档（$10K / $100K / $350K），没融资也能申请 $10K
 ```
