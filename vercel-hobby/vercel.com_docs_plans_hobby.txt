@@ -8,9 +8,9 @@ All prices shown are in USD and exclude value-added tax (VAT), goods and service
 Resource
 Hobby Included Usage
 Global Config Reads
-First 100,000
+First 50,000
 Global Config Writes
-First 100
+First 250
 Fast Data Transfer
 First 100 GB
 Fast Origin Transfer
