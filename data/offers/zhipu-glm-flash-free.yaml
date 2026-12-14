@@ -16,6 +16,8 @@ gotchas:
 url: https://open.bigmodel.cn/pricing
 sources:
 - url: https://open.bigmodel.cn/pricing
+  watch: false
+  watch_note: the pricing page renders with JavaScript; the watch reads the z.ai docs Markdown below
 - url: https://docs.z.ai/guides/overview/pricing
   fetch: https://docs.z.ai/guides/overview/pricing.md
   note: international site

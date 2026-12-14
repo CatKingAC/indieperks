@@ -18,9 +18,11 @@ gotchas:
 url: https://startup.ovhcloud.com/
 sources:
 - url: https://startup.ovhcloud.com/
+  fetch: https://startup.ovhcloud.com/en/
+  watch_note: the root URL redirects by visitor locale (fr-ca/en-ca show dollar amounts), so the watch reads the fixed English page in euros
 - url: https://docs.ovhcloud.com/en/guides/account-and-service-management/startup-program/landing-page-startup-program
   fetch: https://docs.ovhcloud.com/en/guides/account-and-service-management/startup-program/landing-page-startup-program.md
-last_verified: 2026-12-11
+last_verified: 2026-12-14
 zh:
   name: OVHcloud 创业计划
   summary: 初创公司 1 万欧元云额度，成长期公司最高 10 万欧元，有效期 12 个月
