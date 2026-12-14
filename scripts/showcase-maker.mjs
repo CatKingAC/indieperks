@@ -2,7 +2,8 @@
 // - an entry may only be added, edited or deleted by its maker (or a maintainer);
 // - only a maintainer may set editor_pick (which makes the product link a normal followed link), and only a
 //   maintainer may edit or delete an entry that has it;
-// - a showcase pull request from anyone else changes nothing outside data/showcase/.
+// - a showcase pull request from anyone else changes one entry and nothing outside data/showcase/, so each product
+//   is reviewed on its own. A maker may list several products, one pull request each.
 // CI runs this file as it is on the base branch (not the pull request's copy), on the PR merge commit, so HEAD^1 is
 // the base. It is a first line of defence: a maintainer still reviews every pull request, including any change to
 // the workflow or scripts.
@@ -44,6 +45,7 @@ for (const { status, file } of show) {
   if (before?.editor_pick === true) errors.push(`${file}: this entry is an editor's pick; only a maintainer can change or remove it.`);
   if (after?.editor_pick === true) errors.push(`${file}: editor_pick is set by maintainers only. Remove it.`);
 }
+if (show.length > 1) errors.push(`one product per pull request: this one changes ${show.length} showcase files (${show.map((c) => c.file).join(', ')}). Open a separate pull request for each product.`);
 const other = changed.filter((c) => !c.file.startsWith('data/showcase/'));
 if (other.length) errors.push(`a showcase pull request changes only files in data/showcase/; open a separate pull request for: ${other.map((c) => c.file).join(', ')}`);
 
