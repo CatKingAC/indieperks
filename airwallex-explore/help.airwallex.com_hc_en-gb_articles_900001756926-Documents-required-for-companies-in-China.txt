@@ -1,0 +1,87 @@
+Search
+Apply for an Airwallex account: businesses registered in mainland China
+To apply for an Airwallex account for a business in mainland China, complete the application and provide the business and identity information requested. The verification process is known as Know Your Customer (KYC). The steps and documents shown depend on your entity type and business activity, so not every item in this guide will apply to every applicant.
+Before you start
+Have the following information available:
+Your company's business registration details and business licence.
+Access to the email address and mobile number you will use for the account.
+Information about your products or services, website, monthly turnover and business locations.
+Details of the company's directors, beneficial owners and applicant.
+Identity documents for the relevant individuals.
+Any ownership chart or activity-specific documents requested for your business.
+Apply for an account
+1. Create your Airwallex account
+Enter your email address to start. Answer the questions about your expected transaction volume, company size and the Airwallex products you're interested in.
+Then enter your legal name, create a password, and provide your business name, headquarters location and mobile number. Review and accept the terms and privacy notice, then create your account. Enter the six-digit code sent to your mobile number to verify it.
+2. Add your mainland China business
+Select the entity type that matches your registration. The options are Company, Partnership, and Sole trader.
+Search for your business by name or registration number.
+Review the retrieved information, including the legal entity name, registration number, registered office address, country or region, and incorporation date. Confirm that the details belong to your company. If they are incorrect, check your search details and follow the on-screen guidance, or contact support for help.
+Confirm whether the principal place of business is the same as the registered office address. If it is different, enter your principal business address, including the country or region, street address, city, province, and postal code.
+If your business uses an English trading name on invoices, contracts, or to receive payments, enter it when prompted and upload a supporting document showing the trading name in use with customers (such as a sales contract or invoice). Accepted formats: PDF, JPG, JPEG, PNG, BMP, up to 20 MB.
+3. Complete your business profile
+Enter the requested information about your business, including your main industry, products or services, website URL, monthly turnover, and the countries or regions where your business operates.
+Answer whether your business has an online presence. This can include a company website, an online store or marketplace, an app-store listing, or social media profiles:
+If yes, add the websites or profiles where the business appears.
+If your website or online store is still being set up, answer the follow-up questions. The application may ask for screenshots of a work-in-progress website or evidence such as a marketplace application confirmation or verification email.
+If your business does not have an online presence, select the corresponding option and provide sufficient detail in the products and services description to explain your business activities and their nature.
+4. Add directors and beneficial owners
+Director: A person legally authorised to represent the company and make decisions on its behalf, based on local laws or the company's constitution.
+Ultimate Beneficial Owner (UBO): An individual who directly or indirectly owns or controls 25% or more of the company. This can include ownership through trusts or other holding arrangements.
+Add each director and beneficial owner when prompted. Enter their full name, date of birth, nationality, and residential address.
+Upload supporting ownership documents if requested, such as a shareholder register or shareholding documents for a foreign parent entity. If you do not have an existing document, use the template linked in the application, if provided.
+Answer whether any business owners hold shares or act on behalf of a third party, including as a nominee. If you answer Yes, upload the relevant documents showing the shareholding or representation arrangement.
+5. Verify the applicant's identity
+Enter the applicant's date of birth and nationality.
+Select the ID-issuing country or region and choose an ID type for that selection.
+Enter the requested details or upload an image of the ID.
+Complete the liveness check when prompted. Select Submit, then follow the instructions to photograph the original ID and take a live selfie.
+For a full list of accepted ID types by issuing country, see ID verification: supported ID types by issuing country .
+Provide clear images of official, government-issued photo ID. Make sure the full document and all edges are visible, without blur, glare, reflections, watermarks or obstructions. Place the document on a flat surface and take the photo in a well-lit area.
+National ID example
+Passport example
+6. Review your application and verify your email
+Review your business details, business profile, and business owner information. Use the edit option beside a section if you need to make corrections.
+Verify your email address using the confirmation email sent when you signed up. If you have not yet completed verification, a banner will appear on the submission page — use the link in the confirmation email to verify, or select the in-app option to resend it.
+Check whether the page asks you to provide any additional documents requested by Airwallex.
+Read and complete any acknowledgements shown, and confirm that you are authorised to complete the application and that the information you provided is true and correct.
+7. Submit your application and check its status
+Before submitting, confirm that you are authorised to complete the form and operate the account on behalf of the business, and that the information provided is true and correct. Select Submit and follow any confirmation or next steps displayed in your account.
+What happens next
+After you submit all required business information, the estimated processing time is 1–3 business days. This estimate can vary based on your application's complexity; see How long will my application take to process? for details. The onboarding team may contact you at your sign-up email address to request more information or documents. Check your email and sign in to the Airwallex website for updates.
+If we request more information (RFI)
+A request for information (RFI) may be triggered by your business activity, ownership structure, or application review. Not every item below applies to every business. Follow the specific request shown in your Airwallex account and upload the documents requested.
+Business licence
+Provide the business licence if Airwallex cannot find your company:
+Ownership structure chart
+Provide this document if Airwallex cannot fully identify your ownership structure from reliable sources. Provide your most recent shareholder register or ownership chart (a diagram of your shareholding structure). It must:
+State the full legal name and shareholding percentage of each UBO.
+State the registration country and shareholding percentage of each intermediary shareholding entity.
+If there are no individual UBOs, say so in the ownership chart and provide the details of the individual who exercises ultimate control over the management of the business.
+Be signed and dated by a director, with the director's printed name. Handwritten and electronic signatures are both accepted.
+Have been issued within the past 12 months. After it is signed, it cannot be altered or edited.
+Download the ownership structure chart example
+If you are onboarding a group holding company, also state the registration country and shareholding percentage of each subsidiary.
+Download the group holding company ownership chart example
+Business-activity questionnaires
+Complete a questionnaire only if it applies to your business or is requested in your account:
+Live streaming
+Gaming
+Online marketplace
+Financial institution
+Charity, NGO, NPO or society
+Auction-related activities
+Family offices
+Authorisation letter
+Provide an authorisation letter if the Authorised Person is neither a director nor a UBO. A director must sign the letter to show that the Authorised Person has authority to act on behalf of the business.
+Choose the template that matches your situation:
+Onboarding the sole entity registered in mainland China.
+Download the Authorisation Letter template
+Onboarding several entities registered in different countries or regions at the same time: use the Global Authorisation Letter instead of a separate country- or region-specific template for each entity.
+Download the Global authorisation letter template
+Channel partners opening an account on behalf of a client: use the channel partner template instead.
+Download the authorisation letter template for channel partners
+Was this article helpful?
+446 out of 454 found this helpful
+Have more questions? Submit a request
+0">

@@ -1,52 +1,54 @@
 Startup Program
 OVHcloud Startup Program
-Le Startup Program offre aux startups et aux scale-ups des crédits cloud gratuits ainsi qu’un support technique pour vous permettre d’accélérer votre transition vers notre cloud sécurisé, fiable et rentable afin que vous puissiez :
-Construire un MVP dès les premières phases de votre développement
-Développer et accélérer le développement de votre activité
-Rejoignez les milliers de startups et scale-ups qui ont déjà bénéficié de notre programme dans le monde entier.
-S’inscrire
-Pour les startups
-Avec notre niveau Start 12 mois, profitez de :
-14 000 $ de crédits cloud offerts
-6 heures d’entretien individuel avec un ingénieur (gratuit)
-Une visibilité pour votre startup
-Un accès aux marchés et aux financements
-Pour les scale-ups
-Avec notre niveau Scale 12 mois, profitez de :
-Jusqu’à 140 000 $ de crédits cloud offerts
-Jusqu’à 20 heures d’entretien individuel avec un ingénieur (gratuit)
-Une visibilité personnelle pour votre scale-up
-Un accès aux marchés et aux financements
-Pour les accélérateurs
-Avec notre Startup Program, profitez de :
-Une visibilité pour vous et vos membres
-Jusqu’à 140 000 $ de crédits cloud offerts pour vos membres
-Jusqu’à 20 heures d’assistance individuelle pour vos membres
-Des technologies et un accès aux marchés et aux événements de financement pour collaborer avec d’autres acteurs
-À propos du Startup Program
-Vimeo conditionne la lecture de ses vidéos au dépôt de traceurs afin de vous proposer des publicités ciblées en fonction de votre navigation.
+The OVHcloud Startup Program provides startups and scaleups with free cloud credits and technical support to accelerate your journey onto our secured, reliable, and cost-efficient cloud so that you can:
+Build an MVP in your early stages of development
+Accelerate and sell more products when you scale your business
+Join thousands of startups and scaleups from across the globe that have already benefited from our programme.
+Apply
+New
+Join the Healthcare Accelerator (entries close 26 July 2026)
+For Startups
+Our 12-month Start level offers you:
+€10,000 of free cloud credits
+6 hours of 1-on-1 time with an engineer (free)
+Visibility for your startup
+Access to market and funding
+For Scaleups
+Our 12-month Scale level offers you:
+Up to €100,000 of free cloud credits
+Up to 20 hours of 1-on-1 time with an engineer (free)
+Personal visibility for your scaleup
+Access to market and funding
+For Enablers
+Our Startup Program offers you:
+Visibility for you and your members
+Up to €100,000 free cloud credits for your members
+Up to 20 hours of 1-on-1 support for your members
+Tech and access to market and funding events to collaborate on together
+About the OVHcloud Startup Program
+Vimeo conditions the playback of its videos on the deposit of tracers in order to offer you targeted advertising based on your browsing.
 Innovation for freedom
-Nous accompagnons les entrepreneurs technologiques en déployant un éventail d’opportunités de développement commercial au sein de notre écosystème de confiance au rayonnement mondial.
-Notre vision, c’est donner aux startups la liberté d’aller jusqu’au bout de leurs ambitions.
-Vous voulez être libre d’innover ? Rejoignez-nous !
-Rejoignez le Startup Program pour découvrir notre cloud
+We nurture tech entrepreneurs by deploying an array of business scaling opportunities within OVHcloud’s global ecosystem of trust.
+Our vision is to empower startups with the freedom to achieve their ambitions.
+Do you want the freedom to innovate? Join us!
+Join the OVHcloud Startup Program for a concierge journey onto our cloud
 Personal touch
-Chaque projet est différent : profitez de l’assistance technique et commerciale personnalisée dont votre startup a besoin.
-La plupart des leaders du cloud ne fournissent pas un service personnalisé qui réponde aux besoins individuels et aux ambitions des startups qui participent à leurs programmes.
-Vous êtes perdu dans la masse. Mais il existe une meilleure solution avec OVHcloud.
-Tech freedom
-Bénéficiez de la liberté et de la flexibilité dont votre startup a besoin grâce à nos standards open source et à l’interopérabilité multi-cloud.
-Certains acteurs du cloud limitent votre liberté et votre capacité de développement à cause d’une technologie propriétaire qui vous enferme et dont il est coûteux et difficile de s’affranchir.
-Mais vous pouvez faire autrement.
+One size does not fit all — get the personalised technical and business support your startup needs.
+Most major cloud players are too large to provide a personalised service that meets the individual needs and ambitions of all the startups within their programmes.
+You get lost in the crowd. But there is a better way with OVHcloud.
+Tech Freedom
+Get the technology freedom and flexibility your startup needs with our open standards and multi-cloud interoperability.
+Some cloud players restrict your freedom and ability to grow due to proprietary technology that locks you in and is costly and difficult to escape.
+But it doesn’t have to be that way.
 Transparency
-Des solutions cloud non contraignantes, transparentes et abordables qui donnent aux entrepreneurs le pouvoir de construire l’avenir.
-Le manque de transparence concernant les services, la facturation et l’emplacement de vos données sont des défis courants pour les startups qui passent par les principaux fournisseurs de services cloud.
-Chez OVHcloud, vous ne trouverez pas de frais cachés. Résultat ? Vos factures seront toujours prévisibles.
-Data sovereignty
-Protection et respect de la souveraineté des données garantis dans le cloud.
-La réglementation en matière de protection des données se durcit. En cas de non-respect de celle-ci, vous risquez des amendes et une atteinte à votre réputation,
-c’est pourquoi la transparence sur la souveraineté et la localisation de vos données est indispensable.
-Études de cas
+Unbinding, transparent, and affordable cloud solutions that give entrepreneurs the power to build the future.
+Lack of transparency around services, billing models, and the location of your data are common challenges for startups using major cloud providers.
+But we offer no hidden fees, little or no ingress or egress fees, and therefore no fluctuating invoices.
+Data Sovereignty
+Guaranteed data protection and data sovereignty compliance in the cloud.
+Data protection regulation is getting tougher, with the risk of fines and reputational damage for non-compliance.
+Transparency about data sovereignty and the location of your data is crucial to avoid this.
+Case studies
 Combigo
 As part of the OVHcloud Startup Program, the Combigo startup — which specialises in travel comparison — is using Managed Databases for MongoDB to increase its operational efficiency and reliability, and support its growth..
 Scalability
@@ -65,12 +67,12 @@ Ziax
 Ziax is made up of an expert team of UK developers and designers. Founded in 2012, they run a Minecraft multiplayer server called CubeCraft Games that had 30 million unique users in 2021 joining from all over the world.
 Gaming
 Scalability
-Security and Compliance
+Security & Compliance
 High availability
 Hopsworks
 Hopsworks is an AI and data platform specialising in building, maintaining and operating AI and machine learning (ML) systems at scale. The company started life as an academic research project run by co-founder Dr. Jim Dowling.
 Scalability
-Rejoindre l’OVHcloud Startup Program
-Rejoignez notre communauté en pleine expansion et boostez votre startup avec jusqu’à 140 000 $ de crédits cloud offerts ainsi qu’un entretien individuel gratuit avec un ingénieur.
-S’inscrire
-S’abonner à la newsletter de l’OVHcloud Startup Program
+Join the Startup Program
+Join our growing community and boost your startup with up to €100,000 in free cloud credit and 1-on-1 engineering consultation time.
+Apply
+Startup Program Newsletter Sign-up

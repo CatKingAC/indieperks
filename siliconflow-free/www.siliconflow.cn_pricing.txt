@@ -167,13 +167,13 @@ Qwen3-ASR-1.7B Qwen/Qwen3-ASR-1.7B
 Xing-Audio4.0-ASR-Preview XingChenAGI/Xing-Audio4.0-ASR-Preview
 输入音频时长（s） 每秒 ¥ 0.000168
 XingChenASR V3.2-Ultra XingChenAGI/XingChenASR-V3.2-Ultra
-输入音频时长（s） 每秒 免费
+输入音频时长（s） 每秒 ¥ 0.000168
 XingChenGSR V1.0 XingChenAGI/XingChenGSR-V1.0
 输入音频时长（s） 每秒 免费
 XingChenASR-Diarize-V3.0 XingChenAGI/XingChenASR-Diarize-V3.0
-输入音频时长（s） 每秒 免费
+输入音频时长（s） 每秒 ¥ 0.000168
 XingChenASR V3.2 XingChenAGI/XingChenASR-V3.2
-输入音频时长（s） 每秒 免费
+输入音频时长（s） 每秒 ¥ 0.000168
 openmoss
 MOSS-TTSD-v0.5 fnlp/MOSS-TTSD-v0.5
 输入 UTF-8 字节 每千字符（UTF-8） ¥ 0.05

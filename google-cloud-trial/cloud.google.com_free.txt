@@ -38,7 +38,7 @@ Derive insights from unstructured text using Google machine learning.
 5,000 units per month
 Cloud Build
 Fast, consistent, reliable builds on Google Cloud.
-120 build-minutes per day
+2500 e2-standard-2 build-minutes per month
 Operations
 Monitoring, logging, and diagnostics for applications on Google Cloud.
 Monthly allotments for logging and monitoring

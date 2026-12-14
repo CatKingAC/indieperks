@@ -1,0 +1,145 @@
+Platform introduction
+Quickstart Chat models
+Get start
+Stream Mode
+Reasoning
+Function calling
+JSON schema
+Multimodal input
+Prefix completion
+FIM completion Multimodal generation
+Image generation
+Video generation
+Text to speech Capabilities
+Fine-tuning
+Batch Jobs
+Rate limits FAQs
+Real-name Authentication
+API request error troubleshooting
+Model troubleshooting
+Financial
+Invoices
+Account
+Chat
+Create a Chat Completion POST
+Create a Message POST
+Create a System One decision request (TypeSafe) POST
+Create a Embedding POST
+Create a Rerank POST Image
+Image Generation POST Audio
+Upload a Voice POST
+Create a Speech POST
+List Voices GET
+Delete a Voice POST
+Create a Audio Transcription POST Video
+Submit a Video POST
+List a Video POST Batch
+List Files GET
+Upload Files POST
+List Batches GET
+Create a Batch POST
+Retrieves a Batch GET
+Cancel a Batch POST Platform
+List Models GET
+Release notes More
+SiliconFlow Platform SiliconFlow Official Website Dedicated Instances Enterprise MaaS Platform (On-premises) Private LLM Service Gateway AI Compute Operation Services
+User Guide
+Rate limits
+Rate limit and upgrade guide explaining tier quotas, restriction rules, and how to increase usage limits.
+1. Rate limits overview
+1.1 What are rate limits
+Rate limits refer to the rules governing the frequency of API requests a user can make to the SiliconFlow platform services within a specified time period.
+1.2 Why implement rate limits
+Rate limits are a common practice for APIs, and the reasons for implementing them include:
+Ensuring Fair and Efficient Resource Use: Ensuring that resources are used fairly. Preventing some users from making too many requests, which could affect the normal usage experience of other users.
+Avoiding Overload: Enhancing service reliability. Helps manage overall platform load to avoid performance issues due to sudden increases in requests.
+Security Protection: Preventing malicious attacks that could overload the platform and cause service interruptions.
+1.3 Rate limits metrics
+Currently, rate limits are measured by four metrics:
+RPM (requests per minute, the maximum number of requests that can be initiated per minute)
+RPH (requests per hour, the maximum number of requests allowed per hour)
+RPD (Requests per day, daily maximum number of requests allowed)
+TPM (tokens per minute, the maximum number of tokens allowed per minute)
+TPD (Tokens per day, daily maximum number of tokens allowed)
+IPM (images per minute, the maximum number of images generated per minute)
+IPD (images per day, the maximum number of images generated per day)
+1.4 Rate limits metrics for different models
+Model name
+Rate limits metrics
+Current metrics
+Language model (Chat)
+RPM、 TPM
+RPM=1000-10000 TPM=50000-5000000
+Vector model (embedding)
+RPM、 TPM
+RPM:2000-10000 TPM:500000-10000000
+Re-ranking model (reranker)
+RPM、 TPM
+RPM:2000 TPM:500000
+Image generation model (image)
+IPM、IPD
+IPM:2- IPD:400-
+Multimodal model (multimodal models)
+Rate limits may trigger based on whichever metric (RPM、RPH、RPD、TPM、TPD、IPM、IPD) reaches its peak first.
+For example, with an RPM limit of 20 and a TPM limit of 200K, if an account sends 20 requests to ChatCompletions in a minute, each with 100 tokens, the limit will be triggered even if the account did not use up 200K tokens in these 20 requests.
+Each model's rate limits are listed in Models . For models with dynamic rate limiting enabled, limits adjust with model load and are no longer covered by the table above; see 2.5 Dynamic rate limiting.
+1.5 Rate limits subject
+Rate limits are defined at the user account level, not at the API key level.
+Each model separately sets its own Rate Limits. Exceeding the Rate Limits for one model does not affect the normal use of other models.
+2. Rate limits rules
+The Rate limits for free models are fixed values, while those for paid models vary based on the account's usage level and are displayed in the Rate Limits section.
+For the same usage level, the peak Rate Limits vary depending on the model category and the size of the model parameters.
+The usage-level rules above do not apply to models with dynamic rate limiting enabled : their limits adjust with model load; see 2.5 Dynamic rate limiting.
+2.1 Free model rate limits
+After verifying your identity, you can use all free models.
+Free model calls are free, and you will see the cost of these models as 0 in your account bill .
+For free models without dynamic rate limiting enabled, rate limits are fixed.
+2.2 Paid model rate limits
+You are charged based on usage. API calls are included in your account bill .
+For paid models without dynamic rate limiting enabled, rate limits are tiered based on the account's usage level. The peak Rate Limits increase with the usage level.
+For the same usage level, the peak Rate Limits vary depending on the model category and the size of the model parameters.
+2.3 User usage level and rate limits
+The platform categorizes accounts into different usage levels based on the monthly consumption amount. Each level has its own Rate Limits standards. When the monthly consumption reaches the criteria for a higher level, the account is automatically upgraded to that level. The upgrade takes effect immediately and provides more generous rate limits.
+Monthly consumption amount: This includes both the amount you recharge and any gifted amounts.
+Level setting: The highest consumption amount between the previous natural month and the current month (from the 1st to today) is used to determine the corresponding usage level. New users start at L0.
+Usage level
+Qualification (in RMB)
+L0
+Monthly highest consumption amount < ¥50
+L1
+¥50 ≤ Monthly highest consumption amount < ¥200
+L2
+¥200 ≤ Monthly highest consumption amount < ¥2000
+L3
+¥2000 ≤ Monthly highest consumption amount < ¥5000
+L4
+¥5000 ≤ Monthly highest consumption amount < ¥10000
+L5
+¥10000 ≤ Monthly highest consumption amount
+2.4 Specific model rate limits
+The platform currently offers five categories: text generation, image generation, vectorization, re-ranking, and speech. Specific model rate limits can be found in the models .
+2.5 Dynamic rate limiting
+Dynamic rate limiting is now available and is being rolled out model by model.
+How it works : For models with dynamic rate limiting enabled, fixed rate limit thresholds no longer apply. The system tunes limits automatically based on the model's real-time load: limits are relaxed when load is low and tightened moderately when load rises, so idle capacity is served to real business requests first.
+Where to check : Go to Models and filter for models with dynamic rate limiting; open a model and check the Rate Limits section for the real-time limit values and the dynamic rate limiting rules.
+Important : Models with dynamic rate limiting no longer use L0-L5 usage-level tiered limits, and any usage-level entitlement already granted and still valid for these models becomes invalid automatically. For models not yet migrated to dynamic rate limiting, the limit logic is unchanged and usage levels still apply.
+3. Handling exceeding rate limits
+3.1 Error messages for exceeding rate limits
+If the API call exceeds the Rate Limits, the user's request will fail due to exceeding the Rate Limits. Users need to wait until the Rate Limits conditions are met before they can call again. The corresponding HTTP error message is:
+HTTP/1.1 429
+Too Many Requests
+Content Type: application/json
+Request was rejected due to rate limiting. If you want more, please contact contact@siliconflow.cn
+3.2 How to handle exceeding rate limits
+Retry with backoff : Wait and retry after encountering a 429 error. It is recommended to use an exponential backoff strategy to gradually increase the retry interval.
+Client-side throttling : Control request frequency on the client side to ensure you do not exceed RPM/TPM and other metric limits.
+Increase your limits : Automatically upgrade your usage level by increasing your monthly consumption, or contact us to purchase a level package for a quick increase in peak rate limits.
+4. How to increase model rate limits
+Automatic upgrade: You can increase your monthly consumption to increase your monthly consumption amount . When the consumption meets the criteria for a higher level, the account will be automatically upgraded.
+Quick Upgrade with Package: If you need to quickly reach a higher usage level and increase the peak Rate Limits, please contact us .
+Batch Jobs
+Batch job guide for offline batch inference at lower prices without online rate limit constraints.
+Real-name Authentication
+FAQ: API Key acquisition, real-name verification, login methods, and account security.
+On this page
+1. Rate limits overview 1.1 What are rate limits 1.2 Why implement rate limits 1.3 Rate limits metrics 1.4 Rate limits metrics for different models 1.5 Rate limits subject 2. Rate limits rules 2.1 Free model rate limits 2.2 Paid model rate limits 2.3 User usage level and rate limits 2.4 Specific model rate limits 2.5 Dynamic rate limiting 3. Handling exceeding rate limits 3.1 Error messages for exceeding rate limits 3.2 How to handle exceeding rate limits 4. How to increase model rate limits

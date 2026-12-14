@@ -1,0 +1,115 @@
+Changes to Google Play's service fee in 2021 - Play Console Help Skip to main content
+Google Help
+Help Center
+Play Console Help
+Policy Center
+Product Requirements
+Community
+Play Console
+Privacy Policy
+Terms of Service
+Submit feedback
+Send feedback on...
+This help content & information
+General Help Center experience
+Help Center
+Community
+Announcements
+Play Console
+Notification
+You can now request help from the Help page in your Play Console account. If you don't have access to Play Console, ask your account admin for an invite.
+Changes to Google Play's service fee in 2021
+In March 2021, we announced a change to our service fee to help boost developer success on Google Play. As of July 1, 2021, the service fee for each developer is 15% for the first $1M (USD) of earnings you make each year when you sell digital goods or services.
+This article explains how the 15% service fee tier is applied and how to enroll.
+Enrollment
+To officially enroll for the 15% service fee tier, you must:
+Have a payments profile ;
+create an Account Group (of which your Developer Account is the Primary Developer Account ) and let us know whether or not you have any Associated Developer Accounts (ADAs); and
+accept the Terms of Service for the 15% service fee tier.
+To enroll for the 15% service fee:
+Open Play Console and go to the Associated developer accounts page.
+Follow these instructions to create an Account Group and let us know whether or not you have any ADAs.
+When you've finished setting up your Account Group, you can enroll for the 15% service fee on the Associated developer accounts page. You'll see a banner on the page with the heading, "When you've finished setting up your account group, enroll for the 15% service fee." Underneath, click Review and enroll .
+Important: Your account group must include all of your ADAs before you enroll. You won't be able to enroll if you have requests that you haven't responded to or if some Developer Accounts haven't responded to your request to add them to your account group. Learn more about managing requests here .
+Read and accept the 15% service fee Terms of Service.
+Click Accept and enroll .
+After enrolling, you can see your enrollment status any time at the bottom of the Associated developer accounts page. If you enrolled before July 1, 2021, note that the 15% service fee applied as of July 1, 2021. If you enrolled after July 1, the 15% service fee applied as of the date you complete enrollment.
+15% service fee for the first $1M (USD) of earnings
+As of July 1, 2021, the service fee is 15% for the first $1M (USD) of earnings you make each year when you sell digital goods or services.
+If you have multiple Associated Developer Accounts (ADAs) in your Account Group, the 15% service fee tier is applied as long as the total earnings of all ADAs in the group is under $1M (USD), and every ADA receives the benefit of the 15% service fee tier. Once the total earnings exceed $1M (USD), the service fee is 30% for all ADAs for the rest of the year.
+Earnings are calculated on a calendar year basis (January 1–December 31). As the program started halfway through the year (July 1, 2021), the 2021 earning limit was prorated to $500,000 (USD).
+Note: The 15% service fee tier went into effect on July 1, 2021 for all developers who completed enrollment before this date. For developers who complete enrollment after July 1, 2021 the 15% was applied starting from the date when enrollment was completed.
+Understanding Associated Developer Accounts (ADAs)
+The criteria for determining your Associated Developer Accounts (ADAs) are fully defined in the Account Group glossary . Familiarize yourself with this glossary so that you have a full understanding of terms like "Associated Developer Account" and "Primary Developer Account."
+Account Groups help us understand which Developer Accounts you’re associated with. Providing this information helps us make sure you’re eligible for the 15% service fee tier and for other Google Play developer programs and Play Console features, and to provide future benefits.
+All ADAs are part of an Account Group, which represents a single enrollment in the 15% service fee tier. The group’s Primary Developer Account applies on behalf of all ADAs in the group.
+Forming a group will not create or allow any additional access to individual Developer Accounts in the group. The Primary Developer Account Holder will not have permission to view or manage any content (including apps) for any ADAs added to the Account Group, unless the admins of the individual Developer Accounts explicitly add or adjust the account users or permissions .
+Creating your Account Group
+Go to Create and manage your Account Group to learn more about Account Groups .
+Frequently asked questions
+Collapse All Expand All
+What is an Account Group and why is Google Play asking me to create one?
+Because the 15% service fee tier is applied per developer, not per account, we need to understand which accounts are associated with you so we can apply the service fee properly.
+For developers with only one account, you will create an Account Group in Play Console with the single account you own. For developers with multiple accounts, we’ll ask that you create an Account Group that lists all your Associated Developer Accounts (ADAs). These include any accounts that you own, as well as accounts owned by your subsidiary that publish apps or games that use your brand features. The 15% service fee tier will apply to your total earnings across all of your ADAs.
+What are “brand features?”
+Brand features are defined in the Developer Distribution Agreement (DDA) . Some examples include intellectual property users might identify and attribute to a single developer, app/game or series, such as:
+Developer name
+App or game name
+Character likenesses, character names, realm names, and plot settings
+Unique/recognized item likenesses and names
+Unique and distinguishable logos, fonts, and phrases
+Why is Google Play using brand features to determine account association?
+If you control other companies that publish apps and games to Google Play using your brand features you will need to add them to your Account Group. Google Play’s goal is to ensure we apply the 15% service fee tier to each developer appropriately. We consider brand features a clear indication of which accounts belong to a developer because these brand features meaningfully connect a developer's portfolio of apps and games for users and contribute to why they install and pay for those apps on Google Play.
+How does my Account Group enroll in the 15% service fee tier?
+The Primary Developer Account of the group will apply on behalf of all Developer Accounts in the group with a single enrollment. The service fee will be applied to the aggregate earnings of all accounts in the group. As long as the aggregate earnings are under $1M (USD), all accounts in the group will receive the 15% service fee. When the aggregate earnings exceed $1M (USD), the service fee will change to 30% for all accounts in the group for the rest of the year.
+What if I own Developer Accounts that don’t use Google Play's billing system?
+Currently, Account Groups are only available to Developer Accounts that have a payments profile in Play Console. If you own accounts that don’t have a payments profile, you don’t need to list them as Associated Developer Accounts at this time. We will offer Account Groups for such accounts in Play Console later.
+Are app transfers allowed?
+Yes. Note that when an app is transferred between developer accounts in separate Account Groups, that all of the app’s earnings will be included in each Account Groups’ totals for that calendar year.
+For example, if a developer account in Account Group A has an app that has earned $100,000 (USD) in earnings this year that is then transferred to another developer account in Account Group B, the $100,000 (USD) earnings will be included on both Account Group A and Account Group B’s total earnings for purposes of calculating the 15% service fee tier for this year.
+Can I make changes to my Account Group later?
+Yes. You can add or remove Developer Accounts to your group to reflect changes in account ownership.
+Note that when a Developer Account is transferred between separate Account Groups, that account’s earnings will be included in both Account Groups’ totals for that calendar year.
+On what calendar basis will the annual $1M (USD) of developer earnings be determined?
+Earnings will be calculated on a calendar year basis (January 1–December 31). Because the program starts halfway through the year (July 1, 2021), the limit for the second half of 2021 will be prorated to $500,000 (USD).
+Note: The 15% service fee tier will go into effect on July 1, 2021 for all developers who have completed enrollment before this date. If a developer completes enrollment after July 1st, the 15% will be applied starting the date when enrollment is completed.
+How will non-USD currencies be taken into account?
+The $1M of developer earnings is defined in USD. Transactions in other currencies will be converted using the appropriate foreign exchange rates which are updated throughout the day.
+When will developers receive the 15% service fee?
+The 15% service fee tier will be applied shortly after the developer completes the required enrollment steps in Play Console and will be reflected in the next monthly payment cycle.
+My company owns two separate developer accounts that do not share brand features. Can I create two Account Groups?
+Because you own both developer accounts, you should create a single Account Group. Account Groups should contain every developer account that you own, as well as any other developer accounts owned by subsidiaries or affiliates that use your brand features.
+My company was acquired, but we still operate independently. Do I need to be part of an Account Group with the company that now owns my company?
+No, as long as you do not share brand features with your parent company or publish their apps or games. To enroll, create an Account Group that is separate from your parent company’s Account Group. Remember to include any other developer accounts you own, as well as any subsidiaries or affiliate accounts that share your brand features.
+Example A: Your company has acquired a developer as a subsidiary, and that developer keeps their brand and app/game catalog separate from your company’s. In this case, the developer can create a separate Account Group.
+Example B: Your company has acquired a developer which changed their publisher name to refer to your company name, published some of your IP, or leveraged other brand features from your company or app/game catalog. In this case the developer should share an Account Group with your company.
+My company owns multiple subsidiaries with developer accounts on Google Play. Do I need to create an Account Group with all of my subsidiaries?
+If your subsidiaries do not publish apps or games that share brand features, they can enroll in this program separately and create their own Account Groups. However, any subsidiaries that do share brand features should be in one Account Group. Please note that if you have subsidiaries that publish localized or rebranded versions of your apps or games in specific regions, these apps will be considered your apps, and the developer accounts that publish them will be considered your associated developer accounts and need to be part of your group.
+Example: Your company owns a subsidiary that publishes your apps or games in specific regions, or shares other brand features with you. Your subsidiary localizes some of these apps or games. In this case, you should share an Account Group with your subsidiary.
+My company licenses apps and games with brand features owned by other companies. Do I need to group with them?
+As long as there is no ownership relationship or controlling interests between the two companies, each company can create their own Account Group. These Account Groups must include the developer accounts each company owns, as well as the subsidiaries and affiliates with which they share brand features.
+Was this helpful?
+How can we improve it?
+Need more help?
+Try these next steps:
+Post to the help community Get answers from community members
+Contact us Tell us more and we’ll help you get there
+true
+Search
+Clear search
+Close search
+Google apps
+Main menu
+true
+Search Help Center
+false
+true
+true
+true
+true
+true
+false
+false
+false
+false
+false
