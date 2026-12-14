@@ -9,8 +9,8 @@ self_apply: true
 foreign_founders: true
 region_limit:
   kind: partial
-  note: Not available to businesses whose founders or financial controllers live in the countries on Mercury's prohibited list
-  note_zh: 创始人或财务负责人居住在 Mercury 禁止名单上国家的公司不能开户
+  note: Not available to founders who live in, or businesses that operate in, the sanctioned and prohibited countries on Mercury's list (about 50, including Russia, Ukraine, Nigeria, Pakistan, Vietnam, Indonesia and the Philippines). It goes by country of residence, not citizenship; mainland China is not on the list
+  note_zh: 创始人居住在、或公司业务涉及 Mercury 名单上的受制裁和禁止国家（约 50 个，包括俄罗斯、乌克兰、尼日利亚、巴基斯坦、越南、印尼、菲律宾）的不能开户。按居住国算，不按国籍；中国大陆不在名单上
 details:
 - Banking is $0 a month, with no minimum balance, overdraft or account-opening fees
 - ACH payments and domestic wires are free to send and receive; USD international wires are free with SHA, $15 with OUR; non-USD wires carry a 1% conversion fee
@@ -19,18 +19,18 @@ details:
 gotchas:
 - You need a US company first (see Stripe Atlas)
 - The address can be in the US or abroad, but not a registered agent, P.O. box or UPS box
-- Check the prohibited countries list before applying
+- Check the prohibited countries list before applying; it goes by where you live, not your citizenship
 url: https://mercury.com/pricing
 sources:
 - url: https://mercury.com/pricing
 - url: https://mercury.com/faq
   note: Eligibility for founders outside the US
   note_zh: 海外创始人的开户条件
-- url: https://support.mercury.com/hc/en-us/articles/35628854440468-Prohibited-countries
+- url: https://support.mercury.com/hc/en-us/articles/28771710754580-Prohibited-countries
   note: Countries Mercury can't serve
   note_zh: Mercury 不支持的国家和地区
   watch: false
-  watch_note: Help Center article; the country list did not come through in a text fetch, check it in a browser
+  watch_note: Help Center article linked from mercury.com/faq; the list doesn't come through a plain text fetch, so check it in a browser (last checked 2026-12-14)
 last_verified: 2026-12-14
 zh:
   name: Mercury 美国企业账户
@@ -43,4 +43,4 @@ zh:
   gotchas:
   - 要先有一家美国公司（可以看 Stripe Atlas）
   - 地址可以在美国或海外，但不能是注册代理地址、邮政信箱或 UPS 信箱
-  - 申请前先看不支持的国家名单
+  - 申请前先看不支持的国家名单，按你的居住国算，不按国籍
