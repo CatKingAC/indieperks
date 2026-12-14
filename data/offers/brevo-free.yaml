@@ -17,6 +17,8 @@ gotchas:
 url: https://help.brevo.com/hc/en-us/articles/208580669
 sources:
 - url: https://help.brevo.com/hc/en-us/articles/208580669
+  watch: false
+  watch_note: the help center returns HTTP 403 to the watch bot; check by hand
 last_verified: 2026-12-11
 zh:
   name: Brevo 免费档
