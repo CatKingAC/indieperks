@@ -4,19 +4,23 @@ provider: Groq
 hq: US
 kind: free-tier
 category: ai
-summary: gpt-oss-120b / 20b at 1,000 requests a day each, whisper-large-v3 at 2,000 a day
+summary: gpt-oss-120b / 20b at 1,800 requests a day each, whisper-large-v3 at 2,000 a day
 self_apply: true
 over_limit: unknown
 details:
-- 'gpt-oss-120b and gpt-oss-20b: 1,000 requests a day each, 30 a minute, 200K tokens a day'
+- 'gpt-oss-120b and gpt-oss-20b: 1,800 requests a day each, 30 a minute, 200K tokens a day'
 - 'whisper-large-v3: 2,000 requests a day'
 url: https://console.groq.com/docs/rate-limits
 sources:
 - url: https://console.groq.com/docs/rate-limits
-last_verified: 2026-12-08
+last_verified: 2026-12-14
+changes:
+- date: 2026-12-14
+  note: The gpt-oss daily request limit increased from 1,000 to 1,800 per model.
+  note_zh: gpt-oss 每个模型每天的请求上限从 1000 次提高到 1800 次。
 zh:
   name: Groq 免费档
-  summary: gpt-oss-120b / 20b 每天各 1000 次请求，whisper-large-v3 每天 2000 次
+  summary: gpt-oss-120b / 20b 每天各 1800 次请求，whisper-large-v3 每天 2000 次
   details:
-  - gpt-oss-120b 和 gpt-oss-20b 每天各 1000 次请求，每分钟 30 次，每天 20 万 token
+  - gpt-oss-120b 和 gpt-oss-20b 每天各 1800 次请求，每分钟 30 次，每天 20 万 token
   - whisper-large-v3 每天 2000 次请求
