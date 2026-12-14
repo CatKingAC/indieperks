@@ -203,6 +203,9 @@ export const ShowcaseSchema = z.strictObject({
   indie_offer: z.string().min(4).max(140).optional(),
   indie_offer_zh: z.string().min(2).max(80).optional(),
   open_source: z.boolean().default(false),
+  // Maintainer only (CI rejects it in anyone else's pull request): a tool the maintainer has used and vouches for.
+  // Its product link is a normal followed link; every other showcase link is rel="ugc".
+  editor_pick: z.boolean().default(false),
   added: isoDate,
 }).refine((s) => s.free_plan || s.indie_offer, { message: 'needs free_plan or indie_offer: the showcase only lists tools indie developers can use for free or at a discount' })
   .refine((s) => !s.open_source || s.repo, { message: 'open_source: true needs a repo link' });

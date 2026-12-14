@@ -28,3 +28,4 @@
 - [ ] I am the maker, and `maker` is my GitHub handle
 - [ ] It has a free plan or a discount for indie developers
 - [ ] The links have no referral or tracking parameters
+- [ ] I did not set `editor_pick` (maintainers only)
