@@ -34,7 +34,7 @@ anything private.
 
 - **Startup credits** you have to apply for (`kind: credits`).
 - **Long-term free tiers**, not short trials (`kind: free-tier`).
-- **Non-cash help** (`kind: support`): accelerators, reduced app store fees, free legal templates and mentoring,
+- **Other help** (`kind: support`, "Programs & services"): accelerators, reduced app store fees, free legal templates and mentoring,
   business banking with no monthly fee. These have no usage limit, so leave out `over_limit`.
 - **Incorporation** programs such as Stripe Atlas (`category: company`).
 

@@ -4,7 +4,11 @@ provider: Y Combinator
 hq: US
 kind: support
 category: accelerator
-summary: Three-month batch in San Francisco with a $500K investment; anyone can apply online
+summary: Batch in San Francisco with a $500K investment; apply online, no referral needed
+region_limit:
+  kind: partial
+  note: Invests only in US, Canada, Cayman and Singapore corporations, and the batch is in person in San Francisco
+  note_zh: 只投美国、加拿大、开曼和新加坡注册的公司，并且要到旧金山线下参加
 self_apply: true
 details:
 - 'Standard deal: $500K, of which $125K is a post-money SAFE for 7% and $375K is an uncapped MFN SAFE'
@@ -20,7 +24,7 @@ sources:
 - url: https://www.ycombinator.com/apply
 last_verified: 2026-12-14
 zh:
-  summary: 在旧金山的三个月集训营，投资 50 万美元，任何人都可以在线申请
+  summary: 在旧金山线下进行，投资 50 万美元；在线申请，不需要推荐
   details:
   - 标准条款：共 50 万美元，其中 12.5 万美元是换 7% 股份的 post-money SAFE，37.5 万美元是无估值上限的 MFN SAFE
   - 线下在旧金山进行，2027 春季批次是 3 月到 6 月

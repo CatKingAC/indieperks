@@ -6,22 +6,26 @@ kind: support
 category: legal
 summary: Free, confidential mentoring from experienced business leaders, for the life of your business
 self_apply: true
+region_limit:
+  kind: partial
+  note: Serves entrepreneurs across the US; mentors are matched by US ZIP code
+  note_zh: 服务美国各地的创业者，按美国邮编匹配导师
 details:
 - Mentoring is free, for the life of your business
 - Match with a mentor near you by ZIP code, browse mentor profiles, or chat with a mentor live
 - SCORE is a nonprofit funded in part through a cooperative agreement with the US Small Business Administration
 gotchas:
-- Mentors are matched by US ZIP code; the site serves entrepreneurs across the US and its territories
+- Mentors are matched by US ZIP code; the state list covers the 50 states, DC, Puerto Rico and the US Virgin Islands
 url: https://www.score.org/
 sources:
 - url: https://www.score.org/
 last_verified: 2026-12-14
 zh:
   name: SCORE 免费创业导师
-  summary: 资深企业经营者提供免费、保密的一对一辅导，公司存续期间一直免费
+  summary: 资深企业经营者提供免费、保密的辅导，公司存续期间一直免费
   details:
   - 辅导免费，公司存续期间一直免费
   - 按邮编匹配附近的导师，也可以浏览导师资料或在线实时咨询
   - SCORE 是非营利组织，部分经费来自与美国小企业管理局（SBA）的合作协议
   gotchas:
-  - 按美国邮编匹配导师，服务对象是美国及其属地的创业者
+  - 按美国邮编匹配导师，州列表包括 50 个州、华盛顿特区、波多黎各和美属维尔京群岛

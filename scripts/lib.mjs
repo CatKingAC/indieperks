@@ -26,7 +26,7 @@ export const KINDS = {
   'free-tier': { en: 'Long-term free tiers', zh: '长期免费档' },
   // Help that isn't cloud credit or a free tier: accelerators, lower store fees, free legal templates, mentoring,
   // no-fee banking. These have no usage limit, so over_limit does not apply to them.
-  support: { en: 'Non-cash help', zh: '非现金帮助' },
+  support: { en: 'Programs & services', zh: '创业项目和服务' },
 };
 
 // What happens when you exceed the limit or the credits expire. One of the most important fields.

@@ -56,6 +56,20 @@ const CAT_TITLES = {
   },
 };
 
+// Ledes for categories that aren't about credits or free tiers (the default lede says "programs and free tiers")
+const CAT_LEDES = {
+  en: {
+    payments: (n) => `${n} entries on getting paid: lower app store fees, business accounts and payment tools, each with who can use it and the date it was last checked against the official page.`,
+    legal: (n) => `${n} free legal, mentoring and accounting resources, each with who can use it and the date it was last checked against the official page.`,
+    accelerator: (n) => `${n} accelerators you can apply to directly, with what they invest or offer, where they run, and the date each was last checked against the official page.`,
+  },
+  zh: {
+    payments: (n) => `共 ${n} 条和收款有关的资源：应用商店降佣、企业账户和收款工具，每条都写明适用对象和最近一次对照官方页面核实的日期。`,
+    legal: (n) => `共 ${n} 条免费的法律、导师和记账资源，每条都写明适用对象和最近一次对照官方页面核实的日期。`,
+    accelerator: (n) => `共 ${n} 个可以直接申请的加速器，写明投资条款或提供的支持、举办地点，以及最近一次对照官方页面核实的日期。`,
+  },
+};
+
 // Category meta descriptions, written by hand per category (a template reads badly: "12 ai models credits")
 const CAT_DESCS = {
   en: {
@@ -65,7 +79,7 @@ const CAT_DESCS = {
     devtools: (n) => `${n} free plans and startup programs for dev tools: analytics, error tracking and CI, with limits and verification dates.`,
     email: (n) => `${n} free email API and email hosting plans for developers, with sending limits, over-limit behavior and verification dates.`,
     company: (n) => `${n === 1 ? '1 incorporation perk' : `${n} incorporation perks`} for indie founders, with eligibility, costs and verification dates.`,
-    payments: (n) => `${n} ways for indie developers to keep more of what they earn: reduced App Store and Google Play fees and business accounts with no monthly fee, with eligibility and verification dates.`,
+    payments: (n) => `${n} ways to keep more of what you earn: reduced App Store and Google Play fees and no-fee business accounts, with eligibility and verification dates.`,
     legal: (n) => `${n} free legal, mentoring and accounting resources for founders: SAFE templates, free mentors and free bookkeeping, with who can use them and verification dates.`,
     accelerator: (n) => `${n} startup accelerators you can apply to directly, with what they invest or offer, where they run and verification dates.`,
   },
@@ -114,12 +128,12 @@ const T = {
       return full.length <= 160 ? full : base; // search results cut descriptions at about 160 characters
     },
     catTitle: (c, cat) => CAT_TITLES.en[cat] ?? `${c}: credits and free tiers for indie developers`,
-    catLede: (c, n) => `${n} ${c.toLowerCase()} programs and free tiers, each with eligibility, limits and the date it was last checked against the official page.`,
+    catLede: (c, n, cat) => CAT_LEDES.en[cat]?.(n) ?? `${n} ${c.toLowerCase()} programs and free tiers, each with eligibility, limits and the date it was last checked against the official page.`,
     catDesc: (c, n, cat) => CAT_DESCS.en[cat]?.(n) ?? `${n} credits and free tiers in ${c.toLowerCase()} for indie developers, with eligibility, over-limit behavior and verification dates.`,
     related: 'More in this category', home: 'Home', categories: 'Browse by category',
     data: 'data', contact: 'contact',
     footer: 'Data comes from official pages, and every entry shows when it was verified. Programs change often, so confirm on the official page before applying.',
-    homeDesc: (n) => `${n} startup credits and free tiers for indie developers and bootstrapped founders: who can apply without a VC, how to apply, and when each was last verified.`,
+    homeDesc: (n) => `${n} startup credits, free tiers and programs for indie developers: who can apply without a VC, how to apply, and when each was last verified.`,
     notFound: 'no such file or directory', backHome: 'Back to home',
     rssChanges: 'IndiePerks changes', rssBlog: 'IndiePerks blog', rssAll: 'IndiePerks',
     subTitle: 'Subscribe', subDesc: 'Get IndiePerks updates by RSS or a monthly email: new posts, and every change to cloud credits and free tiers.',
@@ -167,12 +181,12 @@ const T = {
     offerTitle: (name, kind) => (kind === 'credits' ? `${name} 怎么申请：申请条件和额度` : kind === 'support' ? `${name}：申请条件和使用方法` : name.endsWith('额度') ? `${name}：限制和规则` : name.includes('免费') ? `${name}：额度限制和规则` : `${name} 免费额度：限制和规则`),
     offerDesc: (v, o) => `${v.summary}。${o.last_verified} 核实。${o.self_apply ? '可以自己申请。' : o.self_apply === false ? '需要风投或孵化器推荐。' : ''}`.replace('。。', '。'),
     catTitle: (c, cat) => CAT_TITLES.zh[cat] ?? `${c}：独立开发者能用的额度和免费档`,
-    catLede: (c, n) => `共 ${n} 条${c}相关的额度和免费档，每条都写明申请门槛、额度限制和最近一次对照官方页面核实的日期。`,
+    catLede: (c, n, cat) => CAT_LEDES.zh[cat]?.(n) ?? `共 ${n} 条${c}相关的额度和免费档，每条都写明申请门槛、额度限制和最近一次对照官方页面核实的日期。`,
     catDesc: (c, n, cat) => CAT_DESCS.zh[cat]?.(n) ?? `${n} 条独立开发者能用的额度和免费档（${c}），附申请门槛、超额规则和核实日期。`,
     related: '同类的其他项目', home: '首页', categories: '按类别浏览',
     data: '数据', contact: '联系',
     footer: '数据来自各家官方页面，每条都标了核实日期。额度和条件经常调整，申请前请点开官方链接确认。',
-    homeDesc: (n) => `独立开发者创业优惠和云服务免费额度大全，共 ${n} 条：不靠风投能不能申请、怎么申请、超额会怎样，每条标注核实日期。`,
+    homeDesc: (n) => `独立开发者创业优惠、云服务免费额度和创业项目大全，共 ${n} 条：不靠风投能不能申请、怎么申请、超额会怎样，每条标注核实日期。`,
     notFound: '没有这个页面', backHome: '回到首页',
     rssChanges: 'IndiePerks 变更', rssBlog: 'IndiePerks 博客', rssAll: 'IndiePerks 中文',
     subTitle: '订阅', subDesc: '用 RSS 或每月一封邮件订阅 IndiePerks：新文章，以及云额度和免费档的每一次变化。',
@@ -786,7 +800,7 @@ function alternativesPage(o, lang) {
     return `<tr${self ? ' class="self"' : ''}>
   <th scope="row"><a href="${p}/o/${x.id}/">${esc(xv.name)}</a>${self ? ` <span class="tag">#${zh ? '本页对比对象' : 'compared here'}</span>` : ''}${x.status !== 'active' ? ` <span class="tag warn">#${esc(t.tags[x.status])}</span>` : ''}<span class="muted">${esc(xv.summary)}</span></th>
   ${showCard ? `<td>${yn(x.needs_card)}</td>` : ''}
-  <td${x.over_limit === 'stop-no-charge' ? ' class="good-text"' : ''}>${esc(OVER_LIMIT[x.over_limit][lang])}</td>
+  <td${x.over_limit === 'stop-no-charge' ? ' class="good-text"' : ''}>${esc(OVER_LIMIT[x.over_limit ?? 'unknown'][lang])}</td>
   ${showCommercial ? `<td>${ok(x.commercial_ok)}</td>` : ''}
   <td>${esc(COUNTRIES[x.hq][lang])}${x.region_limit ? `<span class="muted">${esc(REGION_LIMITS[x.region_limit.kind][lang])}</span>` : ''}</td>
   <td class="mono"><time datetime="${x.last_verified}">${x.last_verified}</time></td>
@@ -855,7 +869,7 @@ function categoryPage(cat, lang) {
   const list = sortOffers(offers.filter((o) => o.category === cat));
   const body = `<p class="crumbs mono"><a href="${p}/">~/perks</a> / <b>${esc(cat)}</b></p>
 <h1 class="page-title">${esc(t.catTitle(label, cat))}</h1>
-<p class="lede">${esc(t.catLede(label, list.length))}</p>
+<p class="lede">${esc(t.catLede(label, list.length, cat))}</p>
 <div class="grid">${list.map((o, i) => card(o, i, lang, 'h2')).join('\n')}</div>
 <nav class="cats mono" aria-label="${esc(t.categories)}">${Object.entries(CATEGORIES).filter(([k]) => k !== cat).map(([k, v]) => `<a class="chip" href="${p}/c/${k}/">#${esc(v[lang])}</a>`).join('')}</nav>
 ${breadcrumbs([[t.home, `${p}/`], [label, `${p}/c/${cat}/`]])}`;
@@ -1011,7 +1025,7 @@ ${breadcrumbs([[t.home, `${p}/`], [catLabel, `${p}/c/${o.category}/`], [v.name, 
   const title = t.offerTitle(v.name, o.kind);
   const og = ogImage(`/og/${lang === 'zh' ? 'zh/' : ''}o/${o.id}.png`, {
     lang, title: v.name, sub: v.summary,
-    kicker: lang === 'zh' ? ({ credits: '#创业额度', 'free-tier': '#免费档', support: '#非现金帮助' })[o.kind] : `#${o.kind}`,
+    kicker: lang === 'zh' ? ({ credits: '#创业额度', 'free-tier': '#免费档', support: '#创业项目和服务' })[o.kind] : `#${o.kind}`,
     tags: [
       lang === 'zh' ? (o.self_apply ? '#可自己申请' : '#需要VC或推荐') : (o.self_apply ? '#self-apply' : '#needs-vc'),
       lang === 'zh' ? `#${CATEGORIES[o.category].zh.replace(/\s+/g, '')}` : `#${o.category}`,

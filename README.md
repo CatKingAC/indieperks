@@ -86,7 +86,7 @@ hq: US                        # ISO country code of the provider's headquarters
 # region_limit:               # only when the official page restricts by region
 #   kind: no-cn               # no-cn | cn-id | partial
 #   note: ...                 # English, plus note_zh in Chinese
-kind: credits                 # credits | free-tier | support (non-cash help)
+kind: credits                 # credits | free-tier | support (programs & services)
 category: hosting             # hosting | database | ai | devtools | email | company | payments | legal | accelerator
 summary: Three tiers ($10K / $100K / $350K); bootstrapped teams can apply for $10K
 max_usd: 350000
