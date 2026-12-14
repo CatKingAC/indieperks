@@ -1,0 +1,10 @@
+id: mcp-checkup
+name: MCP Checkup
+url: https://mcpcheckup.com
+maker: CatKingAC
+category: analytics
+summary: Checks public MCP servers for reachability, protocol revision and tool-list changes, with signed results and alert emails.
+summary_zh: 检查公开的 MCP 服务器：能否连上、协议版本、工具列表有没有变，结果带签名，可发告警邮件。
+free_plan: Anyone can read the public reports; claim one server free for checks every 8 hours and alert emails.
+free_plan_zh: 公开报告人人可看；免费认领 1 台服务器，每 8 小时检查一次并发告警邮件。
+added: 2026-12-14
