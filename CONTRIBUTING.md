@@ -76,7 +76,8 @@ and not verified by IndiePerks.
 - It is live and usable today: no waitlists, no landing-page-only products.
 - It has a free plan, or a clear discount for indie developers (`free_plan` or `indie_offer`; at least one is required).
 - You are the maker and you open the pull request yourself (`maker` must be your GitHub handle; CI checks it). One
-  product per maker (CI checks that too).
+  product per maker (CI checks that too). Only the maker or a maintainer can change or remove an entry, and a showcase
+  pull request changes nothing outside `data/showcase/`.
 - The description is plain and accurate: what it does, no superlatives. No referral, affiliate or `utm_` links (CI
   rejects the common ones).
 
@@ -85,11 +86,11 @@ plan or discount disappears, are removed.
 
 **Links**
 
-- Links to showcase products, makers and repos carry `rel="ugc"` (user-generated content), as search engines ask for
-  links that users submit. A showcase entry is a listing, not a backlink.
+- Links to showcase products, makers and repos carry `rel="ugc"` (user-generated content), as Google recommends for
+  links that users submit. Don't submit an entry for the backlink.
 - `editor_pick: true` is set by maintainers only, for tools a maintainer has used and vouches for. Those entries show
-  `#editor-pick` and their product link is a normal followed link. CI rejects a pull request from anyone else that
-  sets the flag or edits an entry that has it.
+  `#editor-pick` and their product link is a normal followed link. CI flags a pull request from anyone else that sets
+  the flag or changes or removes a picked entry, and a maintainer reviews every pull request.
 - The showcase is free and there are no paid placements. If paid or sponsored placements are ever added, their links
   must use `rel="sponsored"`.
 
@@ -108,6 +109,7 @@ free_plan: Free up to 10K pageviews a month                          # what you 
 # indie_offer: 50% off for bootstrapped teams with under $10K MRR    # or a discount for indie developers
 # open_source: true              # needs repo
 # repo: https://github.com/you/my-tool
+# editor_pick: maintainers only, don't set it
 # summary_zh / free_plan_zh / indie_offer_zh: optional Simplified Chinese for /zh/
 added: 2026-12-14                # the day you open the pull request
 ```

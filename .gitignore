@@ -4,3 +4,4 @@ dist/
 .wrangler/
 snapshots/
 .email-preview/
+.ci-showcase-maker.mjs
