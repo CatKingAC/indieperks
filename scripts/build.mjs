@@ -8,7 +8,7 @@ import { marked } from 'marked';
 import { markSvg } from './brand.mjs';
 import { renderOg } from './og.mjs';
 import { renderEmail } from './email.mjs';
-import { ROOT, loadOffers, CATEGORIES, KINDS, OVER_LIMIT, COUNTRIES, HQ_GROUPS, REGION_LIMITS, daysSince, STALE_DAYS } from './lib.mjs';
+import { ROOT, loadOffers, loadShowcase, SHOWCASE_CATEGORIES, CATEGORIES, KINDS, OVER_LIMIT, COUNTRIES, HQ_GROUPS, REGION_LIMITS, daysSince, STALE_DAYS } from './lib.mjs';
 
 export const SITE = 'https://indieperks.dev';
 const REPO = 'https://github.com/CatKingAC/indieperks';
@@ -18,7 +18,7 @@ const BLOG_DIR = join(ROOT, 'content', 'blog');
 const CONTACT = 'support@indieperks.dev';
 // Google "favorites" (formerly preferred sources): readers who add the site see it more often in Top Stories and AI answers
 const GOOGLE_FAVORITE = 'https://www.google.com/preferences/favorites?q=indieperks.dev';
-const ABOUT_UPDATED = '2026-12-10'; // bump when the About page text changes (sitemap lastmod)
+const ABOUT_UPDATED = '2026-12-14'; // bump when the About page text changes (sitemap lastmod)
 // Kit (kit.com) form ids for the monthly email, one form per language. They are public by design (Kit's own embed
 // code shows them). While an id is null the email box is hidden and only the RSS feeds are offered.
 const KIT_FORMS = { en: process.env.KIT_FORM_EN || '10315875', zh: process.env.KIT_FORM_ZH || '10315879' };
@@ -39,6 +39,9 @@ const CAT_TITLES = {
     devtools: 'Free dev tools for startups: analytics, error tracking and CI',
     email: 'Free email API and email hosting for developers',
     company: 'Incorporation perks for indie founders',
+    payments: 'Lower app store fees and no-fee banking for indie developers',
+    legal: 'Free legal templates, mentoring and accounting for founders',
+    accelerator: 'Startup accelerators indie founders can apply to',
   },
   zh: {
     hosting: '免费服务器和云托管：独立开发者能用的云额度',
@@ -47,6 +50,23 @@ const CAT_TITLES = {
     devtools: '免费开发工具：数据分析、错误监控和 CI',
     email: '免费邮件 API 和域名邮箱',
     company: '注册公司优惠：独立开发者出海开公司',
+    payments: '应用商店降佣和免月费企业账户：独立开发者收款',
+    legal: '免费法律模板、创业导师和记账工具',
+    accelerator: '独立开发者可以申请的创业加速器',
+  },
+};
+
+// Ledes for categories that aren't about credits or free tiers (the default lede says "programs and free tiers")
+const CAT_LEDES = {
+  en: {
+    payments: (n) => `${n} entries on getting paid: lower app store fees, business accounts and payment tools, each with who can use it and the date it was last checked against the official page.`,
+    legal: (n) => `${n} free legal, mentoring and accounting resources, each with who can use it and the date it was last checked against the official page.`,
+    accelerator: (n) => `${n} accelerators you can apply to directly, with what they invest or offer, where they run, and the date each was last checked against the official page.`,
+  },
+  zh: {
+    payments: (n) => `共 ${n} 条和收款有关的资源：应用商店降佣、企业账户和收款工具，每条都写明适用对象和最近一次对照官方页面核实的日期。`,
+    legal: (n) => `共 ${n} 条免费的法律、导师和记账资源，每条都写明适用对象和最近一次对照官方页面核实的日期。`,
+    accelerator: (n) => `共 ${n} 个可以直接申请的加速器，写明投资条款或提供的支持、举办地点，以及最近一次对照官方页面核实的日期。`,
   },
 };
 
@@ -59,6 +79,9 @@ const CAT_DESCS = {
     devtools: (n) => `${n} free plans and startup programs for dev tools: analytics, error tracking and CI, with limits and verification dates.`,
     email: (n) => `${n} free email API and email hosting plans for developers, with sending limits, over-limit behavior and verification dates.`,
     company: (n) => `${n === 1 ? '1 incorporation perk' : `${n} incorporation perks`} for indie founders, with eligibility, costs and verification dates.`,
+    payments: (n) => `${n} ways to keep more of what you earn: reduced App Store and Google Play fees and no-fee business accounts, with eligibility and verification dates.`,
+    legal: (n) => `${n} free legal, mentoring and accounting resources for founders: SAFE templates, free mentors and free bookkeeping, with who can use them and verification dates.`,
+    accelerator: (n) => `${n} startup accelerators you can apply to directly, with what they invest or offer, where they run and verification dates.`,
   },
   zh: {
     hosting: (n) => `${n} 条独立开发者能用的免费服务器、云托管和云额度，附申请门槛、超额规则和核实日期。`,
@@ -67,6 +90,9 @@ const CAT_DESCS = {
     devtools: (n) => `${n} 条开发工具的免费档和创业优惠：数据分析、错误监控和 CI，附额度限制和核实日期。`,
     email: (n) => `${n} 条免费邮件 API 和域名邮箱方案，附发信限制、超额规则和核实日期。`,
     company: (n) => `${n} 条独立开发者注册公司的优惠，附申请条件、费用和核实日期。`,
+    payments: (n) => `${n} 条帮独立开发者少交手续费的办法：App Store 和 Google Play 降佣、免月费企业账户，附申请条件和核实日期。`,
+    legal: (n) => `${n} 条免费的法律、导师和记账资源：SAFE 融资模板、免费创业导师、免费记账工具，附适用对象和核实日期。`,
+    accelerator: (n) => `${n} 个可以直接申请的创业加速器，附投资条款、举办地点和核实日期。`,
   },
 };
 
@@ -82,7 +108,7 @@ const T = {
     all: 'All', chips: { self: 'self-apply', nocard: 'no card', safe: 'never charges', open: 'no region limit', showended: 'show retired' },
     hqAny: 'HQ anywhere', hqChip: (g) => `HQ ${g}`,
     resultAll: (n) => `// ${n} entries`, resultSome: (n, t) => `// showing ${n} of ${t}`, items: 'items',
-    tags: { paused: 'paused', ending: 'shutting down', ended: 'retired', self: 'self-apply', vc: 'needs VC', nocard: 'no card', card: 'card required', noncommercial: 'non-commercial', over: 'over limit', hq: 'HQ' },
+    tags: { paused: 'paused', ending: 'shutting down', ended: 'retired', self: 'self-apply', vc: 'needs VC', foreign: 'open to founders abroad', nocard: 'no card', card: 'card required', noncommercial: 'non-commercial', over: 'over limit', hq: 'HQ' },
     fresh: (d) => (d <= 0 ? 'verified today' : `verified ${d}d ago`), official: 'official ↗', free: 'FREE',
     facts: { provider: 'provider', hq: 'hq', regions: 'regions', max: 'max', over: 'over_limit', verified: 'last_verified', official: 'official' },
     details: 'Details', gotchas: 'Gotchas', notes: 'Hands-on notes', changelog: 'Changelog', sources: 'Sources',
@@ -95,19 +121,19 @@ const T = {
     share: 'share:', copy: 'copy link', copied: 'copied ✓', allPosts: '← all posts', enOnly: 'English',
     aboutTitle: 'About & contributing',
     aboutDesc: 'How IndiePerks tracks cloud credits and free tiers for indie developers, how the data is verified every day, and how to contribute.',
-    offerTitle: (name, kind) => (kind === 'credits' ? `How to apply for ${name}: eligibility and credits` : `${name}: free tier limits and rules`),
+    offerTitle: (name, kind) => (kind === 'credits' ? `How to apply for ${name}: eligibility and credits` : kind === 'support' ? `${name}: who can get it and how` : `${name}: free tier limits and rules`),
     offerDesc: (v, o) => {
       const base = `${/[.!?]$/.test(v.summary) ? v.summary : `${v.summary}.`} Verified ${o.last_verified}.`;
       const full = `${base} ${o.self_apply ? 'You can apply on your own.' : o.self_apply === false ? 'Needs a VC or accelerator referral.' : ''}`.trim();
       return full.length <= 160 ? full : base; // search results cut descriptions at about 160 characters
     },
     catTitle: (c, cat) => CAT_TITLES.en[cat] ?? `${c}: credits and free tiers for indie developers`,
-    catLede: (c, n) => `${n} ${c.toLowerCase()} programs and free tiers, each with eligibility, limits and the date it was last checked against the official page.`,
+    catLede: (c, n, cat) => CAT_LEDES.en[cat]?.(n) ?? `${n} ${c.toLowerCase()} programs and free tiers, each with eligibility, limits and the date it was last checked against the official page.`,
     catDesc: (c, n, cat) => CAT_DESCS.en[cat]?.(n) ?? `${n} credits and free tiers in ${c.toLowerCase()} for indie developers, with eligibility, over-limit behavior and verification dates.`,
     related: 'More in this category', home: 'Home', categories: 'Browse by category',
     data: 'data', contact: 'contact',
     footer: 'Data comes from official pages, and every entry shows when it was verified. Programs change often, so confirm on the official page before applying.',
-    homeDesc: (n) => `${n} startup credits and free tiers for indie developers and bootstrapped founders: who can apply without a VC, how to apply, and when each was last verified.`,
+    homeDesc: (n) => `${n} startup credits, free tiers and programs for indie developers: who can apply without a VC, how to apply, and when each was last verified.`,
     notFound: 'no such file or directory', backHome: 'Back to home',
     rssChanges: 'IndiePerks changes', rssBlog: 'IndiePerks blog', rssAll: 'IndiePerks',
     subTitle: 'Subscribe', subDesc: 'Get IndiePerks updates by RSS or a monthly email: new posts, and every change to cloud credits and free tiers.',
@@ -139,7 +165,7 @@ const T = {
     all: '全部', chips: { self: '可自己申请', nocard: '不用绑卡', safe: '超额不扣钱', open: '无地区限制', showended: '显示已下线' },
     hqAny: '总部不限', hqChip: (g) => g,
     resultAll: (n) => `// 共 ${n} 条`, resultSome: (n, t) => `// 筛出 ${n} / ${t} 条`, items: '条',
-    tags: { paused: '暂停申请', ending: '即将下线', ended: '已下线', self: '可自己申请', vc: '需风投背书', nocard: '不用绑卡', card: '要绑卡', noncommercial: '不能商用', over: '超额', hq: '总部' },
+    tags: { paused: '暂停申请', ending: '即将下线', ended: '已下线', self: '可自己申请', vc: '需风投背书', foreign: '海外创始人可用', nocard: '不用绑卡', card: '要绑卡', noncommercial: '不能商用', over: '超额', hq: '总部' },
     fresh: (d) => (d <= 0 ? '今天核实' : `${d} 天前核实`), official: '官方页面 ↗', free: 'FREE',
     facts: { provider: '提供方', hq: '公司总部', regions: '地区限制', max: '最高额度', over: '超额后', verified: '上次核实', official: '官方页面' },
     details: '详情', gotchas: '要注意的坑', notes: '实测笔记', changelog: '变更记录', sources: '数据来源',
@@ -152,15 +178,15 @@ const T = {
     share: '分享：', copy: '复制链接', copied: '已复制 ✓', allPosts: '← 所有文章', enOnly: '英文',
     aboutTitle: '关于和贡献',
     aboutDesc: 'IndiePerks 如何整理独立开发者的云额度和免费档、每天如何核实数据，以及如何参与贡献。',
-    offerTitle: (name, kind) => (kind === 'credits' ? `${name} 怎么申请：申请条件和额度` : name.endsWith('额度') ? `${name}：限制和规则` : name.includes('免费') ? `${name}：额度限制和规则` : `${name} 免费额度：限制和规则`),
+    offerTitle: (name, kind) => (kind === 'credits' ? `${name} 怎么申请：申请条件和额度` : kind === 'support' ? `${name}：申请条件和使用方法` : name.endsWith('额度') ? `${name}：限制和规则` : name.includes('免费') ? `${name}：额度限制和规则` : `${name} 免费额度：限制和规则`),
     offerDesc: (v, o) => `${v.summary}。${o.last_verified} 核实。${o.self_apply ? '可以自己申请。' : o.self_apply === false ? '需要风投或孵化器推荐。' : ''}`.replace('。。', '。'),
     catTitle: (c, cat) => CAT_TITLES.zh[cat] ?? `${c}：独立开发者能用的额度和免费档`,
-    catLede: (c, n) => `共 ${n} 条${c}相关的额度和免费档，每条都写明申请门槛、额度限制和最近一次对照官方页面核实的日期。`,
+    catLede: (c, n, cat) => CAT_LEDES.zh[cat]?.(n) ?? `共 ${n} 条${c}相关的额度和免费档，每条都写明申请门槛、额度限制和最近一次对照官方页面核实的日期。`,
     catDesc: (c, n, cat) => CAT_DESCS.zh[cat]?.(n) ?? `${n} 条独立开发者能用的额度和免费档（${c}），附申请门槛、超额规则和核实日期。`,
     related: '同类的其他项目', home: '首页', categories: '按类别浏览',
     data: '数据', contact: '联系',
     footer: '数据来自各家官方页面，每条都标了核实日期。额度和条件经常调整，申请前请点开官方链接确认。',
-    homeDesc: (n) => `独立开发者创业优惠和云服务免费额度大全，共 ${n} 条：不靠风投能不能申请、怎么申请、超额会怎样，每条标注核实日期。`,
+    homeDesc: (n) => `独立开发者创业优惠、云服务免费额度和创业项目大全，共 ${n} 条：不靠风投能不能申请、怎么申请、超额会怎样，每条标注核实日期。`,
     notFound: '没有这个页面', backHome: '回到首页',
     rssChanges: 'IndiePerks 变更', rssBlog: 'IndiePerks 博客', rssAll: 'IndiePerks 中文',
     subTitle: '订阅', subDesc: '用 RSS 或每月一封邮件订阅 IndiePerks：新文章，以及云额度和免费档的每一次变化。',
@@ -184,6 +210,8 @@ const T = {
 };
 
 const { offers, errors } = loadOffers();
+const showcase = loadShowcase();
+errors.push(...showcase.errors);
 if (errors.length) {
   console.error('Data has errors; run npm run validate first');
   process.exit(1);
@@ -238,6 +266,39 @@ function loadPosts() {
   return out;
 }
 const posts = loadPosts();
+
+// ---------- application guides ----------
+// content/apply/<offer-id>.md (English) and <offer-id>.zh.md: how to apply for one big program, and the pitfalls people
+// reported in public (each with a link). Both languages are required, and the offer must exist.
+const APPLY_DIR = join(ROOT, 'content', 'apply');
+function loadApplyGuides() {
+  if (!existsSync(APPLY_DIR)) return [];
+  const files = readdirSync(APPLY_DIR).filter((f) => f.endsWith('.md') && !f.endsWith('.zh.md')).sort();
+  return files.map((file) => {
+    const slug = file.replace(/\.md$/, '');
+    const zhFile = `${slug}.zh.md`;
+    if (!existsSync(join(APPLY_DIR, zhFile))) throw new Error(`content/apply/${file}: missing ${zhFile}`);
+    const read = (f) => {
+      const raw = readFileSync(join(APPLY_DIR, f), 'utf8').replace(/\r\n/g, '\n');
+      const m = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+      if (!m) throw new Error(`content/apply/${f}: missing front matter`);
+      const meta = YAML.parse(m[1]);
+      for (const k of ['title', 'summary', 'offer', 'updated']) if (!meta[k]) throw new Error(`content/apply/${f}: missing ${k}`);
+      const asDate = (d) => (d instanceof Date ? d.toISOString().slice(0, 10) : d ? String(d) : undefined);
+      const updated = asDate(meta.updated);
+      // Search results cut titles at about 65 characters and descriptions at about 160
+      if (meta.title.length > 65) throw new Error(`content/apply/${f}: title is ${meta.title.length} characters (max 65)`);
+      if (meta.summary.length > 160) throw new Error(`content/apply/${f}: summary is ${meta.summary.length} characters (max 160)`);
+      return { ...meta, updated, published: asDate(meta.published) ?? updated, html: marked.parse(m[2]) };
+    };
+    const g = { slug, en: read(file), zh: read(zhFile) };
+    if (g.en.offer !== slug || g.zh.offer !== slug) throw new Error(`content/apply/${file}: offer must be ${slug} (the file name)`);
+    if (!offers.some((o) => o.id === slug)) throw new Error(`content/apply/${file}: no offer with id ${slug}`);
+    return g;
+  });
+}
+const applyGuides = loadApplyGuides();
+const applyGuideFor = (id) => applyGuides.find((g) => g.slug === id);
 const postUrl = (n, lang) => `${lang === 'zh' && n.hasZh ? '/zh' : ''}/blog/${n.slug}/`;
 
 // ---------- dates for sitemap lastmod ----------
@@ -262,7 +323,8 @@ function tagList(o, lang) {
   if (o.needs_card === false) t.push(['good', g.nocard]);
   if (o.needs_card === true) t.push(['', g.card]);
   if (o.commercial_ok === false) t.push(['warn', g.noncommercial]);
-  if (o.over_limit !== 'unknown') t.push([o.over_limit === 'stop-no-charge' ? 'good' : 'warn', `${g.over}: ${OVER_LIMIT[o.over_limit][lang]}`]);
+  if (o.foreign_founders) t.push(['good', g.foreign]);
+  if (o.over_limit && o.over_limit !== 'unknown') t.push([o.over_limit === 'stop-no-charge' ? 'good' : 'warn', `${g.over}: ${OVER_LIMIT[o.over_limit][lang]}`]);
   return t.map(([c, l]) => `<span class="tag ${c}">#${esc(l)}</span>`).join('');
 }
 
@@ -302,7 +364,7 @@ function layout({ lang, title, description, path, body, active = '', head = '', 
   // Brand suffix only while the whole title stays short; Google shows the site name separately anyway.
   const full = fullTitle ?? (!title ? t.siteTitle : `${title} · IndiePerks`.length <= 65 ? `${title} · IndiePerks` : title);
   const other = lang === 'en' ? 'zh' : 'en';
-  const nav = [['/', 'perks'], ['/changes/', 'changes'], ['/blog/', 'blog'], ['/subscribe/', 'subscribe'], ['/about/', 'about']];
+  const nav = [['/', 'perks'], ['/changes/', 'changes'], ['/blog/', 'blog'], ['/subscribe/', 'subscribe'], ['/submit/', 'submit'], ['/about/', 'about']];
   const url = `${SITE}${p}${path}`;
   const hreflang = alt
     ? `<link rel="alternate" hreflang="en" href="${SITE}${path}">
@@ -359,7 +421,7 @@ ${body}
 <footer class="wrap foot">
   <nav class="cats mono" aria-label="${esc(t.categories)}">${[...Object.keys(GUIDES), ...Object.keys(LISTS), 'discontinued'].map((g) => `<a href="${p}/${g}/">#${g}</a>`).join('')}${Object.entries(CATEGORIES).map(([k, v]) => `<a href="${p}/c/${k}/">#${esc(v[lang])}</a>`).join('')}</nav>
   <p>${esc(t.footer)}</p>
-  <p class="mono">MIT (code) · CC BY 4.0 (data) · <a href="${REPO}">github</a> · <a href="${p}/about/">about</a> · <a href="${p}/subscribe/">subscribe</a> · <a href="${p}/feed.xml">rss</a> · <a href="${GOOGLE_FAVORITE}" rel="noopener">${t.favFoot}</a> · <a href="/data.json">data.json</a> · <a href="https://x.com/${X_HANDLE}">@${X_HANDLE}</a> · <a href="mailto:${CONTACT}">${CONTACT}</a></p>
+  <p class="mono">MIT (code) · CC BY 4.0 (data) · <a href="${REPO}">github</a> · <a href="${p}/about/">about</a> · <a href="${p}/submit/">submit</a> · <a href="${p}/showcase/">showcase</a> · <a href="${p}/subscribe/">subscribe</a> · <a href="${p}/feed.xml">rss</a> · <a href="${GOOGLE_FAVORITE}" rel="noopener">${t.favFoot}</a> · <a href="/data.json">data.json</a> · <a href="https://x.com/${X_HANDLE}">@${X_HANDLE}</a> · <a href="mailto:${CONTACT}">${CONTACT}</a></p>
 </footer>
 <script src="${asset('site.js')}" defer></script>
 </body>
@@ -371,7 +433,7 @@ function card(o, i, lang, hl = 'h3') {
   const v = view(o, lang);
   const p = PREFIX[lang];
   const search = [o.name, v.name, o.provider, o.summary, v.summary, CATEGORIES[o.category].en, CATEGORIES[o.category].zh, COUNTRIES[o.hq].en, COUNTRIES[o.hq].zh, o.id].join(' ').toLowerCase();
-  return `<article class="card reveal" style="view-transition-name:c-${o.id};--i:${i % 12}" data-kind="${o.kind}" data-cat="${o.category}" data-self="${o.self_apply}" data-card="${o.needs_card}" data-status="${o.status}" data-over="${o.over_limit}" data-hq="${COUNTRIES[o.hq].group}" data-region="${o.region_limit?.kind ?? ''}" data-q="${esc(search)}">
+  return `<article class="card reveal" style="view-transition-name:c-${o.id};--i:${i % 12}" data-kind="${o.kind}" data-cat="${o.category}" data-self="${o.self_apply}" data-card="${o.needs_card}" data-status="${o.status}" data-over="${o.over_limit ?? ''}" data-hq="${COUNTRIES[o.hq].group}" data-region="${o.region_limit?.kind ?? ''}" data-q="${esc(search)}">
   <div class="card-head">
     <a class="cat mono" href="${p}/c/${o.category}/">${esc(o.category)}</a>
     ${o.max_usd ? `<span class="amount mono">${usd(o.max_usd)}</span>` : o.kind === 'free-tier' ? `<span class="amount free mono">${t.free}</span>` : ''}
@@ -409,7 +471,7 @@ function indexPage(lang) {
   <p class="term mono" aria-hidden="true"><span class="prompt">$</span> <span class="typed">${t.heroCmd}</span></p>
   <h1>${t.heroH1}</h1>
   <p class="lede">${t.heroLede(offers.length)}</p>
-  <p class="guides mono">${Object.keys(GUIDES).map((g) => `<a class="chip" href="${p}/${g}/">#${esc(GUIDES[g][lang].h1)}</a>`).join('')}${Object.keys(LISTS).map((g) => `<a class="chip" href="${p}/${g}/">#${esc(LISTS[g][lang].chip)}</a>`).join('')}<a class="chip" href="${p}/discontinued/">#${esc(DISCONTINUED[lang].chip)}</a><a class="chip" href="${p}/alternatives/">#${lang === 'zh' ? '免费替代方案' : 'alternatives'}</a></p>
+  <p class="guides mono">${Object.keys(GUIDES).map((g) => `<a class="chip" href="${p}/${g}/">#${esc(GUIDES[g][lang].h1)}</a>`).join('')}${Object.keys(LISTS).map((g) => `<a class="chip" href="${p}/${g}/">#${esc(LISTS[g][lang].chip)}</a>`).join('')}<a class="chip" href="${p}/discontinued/">#${esc(DISCONTINUED[lang].chip)}</a><a class="chip" href="${p}/alternatives/">#${lang === 'zh' ? '免费替代方案' : 'alternatives'}</a><a class="chip" href="${p}/apply/">#${lang === 'zh' ? '申请攻略' : 'application-guides'}</a><a class="chip" href="${p}/showcase/">#${lang === 'zh' ? '社区作品' : 'community-showcase'}</a><a class="chip add" href="${p}/submit/">+ ${lang === 'zh' ? '提交优惠' : 'submit a perk'}</a></p>
   <dl class="stats mono">
     <div><dt>${t.stats[0]}</dt><dd data-countup="${offers.length}">${offers.length}</dd></div>
     <div><dt>${t.stats[1]}</dt><dd data-countup="${selfApply}">${selfApply}</dd></div>
@@ -434,6 +496,7 @@ ${subscribeBox(lang, 'home-email')}
 </section>
 ${section('credits')}
 ${section('free-tier')}
+${section('support')}
 ${ld({ '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE_ID, name: 'IndiePerks', alternateName: ['Indie Perks', 'indieperks.dev'], url: `${SITE}/`, inLanguage: ['en', 'zh-CN'], publisher: { '@id': ORG_ID } })}
 ${ld(ORGANIZATION)}`;
   return layout({ lang, title: '', description: t.homeDesc(offers.length), path: '/', body, active: 'perks' });
@@ -584,8 +647,27 @@ const LISTS = {
       note: '只收录官方页面明确写了超额不计费的条目。官方没写的标为“页面没写”，不在这里。',
     },
   },
+  'going-global': {
+    filter: (o) => ['company', 'payments'].includes(o.category) && o.status !== 'ended',
+    en: {
+      chip: 'going global',
+      title: 'Going global: incorporation, banking and app store fees',
+      h1: 'Selling abroad: incorporation, banking and app store fees',
+      desc: (l) => `${l.length} entries for indie developers selling outside their home country: forming a US company, business accounts, and reduced App Store and Google Play fees.`,
+      lede: (l) => `What you need to sell to customers abroad: a company, an account to get paid into, and lower fees from the app stores. ${count(l, (o) => o.foreign_founders)} of these ${l.length} say on their official page that founders living outside the provider's country can use them; check the regional notes on each entry before you apply.`,
+      note: '"Open to founders abroad" is shown only when the official page says so. Banking and payment providers also run their own checks, so being listed here does not mean your application will be approved.',
+    },
+    zh: {
+      chip: '出海',
+      title: '出海工具：海外注册公司、收款账户和应用商店降佣',
+      h1: '出海工具：注册海外公司、开收款账户、应用商店降佣',
+      desc: (l) => `${l.length} 条独立开发者出海用得上的资源：注册美国公司、海外企业账户、App Store 和 Google Play 降佣，附申请条件和核实日期。`,
+      lede: (l) => `把产品卖给海外用户，一般需要三样东西：一家公司、一个能收钱的账户、应用商店更低的抽成。这 ${l.length} 条里有 ${count(l, (o) => o.foreign_founders)} 条在官方页面写明了海外创始人可以用；申请前请看每一条的地区说明。`,
+      note: '只有官方页面写明了，才会标「海外创始人可用」。银行和收款服务还会做自己的审核，列在这里不代表一定能开通。',
+    },
+  },
   'china-providers': {
-    filter: (o) => o.hq === 'CN' && o.status !== 'ended',
+    filter: (o) => o.hq === 'CN' && o.kind !== 'support' && o.status !== 'ended',
     en: {
       chip: 'Chinese providers',
       title: 'Free tiers and startup credits from Chinese providers',
@@ -751,7 +833,7 @@ function alternativesPage(o, lang) {
     return `<tr${self ? ' class="self"' : ''}>
   <th scope="row"><a href="${p}/o/${x.id}/">${esc(xv.name)}</a>${self ? ` <span class="tag">#${zh ? '本页对比对象' : 'compared here'}</span>` : ''}${x.status !== 'active' ? ` <span class="tag warn">#${esc(t.tags[x.status])}</span>` : ''}<span class="muted">${esc(xv.summary)}</span></th>
   ${showCard ? `<td>${yn(x.needs_card)}</td>` : ''}
-  <td${x.over_limit === 'stop-no-charge' ? ' class="good-text"' : ''}>${esc(OVER_LIMIT[x.over_limit][lang])}</td>
+  <td${x.over_limit === 'stop-no-charge' ? ' class="good-text"' : ''}>${esc(OVER_LIMIT[x.over_limit ?? 'unknown'][lang])}</td>
   ${showCommercial ? `<td>${ok(x.commercial_ok)}</td>` : ''}
   <td>${esc(COUNTRIES[x.hq][lang])}${x.region_limit ? `<span class="muted">${esc(REGION_LIMITS[x.region_limit.kind][lang])}</span>` : ''}</td>
   <td class="mono"><time datetime="${x.last_verified}">${x.last_verified}</time></td>
@@ -820,7 +902,7 @@ function categoryPage(cat, lang) {
   const list = sortOffers(offers.filter((o) => o.category === cat));
   const body = `<p class="crumbs mono"><a href="${p}/">~/perks</a> / <b>${esc(cat)}</b></p>
 <h1 class="page-title">${esc(t.catTitle(label, cat))}</h1>
-<p class="lede">${esc(t.catLede(label, list.length))}</p>
+<p class="lede">${esc(t.catLede(label, list.length, cat))}</p>
 <div class="grid">${list.map((o, i) => card(o, i, lang, 'h2')).join('\n')}</div>
 <nav class="cats mono" aria-label="${esc(t.categories)}">${Object.entries(CATEGORIES).filter(([k]) => k !== cat).map(([k, v]) => `<a class="chip" href="${p}/c/${k}/">#${esc(v[lang])}</a>`).join('')}</nav>
 ${breadcrumbs([[t.home, `${p}/`], [label, `${p}/c/${cat}/`]])}`;
@@ -831,26 +913,27 @@ ${breadcrumbs([[t.home, `${p}/`], [label, `${p}/c/${cat}/`]])}`;
 function howTo(o, v, lang) {
   const zh = lang === 'zh';
   const credits = o.kind === 'credits';
+  const support = o.kind === 'support';
   const link = `<a href="${esc(o.url)}" rel="noopener">${zh ? '官方页面' : 'the official page'}</a>`;
   const steps = [];
-  if (credits) {
+  if (credits || support) {
     steps.push(o.self_apply
       ? (zh ? '确认条件：这个项目可以自己申请，不需要风投或孵化器推荐。下面的“详情”里列了具体门槛。' : 'Check that you qualify: you can apply on your own, no VC or accelerator referral needed. The exact requirements are under Details below.')
       : o.self_apply === false
         ? (zh ? '确认条件：这个项目需要风投、孵化器或合作方的推荐码或机构 ID，没有的话可以先看看能自己申请的项目。' : 'Check that you qualify: this program needs a referral code or organization ID from a VC, accelerator or partner. Without one, look at the programs you can apply for yourself.')
         : (zh ? '确认条件：官方没写清楚是否需要融资背景，申请前先看下面的“详情”。' : 'Check that you qualify: the official page doesn\'t say clearly whether funding is required, so read Details below first.'));
-    steps.push(zh ? '准备材料：大多数创业项目会看公司官网和公司域名邮箱，有些还要求注册公司。' : 'Get ready: most startup programs look at your company website and an email on your company domain, and some ask for a registered company.');
-    steps.push(zh ? `在${link}提交申请。` : `Apply on ${link}.`);
+    if (credits) steps.push(zh ? '准备材料：大多数创业项目会看公司官网和公司域名邮箱，有些还要求注册公司。' : 'Get ready: most startup programs look at your company website and an email on your company domain, and some ask for a registered company.');
+    steps.push(support ? (zh ? `在${link}申请或开通，具体步骤见下面的“详情”。` : `Apply or sign up on ${link}; the steps are under Details below.`) : zh ? `在${link}提交申请。` : `Apply on ${link}.`);
   } else {
     steps.push(zh ? `在${link}注册账号${o.needs_card === false ? '，不需要绑信用卡' : o.needs_card ? '，需要绑支付方式' : ''}。` : `Sign up on ${link}${o.needs_card === false ? '; no credit card needed' : o.needs_card ? '; a payment method is required' : ''}.`);
     if (o.commercial_ok === false) steps.push(zh ? '注意：免费档不允许商用，收费产品要换付费计划。' : 'Note: the free tier is not for commercial use, so a paid product needs a paid plan.');
   }
-  steps.push(o.over_limit === 'unknown'
+  if (o.over_limit) steps.push(o.over_limit === 'unknown'
     ? (zh ? '超额或到期后会怎样，官方页面没写，正式用之前最好先问清楚。' : 'The official page doesn\'t say what happens when you go over or the credits run out, so check before you rely on it.')
     : (zh ? `超额或到期后：${OVER_LIMIT[o.over_limit].zh}。` : `When you go over or the credits run out: ${OVER_LIMIT[o.over_limit].en.toLowerCase()}.`));
   if (o.region_limit) steps.unshift(zh ? `先看地区限制：${o.region_limit.note_zh}。` : `Check the regional limit first: ${o.region_limit.note}.`);
   if (o.status !== 'active') steps.unshift(zh ? `目前状态：${{ paused: '暂停申请', ending: '即将结束', ended: '已结束' }[o.status]}。` : `Current status: ${o.status}.`);
-  const h = credits ? (zh ? `${v.name} 怎么申请` : `How to apply for ${v.name}`) : (zh ? `怎么开始用 ${v.name}` : `How to get started with ${v.name}`);
+  const h = credits || support ? (zh ? `${v.name} 怎么申请` : `How to get ${v.name}`) : (zh ? `怎么开始用 ${v.name}` : `How to get started with ${v.name}`);
   return `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${esc(h)}</h2><ol class="bullets steps">${steps.map((x) => `<li>${x}</li>`).join('')}</ol>`;
 }
 
@@ -901,12 +984,14 @@ function faq(o, v, lang) {
     }
     if (o.needs_card != null) qa.push([q(`Does ${n} require a credit card?`, '要绑信用卡吗？'),
       o.needs_card ? (zh ? '要。需要先绑定支付方式。' : 'Yes. A payment method has to be on file.') : (zh ? '不用。注册和使用都不需要绑信用卡。' : 'No. You can sign up and use it without a credit card.')]);
-    qa.push([o.kind === 'credits' ? q(`What happens after ${n} runs out or expires?`, '额度用完或到期后会怎样？') : q(`What happens when I go over the ${n} limits?`, '超额后会怎样？'), OVER_SENTENCE[lang][o.over_limit]]);
+    if (o.over_limit) qa.push([o.kind === 'credits' ? q(`What happens after ${n} runs out or expires?`, '额度用完或到期后会怎样？') : q(`What happens when I go over the ${n} limits?`, '超额后会怎样？'), OVER_SENTENCE[lang][o.over_limit]]);
     if (o.commercial_ok != null) qa.push([q(`Can I use ${n} for a commercial product?`, '能用在商业项目上吗？'),
       o.commercial_ok ? (zh ? '可以，允许商用。' : 'Yes. Commercial use is allowed.') : (zh ? '不行。只限个人或非商业用途，收费产品要换付费计划。' : 'No. It is for personal or non-commercial use only, so a paid product needs a paid plan.')]);
     qa.push([q(`Does ${n} have regional restrictions?`, '有地区限制吗？'),
       o.region_limit ? `${zh ? '有。' : 'Yes. '}${stop(zh ? o.region_limit.note_zh : o.region_limit.note, zh)}`
         : (zh ? `官方页面没有写地区限制。${o.provider} 的总部在${COUNTRIES[o.hq].zh}。` : `The official page states none. ${o.provider} is based in ${/^United/.test(COUNTRIES[o.hq].en) ? 'the ' : ''}${COUNTRIES[o.hq].en}.`)]);
+    if (o.foreign_founders) qa.push([q(`Can founders outside ${/^United/.test(COUNTRIES[o.hq].en) ? 'the ' : ''}${COUNTRIES[o.hq].en} use ${n}?`, `${COUNTRIES[o.hq].zh}以外的创始人能用吗？`),
+      zh ? '可以，官方页面写明海外创始人也能用。地区限制和审核要求见上面的“详情”和“要注意的坑”。' : 'Yes. The official page says founders abroad can use it. Check Details and Gotchas above for regional limits and review requirements.']);
   }
   const pages = o.sources.length === 1 ? 'the official page' : 'the official pages';
   qa.push([zh ? '这些信息是最新的吗？' : 'Is this information up to date?',
@@ -945,11 +1030,12 @@ function offerPage(o, lang) {
   <dt>${t.facts.hq}</dt><dd>${esc(COUNTRIES[o.hq][lang])}</dd>
   <dt>${t.facts.regions}</dt><dd>${o.region_limit ? `<span class="warn-text">${esc(REGION_LIMITS[o.region_limit.kind][lang])}</span>${lang === 'zh' ? '：' : ': '}${esc(lang === 'zh' ? o.region_limit.note_zh : o.region_limit.note)}` : esc(lang === 'zh' ? '官方页面没写地区限制' : 'None stated on the official page')}</dd>
   ${o.max_usd ? `<dt>${t.facts.max}</dt><dd class="hl">${usdLong(o.max_usd, lang)}</dd>` : ''}
-  <dt>${t.facts.over}</dt><dd>${esc(OVER_LIMIT[o.over_limit][lang])}</dd>
+  ${o.over_limit ? `<dt>${t.facts.over}</dt><dd>${esc(OVER_LIMIT[o.over_limit][lang])}</dd>` : ''}
   <dt>${t.facts.verified}</dt><dd><time datetime="${o.last_verified}">${o.last_verified}</time> ${freshness(o, t)}</dd>
   <dt>${t.facts.official}</dt><dd><a href="${esc(o.url)}" rel="noopener">${esc(o.url)}</a></dd>
 </dl>
 ${howTo(o, v, lang)}
+${applyGuideFor(o.id) ? `<p class="guide-link"><a class="btn" href="${p}/apply/${o.id}/">${lang === 'zh' ? '申请攻略：步骤和大家踩过的坑 →' : 'Application guide: steps and reported pitfalls →'}</a></p>` : ''}
 <h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${t.details}</h2>
 ${list(v.details)}
 ${v.gotchas.length ? `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${t.gotchas}</h2>${list(v.gotchas)}` : ''}
@@ -973,7 +1059,7 @@ ${breadcrumbs([[t.home, `${p}/`], [catLabel, `${p}/c/${o.category}/`], [v.name, 
   const title = t.offerTitle(v.name, o.kind);
   const og = ogImage(`/og/${lang === 'zh' ? 'zh/' : ''}o/${o.id}.png`, {
     lang, title: v.name, sub: v.summary,
-    kicker: lang === 'zh' ? (o.kind === 'credits' ? '#创业额度' : '#免费档') : `#${o.kind}`,
+    kicker: lang === 'zh' ? ({ credits: '#创业额度', 'free-tier': '#免费档', support: '#创业项目和服务' })[o.kind] : `#${o.kind}`,
     tags: [
       lang === 'zh' ? (o.self_apply ? '#可自己申请' : '#需要VC或推荐') : (o.self_apply ? '#self-apply' : '#needs-vc'),
       lang === 'zh' ? `#${CATEGORIES[o.category].zh.replace(/\s+/g, '')}` : `#${o.category}`,
@@ -1066,7 +1152,10 @@ const ABOUT = {
   <li>Found something outdated or wrong: click "Report a change or mistake" on the entry, or <a href="${REPO}/issues/new/choose">open an issue</a>.</li>
   <li>Edit directly: every entry is one YAML file in <code>data/offers/</code>. Edit it and open a PR with the official link and a quote.</li>
   <li>Suggest a new service: <a href="${REPO}/issues/new?template=new-offer.yml">submit it here</a>.</li>
+  <li>Applied for something or hit a limit? <a href="${REPO}/issues/new?template=first-hand-note.yml">Share your experience</a>.</li>
+  <li>Built a tool for indie developers? Add it to the <a href="/showcase/">community showcase</a>.</li>
 </ul>
+<p>All the ways to help are on the <a href="/submit/">submit page</a> and in <a href="${REPO}/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>.</p>
 <h2>Open data</h2>
 <p>The full dataset is available as <a href="/data.json">data.json</a> (${offers.length} entries, updated with every change) under the CC BY 4.0 license. Code is MIT licensed. Please credit IndiePerks with a link when you reuse it.</p>
 <h2>Contact</h2>
@@ -1087,7 +1176,10 @@ const ABOUT = {
   <li>发现过期或错误：在对应页面点「报告变化或错误」，或者<a href="${REPO}/issues/new/choose">开一个 Issue</a>。</li>
   <li>直接修改：每条数据是 <code>data/offers/</code> 下的一个 YAML 文件，改完开 PR 即可，请附上官方链接和原文。</li>
   <li>推荐新服务：<a href="${REPO}/issues/new?template=new-offer.yml">提交新服务</a>。</li>
+  <li>申请过或遇到过限制：<a href="${REPO}/issues/new?template=first-hand-note.yml">分享你的经历</a>。</li>
+  <li>做了帮助独立开发者的工具：放进<a href="/zh/showcase/">社区作品</a>。</li>
 </ul>
+<p>所有参与方式都在<a href="/zh/submit/">提交页面</a>和 <a href="${REPO}/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>（英文）里。</p>
 <h2>开放数据</h2>
 <p>完整数据可以直接下载 <a href="/data.json">data.json</a>（共 ${offers.length} 条，每次变更都会更新），使用 CC BY 4.0 许可证。代码使用 MIT 许可证。引用请注明来自 IndiePerks 并附链接。</p>
 <h2>联系</h2>
@@ -1173,6 +1265,162 @@ ${listPageLd(lang, 'WebPage', t.subTitle, t.subDesc, '/subscribe/')}`;
   return layout({ lang, title: t.subTitle, description: t.subDesc, path: '/subscribe/', body, active: 'subscribe' });
 }
 
+// ---------- application guide pages ----------
+const APPLY = {
+  en: {
+    title: 'Application guides for startup credit programs', short: 'Application guides',
+    desc: 'How to apply for AWS Activate, Google for Startups and Microsoft for Startups: official requirements, steps, and rejection reasons founders reported.',
+    lede: 'Step-by-step guides for the big credit programs. Each one separates what the official page requires from the pitfalls founders have reported in public, with a link to every report.',
+    note: 'Requirements come from the official pages. Pitfalls are community reports, linked to where they were posted: patterns to check, not official rules.',
+    back: '← all application guides', entry: 'Entry with current terms', updated: 'updated', share: 'Applied recently? Share what happened →',
+  },
+  zh: {
+    title: '创业额度申请攻略', short: '申请攻略',
+    desc: 'AWS Activate、Google for Startups、微软创业计划怎么申请：官方条件、申请步骤，以及创始人公开反馈过的被拒原因和坑。',
+    lede: '大额度创业项目的一步步申请攻略。每篇都把官方页面写的条件，和创始人公开反馈过的坑分开写，每条反馈都附原帖链接。',
+    note: '条件来自官方页面。踩坑部分是社区反馈，附原帖链接：可以拿来对照检查，但不是官方规则。',
+    back: '← 所有申请攻略', entry: '查看条目和最新条款', updated: '更新于', share: '最近申请过？分享你的经历 →',
+  },
+};
+
+function applyPage(g, lang) {
+  const a = APPLY[lang];
+  const p = PREFIX[lang];
+  const d = g[lang];
+  const o = byId(g.slug);
+  const t = T[lang];
+  const url = `${SITE}${p}/apply/${g.slug}/`;
+  const og = ogImage(`/og/${lang === 'zh' ? 'zh/' : ''}apply/${g.slug}.png`, {
+    lang, title: d.title, sub: d.summary, kicker: lang === 'zh' ? '#申请攻略' : '#apply-guide', tags: [`#${o.provider}`, d.updated],
+  });
+  const body = `<p class="crumbs mono"><a href="${p}/apply/">~/apply</a> / <b>${esc(g.slug)}</b></p>
+<article class="prose">
+  <h1 class="page-title">${esc(d.title)}</h1>
+  <p class="mono muted">${a.updated} <time datetime="${d.updated}">${d.updated}</time> · <a href="${p}/o/${o.id}/">${esc(a.entry)}</a></p>
+  ${d.html}
+</article>
+<p class="actions"><a class="btn ghost" href="${p}/o/${o.id}/">${esc(view(o, lang).name)} →</a><a class="btn ghost" href="${p}/apply/">${a.back}</a></p>
+${ld({ '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.summary, inLanguage: HTML_LANG[lang], datePublished: `${d.published}T00:00:00Z`, dateModified: `${d.updated}T00:00:00Z`, author: [{ '@type': 'Organization', name: 'IndiePerks', url: `${SITE}/` }], publisher: { '@type': 'Organization', name: 'IndiePerks', url: `${SITE}/`, logo: { '@type': 'ImageObject', url: `${SITE}/apple-touch-icon.png` } }, image: [`${SITE}${og}`], mainEntityOfPage: url })}
+${breadcrumbs([[t.home, `${p}/`], [a.short, `${p}/apply/`], [d.title, `${p}/apply/${g.slug}/`]])}`;
+  return layout({ lang, title: d.title, description: d.summary, path: `/apply/${g.slug}/`, body, active: 'perks', ogType: 'article', og });
+}
+
+function applyIndex(lang) {
+  const a = APPLY[lang];
+  const p = PREFIX[lang];
+  const body = `<h1 class="page-title">${a.title}</h1>
+<p class="lede">${a.lede}</p>
+<ul class="related">${applyGuides.map((g) => `<li><a href="${p}/apply/${g.slug}/">${esc(g[lang].title)}</a><span class="muted">${esc(g[lang].summary)}</span></li>`).join('')}</ul>
+<p class="muted">${a.note}</p>
+<p><a class="btn ghost" href="${REPO}/issues/new?template=first-hand-note.yml" rel="noopener">${a.share}</a></p>
+${listPageLd(lang, 'CollectionPage', a.short, a.desc, '/apply/')}`;
+  return layout({ lang, title: a.title, description: a.desc, path: '/apply/', body, active: 'perks' });
+}
+
+// ---------- submit ----------
+// How to send a new perk, a correction, a first-hand note or a showcase entry. Everything goes through the public repo.
+const SUBMIT_UPDATED = '2026-12-14'; // bump when the submit or showcase page text changes (sitemap lastmod)
+const issueForm = (template) => `${REPO}/issues/new?template=${template}.yml`;
+const CONTRIB = `${REPO}/blob/main/CONTRIBUTING.md`;
+const SUBMIT = {
+  en: {
+    title: 'Submit a perk', desc: 'Suggest a startup credit, free tier or non-cash help for indie developers, report an outdated entry, or share what happened when you applied. Everything is public on GitHub.',
+    lede: 'IndiePerks is open source and the data lives in a public GitHub repository. Anyone can suggest an entry or a fix; a maintainer checks it against the official page before it goes live.',
+    ways: [
+      ['new-offer', 'Suggest a new perk', 'Startup credits, a long-term free tier, or non-cash help such as an accelerator, free legal or accounting help, incorporation or payments. Fill in a short form with the official link.'],
+      ['report-change', 'Report a change or mistake', 'An amount changed, a program ended, a link broke, or something on a page is wrong. Every entry also has this button at the bottom.'],
+      ['first-hand-note', 'Share your experience', 'You applied or used it. Approved, rejected, asked for something unexpected, hit a surprise limit: accepted notes appear on the entry under "Hands-on notes".'],
+    ],
+    formBtn: (h) => `${h.toLowerCase()} ↗`,
+    prTitle: 'Edit the data yourself', prText: 'Each entry is one YAML file in <code>data/offers/</code>. Fork the repo, edit or add a file, and open a pull request. CI validates the format; <a href="' + CONTRIB + '">CONTRIBUTING.md</a> explains every field.',
+    showTitle: 'Built something for indie developers?', showText: 'List it in the <a href="/showcase/">community showcase</a>: open a pull request with one small YAML file. It needs a free plan or a discount for indie developers.',
+    rulesTitle: 'What we accept',
+    rules: ['Amounts, eligibility and limits come from the provider\'s official page, linked and quoted. Blog posts and AI answers are not a source.', 'First-hand notes are your own experience, never copied or generated.', 'No referral or affiliate links.', 'Issues and pull requests are public: leave out account IDs, invoices and anything private.'],
+    noGh: 'No GitHub account? Email',
+  },
+  zh: {
+    title: '提交优惠', desc: '推荐独立开发者能用的创业额度、免费档或非现金帮助，报告过期条目，或者分享你的申请经历。所有提交都在 GitHub 上公开。',
+    lede: 'IndiePerks 是开源项目，数据都放在公开的 GitHub 仓库里。任何人都可以推荐条目或提交修正，维护者对照官方页面核实后才会上线。',
+    ways: [
+      ['new-offer', '推荐新优惠', '创业额度、长期免费档，或者非现金帮助，比如加速器、免费法律和财税咨询、公司注册、收款。填一个简单的表单，附上官方链接。'],
+      ['report-change', '报告变化或错误', '额度变了、项目下线了、链接失效了，或者页面上有写错的地方。每个条目页面底部也有这个按钮。'],
+      ['first-hand-note', '分享你的经历', '你申请过或用过。通过了、被拒了、被要求补材料、遇到意料之外的限制：采纳后会显示在条目的「实测笔记」里。'],
+    ],
+    formBtn: (h) => `${h} ↗`,
+    prTitle: '自己改数据', prText: '每个条目是 <code>data/offers/</code> 下的一个 YAML 文件。Fork 仓库，修改或新增文件，然后开 Pull Request。CI 会自动校验格式，每个字段的含义见 <a href="' + CONTRIB + '">CONTRIBUTING.md</a>（英文）。',
+    showTitle: '你做了帮助独立开发者的产品？', showText: '可以放进<a href="/zh/showcase/">社区作品</a>：开一个 Pull Request，加一个很短的 YAML 文件就行。要求有免费档，或者给独立开发者的折扣。',
+    rulesTitle: '提交规则',
+    rules: ['额度、申请条件和限制必须来自官方页面，附链接和原文。博客文章和 AI 回答不算来源。', '实测笔记必须是你自己的经历，不能转抄或生成。', '不接受推荐链接和返佣链接。', 'Issue 和 Pull Request 都是公开的，不要贴账号 ID、发票等隐私信息。'],
+    noGh: '没有 GitHub 账号？发邮件到',
+  },
+};
+
+function submitPage(lang) {
+  const s = SUBMIT[lang];
+  const sec = (n, title, inner) => `<section class="subsec reveal"><h2 class="sec"><span class="mono" aria-hidden="true">${n} </span>${title}</h2>${inner}</section>`;
+  const body = `<h1 class="page-title">${s.title}</h1>
+<p class="lede">${s.lede}</p>
+${s.ways.map(([tpl, h, text], i) => sec(`0${i + 1}`, h, `<p class="muted">${text}</p><p><a class="btn${i ? ' ghost' : ''}" href="${issueForm(tpl)}" rel="noopener">${s.formBtn(h)}</a></p>`)).join('\n')}
+${sec('04', s.prTitle, `<p class="muted">${s.prText}</p>`)}
+${sec('05', s.showTitle, `<p class="muted">${s.showText}</p>`)}
+${sec('//', s.rulesTitle, `<ul class="rules">${s.rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ul><p class="muted">${s.noGh} <a href="mailto:${CONTACT}">${CONTACT}</a>${lang === 'zh' ? '。' : '.'}</p>`)}
+${listPageLd(lang, 'WebPage', s.title, s.desc, '/submit/')}`;
+  return layout({ lang, title: s.title, description: s.desc, path: '/submit/', body, active: 'submit' });
+}
+
+// ---------- community showcase ----------
+const SHOWCASE = {
+  en: {
+    title: 'Tools made by indie developers, for indie developers', short: 'Community showcase',
+    desc: 'Tools built by indie developers that help other indie developers build, launch and run their products. Each one has a free plan or an indie discount, and was submitted by its maker.',
+    lede: 'Products that indie developers built to help other indie developers. Every entry has a free plan or a discount for indie developers, and was submitted by its own maker through a pull request.',
+    notice: '<b>Community-submitted.</b> These are not perks we verify: descriptions come from the makers, and IndiePerks does not check pricing or vouch for the products. They are kept separate from the perks lists and data.json.',
+    free: 'free plan', offer: 'indie offer', os: 'open source', by: 'by', code: 'code ↗',
+    empty: '// no entries yet. Built something that helps indie developers? Be the first.',
+    addTitle: 'Add your tool', add: 'Open a pull request that adds one file to <code>data/showcase/</code>. A maintainer reviews it against the rules below. <a href="' + CONTRIB + '#community-showcase">How to submit →</a>',
+    rules: ['It helps indie developers build, launch, sell or run a product.', 'It is live and usable today, not a waitlist or a landing page.', 'It has a free plan, or a clear discount for indie developers.', 'You are the maker, and you submit it yourself. One product per maker.', 'Plain description, no superlatives, no referral or tracking links.'],
+    rulesTitle: 'What gets in',
+  },
+  zh: {
+    title: '独立开发者做给独立开发者的工具', short: '社区作品',
+    desc: '独立开发者做的、能帮其他独立开发者开发、上线和运营产品的工具。每个都有免费档或独立开发者折扣，由作者本人提交。',
+    lede: '独立开发者做的、帮助其他独立开发者的产品。每一条都有免费档，或者给独立开发者的折扣，并且由作者本人通过 Pull Request 提交。',
+    notice: '<b>社区提交。</b>这些不是我们核实的优惠：介绍由作者提供，IndiePerks 不核实价格，也不为产品背书。它们和优惠清单、data.json 分开存放。',
+    free: '免费档', offer: '独立开发者优惠', os: '开源', by: '作者', code: '源码 ↗',
+    empty: '// 还没有作品。做了帮助独立开发者的工具？欢迎成为第一个。',
+    addTitle: '提交你的工具', add: '开一个 Pull Request，在 <code>data/showcase/</code> 下加一个文件。维护者会按下面的规则审核。<a href="' + CONTRIB + '#community-showcase">提交方法（英文）→</a>',
+    rules: ['能帮独立开发者开发、上线、收款或运营产品。', '现在就能用，不是等候名单或只有落地页。', '有免费档，或者明确的独立开发者折扣。', '你是作者本人并亲自提交，每位作者限一个产品。', '介绍平实，不用夸张形容词，不带推荐链接或跟踪参数。'],
+    rulesTitle: '收录标准',
+  },
+};
+
+function showcaseCard(x, i, lang) {
+  const s = SHOWCASE[lang];
+  const zh = lang === 'zh';
+  const perk = [x.free_plan && [s.free, zh ? x.free_plan_zh ?? x.free_plan : x.free_plan], x.indie_offer && [s.offer, zh ? x.indie_offer_zh ?? x.indie_offer : x.indie_offer]].filter(Boolean);
+  return `<article class="card show reveal" style="--i:${i % 12}">
+  <div class="card-head"><span class="cat mono">${esc(SHOWCASE_CATEGORIES[x.category][lang])}</span><span class="tag mono">#community</span></div>
+  <h2><a href="${esc(x.url)}" rel="noopener ugc">${esc(x.name)}</a></h2>
+  <p class="summary">${esc(zh ? x.summary_zh ?? x.summary : x.summary)}</p>
+  <ul class="perks">${perk.map(([k, v]) => `<li><span class="mono good-text">${k}</span> ${esc(v)}</li>`).join('')}</ul>
+  <div class="meta mono"><a class="by" href="https://github.com/${esc(x.maker)}" rel="noopener ugc">${s.by} @${esc(x.maker)}</a>${x.open_source ? `<a href="${esc(x.repo)}" rel="noopener ugc">${s.os} · ${s.code}</a>` : ''}</div>
+</article>`;
+}
+
+function showcasePage(lang) {
+  const s = SHOWCASE[lang];
+  const items = [...showcase.items].sort((a, b) => b.added.localeCompare(a.added) || a.name.localeCompare(b.name));
+  const body = `<h1 class="page-title">${s.title}</h1>
+<p class="lede">${s.lede}</p>
+<p class="notice">${s.notice}</p>
+${items.length ? `<div class="grid">${items.map((x, i) => showcaseCard(x, i, lang)).join('\n')}</div>` : `<p class="muted mono">${s.empty}</p>`}
+<section class="subsec reveal"><h2 class="sec"><span class="mono" aria-hidden="true">// </span>${s.addTitle}</h2><p class="muted">${s.add}</p>
+<h3>${s.rulesTitle}</h3><ul class="rules">${s.rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ul></section>
+${items.length ? listPageLd(lang, 'CollectionPage', s.short, s.desc, '/showcase/') : ''}`;
+  // An empty page has nothing worth indexing; it starts being indexed with the first entry.
+  return layout({ lang, title: s.short, description: s.desc, path: '/showcase/', body, active: 'showcase', noindex: !items.length });
+}
+
 // Feeds carry a CSS stylesheet plus a few XHTML elements (namespace h:) so that opening one in a browser shows a
 // readable "this is a feed, here's how to subscribe" page instead of a raw XML tree. Chrome removed XSLT in 2026,
 // so CSS is the way that works in every browser. Feed readers ignore the h: elements.
@@ -1233,6 +1481,10 @@ const pages = [
   { path: '/', langs: LANGS, lastmod: allOffersUpdated },
   { path: '/changes/', langs: LANGS, lastmod: allOffersUpdated },
   { path: '/subscribe/', langs: LANGS, lastmod: ABOUT_UPDATED },
+  { path: '/submit/', langs: LANGS, lastmod: SUBMIT_UPDATED },
+  ...(applyGuides.length ? [{ path: '/apply/', langs: LANGS, lastmod: maxDate(applyGuides.flatMap((g) => [g.en.updated, g.zh.updated])) }] : []),
+  ...applyGuides.map((g) => ({ path: `/apply/${g.slug}/`, langs: LANGS, lastmod: maxDate([g.en.updated, g.zh.updated]) })),
+  ...(showcase.items.length ? [{ path: '/showcase/', langs: LANGS, lastmod: maxDate([SUBMIT_UPDATED, ...showcase.items.map((x) => x.added)]) }] : []),
   { path: '/about/', langs: LANGS, lastmod: maxDate([ABOUT_UPDATED, allOffersUpdated]) },
   { path: '/blog/', langs: LANGS, lastmod: maxDate([...posts.en.map((n) => n.updated), ABOUT_UPDATED]) },
   ...posts.en.map((n) => ({ path: `/blog/${n.slug}/`, langs: n.hasZh ? LANGS : ['en'], lastmod: maxDate([n.updated, posts.zh.find((z) => z.slug === n.slug)?.updated]) })),
@@ -1261,6 +1513,10 @@ for (const lang of LANGS) {
   for (const id of Object.keys(ALTERNATIVES)) write(at(`alternatives/${id}/index.html`), alternativesPage(byId(id), lang));
   for (const o of offers) write(at(`o/${o.id}/index.html`), offerPage(o, lang));
   write(at('subscribe/index.html'), subscribePage(lang));
+  write(at('submit/index.html'), submitPage(lang));
+  if (applyGuides.length) write(at('apply/index.html'), applyIndex(lang));
+  for (const g of applyGuides) write(at(`apply/${g.slug}/index.html`), applyPage(g, lang));
+  write(at('showcase/index.html'), showcasePage(lang));
   // RSS: changes (one item per data change), blog, and both together (the one we promote)
   const changeItems = allChanges(lang).slice(0, 50).map((c) => ({ title: `${c.offer.name}: ${c.note}`, link: `${SITE}${PREFIX[lang]}/o/${c.offer.id}/`, guid: `${lang}-${c.offer.id}-${c.date}-${c.note.slice(0, 20)}`, date: c.date, description: c.note, category: lang === 'zh' ? '变更' : 'change' }));
   const postItems = posts[lang].map((n) => ({ title: n.title, link: `${SITE}${postUrl(n, lang)}`, date: n.date, description: n.summary, category: lang === 'zh' ? '博客' : 'blog' }));

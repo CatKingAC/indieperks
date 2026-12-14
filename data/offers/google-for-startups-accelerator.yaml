@@ -1,0 +1,30 @@
+id: google-for-startups-accelerator
+name: Google for Startups Accelerator
+provider: Google
+hq: US
+kind: support
+category: accelerator
+summary: Equity-free three-month programs with Google mentors and product credits, for startups with traction
+self_apply: true
+details:
+- Equity-free support for the duration of the program
+- Dedicated mentoring from Google teams, technical project support and early access to AI products
+- Eligible startups receive product credits; Cloud credits are reviewed separately
+- Regional programs for the Americas, Europe/Middle East/Africa and Asia Pacific
+gotchas:
+- Aimed at startups showing traction, ideally between Seed and Series A, with a committed CTO or technical lead
+- Each regional program has its own requirements and dates
+url: https://startup.google.com/programs/accelerator/
+sources:
+- url: https://startup.google.com/programs/accelerator/
+last_verified: 2026-12-14
+zh:
+  summary: 不占股的三个月加速项目，有 Google 导师和产品额度，适合已经有起色的创业公司
+  details:
+  - 项目期间的支持不占任何股份
+  - Google 团队的专门辅导、技术项目支持，以及抢先使用 AI 产品
+  - 符合条件的公司有产品额度，Cloud 额度另外审核
+  - 分美洲、欧洲/中东/非洲、亚太三个地区项目
+  gotchas:
+  - 面向有一定增长的公司，最好在种子轮到 A 轮之间，CTO 或技术负责人要投入参加项目
+  - 每个地区项目的要求和时间不一样

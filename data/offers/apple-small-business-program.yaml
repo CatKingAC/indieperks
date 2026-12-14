@@ -1,0 +1,31 @@
+id: apple-small-business-program
+name: App Store Small Business Program
+provider: Apple
+hq: US
+kind: support
+category: payments
+summary: 15% App Store commission instead of 30% for developers who made up to $1M the year before
+self_apply: true
+details:
+- Reduced commission of 15% on paid apps and In-App Purchases
+- 'Who qualifies: developers new to the App Store, and existing developers with up to $1M in proceeds across all their apps in the prior calendar year'
+- 'To enroll: be the Account Holder in the Apple Developer Program, accept the latest Paid Apps agreement in App Store Connect, and list any Associated Developer Accounts'
+gotchas:
+- Enrollment is not automatic; you have to apply through the enrollment page
+- If you pass $1M in the current year, the standard commission applies to later sales
+- All your Associated Developer Accounts count toward the $1M together
+url: https://developer.apple.com/app-store/small-business-program/
+sources:
+- url: https://developer.apple.com/app-store/small-business-program/
+last_verified: 2026-12-14
+zh:
+  name: App Store 小型企业计划
+  summary: 上一年收入不超过 100 万美元的开发者，App Store 抽成从 30% 降到 15%
+  details:
+  - 付费 App 和 App 内购买的佣金降到 15%
+  - 适用对象：新加入 App Store 的开发者，以及上一个自然年所有 App 收入合计不超过 100 万美元的开发者
+  - 申请方式：以 Apple Developer Program 账户持有人身份，在 App Store Connect 接受最新的付费 App 协议，并列出所有关联开发者账户
+  gotchas:
+  - 不会自动生效，要在申请页面主动报名
+  - 当年收入超过 100 万美元后，之后的销售按标准佣金计算
+  - 所有关联开发者账户的收入合并计算 100 万美元的门槛

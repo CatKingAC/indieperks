@@ -1,0 +1,31 @@
+id: miracleplus
+name: MiraclePlus
+provider: MiraclePlus
+hq: CN
+kind: support
+category: accelerator
+summary: Beijing accelerator for early-stage startups in China; $300K for 7%, no business plan needed to apply
+self_apply: true
+details:
+- '$300,000 (or the RMB equivalent) for 7% equity'
+- Selected teams join a three-month accelerator camp in Beijing
+- No business plan needed to apply
+- Applications open per batch
+gotchas:
+- It is an equity investment, not free help
+- Check the homepage for the next batch's deadline
+url: https://www.miracleplus.com/
+sources:
+- url: https://www.miracleplus.com/
+last_verified: 2026-12-14
+zh:
+  name: 奇绩创坛
+  summary: 面向中国早期创业公司的北京加速器，30 万美元换 7% 股份，申请不需要商业计划书
+  details:
+  - 投资 30 万美元（或等值人民币），占股 7%
+  - 入选团队到北京参加三个月的加速营
+  - 申请不需要商业计划书
+  - 按批次申请
+  gotchas:
+  - 这是股权投资，不是免费帮助
+  - 下一批的截止时间以官网首页为准

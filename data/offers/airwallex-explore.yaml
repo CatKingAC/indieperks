@@ -1,0 +1,32 @@
+id: airwallex-explore
+name: Airwallex Explore plan
+provider: Airwallex
+hq: SG
+kind: support
+category: payments
+summary: Multi-currency business account with a $0 Explore plan (US pricing); businesses registered in mainland China can also apply
+self_apply: true
+details:
+- 'US pricing page, Explore plan: $0 per user a month, with up to 10 free Spend users'
+- 'US pricing page: FX 0.5% above interbank rates for major currencies, 1.0% for others; free batch transfers to 120+ countries; SWIFT transfers $15 to $25'
+- Businesses registered in mainland China can apply for an Airwallex account as a company, partnership or sole trader, with a business licence and ID documents
+gotchas:
+- Some business types (for example live streaming, gaming and online marketplaces) get extra questionnaires
+- Plans and fees differ by region; the pricing above is the US page, so check the page for the region your business is registered in
+url: https://www.airwallex.com/pricing
+sources:
+- url: https://www.airwallex.com/pricing
+- url: https://help.airwallex.com/hc/en-gb/articles/900001756926-Documents-required-for-companies-in-China
+  note: Applying with a business registered in mainland China
+  note_zh: 用中国大陆注册的公司申请
+last_verified: 2026-12-14
+zh:
+  name: Airwallex 空中云汇 Explore 免费计划
+  summary: 多币种企业账户，美国定价页上的 Explore 计划 0 美元；中国大陆注册的公司也可以申请
+  details:
+  - 美国定价页，Explore 计划：每用户每月 0 美元，最多 10 个免费 Spend 用户
+  - 美国定价页：主要货币换汇比银行间汇率高 0.5%，其他货币高 1.0%；批量转账到 120 多个国家免费；SWIFT 电汇每笔 15 到 25 美元
+  - 中国大陆注册的企业可以以公司、合伙企业或个体户身份申请 Airwallex 账户，需要营业执照和身份证件
+  gotchas:
+  - 直播、游戏、电商平台等业务要额外填问卷
+  - 各地区的计划和费用不一样，上面是美国定价页的价格，请看你公司注册地对应的页面

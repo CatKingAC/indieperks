@@ -17,7 +17,7 @@ details:
 gotchas:
 - You need your 18-character Google Cloud billing account ID
 - Email domain must match the website domain
-- The page says websites with too much AI-generated content are screened out
+- The page says Google screens for AI-generated websites and may reject applications with a lot of AI-generated content
 url: https://cloud.google.com/startup
 sources:
 - url: https://cloud.google.com/startup
@@ -37,4 +37,4 @@ zh:
   gotchas:
   - 申请要 18 位的 Google Cloud 账单账号 ID
   - 邮箱域名要和官网域名一致
-  - 页面说会筛查 AI 生成内容太多的官网
+  - 页面说会筛查 AI 生成的网站，AI 生成内容很多的申请可能被拒

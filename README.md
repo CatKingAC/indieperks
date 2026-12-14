@@ -68,6 +68,9 @@ Found something outdated, wrong or missing? You don't need to write code.
 
 1. **Easiest:** [open an issue](https://github.com/CatKingAC/indieperks/issues/new/choose) with the official link and the relevant quote.
 2. **Edit directly:** each offer is one YAML file in [`data/offers/`](data/offers). Copy an existing one, edit it, and open a PR. CI checks the format for you.
+3. **Built a tool for indie developers?** Add it to the [community showcase](https://indieperks.dev/showcase/) with a PR. It needs a free plan or an indie discount.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the rules and every way to help, or the [submit page](https://indieperks.dev/submit/) on the site.
 
 > [!IMPORTANT]
 > **One rule: official sources only.** Blog posts, Reddit threads, memory and AI answers don't count. Link the provider's own page and quote it.
@@ -83,12 +86,13 @@ hq: US                        # ISO country code of the provider's headquarters
 # region_limit:               # only when the official page restricts by region
 #   kind: no-cn               # no-cn | cn-id | partial
 #   note: ...                 # English, plus note_zh in Chinese
-kind: credits                 # credits | free-tier
-category: hosting             # hosting | database | ai | devtools | email | company
+kind: credits                 # credits | free-tier | support (programs & services)
+category: hosting             # hosting | database | ai | devtools | email | company | payments | legal | accelerator
 summary: Three tiers ($10K / $100K / $350K); bootstrapped teams can apply for $10K
 max_usd: 350000
 self_apply: true              # no VC or accelerator referral needed
-over_limit: unknown           # stop-no-charge | suspend | stop-no-card | bill-after | paid-upgrade | unknown
+over_limit: unknown           # stop-no-charge | suspend | stop-no-card | bill-after | paid-upgrade | unknown (leave out for support)
+# foreign_founders: true       # only when the official page says founders abroad can use it
 details:
   - "$10K tier: bootstrapped, raised under $1M, no minimum funding required"
 gotchas:

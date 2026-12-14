@@ -1,0 +1,123 @@
+# Contributing to IndiePerks
+
+Thanks for helping. IndiePerks is only as good as its data, and most of the useful fixes come from people who just
+applied for a program or hit a limit. You don't need to write code, and you don't need to know Git.
+
+## Ways to contribute
+
+| You want to… | Do this | Needs |
+|---|---|---|
+| Suggest a perk we're missing | [Suggest a new perk](https://github.com/CatKingAC/indieperks/issues/new?template=new-offer.yml) | GitHub account |
+| Report an outdated, wrong or broken entry | [Report a change or mistake](https://github.com/CatKingAC/indieperks/issues/new?template=report-change.yml), or the button on any entry's page | GitHub account |
+| Share what happened when you applied or used it | [Share your experience](https://github.com/CatKingAC/indieperks/issues/new?template=first-hand-note.yml) | GitHub account |
+| Fix it yourself | Edit the YAML file and open a pull request (see below) | GitHub account, a fork |
+| List a tool you built for indie developers | Add it to the [community showcase](#community-showcase) with a pull request | GitHub account, a fork |
+| None of the above | Email [support@indieperks.dev](mailto:support@indieperks.dev) | Nothing |
+
+Everything happens in public: issues and pull requests are visible to anyone, so don't paste account IDs, invoices or
+anything private.
+
+## The rules
+
+1. **Data comes from official pages only.** Amounts, eligibility, limits and dates must come from the provider's own
+   page. Link it and quote the sentence you relied on. Blog posts, Reddit threads, memory and AI answers don't count
+   as a source for these fields.
+2. **First-hand notes are your own experience.** The `notes` field is for things you did yourself ("approved in two
+   days", "they asked for a company domain email"). Don't copy them from somewhere else, and don't generate them.
+3. **Community reports are labeled as such.** The application guides collect common pitfalls from public posts
+   (Reddit, Hacker News, forums). Each one links to the post it came from and is never presented as an official rule.
+4. **No affiliate or referral links.** Link the official page, not a tracking URL.
+5. **English first.** Repository content is in English. Chinese (`zh:`, `note_zh`, `text_zh`) is welcome but optional:
+   a maintainer can add it.
+
+## What we list
+
+- **Startup credits** you have to apply for (`kind: credits`).
+- **Long-term free tiers**, not short trials (`kind: free-tier`).
+- **Other help** (`kind: support`, "Programs & services"): accelerators, reduced app store fees, free legal templates and mentoring,
+  business banking with no monthly fee. These have no usage limit, so leave out `over_limit`.
+- **Incorporation** programs such as Stripe Atlas (`category: company`).
+
+We skip small SaaS products whose only perk is a free plan, coupons that expire within weeks, and anything that
+requires paying first unless it's the standard way to get the perk (Stripe Atlas, for example).
+
+## Editing a data file
+
+Each entry is one YAML file in [`data/offers/`](data/offers), named after its `id`. The full schema, with every field
+and allowed value, is in [`scripts/lib.mjs`](scripts/lib.mjs); the README has an annotated example.
+
+1. Fork the repository and create a branch.
+2. Copy a similar file (same `kind` and `category`) and edit it. Set `last_verified` to the day you read the official
+   page.
+3. If the rules changed, add an entry to `changes` with the date and a one-line note.
+4. Only set `region_limit` when the official page says the offer isn't available somewhere. Leaving it out means the
+   page states no regional restriction.
+5. Check your work:
+
+   ```bash
+   npm install
+   npm run validate   # schema check, the same one CI runs
+   npm run build      # optional: generate the site into dist/
+   ```
+
+6. Open a pull request and fill in the template. CI runs `validate` and `build` as the required `check`; a maintainer
+   reviews the source and merges.
+
+## Community showcase
+
+The [showcase](https://indieperks.dev/showcase/) lists tools that indie developers built to help other indie developers.
+It is separate from the perks data: entries are written by their makers, labeled "community-submitted" on the site,
+and not verified by IndiePerks.
+
+**What gets in**
+
+- It helps indie developers build, launch, sell or run a product (dev tools, analytics, payments, launch and
+  marketing, design, admin). Consumer apps and general productivity tools don't qualify.
+- It is live and usable today: no waitlists, no landing-page-only products.
+- It has a free plan, or a clear discount for indie developers (`free_plan` or `indie_offer`; at least one is required).
+- You are the maker and you open the pull request yourself (`maker` must be your GitHub handle; CI checks it). One
+  product per maker (CI checks that too).
+- The description is plain and accurate: what it does, no superlatives. No referral, affiliate or `utm_` links (CI
+  rejects the common ones).
+
+A maintainer reviews every entry and can decline anything that doesn't fit. Entries whose site goes down, or whose free
+plan or discount disappears, are removed.
+
+**How to submit**
+
+Add one file, `data/showcase/<id>.yaml`, and open a pull request:
+
+```yaml
+id: my-tool                      # lowercase, digits and hyphens; must match the file name
+name: My Tool                    # 40 characters at most
+url: https://mytool.dev          # https only, no referral or tracking parameters
+maker: your-github-handle        # must be the account opening the pull request
+category: analytics              # build | launch | analytics | payments | design | ops
+summary: Privacy-friendly analytics for small sites, one script tag   # one sentence, 140 characters at most
+free_plan: Free up to 10K pageviews a month                          # what you get without paying
+# indie_offer: 50% off for bootstrapped teams with under $10K MRR    # or a discount for indie developers
+# open_source: true              # needs repo
+# repo: https://github.com/you/my-tool
+# summary_zh / free_plan_zh / indie_offer_zh: optional Simplified Chinese for /zh/
+added: 2026-12-14                # the day you open the pull request
+```
+
+Run `npm run validate` before opening the pull request.
+
+## Application guides
+
+`content/apply/<offer-id>.md` (English) and `<offer-id>.zh.md` (Chinese) are step-by-step guides for the big credit
+programs. Both files are required and the offer must exist. Keep the two parts apart: **official requirements** come
+from the provider's pages; **pitfalls** are community reports from public posts (forums, Hacker News, Reddit), each
+with a link and a date, written without names. Don't add a pitfall you can't link to.
+
+## Code and site changes
+
+The site is a single Node script ([`scripts/build.mjs`](scripts/build.mjs)) with no framework. Keep pages bilingual:
+every page exists in English at `/` and Simplified Chinese at `/zh/`. Open an issue first for anything bigger than a
+small fix, so we can agree on the approach.
+
+## License
+
+By contributing you agree that code is released under the MIT License and data under
+[CC BY 4.0](data/LICENSE).

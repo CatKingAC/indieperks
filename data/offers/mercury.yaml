@@ -1,0 +1,46 @@
+id: mercury
+name: Mercury business banking
+provider: Mercury
+hq: US
+kind: support
+category: payments
+summary: US business banking with no monthly fee, no minimum balance and free domestic wires; open to founders abroad
+self_apply: true
+foreign_founders: true
+region_limit:
+  kind: partial
+  note: Not available to businesses whose founders or financial controllers live in the countries on Mercury's prohibited list
+  note_zh: 创始人或财务负责人居住在 Mercury 禁止名单上国家的公司不能开户
+details:
+- Banking is $0 a month, with no minimum balance, overdraft or account-opening fees
+- ACH payments and domestic wires are free to send and receive; USD international wires are free with SHA, $15 with OUR; non-USD wires carry a 1% conversion fee
+- Supports US companies founded by people around the world
+- The company must be formed and registered in the US or a US territory, with existing or planned US operations
+gotchas:
+- You need a US company first (see Stripe Atlas)
+- The address can be in the US or abroad, but not a registered agent, P.O. box or UPS box
+- Check the prohibited countries list before applying
+url: https://mercury.com/pricing
+sources:
+- url: https://mercury.com/pricing
+- url: https://mercury.com/faq
+  note: Eligibility for founders outside the US
+  note_zh: 海外创始人的开户条件
+- url: https://support.mercury.com/hc/en-us/articles/35628854440468-Prohibited-countries
+  note: Countries Mercury can't serve
+  note_zh: Mercury 不支持的国家和地区
+  watch: false
+  watch_note: Help Center article; the country list did not come through in a text fetch, check it in a browser
+last_verified: 2026-12-14
+zh:
+  name: Mercury 美国企业账户
+  summary: 美国企业银行账户，不收月费、没有最低余额、美国境内电汇免费；海外创始人也能开
+  details:
+  - 银行服务每月 0 美元，没有最低余额、透支费和开户费
+  - ACH 和美国境内电汇收发免费；美元国际电汇选 SHA 免费、选 OUR 收 15 美元；非美元电汇收 1% 换汇费
+  - 支持世界各地的创始人开的美国公司
+  - 公司必须在美国或美国属地注册成立，并且在美国有现有或计划中的业务
+  gotchas:
+  - 要先有一家美国公司（可以看 Stripe Atlas）
+  - 地址可以在美国或海外，但不能是注册代理地址、邮政信箱或 UPS 信箱
+  - 申请前先看不支持的国家名单

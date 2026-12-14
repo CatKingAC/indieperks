@@ -1,0 +1,27 @@
+id: yc-safe
+name: YC SAFE documents
+provider: Y Combinator
+hq: US
+kind: support
+category: legal
+summary: Free post-money SAFE templates and a free tool to generate, sign and send one
+self_apply: true
+details:
+- 'US post-money SAFEs: Valuation Cap, Discount, and Uncapped MFN versions, plus a Pro Rata Side Letter and a user guide'
+- Versions for Canada, the Cayman Islands and Singapore
+- '"Send a SAFE" generates, signs and sends a SAFE for free'
+gotchas:
+- YC takes no responsibility for using them; the page says to consult a lawyer licensed where your company was formed
+url: https://www.ycombinator.com/documents
+sources:
+- url: https://www.ycombinator.com/documents
+last_verified: 2026-12-14
+zh:
+  name: YC SAFE 融资文件
+  summary: 免费的 post-money SAFE 模板，还有一个免费生成、签署和发送 SAFE 的工具
+  details:
+  - 美国版 post-money SAFE：有估值上限、有折扣、无上限 MFN 三个版本，附按比例跟投附函和使用指南
+  - 另有加拿大、开曼群岛和新加坡版本
+  - “Send a SAFE” 可以免费生成、签署并发送 SAFE
+  gotchas:
+  - YC 不对使用后果负责，页面建议咨询公司注册地的执业律师

@@ -1,0 +1,34 @@
+id: google-play-15-percent
+name: Google Play 15% service fee tier
+provider: Google
+hq: US
+kind: support
+category: payments
+summary: 15% Google Play fee on your first $1M a year if you enroll; the US, UK, EEA, Australia and Japan use newer rates
+self_apply: true
+details:
+- 'Outside the US, UK, EEA, Australia and Japan: 15% service fee on the first $1M (USD) you earn each year, 30% above $1M'
+- 'To enroll: set up a payments profile, create an Account Group in Play Console listing all Associated Developer Accounts, then accept the 15% terms'
+- The lower fee shows up from the next monthly payment cycle after you enroll
+gotchas:
+- You have to enroll; it does not apply automatically
+- Your account group must include all your Associated Developer Accounts before you can enroll
+- Fees in the US, UK, EEA, Australia and Japan follow a newer regional fee structure; check the service fee page for your region
+url: https://support.google.com/googleplay/android-developer/answer/10632485
+sources:
+- url: https://support.google.com/googleplay/android-developer/answer/10632485
+- url: https://support.google.com/googleplay/android-developer/answer/112622
+  note: Current service fees by region
+  note_zh: 各地区现行服务费
+last_verified: 2026-12-14
+zh:
+  name: Google Play 15% 服务费档
+  summary: 报名后每年前 100 万美元收入按 15% 收服务费；美国、英国、欧洲经济区、澳大利亚和日本按新费率
+  details:
+  - 美国、英国、欧洲经济区、澳大利亚和日本以外：每年前 100 万美元收入收 15% 服务费，超过部分收 30%
+  - 报名方式：设置付款资料，在 Play 管理中心创建账号组并列出所有关联开发者账号，然后接受 15% 服务条款
+  - 报名后从下一个月度付款周期开始按低费率结算
+  gotchas:
+  - 需要主动报名，不会自动生效
+  - 账号组必须先包含你所有的关联开发者账号才能报名
+  - 美国、英国、欧洲经济区、澳大利亚和日本按新的分地区费率结算，请查看你所在地区的服务费页面

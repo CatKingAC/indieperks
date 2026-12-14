@@ -1,29 +1,58 @@
-name: Suggest a new offer
-description: Credits, a startup program or a long-term free tier useful to indie developers
+name: Suggest a new perk
+description: Credits, a long-term free tier, or non-cash help (accelerator, legal, tax, incorporation, payments) useful to indie developers
+title: "[new] "
 labels: [new-offer]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Everything here is public. Please link the provider's **official page** and quote it: blog posts and AI answers can't be used as a source. See [CONTRIBUTING](https://github.com/CatKingAC/indieperks/blob/main/CONTRIBUTING.md) for what we list.
   - type: input
     id: name
-    attributes: { label: Name }
+    attributes: { label: Name, placeholder: "Example: Cloudflare for Startups" }
     validations: { required: true }
   - type: input
     id: url
-    attributes: { label: Official page }
+    attributes: { label: Official page, placeholder: "https://" }
     validations: { required: true }
-  - type: input
-    id: hq
-    attributes:
-      label: Company headquarters
-      description: Country where the provider is based, and any regional limits the official page states (for example "not available in mainland China" or "needs Chinese real-name verification")
   - type: dropdown
     id: kind
     attributes:
       label: Type
-      options: [Startup credits (application required), Long-term free tier]
+      options:
+        - Startup credits (application required)
+        - Long-term free tier
+        - Non-cash help (accelerator, legal, tax, accounting, incorporation, payments)
     validations: { required: true }
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options: [Hosting & compute, Databases, AI models, Dev tools, Email, Incorporation, Banking & payments, Legal & accounting, Accelerators, Other]
+    validations: { required: true }
+  - type: dropdown
+    id: self_apply
+    attributes:
+      label: Can an indie developer get it without VC or accelerator backing?
+      options: ["Yes", "No", "Not sure"]
+    validations: { required: true }
+  - type: input
+    id: hq
+    attributes:
+      label: Company headquarters and regional limits
+      description: Country where the provider is based, and any regional limits the official page states (for example "not available in mainland China" or "needs Chinese real-name verification")
   - type: textarea
     id: details
     attributes:
       label: Details
-      description: Amount, eligibility, and what happens when you exceed the limit. Please quote the official page.
+      description: Amount, eligibility, whether a card is needed, and what happens when you exceed the limit. Quote the official page.
     validations: { required: true }
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Checks
+      options:
+        - label: I read the official page myself, and the details above come from it
+          required: true
+        - label: This is not a referral or affiliate link
+          required: true
