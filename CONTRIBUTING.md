@@ -104,6 +104,13 @@ added: 2026-12-14                # the day you open the pull request
 
 Run `npm run validate` before opening the pull request.
 
+## Application guides
+
+`content/apply/<offer-id>.md` (English) and `<offer-id>.zh.md` (Chinese) are step-by-step guides for the big credit
+programs. Both files are required and the offer must exist. Keep the two parts apart: **official requirements** come
+from the provider's pages; **pitfalls** are community reports from public posts (forums, Hacker News, Reddit), each
+with a link and a date, written without names. Don't add a pitfall you can't link to.
+
 ## Code and site changes
 
 The site is a single Node script ([`scripts/build.mjs`](scripts/build.mjs)) with no framework. Keep pages bilingual:

@@ -266,6 +266,35 @@ function loadPosts() {
   return out;
 }
 const posts = loadPosts();
+
+// ---------- application guides ----------
+// content/apply/<offer-id>.md (English) and <offer-id>.zh.md: how to apply for one big program, and the pitfalls people
+// reported in public (each with a link). Both languages are required, and the offer must exist.
+const APPLY_DIR = join(ROOT, 'content', 'apply');
+function loadApplyGuides() {
+  if (!existsSync(APPLY_DIR)) return [];
+  const files = readdirSync(APPLY_DIR).filter((f) => f.endsWith('.md') && !f.endsWith('.zh.md')).sort();
+  return files.map((file) => {
+    const slug = file.replace(/\.md$/, '');
+    const zhFile = `${slug}.zh.md`;
+    if (!existsSync(join(APPLY_DIR, zhFile))) throw new Error(`content/apply/${file}: missing ${zhFile}`);
+    const read = (f) => {
+      const raw = readFileSync(join(APPLY_DIR, f), 'utf8');
+      const m = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+      if (!m) throw new Error(`content/apply/${f}: missing front matter`);
+      const meta = YAML.parse(m[1]);
+      for (const k of ['title', 'summary', 'offer', 'updated']) if (!meta[k]) throw new Error(`content/apply/${f}: missing ${k}`);
+      const updated = meta.updated instanceof Date ? meta.updated.toISOString().slice(0, 10) : String(meta.updated);
+      return { ...meta, updated, html: marked.parse(m[2]) };
+    };
+    const g = { slug, en: read(file), zh: read(zhFile) };
+    if (g.en.offer !== slug || g.zh.offer !== slug) throw new Error(`content/apply/${file}: offer must be ${slug} (the file name)`);
+    if (!offers.some((o) => o.id === slug)) throw new Error(`content/apply/${file}: no offer with id ${slug}`);
+    return g;
+  });
+}
+const applyGuides = loadApplyGuides();
+const applyGuideFor = (id) => applyGuides.find((g) => g.slug === id);
 const postUrl = (n, lang) => `${lang === 'zh' && n.hasZh ? '/zh' : ''}/blog/${n.slug}/`;
 
 // ---------- dates for sitemap lastmod ----------
@@ -438,7 +467,7 @@ function indexPage(lang) {
   <p class="term mono" aria-hidden="true"><span class="prompt">$</span> <span class="typed">${t.heroCmd}</span></p>
   <h1>${t.heroH1}</h1>
   <p class="lede">${t.heroLede(offers.length)}</p>
-  <p class="guides mono">${Object.keys(GUIDES).map((g) => `<a class="chip" href="${p}/${g}/">#${esc(GUIDES[g][lang].h1)}</a>`).join('')}${Object.keys(LISTS).map((g) => `<a class="chip" href="${p}/${g}/">#${esc(LISTS[g][lang].chip)}</a>`).join('')}<a class="chip" href="${p}/discontinued/">#${esc(DISCONTINUED[lang].chip)}</a><a class="chip" href="${p}/alternatives/">#${lang === 'zh' ? '免费替代方案' : 'alternatives'}</a><a class="chip" href="${p}/showcase/">#${lang === 'zh' ? '社区作品' : 'community-showcase'}</a><a class="chip add" href="${p}/submit/">+ ${lang === 'zh' ? '提交优惠' : 'submit a perk'}</a></p>
+  <p class="guides mono">${Object.keys(GUIDES).map((g) => `<a class="chip" href="${p}/${g}/">#${esc(GUIDES[g][lang].h1)}</a>`).join('')}${Object.keys(LISTS).map((g) => `<a class="chip" href="${p}/${g}/">#${esc(LISTS[g][lang].chip)}</a>`).join('')}<a class="chip" href="${p}/discontinued/">#${esc(DISCONTINUED[lang].chip)}</a><a class="chip" href="${p}/alternatives/">#${lang === 'zh' ? '免费替代方案' : 'alternatives'}</a><a class="chip" href="${p}/apply/">#${lang === 'zh' ? '申请攻略' : 'application-guides'}</a><a class="chip" href="${p}/showcase/">#${lang === 'zh' ? '社区作品' : 'community-showcase'}</a><a class="chip add" href="${p}/submit/">+ ${lang === 'zh' ? '提交优惠' : 'submit a perk'}</a></p>
   <dl class="stats mono">
     <div><dt>${t.stats[0]}</dt><dd data-countup="${offers.length}">${offers.length}</dd></div>
     <div><dt>${t.stats[1]}</dt><dd data-countup="${selfApply}">${selfApply}</dd></div>
@@ -1002,6 +1031,7 @@ function offerPage(o, lang) {
   <dt>${t.facts.official}</dt><dd><a href="${esc(o.url)}" rel="noopener">${esc(o.url)}</a></dd>
 </dl>
 ${howTo(o, v, lang)}
+${applyGuideFor(o.id) ? `<p class="guide-link"><a class="btn" href="${p}/apply/${o.id}/">${lang === 'zh' ? '申请攻略：步骤和大家踩过的坑 →' : 'Application guide: steps and reported pitfalls →'}</a></p>` : ''}
 <h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${t.details}</h2>
 ${list(v.details)}
 ${v.gotchas.length ? `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${t.gotchas}</h2>${list(v.gotchas)}` : ''}
@@ -1231,6 +1261,58 @@ ${listPageLd(lang, 'WebPage', t.subTitle, t.subDesc, '/subscribe/')}`;
   return layout({ lang, title: t.subTitle, description: t.subDesc, path: '/subscribe/', body, active: 'subscribe' });
 }
 
+// ---------- application guide pages ----------
+const APPLY = {
+  en: {
+    title: 'Application guides for startup credit programs', short: 'Application guides',
+    desc: 'How to apply for AWS Activate, Google for Startups and Microsoft for Startups: official requirements, steps, and the rejection reasons founders reported in public.',
+    lede: 'Step-by-step guides for the big credit programs. Each one separates what the official page requires from the pitfalls founders have reported in public, with a link to every report.',
+    note: 'Requirements come from the official pages. Pitfalls are community reports, linked to where they were posted: patterns to check, not official rules.',
+    back: '← all application guides', entry: 'Entry with current terms', updated: 'updated', share: 'Applied recently? Share what happened →',
+  },
+  zh: {
+    title: '创业额度申请攻略', short: '申请攻略',
+    desc: 'AWS Activate、Google for Startups、微软创业计划怎么申请：官方条件、申请步骤，以及创始人公开反馈过的被拒原因和坑。',
+    lede: '大额度创业项目的一步步申请攻略。每篇都把官方页面写的条件，和创始人公开反馈过的坑分开写，每条反馈都附原帖链接。',
+    note: '条件来自官方页面。踩坑部分是社区反馈，附原帖链接：可以拿来对照检查，但不是官方规则。',
+    back: '← 所有申请攻略', entry: '查看条目和最新条款', updated: '更新于', share: '最近申请过？分享你的经历 →',
+  },
+};
+
+function applyPage(g, lang) {
+  const a = APPLY[lang];
+  const p = PREFIX[lang];
+  const d = g[lang];
+  const o = byId(g.slug);
+  const t = T[lang];
+  const url = `${SITE}${p}/apply/${g.slug}/`;
+  const og = ogImage(`/og/${lang === 'zh' ? 'zh/' : ''}apply/${g.slug}.png`, {
+    lang, title: d.title, sub: d.summary, kicker: lang === 'zh' ? '#申请攻略' : '#apply-guide', tags: [`#${o.provider}`, d.updated],
+  });
+  const body = `<p class="crumbs mono"><a href="${p}/apply/">~/apply</a> / <b>${esc(g.slug)}</b></p>
+<article class="prose">
+  <h1 class="page-title">${esc(d.title)}</h1>
+  <p class="mono muted">${a.updated} <time datetime="${d.updated}">${d.updated}</time> · <a href="${p}/o/${o.id}/">${esc(a.entry)}</a></p>
+  ${d.html}
+</article>
+<p class="actions"><a class="btn ghost" href="${p}/o/${o.id}/">${esc(view(o, lang).name)} →</a><a class="btn ghost" href="${p}/apply/">${a.back}</a></p>
+${ld({ '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.summary, inLanguage: HTML_LANG[lang], dateModified: `${d.updated}T00:00:00Z`, author: [{ '@type': 'Organization', name: 'IndiePerks', url: `${SITE}/` }], publisher: { '@type': 'Organization', name: 'IndiePerks', url: `${SITE}/`, logo: { '@type': 'ImageObject', url: `${SITE}/apple-touch-icon.png` } }, image: [`${SITE}${og}`], mainEntityOfPage: url })}
+${breadcrumbs([[t.home, `${p}/`], [a.short, `${p}/apply/`], [d.title, `${p}/apply/${g.slug}/`]])}`;
+  return layout({ lang, title: d.title, description: d.summary, path: `/apply/${g.slug}/`, body, active: 'perks', ogType: 'article', og });
+}
+
+function applyIndex(lang) {
+  const a = APPLY[lang];
+  const p = PREFIX[lang];
+  const body = `<h1 class="page-title">${a.title}</h1>
+<p class="lede">${a.lede}</p>
+<ul class="related">${applyGuides.map((g) => `<li><a href="${p}/apply/${g.slug}/">${esc(g[lang].title)}</a><span class="muted">${esc(g[lang].summary)}</span></li>`).join('')}</ul>
+<p class="muted">${a.note}</p>
+<p><a class="btn ghost" href="${REPO}/issues/new?template=first-hand-note.yml" rel="noopener">${a.share}</a></p>
+${listPageLd(lang, 'CollectionPage', a.short, a.desc, '/apply/')}`;
+  return layout({ lang, title: a.title, description: a.desc, path: '/apply/', body, active: 'perks' });
+}
+
 // ---------- submit ----------
 // How to send a new perk, a correction, a first-hand note or a showcase entry. Everything goes through the public repo.
 const SUBMIT_UPDATED = '2026-12-14'; // bump when the submit or showcase page text changes (sitemap lastmod)
@@ -1396,6 +1478,8 @@ const pages = [
   { path: '/changes/', langs: LANGS, lastmod: allOffersUpdated },
   { path: '/subscribe/', langs: LANGS, lastmod: ABOUT_UPDATED },
   { path: '/submit/', langs: LANGS, lastmod: SUBMIT_UPDATED },
+  ...(applyGuides.length ? [{ path: '/apply/', langs: LANGS, lastmod: maxDate(applyGuides.flatMap((g) => [g.en.updated, g.zh.updated])) }] : []),
+  ...applyGuides.map((g) => ({ path: `/apply/${g.slug}/`, langs: LANGS, lastmod: maxDate([g.en.updated, g.zh.updated]) })),
   ...(showcase.items.length ? [{ path: '/showcase/', langs: LANGS, lastmod: maxDate([SUBMIT_UPDATED, ...showcase.items.map((x) => x.added)]) }] : []),
   { path: '/about/', langs: LANGS, lastmod: maxDate([ABOUT_UPDATED, allOffersUpdated]) },
   { path: '/blog/', langs: LANGS, lastmod: maxDate([...posts.en.map((n) => n.updated), ABOUT_UPDATED]) },
@@ -1426,6 +1510,8 @@ for (const lang of LANGS) {
   for (const o of offers) write(at(`o/${o.id}/index.html`), offerPage(o, lang));
   write(at('subscribe/index.html'), subscribePage(lang));
   write(at('submit/index.html'), submitPage(lang));
+  if (applyGuides.length) write(at('apply/index.html'), applyIndex(lang));
+  for (const g of applyGuides) write(at(`apply/${g.slug}/index.html`), applyPage(g, lang));
   write(at('showcase/index.html'), showcasePage(lang));
   // RSS: changes (one item per data change), blog, and both together (the one we promote)
   const changeItems = allChanges(lang).slice(0, 50).map((c) => ({ title: `${c.offer.name}: ${c.note}`, link: `${SITE}${PREFIX[lang]}/o/${c.offer.id}/`, guid: `${lang}-${c.offer.id}-${c.date}-${c.note.slice(0, 20)}`, date: c.date, description: c.note, category: lang === 'zh' ? '变更' : 'change' }));
