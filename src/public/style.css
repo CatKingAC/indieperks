@@ -314,3 +314,6 @@ ul.rules li { color: color-mix(in srgb, var(--fg) 88%, var(--muted)); margin: 4p
 /* The submit link lives in the footer and the home page on small phones */
 @media (max-width: 560px) { nav a[href$="/submit/"]:not([aria-current]) { display: none; } }
 .card.show .good-text { color: var(--accent); }
+.guide-link { margin: 22px 0 6px; }
+.prose input[type="checkbox"] { accent-color: var(--accent); margin-right: 6px; }
+.prose ul:has(> li > input[type="checkbox"]) { list-style: none; padding-left: 0; }
