@@ -83,6 +83,16 @@ and not verified by IndiePerks.
 A maintainer reviews every entry and can decline anything that doesn't fit. Entries whose site goes down, or whose free
 plan or discount disappears, are removed.
 
+**Links**
+
+- Links to showcase products, makers and repos carry `rel="ugc"` (user-generated content), as search engines ask for
+  links that users submit. A showcase entry is a listing, not a backlink.
+- `editor_pick: true` is set by maintainers only, for tools a maintainer has used and vouches for. Those entries show
+  `#editor-pick` and their product link is a normal followed link. CI rejects a pull request from anyone else that
+  sets the flag or edits an entry that has it.
+- The showcase is free and there are no paid placements. If paid or sponsored placements are ever added, their links
+  must use `rel="sponsored"`.
+
 **How to submit**
 
 Add one file, `data/showcase/<id>.yaml`, and open a pull request:
