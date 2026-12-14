@@ -16,11 +16,17 @@ export const CATEGORIES = {
   devtools: { en: 'Dev tools', zh: '开发工具' },
   email: { en: 'Email', zh: '邮件' },
   company: { en: 'Incorporation', zh: '公司注册' },
+  payments: { en: 'Payments & app stores', zh: '收款和应用商店' },
+  legal: { en: 'Legal, tax & accounting', zh: '法律和财税' },
+  accelerator: { en: 'Accelerators', zh: '加速器' },
 };
 
 export const KINDS = {
   credits: { en: 'Startup credits (apply)', zh: '创业额度（要申请）' },
   'free-tier': { en: 'Long-term free tiers', zh: '长期免费档' },
+  // Help that isn't cloud credit or a free tier: accelerators, lower store fees, free legal templates, mentoring,
+  // no-fee banking. These have no usage limit, so over_limit does not apply to them.
+  support: { en: 'Programs & services', zh: '创业项目和服务' },
 };
 
 // What happens when you exceed the limit or the credits expire. One of the most important fields.
@@ -84,7 +90,10 @@ export const OfferSchema = z.strictObject({
   self_apply: z.boolean().nullable().describe('Can an indie developer apply directly, without VC or accelerator backing?'),
   needs_card: z.boolean().nullable().optional(),
   commercial_ok: z.boolean().nullable().optional(),
-  over_limit: z.enum(Object.keys(OVER_LIMIT)),
+  over_limit: z.enum(Object.keys(OVER_LIMIT)).optional(),
+  // The official page says founders who live outside the provider's country can use it (for example a US bank
+  // account open to founders abroad). Only set it when the page says so.
+  foreign_founders: z.boolean().optional(),
   details: z.array(z.string()).min(1),
   gotchas: z.array(z.string()).default([]),
   url: z.url(),
@@ -120,7 +129,7 @@ export const OfferSchema = z.strictObject({
     details: z.array(z.string()).optional(),
     gotchas: z.array(z.string()).optional(),
   }).optional(),
-});
+}).refine((o) => (o.kind === 'support') === (o.over_limit === undefined), { message: 'over_limit is required for credits and free tiers, and left out for kind: support', path: ['over_limit'] });
 
 export function loadOffers() {
   const files = readdirSync(OFFERS_DIR).filter((f) => f.endsWith('.yaml')).sort();

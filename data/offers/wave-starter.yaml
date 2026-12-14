@@ -1,0 +1,28 @@
+id: wave-starter
+name: Wave Starter
+provider: Wave
+hq: CA
+kind: free-tier
+category: legal
+summary: Free accounting and invoicing with unlimited invoices, bills and bookkeeping records
+self_apply: true
+over_limit: unknown
+details:
+- 'Starter plan at $0: unlimited estimates, invoices, bills and bookkeeping records'
+- Invoicing from the mobile app, and cash flow and customers in one dashboard
+- 'Pro plan: $19 USD a month or $190 a year'
+gotchas:
+- Prices are listed in USD and CAD; the page does not list other countries
+url: https://www.waveapps.com/pricing
+sources:
+- url: https://www.waveapps.com/pricing
+last_verified: 2026-12-14
+zh:
+  name: Wave 免费档
+  summary: 免费记账和开发票，报价单、发票、账单和记账记录都不限数量
+  details:
+  - Starter 计划 0 美元：报价单、发票、账单和记账记录不限数量
+  - 手机 App 开发票，现金流和客户在一个面板里管理
+  - Pro 计划：每月 19 美元，或每年 190 美元
+  gotchas:
+  - 价格只列了美元和加元，页面没写其他国家

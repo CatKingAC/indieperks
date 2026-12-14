@@ -34,6 +34,8 @@ anything private.
 
 - **Startup credits** you have to apply for (`kind: credits`).
 - **Long-term free tiers**, not short trials (`kind: free-tier`).
+- **Other help** (`kind: support`, "Programs & services"): accelerators, reduced app store fees, free legal templates and mentoring,
+  business banking with no monthly fee. These have no usage limit, so leave out `over_limit`.
 - **Incorporation** programs such as Stripe Atlas (`category: company`).
 
 We skip small SaaS products whose only perk is a free plan, coupons that expire within weeks, and anything that
@@ -101,6 +103,13 @@ added: 2026-12-14                # the day you open the pull request
 ```
 
 Run `npm run validate` before opening the pull request.
+
+## Application guides
+
+`content/apply/<offer-id>.md` (English) and `<offer-id>.zh.md` (Chinese) are step-by-step guides for the big credit
+programs. Both files are required and the offer must exist. Keep the two parts apart: **official requirements** come
+from the provider's pages; **pitfalls** are community reports from public posts (forums, Hacker News, Reddit), each
+with a link and a date, written without names. Don't add a pitfall you can't link to.
 
 ## Code and site changes
 
