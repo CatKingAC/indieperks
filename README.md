@@ -68,6 +68,9 @@ Found something outdated, wrong or missing? You don't need to write code.
 
 1. **Easiest:** [open an issue](https://github.com/CatKingAC/indieperks/issues/new/choose) with the official link and the relevant quote.
 2. **Edit directly:** each offer is one YAML file in [`data/offers/`](data/offers). Copy an existing one, edit it, and open a PR. CI checks the format for you.
+3. **Built a tool for indie developers?** Add it to the [community showcase](https://indieperks.dev/showcase/) with a PR. It needs a free plan or an indie discount.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the rules and every way to help, or the [submit page](https://indieperks.dev/submit/) on the site.
 
 > [!IMPORTANT]
 > **One rule: official sources only.** Blog posts, Reddit threads, memory and AI answers don't count. Link the provider's own page and quote it.

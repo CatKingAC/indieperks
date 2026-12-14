@@ -1,5 +1,5 @@
 // Shared data loading and schema. Every script reads data through this module.
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
@@ -146,3 +146,61 @@ export function daysSince(date, now = new Date()) {
 }
 
 export const STALE_DAYS = 60;
+
+// ---------- community showcase ----------
+// Tools that indie developers built for other indie developers, submitted by their makers through a pull request.
+// Kept apart from the offers: these are not verified by IndiePerks and never appear in the perks lists or data.json offers.
+export const SHOWCASE_DIR = join(ROOT, 'data', 'showcase');
+
+export const SHOWCASE_CATEGORIES = {
+  build: { en: 'Build', zh: '开发' },
+  launch: { en: 'Launch & marketing', zh: '上线和推广' },
+  analytics: { en: 'Analytics & monitoring', zh: '统计和监控' },
+  payments: { en: 'Payments & billing', zh: '收款和计费' },
+  design: { en: 'Design & content', zh: '设计和内容' },
+  ops: { en: 'Admin & operations', zh: '运营和管理' },
+};
+
+// Referral and tracking parameters are not allowed in showcase links.
+const TRACKING = /[?&](ref|via|aff|affiliate|utm_[a-z]+|fpr|referral|coupon)=/i;
+const cleanUrl = z.url().refine((u) => !TRACKING.test(u), { message: 'remove referral, affiliate and utm parameters from the link' });
+
+export const ShowcaseSchema = z.strictObject({
+  id: z.string().regex(/^[a-z0-9-]+$/, 'id may only contain lowercase letters, digits and hyphens'),
+  name: z.string().min(2).max(40),
+  url: cleanUrl,
+  repo: cleanUrl.optional(),
+  // GitHub handle of the maker who opened the pull request. Makers submit their own products only.
+  maker: z.string().regex(/^[A-Za-z0-9-]{1,39}$/, 'maker must be a GitHub handle without @'),
+  category: z.enum(Object.keys(SHOWCASE_CATEGORIES)),
+  // One plain sentence on what it does for an indie developer. No superlatives; 140 characters at most.
+  summary: z.string().min(10).max(140),
+  summary_zh: z.string().min(4).max(80).optional(),
+  // What an indie developer gets without paying, or the discount they get. At least one is required.
+  free_plan: z.string().min(4).max(140).optional(),
+  free_plan_zh: z.string().min(2).max(80).optional(),
+  indie_offer: z.string().min(4).max(140).optional(),
+  indie_offer_zh: z.string().min(2).max(80).optional(),
+  open_source: z.boolean().default(false),
+  added: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'date must be YYYY-MM-DD'),
+}).refine((s) => s.free_plan || s.indie_offer, { message: 'needs free_plan or indie_offer: the showcase only lists tools indie developers can use for free or at a discount' })
+  .refine((s) => !s.open_source || s.repo, { message: 'open_source: true needs a repo link' });
+
+export function loadShowcase() {
+  if (!existsSync(SHOWCASE_DIR)) return { items: [], errors: [] };
+  const items = [];
+  const errors = [];
+  for (const file of readdirSync(SHOWCASE_DIR).filter((f) => f.endsWith('.yaml')).sort()) {
+    const parsed = ShowcaseSchema.safeParse(YAML.parse(readFileSync(join(SHOWCASE_DIR, file), 'utf8')));
+    if (!parsed.success) {
+      errors.push({ file: `showcase/${file}`, issues: parsed.error.issues.map((i) => `${i.path.join('.') || '(root)'}: ${i.message}`) });
+      continue;
+    }
+    if (`${parsed.data.id}.yaml` !== file) {
+      errors.push({ file: `showcase/${file}`, issues: [`file name must be ${parsed.data.id}.yaml`] });
+      continue;
+    }
+    items.push(parsed.data);
+  }
+  return { items, errors };
+}

@@ -1,1 +1,8 @@
 blank_issues_enabled: true
+contact_links:
+  - name: No GitHub account? Email us
+    url: mailto:support@indieperks.dev
+    about: Send a new perk, a correction or your experience by email instead.
+  - name: How to contribute
+    url: https://github.com/CatKingAC/indieperks/blob/main/CONTRIBUTING.md
+    about: The rules, what we list, and how to edit a data file yourself.

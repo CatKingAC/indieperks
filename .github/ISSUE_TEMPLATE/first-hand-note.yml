@@ -1,0 +1,47 @@
+name: Share your experience
+description: You applied for a program or used a free tier. Tell others what happened (approved, rejected, surprise limits).
+title: "[note] "
+labels: [first-hand-note]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        First-hand notes are the part of an entry nobody else has. Accepted notes are shown on the entry's page under "Hands-on notes", with your GitHub handle unless you ask us not to.
+        **This issue is public.** Don't include account IDs, invoices, emails or anything private.
+  - type: input
+    id: offer
+    attributes:
+      label: Which entry
+      description: The name on the site, or the page URL. Not listed yet? Suggest it as a new perk first.
+    validations: { required: true }
+  - type: input
+    id: when
+    attributes:
+      label: When did this happen?
+      placeholder: "2026-12"
+    validations: { required: true }
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Outcome
+      options: [Approved, Rejected, Still waiting, Hit a limit or got charged, Other]
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you submitted, what they asked for, how long it took, the reason given if you were rejected, and anything you'd do differently.
+    validations: { required: true }
+  - type: dropdown
+    id: credit
+    attributes:
+      label: Credit
+      options: [Show my GitHub handle, Don't show my handle]
+    validations: { required: true }
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Checks
+      options:
+        - label: This is my own experience, not something I read elsewhere
+          required: true

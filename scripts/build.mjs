@@ -8,7 +8,7 @@ import { marked } from 'marked';
 import { markSvg } from './brand.mjs';
 import { renderOg } from './og.mjs';
 import { renderEmail } from './email.mjs';
-import { ROOT, loadOffers, CATEGORIES, KINDS, OVER_LIMIT, COUNTRIES, HQ_GROUPS, REGION_LIMITS, daysSince, STALE_DAYS } from './lib.mjs';
+import { ROOT, loadOffers, loadShowcase, SHOWCASE_CATEGORIES, CATEGORIES, KINDS, OVER_LIMIT, COUNTRIES, HQ_GROUPS, REGION_LIMITS, daysSince, STALE_DAYS } from './lib.mjs';
 
 export const SITE = 'https://indieperks.dev';
 const REPO = 'https://github.com/CatKingAC/indieperks';
@@ -18,7 +18,7 @@ const BLOG_DIR = join(ROOT, 'content', 'blog');
 const CONTACT = 'support@indieperks.dev';
 // Google "favorites" (formerly preferred sources): readers who add the site see it more often in Top Stories and AI answers
 const GOOGLE_FAVORITE = 'https://www.google.com/preferences/favorites?q=indieperks.dev';
-const ABOUT_UPDATED = '2026-12-10'; // bump when the About page text changes (sitemap lastmod)
+const ABOUT_UPDATED = '2026-12-14'; // bump when the About page text changes (sitemap lastmod)
 // Kit (kit.com) form ids for the monthly email, one form per language. They are public by design (Kit's own embed
 // code shows them). While an id is null the email box is hidden and only the RSS feeds are offered.
 const KIT_FORMS = { en: process.env.KIT_FORM_EN || '10315875', zh: process.env.KIT_FORM_ZH || '10315879' };
@@ -184,6 +184,8 @@ const T = {
 };
 
 const { offers, errors } = loadOffers();
+const showcase = loadShowcase();
+errors.push(...showcase.errors);
 if (errors.length) {
   console.error('Data has errors; run npm run validate first');
   process.exit(1);
@@ -302,7 +304,7 @@ function layout({ lang, title, description, path, body, active = '', head = '', 
   // Brand suffix only while the whole title stays short; Google shows the site name separately anyway.
   const full = fullTitle ?? (!title ? t.siteTitle : `${title} · IndiePerks`.length <= 65 ? `${title} · IndiePerks` : title);
   const other = lang === 'en' ? 'zh' : 'en';
-  const nav = [['/', 'perks'], ['/changes/', 'changes'], ['/blog/', 'blog'], ['/subscribe/', 'subscribe'], ['/about/', 'about']];
+  const nav = [['/', 'perks'], ['/changes/', 'changes'], ['/blog/', 'blog'], ['/subscribe/', 'subscribe'], ['/submit/', 'submit'], ['/about/', 'about']];
   const url = `${SITE}${p}${path}`;
   const hreflang = alt
     ? `<link rel="alternate" hreflang="en" href="${SITE}${path}">
@@ -359,7 +361,7 @@ ${body}
 <footer class="wrap foot">
   <nav class="cats mono" aria-label="${esc(t.categories)}">${[...Object.keys(GUIDES), ...Object.keys(LISTS), 'discontinued'].map((g) => `<a href="${p}/${g}/">#${g}</a>`).join('')}${Object.entries(CATEGORIES).map(([k, v]) => `<a href="${p}/c/${k}/">#${esc(v[lang])}</a>`).join('')}</nav>
   <p>${esc(t.footer)}</p>
-  <p class="mono">MIT (code) · CC BY 4.0 (data) · <a href="${REPO}">github</a> · <a href="${p}/about/">about</a> · <a href="${p}/subscribe/">subscribe</a> · <a href="${p}/feed.xml">rss</a> · <a href="${GOOGLE_FAVORITE}" rel="noopener">${t.favFoot}</a> · <a href="/data.json">data.json</a> · <a href="https://x.com/${X_HANDLE}">@${X_HANDLE}</a> · <a href="mailto:${CONTACT}">${CONTACT}</a></p>
+  <p class="mono">MIT (code) · CC BY 4.0 (data) · <a href="${REPO}">github</a> · <a href="${p}/about/">about</a> · <a href="${p}/submit/">submit</a> · <a href="${p}/showcase/">showcase</a> · <a href="${p}/subscribe/">subscribe</a> · <a href="${p}/feed.xml">rss</a> · <a href="${GOOGLE_FAVORITE}" rel="noopener">${t.favFoot}</a> · <a href="/data.json">data.json</a> · <a href="https://x.com/${X_HANDLE}">@${X_HANDLE}</a> · <a href="mailto:${CONTACT}">${CONTACT}</a></p>
 </footer>
 <script src="${asset('site.js')}" defer></script>
 </body>
@@ -409,7 +411,7 @@ function indexPage(lang) {
   <p class="term mono" aria-hidden="true"><span class="prompt">$</span> <span class="typed">${t.heroCmd}</span></p>
   <h1>${t.heroH1}</h1>
   <p class="lede">${t.heroLede(offers.length)}</p>
-  <p class="guides mono">${Object.keys(GUIDES).map((g) => `<a class="chip" href="${p}/${g}/">#${esc(GUIDES[g][lang].h1)}</a>`).join('')}${Object.keys(LISTS).map((g) => `<a class="chip" href="${p}/${g}/">#${esc(LISTS[g][lang].chip)}</a>`).join('')}<a class="chip" href="${p}/discontinued/">#${esc(DISCONTINUED[lang].chip)}</a><a class="chip" href="${p}/alternatives/">#${lang === 'zh' ? '免费替代方案' : 'alternatives'}</a></p>
+  <p class="guides mono">${Object.keys(GUIDES).map((g) => `<a class="chip" href="${p}/${g}/">#${esc(GUIDES[g][lang].h1)}</a>`).join('')}${Object.keys(LISTS).map((g) => `<a class="chip" href="${p}/${g}/">#${esc(LISTS[g][lang].chip)}</a>`).join('')}<a class="chip" href="${p}/discontinued/">#${esc(DISCONTINUED[lang].chip)}</a><a class="chip" href="${p}/alternatives/">#${lang === 'zh' ? '免费替代方案' : 'alternatives'}</a><a class="chip" href="${p}/showcase/">#${lang === 'zh' ? '社区作品' : 'community-showcase'}</a><a class="chip add" href="${p}/submit/">+ ${lang === 'zh' ? '提交优惠' : 'submit a perk'}</a></p>
   <dl class="stats mono">
     <div><dt>${t.stats[0]}</dt><dd data-countup="${offers.length}">${offers.length}</dd></div>
     <div><dt>${t.stats[1]}</dt><dd data-countup="${selfApply}">${selfApply}</dd></div>
@@ -1066,7 +1068,10 @@ const ABOUT = {
   <li>Found something outdated or wrong: click "Report a change or mistake" on the entry, or <a href="${REPO}/issues/new/choose">open an issue</a>.</li>
   <li>Edit directly: every entry is one YAML file in <code>data/offers/</code>. Edit it and open a PR with the official link and a quote.</li>
   <li>Suggest a new service: <a href="${REPO}/issues/new?template=new-offer.yml">submit it here</a>.</li>
+  <li>Applied for something or hit a limit? <a href="${REPO}/issues/new?template=first-hand-note.yml">Share your experience</a>.</li>
+  <li>Built a tool for indie developers? Add it to the <a href="/showcase/">community showcase</a>.</li>
 </ul>
+<p>All the ways to help are on the <a href="/submit/">submit page</a> and in <a href="${REPO}/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>.</p>
 <h2>Open data</h2>
 <p>The full dataset is available as <a href="/data.json">data.json</a> (${offers.length} entries, updated with every change) under the CC BY 4.0 license. Code is MIT licensed. Please credit IndiePerks with a link when you reuse it.</p>
 <h2>Contact</h2>
@@ -1087,7 +1092,10 @@ const ABOUT = {
   <li>发现过期或错误：在对应页面点「报告变化或错误」，或者<a href="${REPO}/issues/new/choose">开一个 Issue</a>。</li>
   <li>直接修改：每条数据是 <code>data/offers/</code> 下的一个 YAML 文件，改完开 PR 即可，请附上官方链接和原文。</li>
   <li>推荐新服务：<a href="${REPO}/issues/new?template=new-offer.yml">提交新服务</a>。</li>
+  <li>申请过或遇到过限制：<a href="${REPO}/issues/new?template=first-hand-note.yml">分享你的经历</a>。</li>
+  <li>做了帮助独立开发者的工具：放进<a href="/zh/showcase/">社区作品</a>。</li>
 </ul>
+<p>所有参与方式都在<a href="/zh/submit/">提交页面</a>和 <a href="${REPO}/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>（英文）里。</p>
 <h2>开放数据</h2>
 <p>完整数据可以直接下载 <a href="/data.json">data.json</a>（共 ${offers.length} 条，每次变更都会更新），使用 CC BY 4.0 许可证。代码使用 MIT 许可证。引用请注明来自 IndiePerks 并附链接。</p>
 <h2>联系</h2>
@@ -1173,6 +1181,110 @@ ${listPageLd(lang, 'WebPage', t.subTitle, t.subDesc, '/subscribe/')}`;
   return layout({ lang, title: t.subTitle, description: t.subDesc, path: '/subscribe/', body, active: 'subscribe' });
 }
 
+// ---------- submit ----------
+// How to send a new perk, a correction, a first-hand note or a showcase entry. Everything goes through the public repo.
+const SUBMIT_UPDATED = '2026-12-14'; // bump when the submit or showcase page text changes (sitemap lastmod)
+const issueForm = (template) => `${REPO}/issues/new?template=${template}.yml`;
+const CONTRIB = `${REPO}/blob/main/CONTRIBUTING.md`;
+const SUBMIT = {
+  en: {
+    title: 'Submit a perk', desc: 'Suggest a startup credit, free tier or non-cash help for indie developers, report an outdated entry, or share what happened when you applied. Everything is public on GitHub.',
+    lede: 'IndiePerks is open source and the data lives in a public GitHub repository. Anyone can suggest an entry or a fix; a maintainer checks it against the official page before it goes live.',
+    ways: [
+      ['new-offer', 'Suggest a new perk', 'Startup credits, a long-term free tier, or non-cash help such as an accelerator, free legal or accounting help, incorporation or payments. Fill in a short form with the official link.'],
+      ['report-change', 'Report a change or mistake', 'An amount changed, a program ended, a link broke, or something on a page is wrong. Every entry also has this button at the bottom.'],
+      ['first-hand-note', 'Share your experience', 'You applied or used it. Approved, rejected, asked for something unexpected, hit a surprise limit: accepted notes appear on the entry under "Hands-on notes".'],
+    ],
+    formBtn: 'open the form ↗',
+    prTitle: 'Edit the data yourself', prText: 'Each entry is one YAML file in <code>data/offers/</code>. Fork the repo, edit or add a file, and open a pull request. CI validates the format; <a href="' + CONTRIB + '">CONTRIBUTING.md</a> explains every field.',
+    showTitle: 'Built something for indie developers?', showText: 'List it in the <a href="/showcase/">community showcase</a>: open a pull request with one small YAML file. It needs a free plan or a discount for indie developers.',
+    rulesTitle: 'What we accept',
+    rules: ['Amounts, eligibility and limits come from the provider\'s official page, linked and quoted. Blog posts and AI answers are not a source.', 'First-hand notes are your own experience, never copied or generated.', 'No referral or affiliate links.', 'Issues and pull requests are public: leave out account IDs, invoices and anything private.'],
+    noGh: 'No GitHub account? Email', 
+  },
+  zh: {
+    title: '提交优惠', desc: '推荐独立开发者能用的创业额度、免费档或非现金帮助，报告过期条目，或者分享你的申请经历。所有提交都在 GitHub 上公开。',
+    lede: 'IndiePerks 是开源项目，数据都放在公开的 GitHub 仓库里。任何人都可以推荐条目或提交修正，维护者对照官方页面核实后才会上线。',
+    ways: [
+      ['new-offer', '推荐新优惠', '创业额度、长期免费档，或者非现金帮助，比如加速器、免费法律和财税咨询、公司注册、收款。填一个简单的表单，附上官方链接。'],
+      ['report-change', '报告变化或错误', '额度变了、项目下线了、链接失效了，或者页面上有写错的地方。每个条目页面底部也有这个按钮。'],
+      ['first-hand-note', '分享你的经历', '你申请过或用过。通过了、被拒了、被要求补材料、遇到意料之外的限制：采纳后会显示在条目的「实测笔记」里。'],
+    ],
+    formBtn: '打开表单 ↗',
+    prTitle: '自己改数据', prText: '每个条目是 <code>data/offers/</code> 下的一个 YAML 文件。Fork 仓库，修改或新增文件，然后开 Pull Request。CI 会自动校验格式，每个字段的含义见 <a href="' + CONTRIB + '">CONTRIBUTING.md</a>（英文）。',
+    showTitle: '你做了帮助独立开发者的产品？', showText: '可以放进<a href="/zh/showcase/">社区作品</a>：开一个 Pull Request，加一个很短的 YAML 文件就行。要求有免费档，或者给独立开发者的折扣。',
+    rulesTitle: '提交规则',
+    rules: ['额度、申请条件和限制必须来自官方页面，附链接和原文。博客文章和 AI 回答不算来源。', '实测笔记必须是你自己的经历，不能转抄或生成。', '不接受推荐链接和返佣链接。', 'Issue 和 Pull Request 都是公开的，不要贴账号 ID、发票等隐私信息。'],
+    noGh: '没有 GitHub 账号？发邮件到',
+  },
+};
+
+function submitPage(lang) {
+  const s = SUBMIT[lang];
+  const sec = (n, title, inner) => `<section class="subsec reveal"><h2 class="sec"><span class="mono" aria-hidden="true">${n} </span>${title}</h2>${inner}</section>`;
+  const body = `<h1 class="page-title">${s.title}</h1>
+<p class="lede">${s.lede}</p>
+${s.ways.map(([tpl, h, text], i) => sec(`0${i + 1}`, h, `<p class="muted">${text}</p><p><a class="btn${i ? ' ghost' : ''}" href="${issueForm(tpl)}" rel="noopener">${s.formBtn}</a></p>`)).join('\n')}
+${sec('04', s.prTitle, `<p class="muted">${s.prText}</p>`)}
+${sec('05', s.showTitle, `<p class="muted">${s.showText}</p>`)}
+${sec('//', s.rulesTitle, `<ul class="rules">${s.rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ul><p class="muted">${s.noGh} <a href="mailto:${CONTACT}">${CONTACT}</a>.</p>`)}
+${listPageLd(lang, 'WebPage', s.title, s.desc, '/submit/')}`;
+  return layout({ lang, title: s.title, description: s.desc, path: '/submit/', body, active: 'submit' });
+}
+
+// ---------- community showcase ----------
+const SHOWCASE = {
+  en: {
+    title: 'Tools made by indie developers, for indie developers', short: 'Community showcase',
+    desc: 'Tools built by indie developers that help other indie developers build, launch and run their products. Each one has a free plan or an indie discount, and was submitted by its maker.',
+    lede: 'Products that indie developers built to help other indie developers. Every entry has a free plan or a discount for indie developers, and was submitted by its own maker through a pull request.',
+    notice: '<b>Community-submitted.</b> These are not perks we verify: descriptions come from the makers, and IndiePerks does not check pricing or vouch for the products. They are kept separate from the perks lists and data.json.',
+    free: 'free plan', offer: 'indie offer', os: 'open source', by: 'by', visit: 'visit ↗', code: 'code ↗',
+    empty: '// no entries yet. Built something that helps indie developers? Be the first.',
+    addTitle: 'Add your tool', add: 'Open a pull request that adds one file to <code>data/showcase/</code>. A maintainer reviews it against the rules below. <a href="' + CONTRIB + '#community-showcase">How to submit →</a>',
+    rules: ['It helps indie developers build, launch, sell or run a product.', 'It is live and usable today, not a waitlist or a landing page.', 'It has a free plan, or a clear discount for indie developers.', 'You are the maker, and you submit it yourself. One product per maker.', 'Plain description, no superlatives, no referral or tracking links.'],
+    rulesTitle: 'What gets in',
+  },
+  zh: {
+    title: '独立开发者做给独立开发者的工具', short: '社区作品',
+    desc: '独立开发者做的、能帮其他独立开发者开发、上线和运营产品的工具。每个都有免费档或独立开发者折扣，由作者本人提交。',
+    lede: '独立开发者做的、帮助其他独立开发者的产品。每一条都有免费档，或者给独立开发者的折扣，并且由作者本人通过 Pull Request 提交。',
+    notice: '<b>社区提交。</b>这些不是我们核实的优惠：介绍由作者提供，IndiePerks 不核实价格，也不为产品背书。它们和优惠清单、data.json 分开存放。',
+    free: '免费档', offer: '独立开发者优惠', os: '开源', by: '作者', visit: '访问 ↗', code: '源码 ↗',
+    empty: '// 还没有作品。做了帮助独立开发者的工具？欢迎成为第一个。',
+    addTitle: '提交你的工具', add: '开一个 Pull Request，在 <code>data/showcase/</code> 下加一个文件。维护者会按下面的规则审核。<a href="' + CONTRIB + '#community-showcase">提交方法（英文）→</a>',
+    rules: ['能帮独立开发者开发、上线、收款或运营产品。', '现在就能用，不是等候名单或只有落地页。', '有免费档，或者明确的独立开发者折扣。', '你是作者本人并亲自提交，每位作者限一个产品。', '介绍平实，不用夸张形容词，不带推荐链接或跟踪参数。'],
+    rulesTitle: '收录标准',
+  },
+};
+
+function showcaseCard(x, i, lang) {
+  const s = SHOWCASE[lang];
+  const zh = lang === 'zh';
+  const perk = [x.free_plan && [s.free, zh ? x.free_plan_zh ?? x.free_plan : x.free_plan], x.indie_offer && [s.offer, zh ? x.indie_offer_zh ?? x.indie_offer : x.indie_offer]].filter(Boolean);
+  return `<article class="card show reveal" style="--i:${i % 12}">
+  <div class="card-head"><span class="cat mono">${esc(SHOWCASE_CATEGORIES[x.category][lang])}</span><span class="tag mono">#community</span></div>
+  <h2><a href="${esc(x.url)}" rel="noopener ugc">${esc(x.name)}</a></h2>
+  <p class="summary">${esc(zh ? x.summary_zh ?? x.summary : x.summary)}</p>
+  <ul class="perks">${perk.map(([k, v]) => `<li><span class="mono good-text">${k}</span> ${esc(v)}</li>`).join('')}</ul>
+  <div class="meta mono"><a class="by" href="https://github.com/${esc(x.maker)}" rel="noopener ugc">${s.by} @${esc(x.maker)}</a>${x.open_source ? `<a href="${esc(x.repo)}" rel="noopener ugc">${s.os} · ${s.code}</a>` : ''}</div>
+</article>`;
+}
+
+function showcasePage(lang) {
+  const s = SHOWCASE[lang];
+  const items = [...showcase.items].sort((a, b) => b.added.localeCompare(a.added) || a.name.localeCompare(b.name));
+  const body = `<h1 class="page-title">${s.title}</h1>
+<p class="lede">${s.lede}</p>
+<p class="notice">${s.notice}</p>
+${items.length ? `<div class="grid">${items.map((x, i) => showcaseCard(x, i, lang)).join('\n')}</div>` : `<p class="muted mono">${s.empty}</p>`}
+<section class="subsec reveal"><h2 class="sec"><span class="mono" aria-hidden="true">// </span>${s.addTitle}</h2><p class="muted">${s.add}</p>
+<h3>${s.rulesTitle}</h3><ul class="rules">${s.rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ul></section>
+${items.length ? listPageLd(lang, 'CollectionPage', s.short, s.desc, '/showcase/') : ''}`;
+  // An empty page has nothing worth indexing; it starts being indexed with the first entry.
+  return layout({ lang, title: s.short, description: s.desc, path: '/showcase/', body, active: 'showcase', noindex: !items.length });
+}
+
 // Feeds carry a CSS stylesheet plus a few XHTML elements (namespace h:) so that opening one in a browser shows a
 // readable "this is a feed, here's how to subscribe" page instead of a raw XML tree. Chrome removed XSLT in 2026,
 // so CSS is the way that works in every browser. Feed readers ignore the h: elements.
@@ -1233,6 +1345,8 @@ const pages = [
   { path: '/', langs: LANGS, lastmod: allOffersUpdated },
   { path: '/changes/', langs: LANGS, lastmod: allOffersUpdated },
   { path: '/subscribe/', langs: LANGS, lastmod: ABOUT_UPDATED },
+  { path: '/submit/', langs: LANGS, lastmod: SUBMIT_UPDATED },
+  ...(showcase.items.length ? [{ path: '/showcase/', langs: LANGS, lastmod: maxDate([SUBMIT_UPDATED, ...showcase.items.map((x) => x.added)]) }] : []),
   { path: '/about/', langs: LANGS, lastmod: maxDate([ABOUT_UPDATED, allOffersUpdated]) },
   { path: '/blog/', langs: LANGS, lastmod: maxDate([...posts.en.map((n) => n.updated), ABOUT_UPDATED]) },
   ...posts.en.map((n) => ({ path: `/blog/${n.slug}/`, langs: n.hasZh ? LANGS : ['en'], lastmod: maxDate([n.updated, posts.zh.find((z) => z.slug === n.slug)?.updated]) })),
@@ -1261,6 +1375,8 @@ for (const lang of LANGS) {
   for (const id of Object.keys(ALTERNATIVES)) write(at(`alternatives/${id}/index.html`), alternativesPage(byId(id), lang));
   for (const o of offers) write(at(`o/${o.id}/index.html`), offerPage(o, lang));
   write(at('subscribe/index.html'), subscribePage(lang));
+  write(at('submit/index.html'), submitPage(lang));
+  write(at('showcase/index.html'), showcasePage(lang));
   // RSS: changes (one item per data change), blog, and both together (the one we promote)
   const changeItems = allChanges(lang).slice(0, 50).map((c) => ({ title: `${c.offer.name}: ${c.note}`, link: `${SITE}${PREFIX[lang]}/o/${c.offer.id}/`, guid: `${lang}-${c.offer.id}-${c.date}-${c.note.slice(0, 20)}`, date: c.date, description: c.note, category: lang === 'zh' ? '变更' : 'change' }));
   const postItems = posts[lang].map((n) => ({ title: n.title, link: `${SITE}${postUrl(n, lang)}`, date: n.date, description: n.summary, category: lang === 'zh' ? '博客' : 'blog' }));

@@ -1,18 +1,25 @@
 name: Report a change or mistake
-description: An offer is outdated, wrong, or the provider changed its rules
+description: An entry is outdated, wrong, its link is broken, or the provider changed its rules
+title: "[change] "
 labels: [data]
 body:
   - type: input
     id: offer
     attributes:
-      label: Which offer
-      description: The name on the site, or the file name in data/offers
+      label: Which entry
+      description: The name on the site, the page URL, or the file name in data/offers
+    validations: { required: true }
+  - type: dropdown
+    id: what_kind
+    attributes:
+      label: What's wrong
+      options: [Rules or amounts changed, The program ended or is paused, Broken or moved link, Something on the page is wrong, Other]
     validations: { required: true }
   - type: input
     id: url
     attributes:
       label: Official source
-      description: Link to the provider's own page. Third-party posts are not accepted.
+      description: Link to the provider's own page. Third-party posts are not accepted as a source.
     validations: { required: true }
   - type: textarea
     id: what
