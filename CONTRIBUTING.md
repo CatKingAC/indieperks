@@ -75,9 +75,10 @@ and not verified by IndiePerks.
   marketing, design, admin). Consumer apps and general productivity tools don't qualify.
 - It is live and usable today: no waitlists, no landing-page-only products.
 - It has a free plan, or a clear discount for indie developers (`free_plan` or `indie_offer`; at least one is required).
-- You are the maker and you open the pull request yourself (`maker` must be your GitHub handle; CI checks it). One
-  product per maker (CI checks that too). Only the maker or a maintainer can change or remove an entry, and a showcase
-  pull request changes nothing outside `data/showcase/`.
+- You are the maker and you open the pull request yourself (`maker` must be your GitHub handle; CI checks it). You can
+  list several products, one pull request per product, so each is reviewed on its own (CI checks that too). Only the
+  maker or a maintainer can change or remove an entry, and a showcase pull request changes nothing outside
+  `data/showcase/`.
 - The description is plain and accurate: what it does, no superlatives. No referral, affiliate or `utm_` links (CI
   rejects the common ones).
 
@@ -96,7 +97,7 @@ plan or discount disappears, are removed.
 
 **How to submit**
 
-Add one file, `data/showcase/<id>.yaml`, and open a pull request:
+Add one file, `data/showcase/<id>.yaml`, and open a pull request. For another product, open another pull request:
 
 ```yaml
 id: my-tool                      # lowercase, digits and hyphens; must match the file name

@@ -26,6 +26,7 @@
 
 <!-- Showcase entries only: -->
 - [ ] I am the maker, and `maker` is my GitHub handle
+- [ ] This pull request adds or changes one product (open another for each extra product)
 - [ ] It has a free plan or a discount for indie developers
 - [ ] The links have no referral or tracking parameters
 - [ ] I did not set `editor_pick` (maintainers only)

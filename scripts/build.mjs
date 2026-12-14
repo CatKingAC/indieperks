@@ -1378,7 +1378,7 @@ const SHOWCASE = {
     free: 'free plan', offer: 'indie offer', pick: '#editor-pick', pickTitle: 'A maintainer has used this tool and vouches for it', os: 'open source', by: 'by', code: 'code ↗',
     empty: '// no entries yet. Built something that helps indie developers? Be the first.',
     addTitle: 'Add your tool', add: 'Open a pull request that adds one file to <code>data/showcase/</code>. A maintainer reviews it against the rules below. <a href="' + CONTRIB + '#community-showcase">How to submit →</a>',
-    rules: ['It helps indie developers build, launch, sell or run a product.', 'It is live and usable today, not a waitlist or a landing page.', 'It has a free plan, or a clear discount for indie developers.', 'You are the maker, and you submit it yourself. One product per maker.', 'Plain description, no superlatives, no referral or tracking links.'],
+    rules: ['It helps indie developers build, launch, sell or run a product.', 'It is live and usable today, not a waitlist or a landing page.', 'It has a free plan, or a clear discount for indie developers.', 'You are the maker, and you submit it yourself. Several products are fine, one pull request each.', 'Plain description, no superlatives, no referral or tracking links.'],
     rulesTitle: 'What gets in',
   },
   zh: {
@@ -1389,7 +1389,7 @@ const SHOWCASE = {
     free: '免费档', offer: '独立开发者优惠', pick: '#编辑推荐', pickTitle: '维护者用过并认可这个工具', os: '开源', by: '作者', code: '源码 ↗',
     empty: '// 还没有作品。做了帮助独立开发者的工具？欢迎成为第一个。',
     addTitle: '提交你的工具', add: '开一个 Pull Request，在 <code>data/showcase/</code> 下加一个文件。维护者会按下面的规则审核。<a href="' + CONTRIB + '#community-showcase">提交方法（英文）→</a>',
-    rules: ['能帮独立开发者开发、上线、收款或运营产品。', '现在就能用，不是等候名单或只有落地页。', '有免费档，或者明确的独立开发者折扣。', '你是作者本人并亲自提交，每位作者限一个产品。', '介绍平实，不用夸张形容词，不带推荐链接或跟踪参数。'],
+    rules: ['能帮独立开发者开发、上线、收款或运营产品。', '现在就能用，不是等候名单或只有落地页。', '有免费档，或者明确的独立开发者折扣。', '你是作者本人并亲自提交。可以提交多个产品，每个产品单独开一个 Pull Request。', '介绍平实，不用夸张形容词，不带推荐链接或跟踪参数。'],
     rulesTitle: '收录标准',
   },
 };
