@@ -366,7 +366,7 @@ function layout({ lang, title, description, path, body, active = '', head = '', 
   // Brand suffix only while the whole title stays short; Google shows the site name separately anyway.
   const full = fullTitle ?? (!title ? t.siteTitle : `${title} · IndiePerks`.length <= 65 ? `${title} · IndiePerks` : title);
   const other = lang === 'en' ? 'zh' : 'en';
-  const nav = [['/', 'perks'], ['/changes/', 'changes'], ['/blog/', 'blog'], ['/subscribe/', 'subscribe'], ['/submit/', 'submit'], ['/about/', 'about']];
+  const nav = [['/', 'perks'], ['/showcase/', 'showcase'], ['/changes/', 'changes'], ['/blog/', 'blog'], ['/subscribe/', 'subscribe'], ['/about/', 'about']];
   const url = `${SITE}${p}${path}`;
   const hreflang = alt
     ? `<link rel="alternate" hreflang="en" href="${SITE}${path}">
@@ -421,7 +421,7 @@ ${head}
 ${body}
 </main>
 <footer class="wrap foot">
-  <nav class="cats mono" aria-label="${esc(t.categories)}">${[...Object.keys(GUIDES), ...Object.keys(LISTS), 'discontinued'].map((g) => `<a href="${p}/${g}/">#${g}</a>`).join('')}${Object.entries(CATEGORIES).map(([k, v]) => `<a href="${p}/c/${k}/">#${esc(v[lang])}</a>`).join('')}</nav>
+  <nav class="cats mono" aria-label="${esc(t.categories)}">${[...Object.keys(GUIDES), ...Object.keys(LISTS), 'discontinued', 'alternatives', 'apply', 'showcase'].map((g) => `<a href="${p}/${g}/">#${g}</a>`).join('')}${Object.entries(CATEGORIES).map(([k, v]) => `<a href="${p}/c/${k}/">#${esc(v[lang])}</a>`).join('')}</nav>
   <p>${esc(t.footer)}</p>
   <p class="mono">MIT (code) · CC BY 4.0 (data) · <a href="${REPO}">github</a> · <a href="${p}/about/">about</a> · <a href="${p}/submit/">submit</a> · <a href="${p}/showcase/">showcase</a> · <a href="${p}/subscribe/">subscribe</a> · <a href="${p}/feed.xml">rss</a> · <a href="${GOOGLE_FAVORITE}" rel="noopener">${t.favFoot}</a> · <a href="/data.json">data.json</a> · <a href="https://x.com/${X_HANDLE}">@${X_HANDLE}</a> · <a href="mailto:${CONTACT}">${CONTACT}</a></p>
 </footer>
@@ -463,17 +463,38 @@ function indexPage(lang) {
   const section = (kind) => `<section class="kind" data-kind-section="${kind}">
   <h2 class="sec"><span class="mono" aria-hidden="true">// </span>${KINDS[kind][lang]}<span class="count mono" data-count-for="${kind}"></span></h2>
   <div class="grid">${sorted.filter((o) => o.kind === kind).map((o) => card(o, n++, lang)).join('\n')}</div>
+  <button type="button" class="show-all mono" hidden></button>
 </section>`;
   const selfApply = offers.filter((o) => o.self_apply && o.status === 'active').length;
   const recent90 = allChanges(lang).filter((c) => daysSince(c.date) <= 90).length;
-  const recent = allChanges(lang).slice(0, 5);
+  const recent = allChanges(lang).slice(0, 3);
   const chip = (id) => `<button type="button" class="chip" data-filter="${id}" aria-pressed="false">#${t.chips[id]}</button>`;
+  const zh = lang === 'zh';
+  // Six shortcuts in the hero; every other list page stays linked from the footer.
+  const quick = [
+    ['startup-credits', zh ? '创业额度' : 'startup credits'],
+    ['free-tiers', zh ? '长期免费档' : 'free tiers'],
+    ['no-credit-card', LISTS['no-credit-card'][lang].chip],
+    ['going-global', LISTS['going-global'][lang].chip],
+    ['china-providers', LISTS['china-providers'][lang].chip],
+    ['apply', zh ? '申请攻略' : 'application guides'],
+  ];
+  const s = SHOWCASE[lang];
+  const shown = [...showcase.items].sort((a, b) => b.added.localeCompare(a.added) || a.name.localeCompare(b.name)).slice(0, 3);
+  const band = showcase.items.length ? `<section class="showband" aria-labelledby="showband-h">
+  <div class="showband-head">
+    <div><h2 class="sec" id="showband-h"><span class="mono" aria-hidden="true">// </span>${s.short}<span class="count mono">${showcase.items.length}</span></h2>
+    <p class="muted">${zh ? '独立开发者做给独立开发者的工具，每个都有免费档或独立开发者折扣。' : 'Tools made by indie developers, for indie developers. Each one has a free plan or an indie discount.'}</p></div>
+    <p class="showband-cta mono"><a class="btn" href="${p}/showcase/">${zh ? '查看全部 →' : 'see all →'}</a><a class="chip add" href="${p}/submit/">+ ${zh ? '提交你的工具' : 'add your tool'}</a></p>
+  </div>
+  <ul class="showband-items">${shown.map((x) => `<li><a href="${esc(x.url)}" rel="${x.editor_pick ? 'noopener' : 'noopener ugc'}">${esc(x.name)}</a>${x.editor_pick ? ` <span class="tag good" title="${s.pickTitle}">${s.pick}</span>` : ''}${MAINTAINERS.includes(x.maker) ? ` <span class="tag warn" title="${s.ownTitle}">${s.own}</span>` : ''}<span class="muted">${esc(zh ? x.summary_zh ?? x.summary : x.summary)}</span></li>`).join('')}</ul>
+</section>` : '';
   const body = `
 <section class="hero">
   <p class="term mono" aria-hidden="true"><span class="prompt">$</span> <span class="typed">${t.heroCmd}</span></p>
   <h1>${t.heroH1}</h1>
   <p class="lede">${t.heroLede(offers.length)}</p>
-  <p class="guides mono">${Object.keys(GUIDES).map((g) => `<a class="chip" href="${p}/${g}/">#${esc(GUIDES[g][lang].h1)}</a>`).join('')}${Object.keys(LISTS).map((g) => `<a class="chip" href="${p}/${g}/">#${esc(LISTS[g][lang].chip)}</a>`).join('')}<a class="chip" href="${p}/discontinued/">#${esc(DISCONTINUED[lang].chip)}</a><a class="chip" href="${p}/alternatives/">#${lang === 'zh' ? '免费替代方案' : 'alternatives'}</a><a class="chip" href="${p}/apply/">#${lang === 'zh' ? '申请攻略' : 'application-guides'}</a><a class="chip" href="${p}/showcase/">#${lang === 'zh' ? '社区作品' : 'community-showcase'}</a><a class="chip add" href="${p}/submit/">+ ${lang === 'zh' ? '提交优惠' : 'submit a perk'}</a></p>
+  <nav class="quick mono" aria-label="${zh ? '常用清单' : 'Popular lists'}">${quick.map(([k, h]) => `<a href="${p}/${k}/">${esc(h)} <span aria-hidden="true">→</span></a>`).join('')}<a class="add" href="${p}/submit/">+ ${zh ? '提交优惠' : 'submit a perk'}</a></nav>
   <dl class="stats mono">
     <div><dt>${t.stats[0]}</dt><dd data-countup="${offers.length}">${offers.length}</dd></div>
     <div><dt>${t.stats[1]}</dt><dd data-countup="${selfApply}">${selfApply}</dd></div>
@@ -481,24 +502,28 @@ function indexPage(lang) {
     <div><dt>${t.stats[3]}</dt><dd>${esc(maxDate(offers.map((o) => o.last_verified)))}</dd></div>
   </dl>
 </section>
-${recent.length ? `<section class="log reveal"><h2 class="sec"><span class="mono" aria-hidden="true">// </span>${t.recent}</h2><ul>${recent.map((c) => `<li><time class="mono" datetime="${c.date}">${c.date}</time><a href="${p}/o/${c.offer.id}/">${esc(c.offer.name)}</a><span>${esc(c.note)}</span></li>`).join('')}</ul><a class="more mono" href="${p}/changes/">${t.allChanges}</a></section>` : ''}
-${subscribeBox(lang, 'home-email')}
-<section class="filters" id="filters" aria-label="filters" data-result-all="${esc(t.resultAll('{n}'))}" data-result-some="${esc(t.resultSome('{n}', '{t}'))}" data-items="${esc(t.items)}">
+${band}
+<section class="filters" id="filters" aria-label="filters" data-result-all="${esc(t.resultAll('{n}'))}" data-result-some="${esc(t.resultSome('{n}', '{t}'))}" data-items="${esc(t.items)}" data-show-all="${esc(zh ? '显示全部 {n} 条 ↓' : 'show all {n} ↓')}">
   <div class="search"><span class="mono" aria-hidden="true">&gt;</span><input type="search" id="q" placeholder="${esc(t.search)}" aria-label="search" autocomplete="off"></div>
-  <div class="chips" role="group" aria-label="category">
+  <div class="chips scroll" role="group" aria-label="category">
     <button type="button" class="chip cat-chip" data-cat="" aria-pressed="true">#${t.all}</button>
     ${Object.entries(CATEGORIES).map(([k, v]) => `<button type="button" class="chip cat-chip" data-cat="${k}" aria-pressed="false">#${v[lang]}</button>`).join('')}
   </div>
-  <div class="chips" role="group" aria-label="headquarters">
-    <button type="button" class="chip hq-chip" data-hq="" aria-pressed="true">#${t.hqAny}</button>
-    ${Object.entries(HQ_GROUPS).filter(([k]) => offers.some((o) => COUNTRIES[o.hq].group === k)).map(([k, v]) => `<button type="button" class="chip hq-chip" data-hq="${k}" aria-pressed="false">#${esc(t.hqChip(v[lang]))}</button>`).join('')}
-  </div>
-  <div class="chips" role="group" aria-label="conditions">${chip('self')}${chip('nocard')}${chip('safe')}${chip('open')}${chip('showended')}</div>
+  <details class="more-filters">
+    <summary class="mono">${zh ? '更多筛选' : 'more filters'}<span class="n"></span></summary>
+    <div class="chips" role="group" aria-label="headquarters">
+      <button type="button" class="chip hq-chip" data-hq="" aria-pressed="true">#${t.hqAny}</button>
+      ${Object.entries(HQ_GROUPS).filter(([k]) => offers.some((o) => COUNTRIES[o.hq].group === k)).map(([k, v]) => `<button type="button" class="chip hq-chip" data-hq="${k}" aria-pressed="false">#${esc(t.hqChip(v[lang]))}</button>`).join('')}
+    </div>
+    <div class="chips" role="group" aria-label="conditions">${chip('self')}${chip('nocard')}${chip('safe')}${chip('open')}${chip('showended')}</div>
+  </details>
   <p class="result mono" aria-live="polite"></p>
 </section>
 ${section('credits')}
 ${section('free-tier')}
 ${section('support')}
+${recent.length ? `<section class="log reveal"><h2 class="sec"><span class="mono" aria-hidden="true">// </span>${t.recent}</h2><ul>${recent.map((c) => `<li><time class="mono" datetime="${c.date}">${c.date}</time><a href="${p}/o/${c.offer.id}/">${esc(c.offer.name)}</a><span>${esc(c.note)}</span></li>`).join('')}</ul><a class="more mono" href="${p}/changes/">${t.allChanges}</a></section>` : ''}
+${subscribeBox(lang, 'home-email')}
 ${ld({ '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE_ID, name: 'IndiePerks', alternateName: ['Indie Perks', 'indieperks.dev'], url: `${SITE}/`, inLanguage: ['en', 'zh-CN'], publisher: { '@id': ORG_ID } })}
 ${ld(ORGANIZATION)}`;
   return layout({ lang, title: '', description: t.homeDesc(offers.length), path: '/', body, active: 'perks' });
