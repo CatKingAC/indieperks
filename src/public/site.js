@@ -79,6 +79,8 @@
   const q = $('#q');
   if (!q) return;
   const cards = $$('.card');
+  const PREVIEW = 9;
+  for (const b of $$('.show-all')) b.addEventListener('click', () => { b.closest('[data-kind-section]').classList.add('open'); render(); });
   const state = { cat: '', hq: '', self: false, nocard: false, safe: false, open: false, showended: false };
 
   // Restore filters from the URL (shareable)
@@ -111,12 +113,22 @@
       c.hidden = !ok;
       if (ok) { shown += 1; counts[d.kind] = (counts[d.kind] || 0) + 1; }
     }
+    // With no search or filter, each section shows its first PREVIEW cards and a "show all" button.
+    const filtering = Boolean(term || state.cat || state.hq || state.self || state.nocard || state.safe || state.open);
+    const F = $('#filters');
     for (const sec of $$('[data-kind-section]')) {
       const n = counts[sec.dataset.kindSection] || 0;
       sec.hidden = n === 0;
-      $('[data-count-for]', sec).textContent = `${n} ${$('#filters').dataset.items}`;
+      $('[data-count-for]', sec).textContent = `${n} ${F.dataset.items}`;
+      const collapse = !filtering && !sec.classList.contains('open') && n > PREVIEW + 2;
+      let i = 0;
+      for (const c of $$('.card', sec)) if (!c.hidden && (i++ >= PREVIEW) && collapse) c.hidden = true;
+      const btn = $('.show-all', sec);
+      btn.hidden = !collapse;
+      btn.textContent = F.dataset.showAll.replace('{n}', n);
     }
-    const F = $('#filters');
+    const extra = (state.hq ? 1 : 0) + ['self', 'nocard', 'safe', 'open', 'showended'].filter((k) => state[k]).length;
+    $('.more-filters .n').textContent = extra ? ` · ${extra}` : '';
     $('.result').textContent = (shown === cards.length ? F.dataset.resultAll : F.dataset.resultSome).replace('{n}', shown).replace('{t}', cards.length);
     syncButtons();
     const p = new URLSearchParams();
@@ -142,5 +154,6 @@
     if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
     if (e.key === 'Escape' && document.activeElement === q) { q.value = ''; update(() => {}, false); q.blur(); }
   });
+  if (state.hq || ['self', 'nocard', 'safe', 'open', 'showended'].some((k) => state[k])) $('.more-filters').open = true;
   render();
 })();

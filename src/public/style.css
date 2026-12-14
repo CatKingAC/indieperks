@@ -298,7 +298,7 @@ ol.steps li::before { content: counter(step, decimal-leading-zero); position: ab
   nav a.lang { padding: 5px 7px; margin-left: 2px; }
 }
 /* Narrowest phones: About moves to the footer only */
-@media (max-width: 400px) { nav a[href$="/about/"]:not([aria-current]) { display: none; } }
+@media (max-width: 400px) { .top nav a[href$="/about/"]:not([aria-current]) { display: none; } }
 /* Submit page and community showcase */
 .hero .guides .chip.add { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
 .notice { max-width: 720px; padding: 12px 16px; border: 1px dashed var(--line-2); border-radius: 10px; color: var(--muted); font-size: 14.5px; margin: 14px 0 24px; }
@@ -312,8 +312,54 @@ ul.rules li { color: color-mix(in srgb, var(--fg) 88%, var(--muted)); margin: 4p
 .card.show .perks .mono { font-size: 12px; margin-right: 4px; }
 .card.show .meta a { position: relative; z-index: 1; }
 /* The submit link lives in the footer and the home page on small phones */
-@media (max-width: 560px) { nav a[href$="/submit/"]:not([aria-current]) { display: none; } }
+@media (max-width: 560px) { .top nav a[href$="/submit/"]:not([aria-current]) { display: none; } }
 .card.show .good-text { color: var(--accent); }
 .guide-link { margin: 22px 0 6px; }
 .prose input[type="checkbox"] { accent-color: var(--accent); margin-right: 6px; }
 .prose ul:has(> li > input[type="checkbox"]) { list-style: none; padding-left: 0; }
+/* Home page: quick lists, compact stats, showcase band, collapsible filters */
+.hero { padding-bottom: 18px; }
+.hero .quick { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; }
+.hero .quick a { font-size: 13px; padding: 8px 13px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--card); color: var(--fg); transition: border-color .15s, color .15s; }
+.hero .quick a span { color: var(--accent); }
+.hero .quick a:hover { border-color: var(--accent); text-decoration: none; }
+.hero .quick a.add { color: var(--accent); border-style: dashed; background: none; }
+.hero .stats { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 20px 0 0; background: none; border: 0; border-radius: 0; max-width: none; overflow: visible; }
+.hero .stats div { background: none; padding: 0; display: flex; align-items: baseline; gap: 7px; }
+.hero .stats dd { order: -1; margin: 0; font-size: 15px; }
+.hero .stats dt { font-size: 11.5px; }
+.showband { margin-top: 18px; padding: 18px 22px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--accent-2) 40%, var(--line)); background: linear-gradient(120deg, color-mix(in srgb, var(--accent-2) 9%, var(--card)), var(--card) 60%); }
+.showband-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px 24px; }
+.showband .sec { margin: 0 0 4px; }
+.showband .sec .count { margin-left: 10px; }
+.showband-head p.muted { margin: 0; font-size: 14.5px; max-width: 620px; }
+.showband-cta { display: flex; gap: 8px; align-items: center; margin: 2px 0 0; }
+.showband-cta .btn { font-size: 13px; }
+.showband-cta .chip.add { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); padding: 9px 11px; }
+.showband-items { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+.showband-items li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: color-mix(in srgb, var(--bg) 40%, transparent); }
+.showband-items li > a { font-weight: 600; color: var(--fg); }
+.showband-items li .muted { flex-basis: 100%; font-size: 13.5px; }
+.filters { margin-top: 26px; }
+.more-filters { margin-top: 8px; }
+.more-filters summary { cursor: pointer; font-size: 12.5px; color: var(--muted); width: max-content; padding: 4px 0; }
+.more-filters summary:hover { color: var(--fg); }
+.more-filters[open] summary { color: var(--fg); }
+.more-filters .n { color: var(--accent); }
+.more-filters .chips:first-of-type { margin-top: 4px; }
+.show-all { display: block; margin: 14px auto 0; padding: 10px 18px; border-radius: 10px; border: 1px dashed var(--line-2); background: var(--bg-2); color: var(--accent); font-size: 13px; cursor: pointer; }
+.show-all:hover { border-color: var(--accent); }
+.show-all[hidden] { display: none; }
+.log { margin-top: 44px; }
+@media (max-width: 720px) {
+  .chips.scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -22px; padding-right: 22px; }
+  .chips.scroll::-webkit-scrollbar { display: none; }
+  .showband { padding: 16px; }
+  .showband-cta { width: 100%; }
+}
+@media (max-width: 560px) {
+  .hero .quick { gap: 6px; }
+  .hero .quick a { font-size: 12px; padding: 6px 10px; }
+}
+/* Small phones: Subscribe lives in the home page box and the footer, so Showcase fits in the nav */
+@media (max-width: 480px) { .top nav a[href$="/subscribe/"]:not([aria-current]) { display: none; } }
