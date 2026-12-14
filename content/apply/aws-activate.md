@@ -2,6 +2,7 @@
 title: "How to apply for AWS Activate, and why applications get rejected"
 summary: "The AWS Activate Founders tier, step by step: what the official page requires, and the rejection reasons founders have reported on AWS re:Post and Hacker News."
 offer: aws-activate
+published: 2026-12-14
 updated: 2026-12-14
 ---
 
@@ -27,11 +28,11 @@ From the [AWS Activate credits page](https://aws.amazon.com/startups/credits), a
 
 These are **community reports**, not official rules. Each links to where it was posted. AWS rarely explains a rejection, so treat them as patterns, not guarantees.
 
-- **The rejection email lists three checks.** A founder who was rejected repeatedly for the Founders tier posted the standard reply on AWS re:Post. It cited "valid billing and AWS account details", "consistent business information" and "connection to accounts linked to misuse". They had already used an earlier $300 credit and were paying their bills. ([AWS re:Post](https://repost.aws/questions/QUq-hqNzjaTq-9-IBFvxdhlg/repeated-rejections-for-aws-activate-founders-credits-need-guidance))
-- **A product page in the "company website" field may count against you.** Another founder was rejected twice for Founders and once for Portfolio, through a partner. They suspected the cause was putting their product URL instead of a company site. Support asked them to "substantiate" that the startup exists and to write up their use case. ([AWS re:Post](https://repost.aws/questions/QUVuZGx6GyQ2SvJte7KaHalg/repeated-rejection-for-aws-activate-credit-application))
-- **General AWS Support may not get you anywhere.** In both threads above, tickets to general support went unanswered or were answered with templates. The replies suggested contacting the Activate team through its own contact form and keeping documents consistent. If you're in an accelerator, they also suggested asking the partner to push on your behalf.
-- **Asking a person has worked.** In a 2020 Hacker News thread, several bootstrapped founders said an email or a short call with someone on the AWS side got them credits that the form didn't. This is an old thread, so the process may have changed. ([Hacker News, 2020](https://news.ycombinator.com/item?id=24037963))
-- **Credits can be taken back.** In the same thread, one commenter said an employer's credits were invalidated and back-charged after a crypto-mining heuristic flagged the account, although no mining was happening. Don't plan a launch that only works if the credits stay. ([Hacker News, 2020](https://news.ycombinator.com/item?id=24037963))
+- **The rejection email lists three checks.** In late 2025, a founder who was rejected repeatedly for the Founders tier posted the standard reply on AWS re:Post. It cited "valid billing and AWS account details", "consistent business information" and "connection to accounts linked to misuse". They had already used an earlier $300 credit and were paying their bills. ([AWS re:Post](https://repost.aws/questions/QUq-hqNzjaTq-9-IBFvxdhlg/repeated-rejections-for-aws-activate-founders-credits-need-guidance))
+- **A product page in the "company website" field may count against you.** Around the same time, another founder was rejected twice for Founders and once for Portfolio, through a partner. They suspected the cause was putting their product URL instead of a company site. Support asked them to "substantiate" that the startup exists and to write up their use case. ([AWS re:Post](https://repost.aws/questions/QUVuZGx6GyQ2SvJte7KaHalg/repeated-rejection-for-aws-activate-credit-application))
+- **General AWS Support may not get you anywhere.** In both threads above, tickets to general support went unanswered or were answered with templates. One reply suggested contacting the Activate team through its own contact form; the other suggested keeping documents consistent and, if you came through an accelerator, asking the partner to push on your behalf.
+- **Asking a person has worked, sometimes.** In a 2020 Hacker News thread, one bootstrapped founder said that insisting, and a short call arranged through a contact at AWS, got them credits; another commenter was refused extra credits. This is an old thread, so the process may have changed. ([Hacker News, 2020](https://news.ycombinator.com/item?id=24037963))
+- **Credits can be questioned later.** In the same thread, one commenter said a previous employer was flagged by a crypto-mining heuristic (no mining was happening), and AWS wanted to invalidate its promotional credits and back-bill. Don't plan a launch that only works if the credits stay. ([Hacker News, 2020](https://news.ycombinator.com/item?id=24037963))
 
 ## Before you submit
 

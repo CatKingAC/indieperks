@@ -2,6 +2,7 @@
 title: "AWS Activate 怎么申请，申请为什么会被拒"
 summary: "AWS Activate 创始人档一步步怎么申请：官方页面写的条件，以及创始人在 AWS re:Post 和 Hacker News 上反馈的被拒原因。"
 offer: aws-activate
+published: 2026-12-14
 updated: 2026-12-14
 ---
 
@@ -27,11 +28,11 @@ AWS Activate 是 AWS 的创业额度项目。**创始人档（Founders）**不�
 
 以下是**社区反馈**，不是官方规则，每条都附了原帖链接。AWS 很少解释拒绝原因，请把它们当作常见情况参考，不保证一定适用。
 
-- **拒信里列了三项检查。**一位多次被拒的创始人在 AWS re:Post 上贴出了标准回复，里面列出：账单和 AWS 账号信息有效、公司信息前后一致、与涉嫌滥用的账号没有关联。他之前已经用过一笔 300 美元的额度，也一直正常付费。（[AWS re:Post](https://repost.aws/questions/QUq-hqNzjaTq-9-IBFvxdhlg/repeated-rejections-for-aws-activate-founders-credits-need-guidance)）
-- **“公司网站”填产品页可能扣分。**另一位创始人申请创始人档被拒两次，通过合作方申请投资组合档又被拒一次。他怀疑原因是网站一栏填的是产品网址，而不是公司官网。客服要求他证明创业公司确实存在，并写一份用途说明。（[AWS re:Post](https://repost.aws/questions/QUVuZGx6GyQ2SvJte7KaHalg/repeated-rejection-for-aws-activate-credit-application)）
-- **找普通 AWS 客服可能没用。**上面两个帖子里，提给普通客服的工单要么没回音，要么只收到模板回复。回帖建议通过 Activate 团队自己的联系表单联系，并让所有材料保持一致；如果你在加速器里，也可以请合作方帮你推动。
-- **找到具体的人问过，有人成功。**2020 年的一个 Hacker News 帖子里，几位没有融资的创始人说，发一封邮件或者和 AWS 那边的人通个短电话，就拿到了表单没给的额度。帖子比较老，流程可能已经变了。（[Hacker News，2020](https://news.ycombinator.com/item?id=24037963)）
-- **额度可能被收回。**同一个帖子里有人说，前公司的账号被挖矿检测规则误判，额度被作废并补扣了费用，但实际上并没有挖矿。不要让上线计划完全依赖这笔额度。（[Hacker News，2020](https://news.ycombinator.com/item?id=24037963)）
+- **拒信里列了三项检查。**2025 年底，一位多次被拒的创始人在 AWS re:Post 上贴出了标准回复，里面列出：账单和 AWS 账号信息有效、公司信息前后一致、与涉嫌滥用的账号没有关联。这位创始人之前已经用过一笔 300 美元的额度，也一直正常付费。（[AWS re:Post](https://repost.aws/questions/QUq-hqNzjaTq-9-IBFvxdhlg/repeated-rejections-for-aws-activate-founders-credits-need-guidance)）
+- **“公司网站”填产品页可能扣分。**差不多同一时间，另一位创始人申请创始人档被拒两次，通过合作方申请投资组合档又被拒一次。对方怀疑原因是网站一栏填的是产品网址，而不是公司官网。客服要求对方证明创业公司确实存在，并写一份用途说明。（[AWS re:Post](https://repost.aws/questions/QUVuZGx6GyQ2SvJte7KaHalg/repeated-rejection-for-aws-activate-credit-application)）
+- **找普通 AWS 客服可能没用。**上面两个帖子里，提给普通客服的工单要么没回音，要么只收到模板回复。一条回复建议通过 Activate 团队自己的联系表单联系；另一条建议让所有材料保持一致，如果是通过加速器申请的，可以请合作方帮你推动。
+- **找具体的人沟通，有时有用。**2020 年的一个 Hacker News 帖子里，一位没有融资的创始人说，坚持争取，再加上通过 AWS 的熟人安排的一个短电话，拿到了额度；也有人申请追加额度被拒。帖子比较老，流程可能已经变了。（[Hacker News，2020](https://news.ycombinator.com/item?id=24037963)）
+- **额度事后可能被追究。**同一个帖子里有人说，前公司被挖矿检测规则标记（实际上并没有挖矿），AWS 要作废其促销额度并补收费用。不要让上线计划完全依赖这笔额度。（[Hacker News，2020](https://news.ycombinator.com/item?id=24037963)）
 
 ## 提交前检查
 

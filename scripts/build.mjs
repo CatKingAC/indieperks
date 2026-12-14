@@ -279,13 +279,17 @@ function loadApplyGuides() {
     const zhFile = `${slug}.zh.md`;
     if (!existsSync(join(APPLY_DIR, zhFile))) throw new Error(`content/apply/${file}: missing ${zhFile}`);
     const read = (f) => {
-      const raw = readFileSync(join(APPLY_DIR, f), 'utf8');
+      const raw = readFileSync(join(APPLY_DIR, f), 'utf8').replace(/\r\n/g, '\n');
       const m = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
       if (!m) throw new Error(`content/apply/${f}: missing front matter`);
       const meta = YAML.parse(m[1]);
       for (const k of ['title', 'summary', 'offer', 'updated']) if (!meta[k]) throw new Error(`content/apply/${f}: missing ${k}`);
-      const updated = meta.updated instanceof Date ? meta.updated.toISOString().slice(0, 10) : String(meta.updated);
-      return { ...meta, updated, html: marked.parse(m[2]) };
+      const asDate = (d) => (d instanceof Date ? d.toISOString().slice(0, 10) : d ? String(d) : undefined);
+      const updated = asDate(meta.updated);
+      // Search results cut titles at about 65 characters and descriptions at about 160
+      if (meta.title.length > 65) throw new Error(`content/apply/${f}: title is ${meta.title.length} characters (max 65)`);
+      if (meta.summary.length > 160) throw new Error(`content/apply/${f}: summary is ${meta.summary.length} characters (max 160)`);
+      return { ...meta, updated, published: asDate(meta.published) ?? updated, html: marked.parse(m[2]) };
     };
     const g = { slug, en: read(file), zh: read(zhFile) };
     if (g.en.offer !== slug || g.zh.offer !== slug) throw new Error(`content/apply/${file}: offer must be ${slug} (the file name)`);
@@ -1265,7 +1269,7 @@ ${listPageLd(lang, 'WebPage', t.subTitle, t.subDesc, '/subscribe/')}`;
 const APPLY = {
   en: {
     title: 'Application guides for startup credit programs', short: 'Application guides',
-    desc: 'How to apply for AWS Activate, Google for Startups and Microsoft for Startups: official requirements, steps, and the rejection reasons founders reported in public.',
+    desc: 'How to apply for AWS Activate, Google for Startups and Microsoft for Startups: official requirements, steps, and rejection reasons founders reported.',
     lede: 'Step-by-step guides for the big credit programs. Each one separates what the official page requires from the pitfalls founders have reported in public, with a link to every report.',
     note: 'Requirements come from the official pages. Pitfalls are community reports, linked to where they were posted: patterns to check, not official rules.',
     back: '← all application guides', entry: 'Entry with current terms', updated: 'updated', share: 'Applied recently? Share what happened →',
@@ -1296,7 +1300,7 @@ function applyPage(g, lang) {
   ${d.html}
 </article>
 <p class="actions"><a class="btn ghost" href="${p}/o/${o.id}/">${esc(view(o, lang).name)} →</a><a class="btn ghost" href="${p}/apply/">${a.back}</a></p>
-${ld({ '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.summary, inLanguage: HTML_LANG[lang], dateModified: `${d.updated}T00:00:00Z`, author: [{ '@type': 'Organization', name: 'IndiePerks', url: `${SITE}/` }], publisher: { '@type': 'Organization', name: 'IndiePerks', url: `${SITE}/`, logo: { '@type': 'ImageObject', url: `${SITE}/apple-touch-icon.png` } }, image: [`${SITE}${og}`], mainEntityOfPage: url })}
+${ld({ '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.summary, inLanguage: HTML_LANG[lang], datePublished: `${d.published}T00:00:00Z`, dateModified: `${d.updated}T00:00:00Z`, author: [{ '@type': 'Organization', name: 'IndiePerks', url: `${SITE}/` }], publisher: { '@type': 'Organization', name: 'IndiePerks', url: `${SITE}/`, logo: { '@type': 'ImageObject', url: `${SITE}/apple-touch-icon.png` } }, image: [`${SITE}${og}`], mainEntityOfPage: url })}
 ${breadcrumbs([[t.home, `${p}/`], [a.short, `${p}/apply/`], [d.title, `${p}/apply/${g.slug}/`]])}`;
   return layout({ lang, title: d.title, description: d.summary, path: `/apply/${g.slug}/`, body, active: 'perks', ogType: 'article', og });
 }
