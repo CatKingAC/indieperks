@@ -34,8 +34,7 @@ anything private.
 
 - **Startup credits** you have to apply for (`kind: credits`).
 - **Long-term free tiers**, not short trials (`kind: free-tier`).
-- **Non-cash startup help**: accelerators, free legal, tax and accounting help, incorporation and payments for selling
-  abroad (`kind: support`).
+- **Incorporation** programs such as Stripe Atlas (`category: company`).
 
 We skip small SaaS products whose only perk is a free plan, coupons that expire within weeks, and anything that
 requires paying first unless it's the standard way to get the perk (Stripe Atlas, for example).
@@ -74,9 +73,10 @@ and not verified by IndiePerks.
   marketing, design, admin). Consumer apps and general productivity tools don't qualify.
 - It is live and usable today: no waitlists, no landing-page-only products.
 - It has a free plan, or a clear discount for indie developers (`free_plan` or `indie_offer`; at least one is required).
-- You are the maker and you open the pull request yourself. One product per maker.
+- You are the maker and you open the pull request yourself (`maker` must be your GitHub handle; CI checks it). One
+  product per maker (CI checks that too).
 - The description is plain and accurate: what it does, no superlatives. No referral, affiliate or `utm_` links (CI
-  rejects them).
+  rejects the common ones).
 
 A maintainer reviews every entry and can decline anything that doesn't fit. Entries whose site goes down, or whose free
 plan or discount disappears, are removed.
@@ -88,7 +88,7 @@ Add one file, `data/showcase/<id>.yaml`, and open a pull request:
 ```yaml
 id: my-tool                      # lowercase, digits and hyphens; must match the file name
 name: My Tool                    # 40 characters at most
-url: https://mytool.dev          # no referral or tracking parameters
+url: https://mytool.dev          # https only, no referral or tracking parameters
 maker: your-github-handle        # must be the account opening the pull request
 category: analytics              # build | launch | analytics | payments | design | ops
 summary: Privacy-friendly analytics for small sites, one script tag   # one sentence, 140 characters at most

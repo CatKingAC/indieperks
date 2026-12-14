@@ -4,7 +4,10 @@ import { loadOffers, loadShowcase, daysSince, STALE_DAYS } from './lib.mjs';
 const { offers, errors } = loadOffers();
 const showcase = loadShowcase();
 errors.push(...showcase.errors);
+const makers = new Map();
 for (const s of showcase.items) {
+  if (makers.has(s.maker.toLowerCase())) errors.push({ file: `showcase/${s.id}.yaml`, issues: [`one product per maker: @${s.maker} already has showcase/${makers.get(s.maker.toLowerCase())}.yaml`] });
+  makers.set(s.maker.toLowerCase(), s.id);
   if (daysSince(s.added) < 0) errors.push({ file: `showcase/${s.id}.yaml`, issues: ['added is in the future'] });
 }
 const ids = new Set();

@@ -63,7 +63,8 @@ export const REGION_LIMITS = {
   partial: { en: 'Some regions restricted', zh: '部分地区受限' },
 };
 
-const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'date must be YYYY-MM-DD');
+const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'date must be YYYY-MM-DD')
+  .refine((d) => !Number.isNaN(Date.parse(`${d}T00:00:00Z`)) && new Date(`${d}T00:00:00Z`).toISOString().startsWith(d), { message: 'not a real date' });
 
 export const OfferSchema = z.strictObject({
   id: z.string().regex(/^[a-z0-9-]+$/, 'id may only contain lowercase letters, digits and hyphens'),
@@ -126,7 +127,13 @@ export function loadOffers() {
   const offers = [];
   const errors = [];
   for (const file of files) {
-    const raw = YAML.parse(readFileSync(join(OFFERS_DIR, file), 'utf8'));
+    let raw;
+    try {
+      raw = YAML.parse(readFileSync(join(OFFERS_DIR, file), 'utf8'));
+    } catch (e) {
+      errors.push({ file, issues: [`YAML syntax error: ${e.message.split('\n')[0]}`] });
+      continue;
+    }
     const parsed = OfferSchema.safeParse(raw);
     if (!parsed.success) {
       errors.push({ file, issues: parsed.error.issues.map((i) => `${i.path.join('.') || '(root)'}: ${i.message}`) });
@@ -162,8 +169,13 @@ export const SHOWCASE_CATEGORIES = {
 };
 
 // Referral and tracking parameters are not allowed in showcase links.
-const TRACKING = /[?&](ref|via|aff|affiliate|utm_[a-z]+|fpr|referral|coupon)=/i;
-const cleanUrl = z.url().refine((u) => !TRACKING.test(u), { message: 'remove referral, affiliate and utm parameters from the link' });
+const TRACKING = /^(ref|ref_|ref_id|referrer|referral|via|aff|aff_id|affiliate|affiliate_id|fpr|rfsn|ps_partner_key|coupon|promo|gclid|fbclid|mc_cid|mc_eid|_ga|utm_[a-z]+)$/i;
+const hasTracking = (u) => {
+  const url = new URL(u);
+  const keys = [...url.searchParams.keys(), ...new URLSearchParams(url.hash.slice(1)).keys()];
+  return keys.some((k) => TRACKING.test(k));
+};
+const cleanUrl = z.url({ protocol: /^https$/ }).refine((u) => !hasTracking(u), { message: 'remove referral, affiliate and tracking parameters (ref, aff, utm_*, …) from the link' });
 
 export const ShowcaseSchema = z.strictObject({
   id: z.string().regex(/^[a-z0-9-]+$/, 'id may only contain lowercase letters, digits and hyphens'),
@@ -182,7 +194,7 @@ export const ShowcaseSchema = z.strictObject({
   indie_offer: z.string().min(4).max(140).optional(),
   indie_offer_zh: z.string().min(2).max(80).optional(),
   open_source: z.boolean().default(false),
-  added: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'date must be YYYY-MM-DD'),
+  added: isoDate,
 }).refine((s) => s.free_plan || s.indie_offer, { message: 'needs free_plan or indie_offer: the showcase only lists tools indie developers can use for free or at a discount' })
   .refine((s) => !s.open_source || s.repo, { message: 'open_source: true needs a repo link' });
 
@@ -191,7 +203,14 @@ export function loadShowcase() {
   const items = [];
   const errors = [];
   for (const file of readdirSync(SHOWCASE_DIR).filter((f) => f.endsWith('.yaml')).sort()) {
-    const parsed = ShowcaseSchema.safeParse(YAML.parse(readFileSync(join(SHOWCASE_DIR, file), 'utf8')));
+    let raw;
+    try {
+      raw = YAML.parse(readFileSync(join(SHOWCASE_DIR, file), 'utf8'));
+    } catch (e) {
+      errors.push({ file: `showcase/${file}`, issues: [`YAML syntax error: ${e.message.split('\n')[0]}`] });
+      continue;
+    }
+    const parsed = ShowcaseSchema.safeParse(raw);
     if (!parsed.success) {
       errors.push({ file: `showcase/${file}`, issues: parsed.error.issues.map((i) => `${i.path.join('.') || '(root)'}: ${i.message}`) });
       continue;

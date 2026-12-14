@@ -7,6 +7,7 @@
 - [ ] New entry
 - [ ] Update to an existing entry
 - [ ] First-hand note (my own experience)
+- [ ] Community showcase entry (my own product)
 - [ ] Site or code
 
 ## Official source
@@ -22,3 +23,8 @@
 - [ ] Updated `last_verified`
 - [ ] Added an entry to `changes` if the rules changed
 - [ ] `npm run validate` passes
+
+<!-- Showcase entries only: -->
+- [ ] I am the maker, and `maker` is my GitHub handle
+- [ ] It has a free plan or a discount for indie developers
+- [ ] The links have no referral or tracking parameters

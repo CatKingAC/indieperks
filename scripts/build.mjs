@@ -1195,12 +1195,12 @@ const SUBMIT = {
       ['report-change', 'Report a change or mistake', 'An amount changed, a program ended, a link broke, or something on a page is wrong. Every entry also has this button at the bottom.'],
       ['first-hand-note', 'Share your experience', 'You applied or used it. Approved, rejected, asked for something unexpected, hit a surprise limit: accepted notes appear on the entry under "Hands-on notes".'],
     ],
-    formBtn: 'open the form ↗',
+    formBtn: (h) => `${h.toLowerCase()} ↗`,
     prTitle: 'Edit the data yourself', prText: 'Each entry is one YAML file in <code>data/offers/</code>. Fork the repo, edit or add a file, and open a pull request. CI validates the format; <a href="' + CONTRIB + '">CONTRIBUTING.md</a> explains every field.',
     showTitle: 'Built something for indie developers?', showText: 'List it in the <a href="/showcase/">community showcase</a>: open a pull request with one small YAML file. It needs a free plan or a discount for indie developers.',
     rulesTitle: 'What we accept',
     rules: ['Amounts, eligibility and limits come from the provider\'s official page, linked and quoted. Blog posts and AI answers are not a source.', 'First-hand notes are your own experience, never copied or generated.', 'No referral or affiliate links.', 'Issues and pull requests are public: leave out account IDs, invoices and anything private.'],
-    noGh: 'No GitHub account? Email', 
+    noGh: 'No GitHub account? Email',
   },
   zh: {
     title: '提交优惠', desc: '推荐独立开发者能用的创业额度、免费档或非现金帮助，报告过期条目，或者分享你的申请经历。所有提交都在 GitHub 上公开。',
@@ -1210,7 +1210,7 @@ const SUBMIT = {
       ['report-change', '报告变化或错误', '额度变了、项目下线了、链接失效了，或者页面上有写错的地方。每个条目页面底部也有这个按钮。'],
       ['first-hand-note', '分享你的经历', '你申请过或用过。通过了、被拒了、被要求补材料、遇到意料之外的限制：采纳后会显示在条目的「实测笔记」里。'],
     ],
-    formBtn: '打开表单 ↗',
+    formBtn: (h) => `${h} ↗`,
     prTitle: '自己改数据', prText: '每个条目是 <code>data/offers/</code> 下的一个 YAML 文件。Fork 仓库，修改或新增文件，然后开 Pull Request。CI 会自动校验格式，每个字段的含义见 <a href="' + CONTRIB + '">CONTRIBUTING.md</a>（英文）。',
     showTitle: '你做了帮助独立开发者的产品？', showText: '可以放进<a href="/zh/showcase/">社区作品</a>：开一个 Pull Request，加一个很短的 YAML 文件就行。要求有免费档，或者给独立开发者的折扣。',
     rulesTitle: '提交规则',
@@ -1224,10 +1224,10 @@ function submitPage(lang) {
   const sec = (n, title, inner) => `<section class="subsec reveal"><h2 class="sec"><span class="mono" aria-hidden="true">${n} </span>${title}</h2>${inner}</section>`;
   const body = `<h1 class="page-title">${s.title}</h1>
 <p class="lede">${s.lede}</p>
-${s.ways.map(([tpl, h, text], i) => sec(`0${i + 1}`, h, `<p class="muted">${text}</p><p><a class="btn${i ? ' ghost' : ''}" href="${issueForm(tpl)}" rel="noopener">${s.formBtn}</a></p>`)).join('\n')}
+${s.ways.map(([tpl, h, text], i) => sec(`0${i + 1}`, h, `<p class="muted">${text}</p><p><a class="btn${i ? ' ghost' : ''}" href="${issueForm(tpl)}" rel="noopener">${s.formBtn(h)}</a></p>`)).join('\n')}
 ${sec('04', s.prTitle, `<p class="muted">${s.prText}</p>`)}
 ${sec('05', s.showTitle, `<p class="muted">${s.showText}</p>`)}
-${sec('//', s.rulesTitle, `<ul class="rules">${s.rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ul><p class="muted">${s.noGh} <a href="mailto:${CONTACT}">${CONTACT}</a>.</p>`)}
+${sec('//', s.rulesTitle, `<ul class="rules">${s.rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ul><p class="muted">${s.noGh} <a href="mailto:${CONTACT}">${CONTACT}</a>${lang === 'zh' ? '。' : '.'}</p>`)}
 ${listPageLd(lang, 'WebPage', s.title, s.desc, '/submit/')}`;
   return layout({ lang, title: s.title, description: s.desc, path: '/submit/', body, active: 'submit' });
 }
@@ -1239,7 +1239,7 @@ const SHOWCASE = {
     desc: 'Tools built by indie developers that help other indie developers build, launch and run their products. Each one has a free plan or an indie discount, and was submitted by its maker.',
     lede: 'Products that indie developers built to help other indie developers. Every entry has a free plan or a discount for indie developers, and was submitted by its own maker through a pull request.',
     notice: '<b>Community-submitted.</b> These are not perks we verify: descriptions come from the makers, and IndiePerks does not check pricing or vouch for the products. They are kept separate from the perks lists and data.json.',
-    free: 'free plan', offer: 'indie offer', os: 'open source', by: 'by', visit: 'visit ↗', code: 'code ↗',
+    free: 'free plan', offer: 'indie offer', os: 'open source', by: 'by', code: 'code ↗',
     empty: '// no entries yet. Built something that helps indie developers? Be the first.',
     addTitle: 'Add your tool', add: 'Open a pull request that adds one file to <code>data/showcase/</code>. A maintainer reviews it against the rules below. <a href="' + CONTRIB + '#community-showcase">How to submit →</a>',
     rules: ['It helps indie developers build, launch, sell or run a product.', 'It is live and usable today, not a waitlist or a landing page.', 'It has a free plan, or a clear discount for indie developers.', 'You are the maker, and you submit it yourself. One product per maker.', 'Plain description, no superlatives, no referral or tracking links.'],
@@ -1250,7 +1250,7 @@ const SHOWCASE = {
     desc: '独立开发者做的、能帮其他独立开发者开发、上线和运营产品的工具。每个都有免费档或独立开发者折扣，由作者本人提交。',
     lede: '独立开发者做的、帮助其他独立开发者的产品。每一条都有免费档，或者给独立开发者的折扣，并且由作者本人通过 Pull Request 提交。',
     notice: '<b>社区提交。</b>这些不是我们核实的优惠：介绍由作者提供，IndiePerks 不核实价格，也不为产品背书。它们和优惠清单、data.json 分开存放。',
-    free: '免费档', offer: '独立开发者优惠', os: '开源', by: '作者', visit: '访问 ↗', code: '源码 ↗',
+    free: '免费档', offer: '独立开发者优惠', os: '开源', by: '作者', code: '源码 ↗',
     empty: '// 还没有作品。做了帮助独立开发者的工具？欢迎成为第一个。',
     addTitle: '提交你的工具', add: '开一个 Pull Request，在 <code>data/showcase/</code> 下加一个文件。维护者会按下面的规则审核。<a href="' + CONTRIB + '#community-showcase">提交方法（英文）→</a>',
     rules: ['能帮独立开发者开发、上线、收款或运营产品。', '现在就能用，不是等候名单或只有落地页。', '有免费档，或者明确的独立开发者折扣。', '你是作者本人并亲自提交，每位作者限一个产品。', '介绍平实，不用夸张形容词，不带推荐链接或跟踪参数。'],
