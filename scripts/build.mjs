@@ -39,6 +39,9 @@ const CAT_TITLES = {
     devtools: 'Free dev tools for startups: analytics, error tracking and CI',
     email: 'Free email API and email hosting for developers',
     company: 'Incorporation perks for indie founders',
+    payments: 'Lower app store fees and no-fee banking for indie developers',
+    legal: 'Free legal templates, mentoring and accounting for founders',
+    accelerator: 'Startup accelerators indie founders can apply to',
   },
   zh: {
     hosting: '免费服务器和云托管：独立开发者能用的云额度',
@@ -47,6 +50,9 @@ const CAT_TITLES = {
     devtools: '免费开发工具：数据分析、错误监控和 CI',
     email: '免费邮件 API 和域名邮箱',
     company: '注册公司优惠：独立开发者出海开公司',
+    payments: '应用商店降佣和免月费企业账户：独立开发者收款',
+    legal: '免费法律模板、创业导师和记账工具',
+    accelerator: '独立开发者可以申请的创业加速器',
   },
 };
 
@@ -59,6 +65,9 @@ const CAT_DESCS = {
     devtools: (n) => `${n} free plans and startup programs for dev tools: analytics, error tracking and CI, with limits and verification dates.`,
     email: (n) => `${n} free email API and email hosting plans for developers, with sending limits, over-limit behavior and verification dates.`,
     company: (n) => `${n === 1 ? '1 incorporation perk' : `${n} incorporation perks`} for indie founders, with eligibility, costs and verification dates.`,
+    payments: (n) => `${n} ways for indie developers to keep more of what they earn: reduced App Store and Google Play fees and business accounts with no monthly fee, with eligibility and verification dates.`,
+    legal: (n) => `${n} free legal, mentoring and accounting resources for founders: SAFE templates, free mentors and free bookkeeping, with who can use them and verification dates.`,
+    accelerator: (n) => `${n} startup accelerators you can apply to directly, with what they invest or offer, where they run and verification dates.`,
   },
   zh: {
     hosting: (n) => `${n} 条独立开发者能用的免费服务器、云托管和云额度，附申请门槛、超额规则和核实日期。`,
@@ -67,6 +76,9 @@ const CAT_DESCS = {
     devtools: (n) => `${n} 条开发工具的免费档和创业优惠：数据分析、错误监控和 CI，附额度限制和核实日期。`,
     email: (n) => `${n} 条免费邮件 API 和域名邮箱方案，附发信限制、超额规则和核实日期。`,
     company: (n) => `${n} 条独立开发者注册公司的优惠，附申请条件、费用和核实日期。`,
+    payments: (n) => `${n} 条帮独立开发者少交手续费的办法：App Store 和 Google Play 降佣、免月费企业账户，附申请条件和核实日期。`,
+    legal: (n) => `${n} 条免费的法律、导师和记账资源：SAFE 融资模板、免费创业导师、免费记账工具，附适用对象和核实日期。`,
+    accelerator: (n) => `${n} 个可以直接申请的创业加速器，附投资条款、举办地点和核实日期。`,
   },
 };
 
@@ -82,7 +94,7 @@ const T = {
     all: 'All', chips: { self: 'self-apply', nocard: 'no card', safe: 'never charges', open: 'no region limit', showended: 'show retired' },
     hqAny: 'HQ anywhere', hqChip: (g) => `HQ ${g}`,
     resultAll: (n) => `// ${n} entries`, resultSome: (n, t) => `// showing ${n} of ${t}`, items: 'items',
-    tags: { paused: 'paused', ending: 'shutting down', ended: 'retired', self: 'self-apply', vc: 'needs VC', nocard: 'no card', card: 'card required', noncommercial: 'non-commercial', over: 'over limit', hq: 'HQ' },
+    tags: { paused: 'paused', ending: 'shutting down', ended: 'retired', self: 'self-apply', vc: 'needs VC', foreign: 'open to founders abroad', nocard: 'no card', card: 'card required', noncommercial: 'non-commercial', over: 'over limit', hq: 'HQ' },
     fresh: (d) => (d <= 0 ? 'verified today' : `verified ${d}d ago`), official: 'official ↗', free: 'FREE',
     facts: { provider: 'provider', hq: 'hq', regions: 'regions', max: 'max', over: 'over_limit', verified: 'last_verified', official: 'official' },
     details: 'Details', gotchas: 'Gotchas', notes: 'Hands-on notes', changelog: 'Changelog', sources: 'Sources',
@@ -95,7 +107,7 @@ const T = {
     share: 'share:', copy: 'copy link', copied: 'copied ✓', allPosts: '← all posts', enOnly: 'English',
     aboutTitle: 'About & contributing',
     aboutDesc: 'How IndiePerks tracks cloud credits and free tiers for indie developers, how the data is verified every day, and how to contribute.',
-    offerTitle: (name, kind) => (kind === 'credits' ? `How to apply for ${name}: eligibility and credits` : `${name}: free tier limits and rules`),
+    offerTitle: (name, kind) => (kind === 'credits' ? `How to apply for ${name}: eligibility and credits` : kind === 'support' ? `${name}: who can get it and how` : `${name}: free tier limits and rules`),
     offerDesc: (v, o) => {
       const base = `${/[.!?]$/.test(v.summary) ? v.summary : `${v.summary}.`} Verified ${o.last_verified}.`;
       const full = `${base} ${o.self_apply ? 'You can apply on your own.' : o.self_apply === false ? 'Needs a VC or accelerator referral.' : ''}`.trim();
@@ -139,7 +151,7 @@ const T = {
     all: '全部', chips: { self: '可自己申请', nocard: '不用绑卡', safe: '超额不扣钱', open: '无地区限制', showended: '显示已下线' },
     hqAny: '总部不限', hqChip: (g) => g,
     resultAll: (n) => `// 共 ${n} 条`, resultSome: (n, t) => `// 筛出 ${n} / ${t} 条`, items: '条',
-    tags: { paused: '暂停申请', ending: '即将下线', ended: '已下线', self: '可自己申请', vc: '需风投背书', nocard: '不用绑卡', card: '要绑卡', noncommercial: '不能商用', over: '超额', hq: '总部' },
+    tags: { paused: '暂停申请', ending: '即将下线', ended: '已下线', self: '可自己申请', vc: '需风投背书', foreign: '海外创始人可用', nocard: '不用绑卡', card: '要绑卡', noncommercial: '不能商用', over: '超额', hq: '总部' },
     fresh: (d) => (d <= 0 ? '今天核实' : `${d} 天前核实`), official: '官方页面 ↗', free: 'FREE',
     facts: { provider: '提供方', hq: '公司总部', regions: '地区限制', max: '最高额度', over: '超额后', verified: '上次核实', official: '官方页面' },
     details: '详情', gotchas: '要注意的坑', notes: '实测笔记', changelog: '变更记录', sources: '数据来源',
@@ -152,7 +164,7 @@ const T = {
     share: '分享：', copy: '复制链接', copied: '已复制 ✓', allPosts: '← 所有文章', enOnly: '英文',
     aboutTitle: '关于和贡献',
     aboutDesc: 'IndiePerks 如何整理独立开发者的云额度和免费档、每天如何核实数据，以及如何参与贡献。',
-    offerTitle: (name, kind) => (kind === 'credits' ? `${name} 怎么申请：申请条件和额度` : name.endsWith('额度') ? `${name}：限制和规则` : name.includes('免费') ? `${name}：额度限制和规则` : `${name} 免费额度：限制和规则`),
+    offerTitle: (name, kind) => (kind === 'credits' ? `${name} 怎么申请：申请条件和额度` : kind === 'support' ? `${name}：申请条件和使用方法` : name.endsWith('额度') ? `${name}：限制和规则` : name.includes('免费') ? `${name}：额度限制和规则` : `${name} 免费额度：限制和规则`),
     offerDesc: (v, o) => `${v.summary}。${o.last_verified} 核实。${o.self_apply ? '可以自己申请。' : o.self_apply === false ? '需要风投或孵化器推荐。' : ''}`.replace('。。', '。'),
     catTitle: (c, cat) => CAT_TITLES.zh[cat] ?? `${c}：独立开发者能用的额度和免费档`,
     catLede: (c, n) => `共 ${n} 条${c}相关的额度和免费档，每条都写明申请门槛、额度限制和最近一次对照官方页面核实的日期。`,
@@ -264,7 +276,8 @@ function tagList(o, lang) {
   if (o.needs_card === false) t.push(['good', g.nocard]);
   if (o.needs_card === true) t.push(['', g.card]);
   if (o.commercial_ok === false) t.push(['warn', g.noncommercial]);
-  if (o.over_limit !== 'unknown') t.push([o.over_limit === 'stop-no-charge' ? 'good' : 'warn', `${g.over}: ${OVER_LIMIT[o.over_limit][lang]}`]);
+  if (o.foreign_founders) t.push(['good', g.foreign]);
+  if (o.over_limit && o.over_limit !== 'unknown') t.push([o.over_limit === 'stop-no-charge' ? 'good' : 'warn', `${g.over}: ${OVER_LIMIT[o.over_limit][lang]}`]);
   return t.map(([c, l]) => `<span class="tag ${c}">#${esc(l)}</span>`).join('');
 }
 
@@ -373,7 +386,7 @@ function card(o, i, lang, hl = 'h3') {
   const v = view(o, lang);
   const p = PREFIX[lang];
   const search = [o.name, v.name, o.provider, o.summary, v.summary, CATEGORIES[o.category].en, CATEGORIES[o.category].zh, COUNTRIES[o.hq].en, COUNTRIES[o.hq].zh, o.id].join(' ').toLowerCase();
-  return `<article class="card reveal" style="view-transition-name:c-${o.id};--i:${i % 12}" data-kind="${o.kind}" data-cat="${o.category}" data-self="${o.self_apply}" data-card="${o.needs_card}" data-status="${o.status}" data-over="${o.over_limit}" data-hq="${COUNTRIES[o.hq].group}" data-region="${o.region_limit?.kind ?? ''}" data-q="${esc(search)}">
+  return `<article class="card reveal" style="view-transition-name:c-${o.id};--i:${i % 12}" data-kind="${o.kind}" data-cat="${o.category}" data-self="${o.self_apply}" data-card="${o.needs_card}" data-status="${o.status}" data-over="${o.over_limit ?? ''}" data-hq="${COUNTRIES[o.hq].group}" data-region="${o.region_limit?.kind ?? ''}" data-q="${esc(search)}">
   <div class="card-head">
     <a class="cat mono" href="${p}/c/${o.category}/">${esc(o.category)}</a>
     ${o.max_usd ? `<span class="amount mono">${usd(o.max_usd)}</span>` : o.kind === 'free-tier' ? `<span class="amount free mono">${t.free}</span>` : ''}
@@ -436,6 +449,7 @@ ${subscribeBox(lang, 'home-email')}
 </section>
 ${section('credits')}
 ${section('free-tier')}
+${section('support')}
 ${ld({ '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE_ID, name: 'IndiePerks', alternateName: ['Indie Perks', 'indieperks.dev'], url: `${SITE}/`, inLanguage: ['en', 'zh-CN'], publisher: { '@id': ORG_ID } })}
 ${ld(ORGANIZATION)}`;
   return layout({ lang, title: '', description: t.homeDesc(offers.length), path: '/', body, active: 'perks' });
@@ -586,8 +600,27 @@ const LISTS = {
       note: '只收录官方页面明确写了超额不计费的条目。官方没写的标为“页面没写”，不在这里。',
     },
   },
+  'going-global': {
+    filter: (o) => ['company', 'payments'].includes(o.category) && o.status !== 'ended',
+    en: {
+      chip: 'going global',
+      title: 'Going global: incorporation, banking and app store fees',
+      h1: 'Selling abroad: incorporation, banking and app store fees',
+      desc: (l) => `${l.length} entries for indie developers selling outside their home country: forming a US company, business accounts, and reduced App Store and Google Play fees.`,
+      lede: (l) => `What you need to sell to customers abroad: a company, an account to get paid into, and lower fees from the app stores. ${count(l, (o) => o.foreign_founders)} of these ${l.length} say on their official page that founders living outside the provider's country can use them; check the regional notes on each entry before you apply.`,
+      note: '"Open to founders abroad" is shown only when the official page says so. Banking and payment providers also run their own checks, so being listed here does not mean your application will be approved.',
+    },
+    zh: {
+      chip: '出海',
+      title: '出海工具：海外注册公司、收款账户和应用商店降佣',
+      h1: '出海工具：注册海外公司、开收款账户、应用商店降佣',
+      desc: (l) => `${l.length} 条独立开发者出海用得上的资源：注册美国公司、海外企业账户、App Store 和 Google Play 降佣，附申请条件和核实日期。`,
+      lede: (l) => `把产品卖给海外用户，一般需要三样东西：一家公司、一个能收钱的账户、应用商店更低的抽成。这 ${l.length} 条里有 ${count(l, (o) => o.foreign_founders)} 条在官方页面写明了海外创始人可以用；申请前请看每一条的地区说明。`,
+      note: '只有官方页面写明了，才会标「海外创始人可用」。银行和收款服务还会做自己的审核，列在这里不代表一定能开通。',
+    },
+  },
   'china-providers': {
-    filter: (o) => o.hq === 'CN' && o.status !== 'ended',
+    filter: (o) => o.hq === 'CN' && o.kind !== 'support' && o.status !== 'ended',
     en: {
       chip: 'Chinese providers',
       title: 'Free tiers and startup credits from Chinese providers',
@@ -833,26 +866,27 @@ ${breadcrumbs([[t.home, `${p}/`], [label, `${p}/c/${cat}/`]])}`;
 function howTo(o, v, lang) {
   const zh = lang === 'zh';
   const credits = o.kind === 'credits';
+  const support = o.kind === 'support';
   const link = `<a href="${esc(o.url)}" rel="noopener">${zh ? '官方页面' : 'the official page'}</a>`;
   const steps = [];
-  if (credits) {
+  if (credits || support) {
     steps.push(o.self_apply
       ? (zh ? '确认条件：这个项目可以自己申请，不需要风投或孵化器推荐。下面的“详情”里列了具体门槛。' : 'Check that you qualify: you can apply on your own, no VC or accelerator referral needed. The exact requirements are under Details below.')
       : o.self_apply === false
         ? (zh ? '确认条件：这个项目需要风投、孵化器或合作方的推荐码或机构 ID，没有的话可以先看看能自己申请的项目。' : 'Check that you qualify: this program needs a referral code or organization ID from a VC, accelerator or partner. Without one, look at the programs you can apply for yourself.')
         : (zh ? '确认条件：官方没写清楚是否需要融资背景，申请前先看下面的“详情”。' : 'Check that you qualify: the official page doesn\'t say clearly whether funding is required, so read Details below first.'));
-    steps.push(zh ? '准备材料：大多数创业项目会看公司官网和公司域名邮箱，有些还要求注册公司。' : 'Get ready: most startup programs look at your company website and an email on your company domain, and some ask for a registered company.');
-    steps.push(zh ? `在${link}提交申请。` : `Apply on ${link}.`);
+    if (credits) steps.push(zh ? '准备材料：大多数创业项目会看公司官网和公司域名邮箱，有些还要求注册公司。' : 'Get ready: most startup programs look at your company website and an email on your company domain, and some ask for a registered company.');
+    steps.push(support ? (zh ? `在${link}申请或开通，具体步骤见下面的“详情”。` : `Apply or sign up on ${link}; the steps are under Details below.`) : zh ? `在${link}提交申请。` : `Apply on ${link}.`);
   } else {
     steps.push(zh ? `在${link}注册账号${o.needs_card === false ? '，不需要绑信用卡' : o.needs_card ? '，需要绑支付方式' : ''}。` : `Sign up on ${link}${o.needs_card === false ? '; no credit card needed' : o.needs_card ? '; a payment method is required' : ''}.`);
     if (o.commercial_ok === false) steps.push(zh ? '注意：免费档不允许商用，收费产品要换付费计划。' : 'Note: the free tier is not for commercial use, so a paid product needs a paid plan.');
   }
-  steps.push(o.over_limit === 'unknown'
+  if (o.over_limit) steps.push(o.over_limit === 'unknown'
     ? (zh ? '超额或到期后会怎样，官方页面没写，正式用之前最好先问清楚。' : 'The official page doesn\'t say what happens when you go over or the credits run out, so check before you rely on it.')
     : (zh ? `超额或到期后：${OVER_LIMIT[o.over_limit].zh}。` : `When you go over or the credits run out: ${OVER_LIMIT[o.over_limit].en.toLowerCase()}.`));
   if (o.region_limit) steps.unshift(zh ? `先看地区限制：${o.region_limit.note_zh}。` : `Check the regional limit first: ${o.region_limit.note}.`);
   if (o.status !== 'active') steps.unshift(zh ? `目前状态：${{ paused: '暂停申请', ending: '即将结束', ended: '已结束' }[o.status]}。` : `Current status: ${o.status}.`);
-  const h = credits ? (zh ? `${v.name} 怎么申请` : `How to apply for ${v.name}`) : (zh ? `怎么开始用 ${v.name}` : `How to get started with ${v.name}`);
+  const h = credits || support ? (zh ? `${v.name} 怎么申请` : `How to get ${v.name}`) : (zh ? `怎么开始用 ${v.name}` : `How to get started with ${v.name}`);
   return `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${esc(h)}</h2><ol class="bullets steps">${steps.map((x) => `<li>${x}</li>`).join('')}</ol>`;
 }
 
@@ -903,12 +937,14 @@ function faq(o, v, lang) {
     }
     if (o.needs_card != null) qa.push([q(`Does ${n} require a credit card?`, '要绑信用卡吗？'),
       o.needs_card ? (zh ? '要。需要先绑定支付方式。' : 'Yes. A payment method has to be on file.') : (zh ? '不用。注册和使用都不需要绑信用卡。' : 'No. You can sign up and use it without a credit card.')]);
-    qa.push([o.kind === 'credits' ? q(`What happens after ${n} runs out or expires?`, '额度用完或到期后会怎样？') : q(`What happens when I go over the ${n} limits?`, '超额后会怎样？'), OVER_SENTENCE[lang][o.over_limit]]);
+    if (o.over_limit) qa.push([o.kind === 'credits' ? q(`What happens after ${n} runs out or expires?`, '额度用完或到期后会怎样？') : q(`What happens when I go over the ${n} limits?`, '超额后会怎样？'), OVER_SENTENCE[lang][o.over_limit]]);
     if (o.commercial_ok != null) qa.push([q(`Can I use ${n} for a commercial product?`, '能用在商业项目上吗？'),
       o.commercial_ok ? (zh ? '可以，允许商用。' : 'Yes. Commercial use is allowed.') : (zh ? '不行。只限个人或非商业用途，收费产品要换付费计划。' : 'No. It is for personal or non-commercial use only, so a paid product needs a paid plan.')]);
     qa.push([q(`Does ${n} have regional restrictions?`, '有地区限制吗？'),
       o.region_limit ? `${zh ? '有。' : 'Yes. '}${stop(zh ? o.region_limit.note_zh : o.region_limit.note, zh)}`
         : (zh ? `官方页面没有写地区限制。${o.provider} 的总部在${COUNTRIES[o.hq].zh}。` : `The official page states none. ${o.provider} is based in ${/^United/.test(COUNTRIES[o.hq].en) ? 'the ' : ''}${COUNTRIES[o.hq].en}.`)]);
+    if (o.foreign_founders) qa.push([q(`Can founders outside ${/^United/.test(COUNTRIES[o.hq].en) ? 'the ' : ''}${COUNTRIES[o.hq].en} use ${n}?`, `${COUNTRIES[o.hq].zh}以外的创始人能用吗？`),
+      zh ? '可以，官方页面写明海外创始人也能用。地区限制和审核要求见上面的“详情”和“要注意的坑”。' : 'Yes. The official page says founders abroad can use it. Check Details and Gotchas above for regional limits and review requirements.']);
   }
   const pages = o.sources.length === 1 ? 'the official page' : 'the official pages';
   qa.push([zh ? '这些信息是最新的吗？' : 'Is this information up to date?',
@@ -947,7 +983,7 @@ function offerPage(o, lang) {
   <dt>${t.facts.hq}</dt><dd>${esc(COUNTRIES[o.hq][lang])}</dd>
   <dt>${t.facts.regions}</dt><dd>${o.region_limit ? `<span class="warn-text">${esc(REGION_LIMITS[o.region_limit.kind][lang])}</span>${lang === 'zh' ? '：' : ': '}${esc(lang === 'zh' ? o.region_limit.note_zh : o.region_limit.note)}` : esc(lang === 'zh' ? '官方页面没写地区限制' : 'None stated on the official page')}</dd>
   ${o.max_usd ? `<dt>${t.facts.max}</dt><dd class="hl">${usdLong(o.max_usd, lang)}</dd>` : ''}
-  <dt>${t.facts.over}</dt><dd>${esc(OVER_LIMIT[o.over_limit][lang])}</dd>
+  ${o.over_limit ? `<dt>${t.facts.over}</dt><dd>${esc(OVER_LIMIT[o.over_limit][lang])}</dd>` : ''}
   <dt>${t.facts.verified}</dt><dd><time datetime="${o.last_verified}">${o.last_verified}</time> ${freshness(o, t)}</dd>
   <dt>${t.facts.official}</dt><dd><a href="${esc(o.url)}" rel="noopener">${esc(o.url)}</a></dd>
 </dl>
@@ -975,7 +1011,7 @@ ${breadcrumbs([[t.home, `${p}/`], [catLabel, `${p}/c/${o.category}/`], [v.name, 
   const title = t.offerTitle(v.name, o.kind);
   const og = ogImage(`/og/${lang === 'zh' ? 'zh/' : ''}o/${o.id}.png`, {
     lang, title: v.name, sub: v.summary,
-    kicker: lang === 'zh' ? (o.kind === 'credits' ? '#创业额度' : '#免费档') : `#${o.kind}`,
+    kicker: lang === 'zh' ? ({ credits: '#创业额度', 'free-tier': '#免费档', support: '#非现金帮助' })[o.kind] : `#${o.kind}`,
     tags: [
       lang === 'zh' ? (o.self_apply ? '#可自己申请' : '#需要VC或推荐') : (o.self_apply ? '#self-apply' : '#needs-vc'),
       lang === 'zh' ? `#${CATEGORIES[o.category].zh.replace(/\s+/g, '')}` : `#${o.category}`,

@@ -86,12 +86,13 @@ hq: US                        # ISO country code of the provider's headquarters
 # region_limit:               # only when the official page restricts by region
 #   kind: no-cn               # no-cn | cn-id | partial
 #   note: ...                 # English, plus note_zh in Chinese
-kind: credits                 # credits | free-tier
-category: hosting             # hosting | database | ai | devtools | email | company
+kind: credits                 # credits | free-tier | support (non-cash help)
+category: hosting             # hosting | database | ai | devtools | email | company | payments | legal | accelerator
 summary: Three tiers ($10K / $100K / $350K); bootstrapped teams can apply for $10K
 max_usd: 350000
 self_apply: true              # no VC or accelerator referral needed
-over_limit: unknown           # stop-no-charge | suspend | stop-no-card | bill-after | paid-upgrade | unknown
+over_limit: unknown           # stop-no-charge | suspend | stop-no-card | bill-after | paid-upgrade | unknown (leave out for support)
+# foreign_founders: true       # only when the official page says founders abroad can use it
 details:
   - "$10K tier: bootstrapped, raised under $1M, no minimum funding required"
 gotchas:

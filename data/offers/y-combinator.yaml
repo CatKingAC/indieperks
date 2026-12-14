@@ -1,0 +1,31 @@
+id: y-combinator
+name: Y Combinator
+provider: Y Combinator
+hq: US
+kind: support
+category: accelerator
+summary: Three-month batch in San Francisco with a $500K investment; anyone can apply online
+self_apply: true
+details:
+- 'Standard deal: $500K, of which $125K is a post-money SAFE for 7% and $375K is an uncapped MFN SAFE'
+- Batches run in person in San Francisco; Spring 2027 runs March to June
+- YC invests in US, Canada, Cayman and Singapore corporations; companies formed elsewhere have to "flip" to a parent company in one of those
+- YC companies get access to a list of partner deals and resources
+gotchas:
+- It is an equity investment, not free help; YC also gets a pro rata right in later rounds
+- The application page does not cover visas or relocation for the in-person batch
+url: https://www.ycombinator.com/apply
+sources:
+- url: https://www.ycombinator.com/deal
+- url: https://www.ycombinator.com/apply
+last_verified: 2026-12-14
+zh:
+  summary: 在旧金山的三个月集训营，投资 50 万美元，任何人都可以在线申请
+  details:
+  - 标准条款：共 50 万美元，其中 12.5 万美元是换 7% 股份的 post-money SAFE，37.5 万美元是无估值上限的 MFN SAFE
+  - 线下在旧金山进行，2027 春季批次是 3 月到 6 月
+  - YC 只投美国、加拿大、开曼和新加坡注册的公司，其他地方注册的要做架构调整（flip），把母公司放到这几个地方之一
+  - 入营公司可以使用 YC 的合作方优惠和资源
+  gotchas:
+  - 这是股权投资，不是免费帮助；YC 还拿后续轮次的按比例跟投权
+  - 申请页面没写线下批次的签证和搬迁问题
