@@ -1,0 +1,30 @@
+id: creditable
+name: Creditable Builder Program
+provider: Creditable
+hq: US
+kind: support
+category: accelerator
+summary: Selected builders get a $200 monthly AI plan and a private network under a separate 7% equity agreement
+self_apply: true
+details:
+- Apply free from anywhere with a description of what you want to build. A deck, demo and referral are optional
+- The program welcomes ideas, pre-seed and seed projects as well as later stages
+- Selected builders can also get help applying for startup credits. Each provider decides eligibility
+gotchas:
+- Applying creates no obligation. The proposed partnership gives Creditable 7% equity in the businesses covered by the agreement
+- The plan covers AI tools. No cash check size or support period is published
+url: https://creditable.vc/apply
+sources:
+- url: https://creditable.vc/apply
+- url: https://creditable.vc/perks
+- url: https://creditable.vc/builder-partnership
+last_verified: 2026-12-14
+zh:
+  summary: 入选者另行签署 7% 股权协议后，可获得每月 200 美元的 AI 工具订阅和私密社群的加入资格
+  details:
+  - 全球均可免费申请，说明想做的项目即可。路演材料、产品演示和推荐人都不是必填项
+  - 从构思、种子前轮、种子轮到更后期的项目都可以申请
+  - 入选者还可获得申请创业服务额度的帮助，资格由各服务商自行审核
+  gotchas:
+  - 提交申请无需承诺出让股权。按拟议条款，Creditable 将获得协议涵盖企业的 7% 股权
+  - 补贴用于 AI 工具订阅。官网没有公布现金投资金额或支持期限
