@@ -13,6 +13,8 @@ import { ROOT, loadOffers, loadShowcase, SHOWCASE_CATEGORIES, CATEGORIES, KINDS,
 export const SITE = 'https://indieperks.dev';
 const REPO = 'https://github.com/CatKingAC/indieperks';
 const X_HANDLE = 'CatKingAC';
+// Showcase entries made by a maintainer get a visible disclosure tag (keep in sync with scripts/showcase-maker.mjs).
+const MAINTAINERS = ['CatKingAC'];
 const DIST = join(ROOT, 'dist');
 const BLOG_DIR = join(ROOT, 'content', 'blog');
 const CONTACT = 'support@indieperks.dev';
@@ -1374,8 +1376,8 @@ const SHOWCASE = {
     title: 'Tools made by indie developers, for indie developers', short: 'Community showcase',
     desc: 'Tools built by indie developers that help other indie developers build, launch and run their products. Each one has a free plan or an indie discount, and was submitted by its maker.',
     lede: 'Products that indie developers built to help other indie developers. Every entry has a free plan or a discount for indie developers, and was submitted by its own maker through a pull request.',
-    notice: '<b>Community-submitted.</b> These are not perks we verify: descriptions come from the makers, and IndiePerks does not check pricing for any entry. We do not vouch for the products either, except those marked #editor-pick, which a maintainer has used. They are kept separate from the perks lists and data.json.',
-    free: 'free plan', offer: 'indie offer', pick: '#editor-pick', pickTitle: 'A maintainer has used this tool and vouches for it', os: 'open source', by: 'by', code: 'code ↗',
+    notice: '<b>Community-submitted.</b> These are not perks we verify: descriptions come from the makers, and IndiePerks does not check pricing for any entry. We do not vouch for the products either, except those marked #editor-pick, which a maintainer has used. Products made by the maintainer’s own company are marked #maintainer-made. They are kept separate from the perks lists and data.json.',
+    free: 'free plan', offer: 'indie offer', pick: '#editor-pick', pickTitle: 'A maintainer has used this tool and vouches for it', own: '#maintainer-made', ownTitle: "Disclosure: this product is made by the IndiePerks maintainer's company", os: 'open source', by: 'by', code: 'code ↗',
     empty: '// no entries yet. Built something that helps indie developers? Be the first.',
     addTitle: 'Add your tool', add: 'Open a pull request that adds one file to <code>data/showcase/</code>. A maintainer reviews it against the rules below. <a href="' + CONTRIB + '#community-showcase">How to submit →</a>',
     rules: ['It helps indie developers build, launch, sell or run a product.', 'It is live and usable today, not a waitlist or a landing page.', 'It has a free plan, or a clear discount for indie developers.', 'You are the maker, and you submit it yourself. Several products are fine, one pull request each.', 'Plain description, no superlatives, no referral or tracking links.'],
@@ -1385,8 +1387,8 @@ const SHOWCASE = {
     title: '独立开发者做给独立开发者的工具', short: '社区作品',
     desc: '独立开发者做的、能帮其他独立开发者开发、上线和运营产品的工具。每个都有免费档或独立开发者折扣，由作者本人提交。',
     lede: '独立开发者做的、帮助其他独立开发者的产品。每一条都有免费档，或者给独立开发者的折扣，并且由作者本人通过 Pull Request 提交。',
-    notice: '<b>社区提交。</b>这些不是我们核实的优惠：介绍由作者提供，IndiePerks 一律不核实价格。我们也不为产品背书，标了 #编辑推荐 的除外，那些是维护者用过的。它们和优惠清单、data.json 分开存放。',
-    free: '免费档', offer: '独立开发者优惠', pick: '#编辑推荐', pickTitle: '维护者用过并认可这个工具', os: '开源', by: '作者', code: '源码 ↗',
+    notice: '<b>社区提交。</b>这些不是我们核实的优惠：介绍由作者提供，IndiePerks 一律不核实价格。我们也不为产品背书，标了 #编辑推荐 的除外，那些是维护者用过的。维护者自己公司的产品会标 #维护者自家产品。它们和优惠清单、data.json 分开存放。',
+    free: '免费档', offer: '独立开发者优惠', pick: '#编辑推荐', pickTitle: '维护者用过并认可这个工具', own: '#维护者自家产品', ownTitle: '声明：这是 IndiePerks 维护者公司的产品', os: '开源', by: '作者', code: '源码 ↗',
     empty: '// 还没有作品。做了帮助独立开发者的工具？欢迎成为第一个。',
     addTitle: '提交你的工具', add: '开一个 Pull Request，在 <code>data/showcase/</code> 下加一个文件。维护者会按下面的规则审核。<a href="' + CONTRIB + '#community-showcase">提交方法（英文）→</a>',
     rules: ['能帮独立开发者开发、上线、收款或运营产品。', '现在就能用，不是等候名单或只有落地页。', '有免费档，或者明确的独立开发者折扣。', '你是作者本人并亲自提交。可以提交多个产品，每个产品单独开一个 Pull Request。', '介绍平实，不用夸张形容词，不带推荐链接或跟踪参数。'],
@@ -1399,7 +1401,7 @@ function showcaseCard(x, i, lang) {
   const zh = lang === 'zh';
   const perk = [x.free_plan && [s.free, zh ? x.free_plan_zh ?? x.free_plan : x.free_plan], x.indie_offer && [s.offer, zh ? x.indie_offer_zh ?? x.indie_offer : x.indie_offer]].filter(Boolean);
   return `<article class="card show reveal" style="--i:${i % 12}">
-  <div class="card-head"><span class="cat mono">${esc(SHOWCASE_CATEGORIES[x.category][lang])}</span><span class="tags">${x.editor_pick ? `<span class="tag good" title="${s.pickTitle}">${s.pick}</span>` : ''}<span class="tag mono">#community</span></span></div>
+  <div class="card-head"><span class="cat mono">${esc(SHOWCASE_CATEGORIES[x.category][lang])}</span><span class="tags">${x.editor_pick ? `<span class="tag good" title="${s.pickTitle}">${s.pick}</span>` : ''}${MAINTAINERS.includes(x.maker) ? `<span class="tag warn" title="${s.ownTitle}">${s.own}</span>` : ''}<span class="tag mono">#community</span></span></div>
   <h2><a href="${esc(x.url)}" rel="${x.editor_pick ? 'noopener' : 'noopener ugc'}">${esc(x.name)}</a></h2>
   <p class="summary">${esc(zh ? x.summary_zh ?? x.summary : x.summary)}</p>
   <ul class="perks">${perk.map(([k, v]) => `<li><span class="mono good-text">${k}</span> ${esc(v)}</li>`).join('')}</ul>
