@@ -10,16 +10,20 @@ needs_card: false
 over_limit: unknown
 details:
 - 100 projects, each with 100 CU-hours, 1 GB storage and 5 GB egress a month
-- Scales to zero after 5 idle minutes, which doesn't count toward CU-hours
+- Scales to zero after 5 idle minutes; CU-hours accrue while compute is running, including idle time before it scales to zero
 - Neon says there is no time limit and no credit card required
 url: https://neon.com/pricing
 sources:
 - url: https://neon.com/pricing
-last_verified: 2026-12-08
+last_verified: 2026-12-15
+changes:
+- date: 2026-12-15
+  note: Neon now states that CU-hours accrue while compute is running, including idle time before scale-to-zero, so the free tier detail about idle time not counting toward CU-hours was corrected.
+  note_zh: Neon 现说明 CU 小时在计算运行期间累计，包括缩容至零前的空闲时间，因此已更正免费档中空闲时间不计入 CU 小时的说明。
 zh:
   name: Neon 免费档
   summary: 100 个项目，每个 1 GB 存储，空闲 5 分钟缩到零；没有时间限制，不用信用卡
   details:
   - 100 个项目，每个项目每月 100 CU 小时、1 GB 存储、5 GB 出站流量
-  - 空闲 5 分钟后缩到零，不算 CU 小时
+  - 空闲 5 分钟后缩到零；CU 小时在计算运行期间累计，包括缩容至零前的空闲时间
   - 官方写了没有时间限制，不用信用卡
