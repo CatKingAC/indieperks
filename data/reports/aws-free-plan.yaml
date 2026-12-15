@@ -1,0 +1,36 @@
+# Community reports for aws-free-plan. See ReportSchema in scripts/lib.mjs for the rules.
+- date: 2026-10
+  collected: 2026-12-15
+  type: limit-change
+  confidence: multiple
+  text: Creating an AWS Organization (one person did it while following a tutorial that set up IAM Identity Center) automatically moves a Free Plan account to the Paid Plan, and the remaining credits, about $179 in one case, expire on the spot.
+  text_zh: 创建 AWS Organization（有人是照着教程配置 IAM Identity Center 时顺手建的）会让免费计划账号自动升级为付费计划，剩下的额度当场作废，其中一例约 179 美元。
+  sources:
+    - url: https://repost.aws/questions/QUT4cXffXgROq2h1vL1vplUg/how-will-i-get-billed-in-paid-plan-account
+      site: AWS re:Post
+    - url: https://repost.aws/questions/QULC7edZQVRcO7x8O39eKK9Q/free-plan-account-automatically-upgraded-to-paid-plan
+      site: AWS re:Post
+    - url: https://repost.aws/questions/QUrLzZ4bSARIyMv8K_KYjfqQ/free-tier-account-accidentally-converted-to-paid-plan-during-aws-amplify-tutorial-need-guidance-to-restore
+      site: AWS re:Post
+- date: 2026-06
+  collected: 2026-12-15
+  type: limit-change
+  confidence: multiple
+  text: Picking the Paid Plan by mistake, at sign-up or while browsing plans, cannot be undone, and the free credits are gone. One person closed the account and signed up again with a new email, and was then only offered the Paid Plan.
+  text_zh: 注册时或浏览套餐时误选了付费计划，无法撤销，免费额度也随之没了。有人关掉账号、换新邮箱重新注册，结果只能选付费计划。
+  sources:
+    - url: https://repost.aws/questions/QUYbcqaecfRlmG1Ne9-o-9ew/accidentally-selected-paid-plan-instead-of-free-tier-plan-closed-account-opened-account-w-new-email-then-was-only-offered-paid-plan-and-lost-my-free-tier-credits
+      site: AWS re:Post
+    - url: https://repost.aws/questions/QUVFcYUL6bStCuiMmXcrULBg/upgraded-aws-account-by-mistake
+      site: AWS re:Post
+- date: 2026-12
+  collected: 2026-12-15
+  type: support
+  confidence: multiple
+  text: Free Plan accounts created through the new AWS Settings sign-up got stuck when trying to move to the Paid Plan, either in account verification for two weeks or with "This account is not eligible for this operation", with support cases unanswered for weeks.
+  text_zh: 通过新版 AWS Settings 注册的免费计划账号，想升级到付费计划时卡住：有的在账号验证里卡了两周，有的提示「This account is not eligible for this operation」，工单几周没人回。
+  sources:
+    - url: https://repost.aws/questions/QU48lrKiQbSc-sQep89jpjpQ/aws-settings-free-plan-to-paid-plan-upgrade-stuck-in-account-verification-for-2-weeks-case
+      site: AWS re:Post
+    - url: https://repost.aws/questions/QUF71iZD8bRPuS8tqphCkaSA/aws-settings-free-plan-unable-to-upgrade-to-paid-plan-this-account-is-not-eligible-case-unanswered-since-oct-26
+      site: AWS re:Post

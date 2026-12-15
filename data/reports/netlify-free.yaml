@@ -1,0 +1,27 @@
+# Community reports for netlify-free. See ReportSchema in scripts/lib.mjs for the rules.
+- date: 2026-09-21
+  collected: 2026-12-15
+  type: suspended
+  confidence: multiple
+  text: Dozens of Free plan teams from July to September 2026 had production deploys paused with a "running on operational credits" banner while Usage & Billing showed 28 to 30 of 30 credits left. Each team had to post on the forum and wait for staff to reset the flag.
+  text_zh: 2026 年 7 到 9 月，几十个免费计划团队的生产部署被暂停，横幅提示「正在使用运营额度」，但「用量与账单」页显示 30 个额度还剩 28 到 30 个。每个团队都只能去论坛发帖，等员工手动重置。
+  sources:
+    - url: https://answers.netlify.com/t/production-deploys-paused-despite-30-credits-available-free-plan/166981
+      site: Netlify Support Forums
+    - url: https://answers.netlify.com/t/free-plan-production-deploys-paused-30-credits-still-available-for-team-tarrasbsd/168057
+      site: Netlify Support Forums
+    - url: https://answers.netlify.com/t/free-plan-production-deploys-paused-despite-30-credits-available/170162
+      site: Netlify Support Forums
+- date: 2026-09-21
+  collected: 2026-12-15
+  type: suspended
+  confidence: multiple
+  text: Free plan projects paused for running out of credits did not come back when the new billing cycle started, even with 300/300 credits showing. The dashboard kept saying all projects were paused, and custom domains returned "Site not found" until staff stepped in.
+  text_zh: 免费计划项目因额度用完被暂停后，新账单周期开始、页面显示 300/300 额度时，也没有自动恢复。控制台一直显示所有项目已暂停，自定义域名返回「Site not found」，要等员工处理。
+  sources:
+    - url: https://answers.netlify.com/t/free-plan-credits-reset-but-team-is-still-paused/170332
+      site: Netlify Support Forums
+    - url: https://answers.netlify.com/t/free-plan-project-still-paused-after-credit-reset-300-300-available/170198
+      site: Netlify Support Forums
+    - url: https://answers.netlify.com/t/free-plan-site-stuck-paused-despite-full-credit-balance-300-300/169986
+      site: Netlify Support Forums
