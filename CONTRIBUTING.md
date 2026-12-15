@@ -130,7 +130,7 @@ with a link and a date, written without names. Don't add a pitfall you can't lin
 Hacker News, Reddit, X, V2EX), shown on the entry under "Reported pitfalls". A maintainer collects them once a month.
 Each report is our own retelling in English and Chinese with a link to every post it is based on, and never names the
 poster. It must be first-hand, specific, about this offer, and from the last 24 months; no promotion, no referral
-links, no personal data. At most 3 new reports per offer a month. If you wrote one of the linked posts and want it
+links, no personal data. At most 3 new reports per offer and 20 in total a month; see [docs/monthly-pitfalls.md](docs/monthly-pitfalls.md). If you wrote one of the linked posts and want it
 removed, email support@indieperks.dev and we will remove it. Your own experience goes in a first-hand note instead.
 
 ## Code and site changes

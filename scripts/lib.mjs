@@ -158,6 +158,10 @@ export const REPORT_CONFIDENCE = {
 export const REPORT_STALE_DAYS = 548;
 // Collection rule: at most this many new reports per offer in one monthly pull request.
 export const REPORTS_PER_OFFER_PER_MONTH = 3;
+// ...and at most this many new reports in one month across all offers.
+export const REPORTS_PER_MONTH = 20;
+// The December 2026 pilot predates the caps (cloudflare-storage got 5); they apply from this month on.
+export const REPORT_CAPS_FROM = '2027-01';
 
 export const ReportSchema = z.strictObject({
   // When the original post was published (YYYY-MM when the site only shows a relative date such as "5 months ago"),
