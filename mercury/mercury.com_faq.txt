@@ -4,7 +4,7 @@ Mercury is radically different banking for entrepreneurs – engineered from the
 Up to $5M in FDIC insurance through our partner banks and their sweep networks
 Debit and credit cards for your whole team, earning 1.5% cashback on credit spend
 Free USD wires, ACH, and check payments
-Treasury management with up to 4.42% yield
+Treasury management with up to 4.40% yield
 Built-in spend management, invoicing, bill pay, 1099s, accounting automations, and more
 Mercury Command, built-in AI that helps complete financial work through natural language
 Powerful API, MCP, and CLI capabilities to connect Mercury data and actions to your other tools

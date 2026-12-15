@@ -134,6 +134,18 @@ You can't access or use the $300 credit for a
 generative AI partner model that is offered as a managed API,
 which is also known as
 model as a service .
+The $300 credit can't pay for Google
+Antigravity. To use Antigravity with Gemini Enterprise,
+you must upgrade
+your Free Trial billing account to a
+Paid billing account and then purchase a
+Gemini Enterprise
+Standard or Plus license subscription .
+To use Antigravity without Gemini Enterprise or
+a Paid billing account, see
+Antigravity pricing for personal
+use or Antigravity for
+Google Workspace accounts .
 While your billing account is a non-billable
 Free trial account ,
 you can't do any of the following :
@@ -145,6 +157,8 @@ Allocation quotas .
 Create VM instances that are based on Windows Server
 images .
 Create Google Cloud VMware Engine resources.
+Use Gemini Enterprise AI developer tools, such
+as Google Antigravity.
 Some use cases are prohibited during the
 Free Trial.
 For example, you may not use Google Cloud products or services
@@ -234,6 +248,14 @@ Upgrading to a Paid billing account ends
 your Free Trial ; you will be billed for usage not covered by
 your $300 Welcome credit or for usage on products that aren't
 part of the Free Trial.
+Note: You can't use Google Antigravity with a
+Free Trial billing account. To use Antigravity with
+Gemini Enterprise, you must upgrade your
+Free Trial billing account to a Paid billing account and then
+purchase a Gemini Enterprise Standard or
+Plus license subscription . If you're a Google Workspace customer, see
+Antigravity for Google Workspace
+accounts before you upgrade.
 To upgrade to a Paid billing account, do the following:
 Go to the Welcome page of the Google Cloud console:
 Go to the Welcome page
@@ -332,7 +354,7 @@ BigQuery pricing .
 Cloud Build
 2,500 build-minutes per month for
 machine type
-e2-standard-2 .
+e2-standard-2 in the default pool.
 To learn about the Free Tier usage limits for other billing configurations,
 see
 Cloud Build pricing .
@@ -658,4 +680,4 @@ community meetup
 of knowledgeable Google Cloud enthusiasts.
 Back to FAQ
 Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License , and code samples are licensed under the Apache 2.0 License . For details, see the Google Developers Site Policies . Java is a registered trademark of Oracle and/or its affiliates.
-Last updated 2026-12-10 UTC.
+Last updated 2026-12-15 UTC.
