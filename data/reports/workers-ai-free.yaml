@@ -1,0 +1,25 @@
+# Community reports for workers-ai-free. See ReportSchema in scripts/lib.mjs for the rules.
+- date: 2026-11-05
+  collected: 2026-12-15
+  type: limit-change
+  confidence: multiple
+  text: Many free-plan users got error 4006 (daily 10,000 neurons used up) while the dashboard showed far less, or right after the 00:00 UTC reset; one was blocked at 7,675 neurons. Free accounts cannot open a technical case about it.
+  text_zh: 很多免费计划用户遇到 4006 错误（「已用完每日 10,000 neurons 免费额度」），但控制台显示的用量远没到，或者刚过 UTC 0 点重置就被拦。有人在被拦时用分析 API 算出只用了 7,675 neurons。免费账号没法为此开技术工单。
+  sources:
+    - url: https://community.cloudflare.com/t/workers-ai-free-rejects-at-7-675-10-000-neurons-with-error-4006/977402
+      site: Cloudflare Community
+    - url: https://community.cloudflare.com/t/workers-ai-error-4006-daily-free-neuron-limit-not-resetting/986634
+      site: Cloudflare Community
+    - url: https://community.cloudflare.com/t/workers-ai-free-neuron-quota-stuck-after-00-00-utc-reset-dashboard-shows-0-10k-bu/956065
+      site: Cloudflare Community
+- date: 2026-12-15
+  collected: 2026-12-15
+  type: other
+  confidence: multiple
+  text: Free-plan users keep asking where to see how many of today's neurons are left. The dashboard, billing and observability pages show no remaining balance, and the analytics GraphQL API can return no rows at all, so there is no reliable way to know before you are cut off.
+  text_zh: 免费计划用户反复在问：今天还剩多少 neurons 去哪里看？控制台、账单和可观测性页面都不显示余量，GraphQL 分析 API 有时还查不到任何数据，所以没法事先知道什么时候会被拦。
+  sources:
+    - url: https://community.cloudflare.com/t/how-to-check-remaining-daily-workers-ai-neurons-on-free-plan/990386
+      site: Cloudflare Community
+    - url: https://community.cloudflare.com/t/where-can-workers-free-users-check-daily-workers-ai-neurons-usage/968063
+      site: Cloudflare Community

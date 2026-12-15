@@ -1,0 +1,23 @@
+# Community reports for cloudflare-email. See ReportSchema in scripts/lib.mjs for the rules.
+- date: 2026-11-24
+  collected: 2026-12-15
+  type: other
+  confidence: multiple
+  text: For about a day, Email Routing refused mail from Gmail over IPv6 with "550 Sender IP reverse lookup rejected", although Google's reverse DNS was valid. The refused mail never showed in the Activity log, senders got a permanent bounce, and free-plan users could not open a ticket.
+  text_zh: 有大约一天时间，Email Routing 以「550 Sender IP reverse lookup rejected」拒收通过 IPv6 发来的 Gmail 邮件，而 Google 的反向解析其实没问题。被拒的邮件不会出现在活动日志里，发件人直接收到永久退信，免费计划用户也开不了工单。
+  sources:
+    - url: https://community.cloudflare.com/t/email-routing-rejects-gmail-with-550-sender-ip-reverse-lookup-rejected-although-g/983910
+      site: Cloudflare Community
+    - url: https://community.cloudflare.com/t/email-routing-rejects-gmail-over-ipv6-with-550-sender-ip-reverse-lookup-rejected-d/984008
+      site: Cloudflare Community
+- date: 2026-11-16
+  collected: 2026-12-15
+  type: other
+  confidence: multiple
+  text: Email Routing cannot be turned on for just a subdomain while the root domain keeps its MX records at another mail host such as Google Workspace; it wants to manage the root domain's MX.
+  text_zh: Email Routing 不能只给子域名开启、同时让根域名的 MX 继续指向别的邮箱服务（比如 Google Workspace）；它要接管根域名的 MX 记录。
+  sources:
+    - url: https://community.cloudflare.com/t/subdomain-only-email-routing-while-keeping-google-workspace-mx-unchanged/981114
+      site: Cloudflare Community
+    - url: https://community.cloudflare.com/t/can-email-routing-be-enabled-for-a-subdomain-without-changing-the-root-domains-mx/973904
+      site: Cloudflare Community

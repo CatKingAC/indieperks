@@ -1,0 +1,10 @@
+# Community reports for gemini-api-free. See ReportSchema in scripts/lib.mjs for the rules.
+- date: 2026-12-07
+  collected: 2026-12-15
+  type: other
+  confidence: official
+  text: Free-tier users hit the daily limit after a few prompts and saw a 22-hour countdown. Google staff explained daily free limits reset at midnight Pacific Time, not on a rolling timer, and count tokens including the whole chat history, so long conversations use the quota up fast.
+  text_zh: 免费档用户几次提问就撞到每日上限，倒计时显示 22 小时。Google 员工解释：每日免费额度在太平洋时间午夜重置，不是滚动计时；而且按 token 计，包括整段对话历史，长对话会很快用完额度。
+  sources:
+    - url: https://discuss.ai.google.dev/t/free-tier-limit-exhaust-very-fast/208025
+      site: Google AI Developers Forum
