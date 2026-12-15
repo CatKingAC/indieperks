@@ -1,0 +1,32 @@
+# Community reports for vercel-hobby. See ReportSchema in scripts/lib.mjs for the rules.
+- date: 2026-11-23
+  collected: 2026-12-15
+  type: suspended
+  confidence: single
+  text: Usage from a Pro trial (about 4,200 minutes of Vercel CI CPU time, against 200 on Hobby) was counted against Hobby limits after the trial ended, and the team was paused for 30 days.
+  text_zh: Pro 试用期间产生的用量（约 4,200 分钟 Vercel CI CPU 时间，Hobby 只含 200 分钟）在试用结束后被算进 Hobby 额度，团队因此被暂停 30 天。
+  sources:
+    - url: https://community.vercel.com/t/hobby-team-paused-for-ci-minutes-already-paid-during-the-pro-trial/1000000437
+      site: Vercel Community
+- date: 2026-11-09
+  collected: 2026-12-15
+  type: suspended
+  confidence: single
+  text: One project reached 300% of the 10 GB Fast Origin Transfer allowance and was paused; the site went offline even though its latest deployment still showed as ready.
+  text_zh: 一个项目的 Fast Origin Transfer 用到 10 GB 额度的 300% 后被暂停，虽然最新部署仍显示正常，网站已经打不开。
+  sources:
+    - url: https://community.vercel.com/t/request-for-one-time-unpause-of-hobby-project-after-exceeding-fast-origin-transfer-limit/1000000132
+      site: Vercel Community
+- date: 2026-11-02
+  collected: 2026-12-15
+  type: suspended
+  confidence: multiple
+  text: Several people say their paused Hobby team stayed paused after 30 days, even with usage back near zero or the busy project moved elsewhere; the dashboard offered only an upgrade to Pro.
+  text_zh: 多人反映 Hobby 团队被暂停后，过了 30 天仍未恢复，即使用量已接近零或已把高流量项目迁走；控制台只给出升级 Pro 的选项。
+  sources:
+    - url: https://community.vercel.com/t/hobby-team-permanently-paused-despite-removing-high-traffic-project-requesting-manual-review/51747
+      site: Vercel Community
+    - url: https://community.vercel.com/t/hobby-team-paused-with-near-zero-usage-only-upgrade-to-pro-offered/50170
+      site: Vercel Community
+    - url: https://community.vercel.com/t/hobby-team-still-paused-months-after-usage-returned-within-limits/49601
+      site: Vercel Community

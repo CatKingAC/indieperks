@@ -1,0 +1,50 @@
+# Community reports for cloudflare-storage (R2, D1, KV). See ReportSchema in scripts/lib.mjs for the rules.
+- date: 2026-12-09
+  collected: 2026-12-15
+  type: other
+  confidence: multiple
+  text: Free-plan users report slow R2 delivery through a custom domain, from frequent cache misses to traffic sent to distant data centers (Asia routed to the US), while the same files on r2.dev were fine.
+  text_zh: 免费计划用户反映，R2 通过自定义域名访问很慢：有人遇到频繁缓存未命中，有人的亚洲流量被绕到美国节点，而同样的文件用 r2.dev 访问就没问题。
+  sources:
+    - url: https://news.ycombinator.com/item?id=50809372
+      site: Hacker News
+    - url: https://community.cloudflare.com/t/high-ttfb-on-r2-assets-for-both-local-czechia-and-global-indonesia-users/903501
+      site: Cloudflare Community
+- date: 2026-12-07
+  collected: 2026-12-15
+  type: region
+  confidence: single
+  text: R2 needs a payment method before it can be activated, even if you only plan to stay inside the free tier. Usage beyond the free tier is billed every 30 days after activation.
+  text_zh: 即使只打算用免费额度，也要先绑定支付方式才能开通 R2；超出免费额度的部分在开通后每 30 天结算一次。
+  sources:
+    - url: https://community.cloudflare.com/t/r2-free-tier-is-a-payment-method-required-on-the-free-plan/987997
+      site: Cloudflare Community
+- date: 2026-11-23
+  collected: 2026-12-15
+  type: surprise-bill
+  confidence: single
+  text: The free tier is an allowance, not a hard cap. A user's AI-written code kept repeating R2 requests during development and pushed usage past the free tier into charges before they noticed.
+  text_zh: 免费额度只是抵扣，不是硬上限。有用户开发时 AI 写的代码反复请求 R2，用量在察觉前就超出免费额度开始扣费。
+  sources:
+    - url: https://community.cloudflare.com/t/title-unable-to-contact-billing-support-request-for-one-time-r2-billing-waiver/983552
+      site: Cloudflare Community
+- date: 2026-09-28
+  collected: 2026-12-15
+  type: surprise-bill
+  confidence: multiple
+  text: Infrequent Access buckets have no free tier and operations are billed per started million, so a few dozen calls cost about $9. People were caught by a lifecycle rule and by a backup tool that set the storage class.
+  text_zh: 低频访问（Infrequent Access）存储没有免费额度，操作按每百万次向上取整计费，几十次调用也要约 9 美元。有人是被生命周期规则、有人是被备份工具的默认存储类型坑的。
+  sources:
+    - url: https://community.cloudflare.com/t/free-plan-no-way-to-open-a-billing-case-refund-request-for-r2-ia-charge-in-8067/963383
+      site: Cloudflare Community
+    - url: https://community.cloudflare.com/t/ticket-02077217-billing-support-request-unanswered-for-13-days/924168
+      site: Cloudflare Community
+- date: 2026-08-10
+  collected: 2026-12-15
+  type: surprise-bill
+  confidence: single
+  text: After deleting a bucket and revoking every token, a user's sync client kept retrying and got 401 errors, yet the pending charge rose from $5.22 to $95.94 (21.64M Class A operations). They asked whether rejected requests are billed; no answer on the page.
+  text_zh: 一位用户删了存储桶、吊销了所有令牌，但同步客户端还在不停重试（全部返回 401），待付金额仍从 5.22 美元涨到 95.94 美元（2,164 万次 A 类操作）。他问被拒绝的请求算不算钱，帖子里没有答复。
+  sources:
+    - url: https://community.cloudflare.com/t/charge-kept-climbing-after-i-deleted-my-r2-bucket-and-revoked-all-api-tokens-are/947307
+      site: Cloudflare Community

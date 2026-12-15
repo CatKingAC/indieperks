@@ -1,0 +1,21 @@
+# Community reports for cloudflare-workers. See ReportSchema in scripts/lib.mjs for the rules.
+- date: 2026-11-29
+  collected: 2026-12-15
+  type: support
+  confidence: multiple
+  text: On the Free plan, support cases cover only account, billing and registrar topics, so Workers problems go to the community forum. Many people also couldn't find the billing case form; forum helpers say it is hidden until you open every question on the page.
+  text_zh: 免费计划只能就账户、账单和域名注册开工单，Workers 的技术问题只能去社区论坛问。很多人连账单工单入口都找不到，论坛热心用户说要把页面上的问题全部展开才会出现。
+  sources:
+    - url: https://community.cloudflare.com/t/card-always-rejected-as-expired-after-one-failed-card-update/985800
+      site: Cloudflare Community
+    - url: https://community.cloudflare.com/t/new-account-problem-with-your-billing-profile-blocks-the-free-plan/986597
+      site: Cloudflare Community
+- date: 2026-11-28
+  collected: 2026-12-15
+  type: suspended
+  confidence: single
+  text: A private Worker that relayed a remote browser on the owner's own server returned error 1101 on every request after eight automated abuse-report emails; new Workers on the same account failed the same way.
+  text_zh: 一个转发自己服务器上远程浏览器的私人 Worker，在收到 8 封自动滥用举报邮件后，所有请求都返回 1101 错误；同账号新建的 Worker 也一样。
+  sources:
+    - url: https://community.cloudflare.com/t/my-worker-returns-error-1101-after-automated-abuse-reports/985468
+      site: Cloudflare Community

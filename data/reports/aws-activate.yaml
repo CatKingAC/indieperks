@@ -1,0 +1,23 @@
+# Community reports for aws-activate. See ReportSchema in scripts/lib.mjs for the rules.
+- date: 2026-12-15
+  collected: 2026-12-15
+  type: rejected
+  confidence: multiple
+  text: First-time applicants with a paid account and matching company details still get the same template rejection (billing, inconsistent business info, links to misuse). Forum experts suggest asking the AWS Startups contact form whether proof of registration is needed.
+  text_zh: 第一次申请、账号已付费、公司信息也一致，仍然收到同一封模板拒信（账单信息、商业信息不一致、关联滥用账号），没有具体原因。论坛专家建议通过 AWS Startups 联系表单询问是否需要公司注册证明。
+  sources:
+    - url: https://repost.aws/questions/QUe6KXvOSTTzeaC9Z3S651KA/aws-activate-founders-credits-rejected-on-first-application-need-clarification
+      site: AWS re:Post
+    - url: https://forums.developer.nvidia.com/t/aws-activate-portfolio-application-rejected-despite-correct-company-details-requesting-nvidia-inception-support/386683
+      site: NVIDIA Developer Forums
+- date: 2026-07
+  collected: 2026-12-15
+  type: rejected
+  confidence: multiple
+  text: An earlier, smaller Activate package can block a bigger one. A founder with an unused $1,000 credit was auto-denied the $5,000 Founders package, and an Inception member with $10K was auto-rejected for $25K as already having credits "at the same or greater amount".
+  text_zh: 以前拿过的小额度可能挡住更大的额度。一位创始人有一笔没用过的 1,000 美元额度，申请 5,000 美元的 Founders 套餐被自动拒绝；一位 NVIDIA Inception 成员拿过 1 万，申请 2.5 万时被自动拒绝，理由是已获得同等或更高额度。
+  sources:
+    - url: https://repost.aws/questions/QUhKSeXV9nRyKzsYS5O7DSEw/aws-activate-old-1-k-founders-credit-blocking-application-for-new-5-k-tier-need-guidance
+      site: AWS re:Post
+    - url: https://forums.developer.nvidia.com/t/nvidia-inception-x-aws-activate-four-months-in-still-no-answer-on-the-org-id-tier-mapping-question/371135
+      site: NVIDIA Developer Forums

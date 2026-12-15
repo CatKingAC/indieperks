@@ -140,6 +140,9 @@ a.cat:hover { color: var(--accent); text-decoration: none; }
 .timeline li time { flex: none; }
 .timeline li time .lbl { display: block; font-size: 0.85em; }
 .timeline li > span { flex: 1; min-width: 0; }
+.reports .report-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.more-reports { margin: 10px 0 0; }
+.more-reports summary { cursor: pointer; color: var(--muted); padding: 6px 0; }
 .timeline li::before { content: ""; position: absolute; left: -23px; top: 16px; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 36px 0; }
 .btn { display: inline-flex; align-items: center; padding: 10px 16px; border-radius: 9px; background: var(--accent); color: #04120b; font-size: 14px; font-weight: 600; transition: transform .15s, box-shadow .2s; }

@@ -13,6 +13,10 @@ for (const o of offers) {
   if (ids.has(o.id)) errors.push({ file: `${o.id}.yaml`, issues: ['duplicate id'] });
   ids.add(o.id);
   if (daysSince(o.last_verified) < 0) errors.push({ file: `${o.id}.yaml`, issues: ['last_verified is in the future'] });
+  for (const r of o.reports) {
+    if (daysSince(r.collected) < 0) errors.push({ file: `reports/${o.id}.yaml`, issues: [`collected ${r.collected} is in the future`] });
+    if (r.gone && daysSince(r.gone) > 31) errors.push({ file: `reports/${o.id}.yaml`, issues: [`the post for the ${r.date} report has been gone since ${r.gone}; remove the report`] });
+  }
 }
 
 if (errors.length) {
@@ -24,7 +28,7 @@ if (errors.length) {
 }
 
 const stale = offers.filter((o) => daysSince(o.last_verified) > STALE_DAYS);
-console.log(`✓ ${offers.length} offers and ${showcase.items.length} showcase entries are valid`);
+console.log(`✓ ${offers.length} offers, ${offers.reduce((n, o) => n + o.reports.length, 0)} community reports and ${showcase.items.length} showcase entries are valid`);
 if (stale.length) {
   console.log(`! ${stale.length} offers not verified in the last ${STALE_DAYS} days:`);
   for (const o of stale) console.log(`    ${o.id}（${o.last_verified}）`);
