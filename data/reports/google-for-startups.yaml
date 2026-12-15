@@ -1,0 +1,10 @@
+# Community reports for google-for-startups. See ReportSchema in scripts/lib.mjs for the rules.
+- date: 2026-07
+  collected: 2026-12-15
+  type: rejected
+  confidence: single
+  text: A founder was auto-rejected as "unable to validate business, team, and product on a public website". After adding a product page, founder bios with LinkedIn and a walkthrough, every resubmission got the same automatic rejection, and their account rep never replied.
+  text_zh: 一位创始人被自动拒绝，理由是「无法在公开网站上验证公司、团队和产品」。他补充了产品介绍、带 LinkedIn 的创始人介绍和产品演示，重新提交后每次都是同样的自动拒绝；通过客户经理升级也没有回音。
+  sources:
+    - url: https://discuss.google.dev/t/subject-repeated-auto-rejection-from-google-for-startups-cloud-program-despite-meeting-stated-criteria-anyone-else-resolve-this/378421
+      site: Google Developer forums

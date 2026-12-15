@@ -77,13 +77,13 @@ function writeRoundup() {
   const en = `---
 title: "Pitfalls indie developers hit in ${enMonth} ${y}"
 date: ${date}
-summary: ${total} problems people reported in public this month with free tiers and startup credits (${types('en')}), each linked to the original post.
+summary: ${total} free-tier and startup-credit problems we collected from public posts this month (${types('en')}), each linked to the original post.
 tags: [pitfalls, free-tier, credits]
 ---
 
 Every month we read public forums, GitHub issues, Hacker News and X for problems people ran into with the offers on IndiePerks, and retell the useful ones in our own words with a link to the original post. These are reports from individual users, not official rules: check the linked post and the current terms before you act on one.
 
-This month: **${total} new reports** across ${groups.length} offers (${types('en')}).
+Collected this month: **${total} new reports** across ${groups.length} offers (${types('en')}).
 
 ${body('en')}
 
@@ -92,13 +92,13 @@ Hit something similar? [Share what happened](https://github.com/CatKingAC/indiep
   const zh = `---
 title: "${y} 年 ${m} 月独立开发者踩坑汇总"
 date: ${date}
-summary: 这个月大家在免费档和创业额度上公开反映的 ${total} 个坑（${types('zh')}），每条都附原帖链接。
+summary: 这个月我们从公开帖子里整理出的 ${total} 个免费档和创业额度的坑（${types('zh')}），每条都附原帖链接。
 tags: [踩坑, 免费档, 额度]
 ---
 
 我们每个月翻一遍公开论坛、GitHub issues、Hacker News 和 X，找大家在 IndiePerks 收录的项目上踩过的坑，用自己的话重写有用的部分，并附上原帖链接。这些是个人用户的反馈，不是官方规则：照着做之前，请先看原帖和最新条款。
 
-本月：**${total} 条新反馈**，涉及 ${groups.length} 个项目（${types('zh')}）。
+本月收录：**${total} 条新反馈**，涉及 ${groups.length} 个项目（${types('zh')}）。
 
 ${body('zh')}
 

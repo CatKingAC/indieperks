@@ -1,0 +1,10 @@
+# Community reports for fly-free. See ReportSchema in scripts/lib.mjs for the rules.
+- date: 2026-11-28
+  collected: 2026-12-15
+  type: suspended
+  confidence: official
+  text: Without a card on file you are still on the $1 trial, where every machine stops after 5 minutes and the dashboard shows the app as "suspended" with $0 usage. Fly support confirmed the $5 monthly free usage only starts once a card is added.
+  text_zh: 没绑卡时还停留在 1 美元试用阶段：每台机器跑 5 分钟就自动停，控制台显示应用「已暂停」、用量 0 美元。Fly 客服确认，绑卡后才会切换到每月 5 美元的免费用量。
+  sources:
+    - url: https://community.fly.io/t/trial-machine-stopping-during-free-trial/29196
+      site: Fly.io Community

@@ -1,0 +1,32 @@
+# Community reports for cloudflare-startups. See ReportSchema in scripts/lib.mjs for the rules.
+- date: 2026-12-06
+  collected: 2026-12-15
+  type: surprise-bill
+  confidence: single
+  text: Workers AI usage made while startup credits were still active was charged to the card instead of the credit balance. The refund ticket sat in engineering triage for more than 60 days, and support could not give a timeline or escalate it.
+  text_zh: 创业额度还在有效期内产生的 Workers AI 用量，被直接扣了信用卡，而没有从额度里抵扣。退款工单在工程排查队列里放了 60 多天，客服给不出时间表，也没法升级处理。
+  sources:
+    - url: https://community.cloudflare.com/t/startup-program-credits-not-applied-to-workers-ai-charge/987747
+      site: Cloudflare Community
+- date: 2026-11-03
+  collected: 2026-12-15
+  type: support
+  confidence: multiple
+  text: Several founders got the acceptance email but the credits never showed up in their account, and follow-up emails went unanswered. There is no visible onboarding step to complete, so the only route is a billing ticket.
+  text_zh: 多位创始人收到了录取邮件，但额度一直没有出现在账号里，跟进邮件也没人回。页面上看不到还有什么激活步骤，只能去开账单工单。
+  sources:
+    - url: https://community.cloudflare.com/t/accepted-into-cloudflare-for-startups-but-credits-haven-t-been-applied/976515
+      site: Cloudflare Community
+    - url: https://community.cloudflare.com/t/received-100k-product-credits-through-the-cloudflare-startup-program-perk/970729
+      site: Cloudflare Community
+    - url: https://community.cloudflare.com/t/cloudflare-for-startups/941669
+      site: Cloudflare Community
+- date: 2026-11-04
+  collected: 2026-12-15
+  type: rejected
+  confidence: single
+  text: An applicant who submitted the form twice got no confirmation email and no decision either time, and found no way to contact the program to ask about the status.
+  text_zh: 有申请人提交了两次表单，两次都没收到确认邮件，也没有任何结果，找不到可以询问进度的联系方式。
+  sources:
+    - url: https://community.cloudflare.com/t/question-about-cloudflare-for-startups-application-process/976940
+      site: Cloudflare Community

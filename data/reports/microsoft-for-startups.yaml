@@ -1,0 +1,28 @@
+# Community reports for microsoft-for-startups. See ReportSchema in scripts/lib.mjs for the rules.
+- date: 2026-08
+  collected: 2026-12-15
+  type: support
+  confidence: single
+  text: After redeeming the first $1,000, a founder found that signing in sent them straight to the Azure portal, with no way back to business verification for the next $4,000. A support ticket ran for weeks and the exception request was declined.
+  text_zh: 一位创始人兑换了第一笔 1,000 美元后，登录会直接跳到 Azure 门户，再也进不去下一档 4,000 美元的企业验证。工单拖了几周，最后例外申请被拒。
+  sources:
+    - url: https://learn.microsoft.com/en-us/answers/questions/5987232/founders-hub-sign-in-redirects-to-azure-portal-wit
+      site: Microsoft Q&A
+- date: 2025-03
+  collected: 2026-12-15
+  type: support
+  confidence: single
+  text: An approved founder could not redeem the credit because the Azure sign-up page rejected both their Gmail and company email as "only available by email invitation". The fix was to sign in with the exact email tied to the startup account and redeem from Benefits.
+  text_zh: 一位已获批的创始人兑换额度时，Azure 注册页对 Gmail 和公司邮箱都提示「only available by email invitation」。解决办法是用和创业账号绑定的那个邮箱登录，在 Benefits 里兑换。
+  sources:
+    - url: https://learn.microsoft.com/en-au/answers/questions/2200465/trying-to-apply-startup-credit-but-when-redemption
+      site: Microsoft Q&A
+- date: 2025-03
+  collected: 2026-12-15
+  type: rejected
+  confidence: single
+  text: Domain verification for the next tier kept failing with no explanation, even with an invoice, a website with contact details and a verification page on the domain. After several tries the form stopped accepting submissions; the thread ended without a fix.
+  text_zh: 升级下一档时域名验证一直失败，也不给原因；提交了发票、带联系方式的网站和域名验证页面都不行。试了几次后表单不让再提交，帖子最后也没有解决办法。
+  sources:
+    - url: https://learn.microsoft.com/en-us/answers/questions/2184763/founders-hub-domain-verification-issues
+      site: Microsoft Q&A

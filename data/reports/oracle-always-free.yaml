@@ -1,0 +1,12 @@
+# Community reports for oracle-always-free. See ReportSchema in scripts/lib.mjs for the rules.
+- date: 2026-08-05
+  collected: 2026-12-15
+  type: suspended
+  confidence: multiple
+  text: Two people said their new free-tier accounts were closed without warning a week to a month after sign-up, card already on file. Support only confirmed the account was terminated and gave no reason; one got the deletion email 60 days after the VMs were gone.
+  text_zh: 两位用户说，新注册的免费账号在一周到一个月后被无预警关闭，当时已经绑了卡。客服只确认账号已终止，不给原因；其中一位在虚拟机被删 60 天后才收到通知邮件。
+  sources:
+    - url: https://news.ycombinator.com/item?id=49186380
+      site: Hacker News
+    - url: https://news.ycombinator.com/item?id=49187479
+      site: Hacker News

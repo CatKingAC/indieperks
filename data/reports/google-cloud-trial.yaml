@@ -1,0 +1,28 @@
+# Community reports for google-cloud-trial. See ReportSchema in scripts/lib.mjs for the rules.
+- date: 2026-12-02
+  collected: 2026-12-15
+  type: region
+  confidence: official
+  text: Mainland China is missing from the trial sign-up country list. The trial needs a Cloud Billing account in the country of your billing address, and Google's billing docs list China as a prohibited territory, so a verified Chinese payments profile does not help.
+  text_zh: 免费试用注册页的国家列表里没有中国大陆。试用需要创建一个自助 Cloud Billing 账号，国家必须和账单地址一致，而 Google 的账单文档把中国列为禁止地区，所以即使有已验证的中国 Google Payments 资料也申请不了。
+  sources:
+    - url: https://discuss.google.dev/t/is-the-300-google-cloud-free-trial-available-to-individuals-with-a-mainland-china-billing-address/419623
+      site: Google Developer forums
+- date: 2026-11-30
+  collected: 2026-12-15
+  type: region
+  confidence: single
+  text: A user in Chile was asked for a mandatory prepayment of about CLP 30,000 after entering bank details for the trial. After closing the billing account they still could not remove the card or close the Payments profile, and billing support wanted an active project first.
+  text_zh: 智利一位用户在填完银行卡信息后，被要求先预付约 3 万智利比索才能开通号称「不会自动扣费」的试用。关掉账单账号后，仍然删不掉银行卡、关不掉 Google Payments 资料，而账单客服要求先有一个活跃项目才受理。
+  sources:
+    - url: https://discuss.google.dev/t/why-a-closed-cloud-billing-account-still-blocks-closing-your-payments-profile-and-what-actually-fixes-it/417040
+      site: Google Developer forums
+- date: 2026-07-19
+  collected: 2026-12-15
+  type: region
+  confidence: single
+  text: A Brazilian individual could not finish trial sign-up because the "Confirm your identity" step required a CPF and birth date but the form fields for them never loaded, blocking the "Start for free" button.
+  text_zh: 一位巴西个人用户无法完成试用注册：「确认身份」这一步要求填写 CPF 和出生日期，但对应的输入框一直加载不出来，「免费开始」按钮因此一直不能点。
+  sources:
+    - url: https://discuss.google.dev/t/free-trial-billing-signup-stuck-confirm-your-identity-modal-never-loads-cpf-birthdate-fields-brazil-individual-profile/382852
+      site: Google Developer forums
