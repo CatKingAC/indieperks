@@ -166,6 +166,8 @@ code { font-family: var(--mono); background: var(--bg-2); border: 1px solid var(
 pre code { border: 0; padding: 0; background: none; }
 .share { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 40px; padding-top: 20px; border-top: 1px dashed var(--line); max-width: 720px; }
 .share .muted { margin-right: 4px; font-size: 12px; }
+.share .x-share { gap: 8px; margin-right: 10px; background: var(--fg); color: var(--bg); }
+.share .x-share:hover { box-shadow: 0 8px 24px -10px var(--fg); }
 
 .foot { color: var(--dim); font-size: 13px; border-top: 1px solid var(--line); margin-top: 72px; padding-top: 20px; padding-bottom: 48px; }
 .foot a { color: var(--muted); }

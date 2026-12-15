@@ -122,6 +122,8 @@ export const OfferSchema = z.strictObject({
     text: z.string().min(8),
     text_zh: z.string().min(4).optional(),
     by: z.string().regex(/^[A-Za-z0-9-]{1,39}$/, 'by must be a GitHub handle without @').optional(),
+    // Optional link to where the author first wrote this up (their own post), shown as "original post".
+    url: z.url({ protocol: /^https$/ }).refine((u) => !hasTracking(u), { message: 'remove referral, affiliate and tracking parameters from the link' }).optional(),
   })).default([]),
   // Simplified Chinese translation for the /zh/ site. English is the source of truth.
   zh: z.strictObject({

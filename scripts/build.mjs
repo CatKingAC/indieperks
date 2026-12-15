@@ -113,7 +113,7 @@ const T = {
     tags: { paused: 'paused', ending: 'shutting down', ended: 'retired', self: 'self-apply', vc: 'needs VC', foreign: 'open to founders abroad', nocard: 'no card', card: 'card required', noncommercial: 'non-commercial', over: 'over limit', hq: 'HQ' },
     fresh: (d) => (d <= 0 ? 'verified today' : `verified ${d}d ago`), official: 'official ↗', free: 'FREE',
     facts: { provider: 'provider', hq: 'hq', regions: 'regions', max: 'max', over: 'over_limit', verified: 'last_verified', official: 'official' },
-    details: 'Details', gotchas: 'Gotchas', notes: 'Hands-on notes', changelog: 'Changelog', sources: 'Sources',
+    details: 'Details', gotchas: 'Gotchas', notes: 'Hands-on notes', notePost: 'original post', changelog: 'Changelog', sources: 'Sources',
     reports: 'Reported pitfalls', reportsIntro: 'What people have described in public posts, retold in our words with a link to each post. These are reports, not official rules, and things may have changed since.',
     reportsMore: (n) => `${n} older reports`, reportsShare: 'Hit something like this? Share what happened', outdated: 'may be outdated', gone: 'post removed',
     manual: 'manual check', watched: 'watched daily',
@@ -172,7 +172,7 @@ const T = {
     tags: { paused: '暂停申请', ending: '即将下线', ended: '已下线', self: '可自己申请', vc: '需风投背书', foreign: '海外创始人可用', nocard: '不用绑卡', card: '要绑卡', noncommercial: '不能商用', over: '超额', hq: '总部' },
     fresh: (d) => (d <= 0 ? '今天核实' : `${d} 天前核实`), official: '官方页面 ↗', free: 'FREE',
     facts: { provider: '提供方', hq: '公司总部', regions: '地区限制', max: '最高额度', over: '超额后', verified: '上次核实', official: '官方页面' },
-    details: '详情', gotchas: '要注意的坑', notes: '实测笔记', changelog: '变更记录', sources: '数据来源',
+    details: '详情', gotchas: '要注意的坑', notes: '实测笔记', notePost: '原帖', changelog: '变更记录', sources: '数据来源',
     reports: '大家踩过的坑', reportsIntro: '这些是网友公开发布的经历，由我们转述并附上原帖链接。它们是个人报告，不是官方规则，之后情况也可能有变。',
     reportsMore: (n) => `更早的 ${n} 条`, reportsShare: '你也遇到过？说说你的经历', outdated: '可能已过时', gone: '原帖已删除',
     manual: '需手动核实', watched: '每日自动检测',
@@ -1099,7 +1099,7 @@ ${list(v.details)}
 ${v.gotchas.length ? `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${t.gotchas}</h2>${list(v.gotchas)}` : ''}
 ${reportsSection(o, lang)}
 ${v.changes.length ? `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${t.changelog}</h2><ul class="timeline">${[...v.changes].sort((a, b) => b.date.localeCompare(a.date)).map((c) => `<li class="reveal"><time class="mono" datetime="${c.date}">${c.date}</time><span>${esc(c.note)}</span></li>`).join('')}</ul>` : ''}
-${o.notes.length ? `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${t.notes}</h2><ul class="timeline">${[...o.notes].sort((a, b) => b.date.localeCompare(a.date)).map((x) => `<li class="reveal"><time class="mono" datetime="${x.date}">${x.date}</time><span>${linkify(lang === 'zh' ? x.text_zh ?? x.text : x.text)}${x.by ? ` <a class="muted" href="https://github.com/${esc(x.by)}" rel="noopener">@${esc(x.by)}</a>` : ''}</span></li>`).join('')}</ul>` : ''}
+${o.notes.length ? `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${t.notes}</h2><ul class="timeline">${[...o.notes].sort((a, b) => b.date.localeCompare(a.date)).map((x) => `<li class="reveal"><time class="mono" datetime="${x.date}">${x.date}</time><span>${linkify(lang === 'zh' ? x.text_zh ?? x.text : x.text)}${x.by ? ` <a class="muted" href="https://github.com/${esc(x.by)}" rel="noopener">@${esc(x.by)}</a>` : ''}${x.url ? ` <a class="muted" href="${esc(x.url)}" rel="noopener">${t.notePost}</a>` : ''}</span></li>`).join('')}</ul>` : ''}
 ${faq(o, v, lang)}
 <h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${t.sources}</h2>
 <p class="muted">${esc(verifiedNote(o, lang))}</p>
@@ -1155,6 +1155,11 @@ ${listPageLd(lang, 'CollectionPage', t.blogTitle, t.blogDesc, '/blog/', maxDate(
   return layout({ lang, title: t.blogTitle, description: t.blogDesc, path: '/blog/', body, active: 'blog' });
 }
 
+// A prominent "share to X" button under every article (blog posts and application guides). Opens X's
+// compose window prefilled with the title and link; nothing is ever posted automatically.
+const xShareUrl = (url, title) => `https://x.com/intent/post?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}&via=${X_HANDLE}`;
+const xShareButton = (url, title, lang) => `<a class="btn x-share" href="${xShareUrl(url, title)}" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>${lang === 'zh' ? '分享到 X' : 'Share on X'}</a>`;
+
 function postPage(n, lang) {
   const t = T[lang];
   const p = PREFIX[lang];
@@ -1162,7 +1167,6 @@ function postPage(n, lang) {
   const u = encodeURIComponent(url);
   const ti = encodeURIComponent(n.title);
   const shares = [
-    ['X', `https://x.com/intent/post?text=${ti}&url=${u}&via=${X_HANDLE}`],
     ['Hacker News', `https://news.ycombinator.com/submitlink?u=${u}&t=${ti}`],
     ['Reddit', `https://www.reddit.com/submit?url=${u}&title=${ti}`],
     ['LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${u}`],
@@ -1182,6 +1186,7 @@ function postPage(n, lang) {
   ${n.html}
 </article>
 <div class="share" aria-label="share">
+  ${xShareButton(url, n.title, lang)}
   <span class="mono muted">${t.share}</span>
   ${shares.map(([name, href]) => `<a class="chip" href="${href}" target="_blank" rel="noopener">#${name}</a>`).join('')}
   <button type="button" class="chip" data-copy="${url}" data-copied="${esc(t.copied)}">#${t.copy}</button>
@@ -1358,6 +1363,7 @@ function applyPage(g, lang) {
   <p class="mono muted">${a.updated} <time datetime="${d.updated}">${d.updated}</time> · <a href="${p}/o/${o.id}/">${esc(a.entry)}</a></p>
   ${d.html}
 </article>
+<div class="share" aria-label="share">${xShareButton(url, d.title, lang)}</div>
 <p class="actions"><a class="btn ghost" href="${p}/o/${o.id}/">${esc(view(o, lang).name)} →</a><a class="btn ghost" href="${p}/apply/">${a.back}</a></p>
 ${ld({ '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.summary, inLanguage: HTML_LANG[lang], datePublished: `${d.published}T00:00:00Z`, dateModified: `${d.updated}T00:00:00Z`, author: [{ '@type': 'Organization', name: 'IndiePerks', url: `${SITE}/` }], publisher: { '@type': 'Organization', name: 'IndiePerks', url: `${SITE}/`, logo: { '@type': 'ImageObject', url: `${SITE}/apple-touch-icon.png` } }, image: [`${SITE}${og}`], mainEntityOfPage: url })}
 ${breadcrumbs([[t.home, `${p}/`], [a.short, `${p}/apply/`], [d.title, `${p}/apply/${g.slug}/`]])}`;
