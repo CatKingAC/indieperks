@@ -10,6 +10,7 @@
     "watch-sources": "node scripts/watch.mjs",
     "propose": "node scripts/propose.mjs",
     "radar": "node scripts/radar.mjs",
+    "reports": "node scripts/reports.mjs",
     "dev": "node scripts/build.mjs && npx --yes serve dist"
   },
   "dependencies": {

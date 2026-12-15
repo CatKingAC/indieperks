@@ -18,6 +18,12 @@ url: https://render.com/docs/free
 sources:
 - url: https://render.com/docs/free
 last_verified: 2026-12-08
+notes:
+- date: 2026-12-14
+  text: "I use the free Postgres for demos. It is not deleted on the day it expires: there is a 14-day grace period, upgrading to a paid instance keeps the data, and Render emails you before it expires."
+  text_zh: "我自己也拿免费数据库做演示。到期当天不会直接删，后面还有 14 天宽限，升级付费档就能保住数据，快到期时 Render 也会发邮件提醒。"
+  by: CatKingAC
+  url: https://x.com/CatKingAC/status/2132480569523286478
 zh:
   name: Render 免费档
   summary: 免费 web 服务每月 750 小时，15 分钟无流量就休眠；免费 Postgres 30 天过期

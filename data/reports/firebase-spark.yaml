@@ -1,0 +1,10 @@
+# Community reports for firebase-spark. See ReportSchema in scripts/lib.mjs for the rules.
+- date: 2026-07-01
+  collected: 2026-12-15
+  type: other
+  confidence: single
+  text: On a Spark project, `firebase init functions` sets everything up and `firebase deploy` builds and uploads the code before failing because Functions needs Blaze. A maintainer agreed the CLI should check first.
+  text_zh: 在 Spark 项目里，`firebase init functions` 能正常初始化，`firebase deploy` 也会先构建、上传代码，最后才报错说 Functions 需要 Blaze。维护者也认同 CLI 应该提前检查。
+  sources:
+    - url: https://github.com/firebase/firebase-tools/issues/10751
+      site: GitHub firebase-tools

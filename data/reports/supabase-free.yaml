@@ -1,0 +1,32 @@
+# Community reports for supabase-free. See ReportSchema in scripts/lib.mjs for the rules.
+- date: 2026-11-26
+  collected: 2026-12-15
+  type: other
+  confidence: single
+  text: After a free project was auto-paused, the restore started from the dashboard stayed in "coming up" for more than a day and a half; Postgres stayed unreachable while Auth and the Data API answered.
+  text_zh: 免费项目被自动暂停后，从控制台点恢复，项目卡在「启动中」超过一天半；Auth 和 Data API 能响应，Postgres 一直连不上。
+  sources:
+    - url: https://github.com/supabase/supabase/issues/54160
+      site: GitHub supabase/supabase
+- date: 2026-10-20
+  collected: 2026-12-15
+  type: other
+  confidence: single
+  text: A user whose free project had been paused for over 90 days said they never got the backup email, and after resuming, the project came back under a new project ID while their app still wrote to the old one.
+  text_zh: 一位用户的免费项目被暂停超过 90 天，说没收到备份提醒邮件；恢复后项目换了新的项目 ID，而应用还在往旧 ID 写数据。
+  sources:
+    - url: https://github.com/supabase/supabase/issues/51994
+      site: GitHub supabase/supabase
+- date: 2026-06-03
+  collected: 2026-12-15
+  type: limit-change
+  confidence: official
+  text: The built-in email sender allows 2 emails an hour, so real users can miss sign-up and reset emails until you add your own SMTP. New free projects on it also can't edit email templates since June 3, 2026.
+  text_zh: 内置邮件每小时只能发 2 封，不接自己的 SMTP，真实用户可能收不到注册和重置密码邮件。2026 年 6 月 3 日起，用内置邮件的新免费项目也不能改邮件模板。
+  sources:
+    - url: https://x.com/ItsAbuzar_/status/2130718892586844494
+      site: X
+    - url: https://supabase.com/docs/guides/auth/rate-limits
+      site: Supabase docs
+    - url: https://supabase.com/changelog/46599-changes-to-email-template-customisation-on-free-tier
+      site: Supabase changelog

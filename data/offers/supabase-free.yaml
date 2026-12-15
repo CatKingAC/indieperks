@@ -17,6 +17,12 @@ sources:
 - url: https://supabase.com/pricing
 - url: https://supabase.com/docs/guides/platform/project-pausing
 last_verified: 2026-12-08
+notes:
+- date: 2026-12-13
+  text: "Hit this myself: public images served from Supabase Storage used up the free plan's cached egress, which is its own 5 GB, separate from regular egress. What I do now: compress and resize images before upload, set a long cacheControl, and keep image-heavy public files on Cloudflare R2, where egress is free."
+  text_zh: "我自己踩过：Storage 里的公开图片把免费档的 cached egress 用光了，这部分单独算 5 GB，和普通 egress 分开。现在的做法：上传前压缩、缩小图片，cacheControl 设长一点；公开图片多的就放 Cloudflare R2，出站流量免费。"
+  by: CatKingAC
+  url: https://x.com/CatKingAC/status/2132223321148162057
 zh:
   name: Supabase 免费档
   summary: 最多 2 个活跃项目，每个 500 MB 数据库；一周请求太少会暂停

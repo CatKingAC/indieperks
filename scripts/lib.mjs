@@ -7,6 +7,7 @@ import { z } from 'zod';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const OFFERS_DIR = join(ROOT, 'data', 'offers');
+export const REPORTS_DIR = join(ROOT, 'data', 'reports');
 
 // Display labels, per language. Data files use the keys.
 export const CATEGORIES = {
@@ -121,6 +122,8 @@ export const OfferSchema = z.strictObject({
     text: z.string().min(8),
     text_zh: z.string().min(4).optional(),
     by: z.string().regex(/^[A-Za-z0-9-]{1,39}$/, 'by must be a GitHub handle without @').optional(),
+    // Optional link to where the author first wrote this up (their own post), shown as "original post".
+    url: z.url({ protocol: /^https$/ }).refine((u) => !hasTracking(u), { message: 'remove referral, affiliate and tracking parameters from the link' }).optional(),
   })).default([]),
   // Simplified Chinese translation for the /zh/ site. English is the source of truth.
   zh: z.strictObject({
@@ -130,6 +133,81 @@ export const OfferSchema = z.strictObject({
     gotchas: z.array(z.string()).optional(),
   }).optional(),
 }).refine((o) => (o.kind === 'support') === (o.over_limit === undefined), { message: 'over_limit is required for credits and free tiers, and left out for kind: support', path: ['over_limit'] });
+
+// ---------- community reports ----------
+// Pitfalls that people described in public (forums, Hacker News, GitHub issues, Reddit, X, V2EX), collected by a
+// maintainer once a month and retold in our own words with a link to the original post. Unlike `notes`, nobody sent
+// these to us, so they never name the poster and are labelled as reports, not facts. One file per offer:
+// data/reports/<offer-id>.yaml, a list of reports.
+export const REPORT_TYPES = {
+  rejected: { en: 'rejected', zh: '申请被拒' },
+  'surprise-bill': { en: 'surprise bill', zh: '意外账单' },
+  'limit-change': { en: 'rules changed', zh: '额度或规则变了' },
+  suspended: { en: 'account paused', zh: '封号或暂停' },
+  region: { en: 'region or payment', zh: '地区和支付限制' },
+  support: { en: 'support and process', zh: '客服和流程' },
+  other: { en: 'other', zh: '其他' },
+};
+export const REPORT_CONFIDENCE = {
+  single: { en: 'single report', zh: '单条报告' },
+  multiple: { en: 'several reports', zh: '多人反映' },
+  official: { en: 'confirmed officially', zh: '官方已确认' },
+};
+// A report is shown as possibly outdated once the post is this old, or when the offer changed after we collected it
+// (collecting includes checking that the report still matches the current terms).
+export const REPORT_STALE_DAYS = 548;
+// Collection rule: at most this many new reports per offer in one monthly pull request.
+export const REPORTS_PER_OFFER_PER_MONTH = 3;
+// ...and at most this many new reports in one month across all offers.
+export const REPORTS_PER_MONTH = 20;
+// The December 2026 pilot predates the caps (cloudflare-storage got 5); they apply from this month on.
+export const REPORT_CAPS_FROM = '2027-01';
+
+export const ReportSchema = z.strictObject({
+  // When the original post was published (YYYY-MM when the site only shows a relative date such as "5 months ago"),
+  // and when we added it.
+  date: z.string().regex(/^\d{4}-\d{2}(-\d{2})?$/, 'date must be YYYY-MM-DD, or YYYY-MM when only the month is known'),
+  collected: isoDate,
+  type: z.enum(Object.keys(REPORT_TYPES)),
+  confidence: z.enum(Object.keys(REPORT_CONFIDENCE)),
+  // Our own retelling, never the poster's words (a short quote in quotation marks at most). No names or account IDs.
+  text: z.string().min(20).max(280),
+  text_zh: z.string().min(8).max(160),
+  sources: z.array(z.strictObject({
+    url: z.url({ protocol: /^https$/ }).refine((u) => !hasTracking(u), { message: 'remove referral, affiliate and tracking parameters from the link' }),
+    // Where it was posted, as shown on the page: "Hacker News", "Reddit r/aws", "Cloudflare Community"…
+    site: z.string().min(1).max(40),
+  })).min(1),
+  // Set when the original post can no longer be opened; the report is removed a month later.
+  gone: isoDate.optional(),
+}).refine((r) => r.collected >= r.date, { message: 'collected must be on or after date', path: ['collected'] });
+
+function loadReports(ids, errors) {
+  const byOffer = new Map();
+  if (!existsSync(REPORTS_DIR)) return byOffer;
+  for (const file of readdirSync(REPORTS_DIR).filter((f) => f.endsWith('.yaml')).sort()) {
+    const id = file.slice(0, -5);
+    const at = `reports/${file}`;
+    if (!ids.has(id)) { errors.push({ file: at, issues: [`no offer with id ${id}`] }); continue; }
+    let raw;
+    try {
+      raw = YAML.parse(readFileSync(join(REPORTS_DIR, file), 'utf8'));
+    } catch (e) {
+      errors.push({ file: at, issues: [`YAML syntax error: ${e.message.split('\n')[0]}`] });
+      continue;
+    }
+    const parsed = z.array(ReportSchema).min(1).safeParse(raw);
+    if (!parsed.success) {
+      errors.push({ file: at, issues: parsed.error.issues.map((i) => `${i.path.join('.') || '(root)'}: ${i.message}`) });
+      continue;
+    }
+    const urls = parsed.data.flatMap((r) => r.sources.map((s) => s.url));
+    const dup = urls.find((u, i) => urls.indexOf(u) !== i);
+    if (dup) { errors.push({ file: at, issues: [`the same post is used twice: ${dup}`] }); continue; }
+    byOffer.set(id, [...parsed.data].sort((a, b) => b.date.localeCompare(a.date)));
+  }
+  return byOffer;
+}
 
 export function loadOffers() {
   const files = readdirSync(OFFERS_DIR).filter((f) => f.endsWith('.yaml')).sort();
@@ -154,6 +232,8 @@ export function loadOffers() {
     }
     offers.push(parsed.data);
   }
+  const reports = loadReports(new Set(offers.map((o) => o.id)), errors);
+  for (const o of offers) o.reports = reports.get(o.id) ?? [];
   return { offers, errors };
 }
 
