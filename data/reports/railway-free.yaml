@@ -1,0 +1,19 @@
+# Community reports for railway-free. See ReportSchema in scripts/lib.mjs for the rules.
+- date: 2026-05-07
+  collected: 2026-12-15
+  type: suspended
+  confidence: official
+  text: When the 30-day trial ends, the account does not move to the Free plan on its own and services stop. A Railway moderator said to pick the Free plan on the workspace plans page and redeploy the stopped services.
+  text_zh: 30 天试用结束后，账号不会自动转到 Free 套餐，服务会停掉。Railway 版主说要到工作区的套餐页面手动选 Free，再重新部署停掉的服务。
+  sources:
+    - url: https://station.railway.com/community/trial-expired-but-4-49-credits-remain-b6d5dd39
+      site: Railway Central Station
+- date: 2026-07-25
+  collected: 2026-12-15
+  type: other
+  confidence: official
+  text: The trial ends after 30 days even if trial credit is left. Railway's support bot said leftover trial credit only carries over if you upgrade to Hobby or Pro before the trial lapses, otherwise it is lost.
+  text_zh: 试用 30 天一到就结束，剩下的试用额度不会延长试用。Railway 客服机器人说，只有在试用结束前升级到 Hobby 或 Pro，剩余额度才会保留，否则作废。
+  sources:
+    - url: https://station.railway.com/questions/trial-expired-with-remaining-credits-cla-f6288158
+      site: Railway Central Station
