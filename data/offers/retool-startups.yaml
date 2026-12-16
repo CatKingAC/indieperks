@@ -1,0 +1,36 @@
+id: retool-startups
+name: Retool for Startups
+provider: Retool
+hq: US
+kind: saas
+category: devtools
+summary: A year of Retool Team or Business free, worth up to $60K, then 25% off the next year; bootstrapped startups can apply
+deal: 1 year free, then 25% off
+deal_months: 24
+max_usd: 60000
+self_apply: true
+needs_card: true
+over_limit: bill-after
+details:
+- 100% off any monthly Team or Business plan for a year, worth up to $60K, then 25% off the following year
+- 'Requirements: bootstrapped, angel, debt, pre-seed, seed or Series A funded with under $10 million raised in total, and founded in the last 10 years'
+- 'How to apply: upgrade to a monthly plan, then send the application form; once accepted, the discount comes off your first invoice'
+gotchas:
+- New customers on a monthly plan only; existing paid customers with several billing cycles don't qualify
+- You upgrade to a paid plan before applying, so a payment method is needed
+- Can't be combined with other discounts or moved to another cloud account or a self-hosted deployment
+url: https://retool.com/startups
+sources:
+- url: https://retool.com/startups
+last_verified: 2026-12-16
+zh:
+  summary: Retool Team 或 Business 计划免费一年，最高价值 6 万美元，第二年 75 折；自筹资金的团队也能申请
+  deal: 免费 1 年，次年 75 折
+  details:
+  - 任意按月付费的 Team 或 Business 计划一年全免，最高价值 6 万美元，第二年减 25%
+  - 条件：自筹资金、天使、债务融资、种子前、种子或 A 轮，累计融资少于 1000 万美元，公司成立不到 10 年
+  - 申请方法：先升级到按月付费的计划，再提交申请表；通过后折扣直接抵扣第一张账单
+  gotchas:
+  - 只限按月付费的新客户；已经付过好几期的老客户不行
+  - 申请前要先升级到付费计划，所以得绑支付方式
+  - 不能和其他折扣叠加，也不能转到别的云账号或自托管部署

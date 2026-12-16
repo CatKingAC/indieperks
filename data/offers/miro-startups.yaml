@@ -1,0 +1,35 @@
+id: miro-startups
+name: Miro for Startups
+provider: Miro
+hq: US
+kind: saas
+category: productivity
+summary: Miro Business free for 6 months through an accelerator, incubator or VC partner, or 3 months if you apply directly
+deal: Up to 6 months free
+deal_months: 6
+self_apply: true
+needs_card: true
+over_limit: bill-after
+details:
+- 3 free months of Miro Business for direct applicants, 6 for members of a partner accelerator, incubator or VC, with Miro AI and up to 100 licenses
+- 'Requirements: fewer than 100 employees, independently owned, a company email address (not Gmail or Outlook), on the Free plan, and never on a paid Business or Enterprise plan or a Business trial'
+- Miro replies within 7 business days; the promo code from the approval email must be used within 14 days
+gotchas:
+- Don't start the 14-day Business trial; a trial voids the coupon
+- Monthly billing only; you enter a payment method, and after the free months the plan renews at the regular price unless you cancel (Miro emails a reminder a month before)
+url: https://miro.com/startups/
+sources:
+- url: https://help.miro.com/hc/en-us/articles/360014912819-Miro-Program-for-Startups
+  note: Offer, eligibility and how to redeem
+  note_zh: 优惠内容、条件和兑换方法
+last_verified: 2026-12-16
+zh:
+  summary: 通过加速器、孵化器或风投合作方可免费用 6 个月 Miro Business，自己直接申请是 3 个月
+  deal: 最多免费 6 个月
+  details:
+  - 直接申请免费 3 个月 Miro Business，合作的加速器、孵化器或风投成员 6 个月，含 Miro AI，最多 100 个席位
+  - 条件：员工少于 100 人、独立运营、用公司邮箱（不能是 Gmail 或 Outlook）、目前在免费计划上，并且从没付费用过 Business 或 Enterprise，也没开过 Business 试用
+  - Miro 会在 7 个工作日内答复；批准邮件里的优惠码要在 14 天内用
+  gotchas:
+  - 不要开 14 天的 Business 试用，一开试用优惠码就作废
+  - 只能按月付费；要填支付方式，免费期结束后按原价续费，除非你取消（结束前一个月会发邮件提醒）

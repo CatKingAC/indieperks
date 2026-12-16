@@ -1,0 +1,36 @@
+id: amplitude-startups
+name: Amplitude for Startups
+provider: Amplitude
+hq: US
+kind: saas
+category: analytics
+summary: A year of Amplitude's Growth plan free, no card needed, then 40% off year 2; for teams under 20 with under $10M raised
+deal: 12 months free
+deal_months: 24
+self_apply: true
+needs_card: false
+over_limit: paid-upgrade
+details:
+- One year of the Growth plan at no cost, up to 100 million events or 200,000 monthly tracked users a month, with unlimited teammates
+- 'Requirements: fewer than 20 employees and less than $10M raised; partner programs and YC have their own terms'
+- Create a free account, then apply from inside the workspace (Settings > Organization Settings > Plans & Billing); the page says most applications are approved within hours
+- Year 2 is 40% off an annual Plus plan
+gotchas:
+- About 60 days before the free year ends, Amplitude sends a projected price based on your usage
+- You can drop to the free plan (2M events a month) at any time and keep your data and dashboards
+url: https://amplitude.com/startups
+sources:
+- url: https://amplitude.com/startups
+  fetch: https://amplitude.com/startups.md
+last_verified: 2026-12-16
+zh:
+  summary: Amplitude Growth 计划免费一年，不用绑卡，第二年 6 折；限 20 人以下、融资不到 1000 万美元的团队
+  deal: 免费 12 个月
+  details:
+  - Growth 计划免费一年，每月最多 1 亿个事件或 20 万月度追踪用户，团队成员不限
+  - 条件：员工少于 20 人、融资少于 1000 万美元；合作方渠道和 YC 另有条款
+  - 先注册免费账号，再在工作区里申请（Settings > Organization Settings > Plans & Billing）；官方说大多数申请几小时内就批
+  - 第二年年付 Plus 计划减 40%
+  gotchas:
+  - 免费年结束前大约 60 天，Amplitude 会按你的用量发一个预估价格
+  - 随时可以降回免费计划（每月 200 万个事件），数据和看板都保留

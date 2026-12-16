@@ -44,6 +44,9 @@ const CAT_TITLES = {
     payments: 'Lower app store fees and no-fee banking for indie developers',
     legal: 'Free legal templates, mentoring and accounting for founders',
     accelerator: 'Startup accelerators indie founders can apply to',
+    productivity: 'Startup deals on Notion, Jira, Linear and Miro',
+    customer: 'Startup discounts on CRM and customer support tools',
+    analytics: 'Product analytics startup programs',
   },
   zh: {
     hosting: '免费服务器和云托管：独立开发者能用的云额度',
@@ -55,6 +58,9 @@ const CAT_TITLES = {
     payments: '应用商店降佣和免月费企业账户：独立开发者收款',
     legal: '免费法律模板、创业导师和记账工具',
     accelerator: '独立开发者可以申请的创业加速器',
+    productivity: 'Notion、Jira、Linear、Miro 创业优惠',
+    customer: 'CRM 和客服工具的创业折扣',
+    analytics: '产品分析工具的创业优惠',
   },
 };
 
@@ -64,11 +70,17 @@ const CAT_LEDES = {
     payments: (n) => `${n} entries on getting paid: lower app store fees, business accounts and payment tools, each with who can use it and the date it was last checked against the official page.`,
     legal: (n) => `${n} free legal, mentoring and accounting resources, each with who can use it and the date it was last checked against the official page.`,
     accelerator: (n) => `${n} accelerators you can apply to directly, with what they invest or offer, where they run, and the date each was last checked against the official page.`,
+    productivity: (n) => `${n} startup programs for docs, wikis, whiteboards and project management tools, each with the deal, who qualifies and the date it was last checked against the official page.`,
+    customer: (n) => `${n} startup discounts on CRM and customer support software, each with the deal, who qualifies and the date it was last checked against the official page.`,
+    analytics: (n) => `${n} product analytics startup ${n === 1 ? 'program' : 'programs'}, with the deal, who qualifies and the date it was last checked against the official page.`,
   },
   zh: {
     payments: (n) => `共 ${n} 条和收款有关的资源：应用商店降佣、企业账户和收款工具，每条都写明适用对象和最近一次对照官方页面核实的日期。`,
     legal: (n) => `共 ${n} 条免费的法律、导师和记账资源，每条都写明适用对象和最近一次对照官方页面核实的日期。`,
     accelerator: (n) => `共 ${n} 个可以直接申请的加速器，写明投资条款或提供的支持、举办地点，以及最近一次对照官方页面核实的日期。`,
+    productivity: (n) => `共 ${n} 个文档、知识库、白板和项目管理工具的创业优惠，每条都写明优惠内容、申请条件和最近一次对照官方页面核实的日期。`,
+    customer: (n) => `共 ${n} 个 CRM 和客服软件的创业折扣，每条都写明优惠内容、申请条件和最近一次对照官方页面核实的日期。`,
+    analytics: (n) => `共 ${n} 个产品分析工具的创业优惠，写明优惠内容、申请条件和最近一次对照官方页面核实的日期。`,
   },
 };
 
@@ -84,6 +96,9 @@ const CAT_DESCS = {
     payments: (n) => `${n} ways to keep more of what you earn: reduced App Store and Google Play fees and no-fee business accounts, with eligibility and verification dates.`,
     legal: (n) => `${n} free legal, mentoring and accounting resources for founders: SAFE templates, free mentors and free bookkeeping, with who can use them and verification dates.`,
     accelerator: (n) => `${n} startup accelerators you can apply to directly, with what they invest or offer, where they run and verification dates.`,
+    productivity: (n) => `${n} startup deals on Notion, Jira, Confluence, Linear and Miro: free months, who qualifies, what happens after, and verification dates.`,
+    customer: (n) => `${n} startup discounts on CRM and customer support tools such as HubSpot, Intercom and Zendesk, with eligibility and verification dates.`,
+    analytics: (n) => `${n} product analytics startup ${n === 1 ? 'program' : 'programs'} with free months, eligibility and verification dates.`,
   },
   zh: {
     hosting: (n) => `${n} 条独立开发者能用的免费服务器、云托管和云额度，附申请门槛、超额规则和核实日期。`,
@@ -95,6 +110,9 @@ const CAT_DESCS = {
     payments: (n) => `${n} 条帮独立开发者少交手续费的办法：App Store 和 Google Play 降佣、免月费企业账户，附申请条件和核实日期。`,
     legal: (n) => `${n} 条免费的法律、导师和记账资源：SAFE 融资模板、免费创业导师、免费记账工具，附适用对象和核实日期。`,
     accelerator: (n) => `${n} 个可以直接申请的创业加速器，附投资条款、举办地点和核实日期。`,
+    productivity: (n) => `${n} 条 Notion、Jira、Confluence、Linear、Miro 的创业优惠：免费几个月、谁能申请、到期后怎样，附核实日期。`,
+    customer: (n) => `${n} 条 HubSpot、Intercom、Zendesk 等 CRM 和客服工具的创业折扣，附申请条件和核实日期。`,
+    analytics: (n) => `${n} 条产品分析工具的创业优惠，附免费时长、申请条件和核实日期。`,
   },
 };
 
@@ -110,9 +128,9 @@ const T = {
     all: 'All', chips: { self: 'self-apply', nocard: 'no card', safe: 'never charges', open: 'no region limit', showended: 'show retired' },
     hqAny: 'HQ anywhere', hqChip: (g) => `HQ ${g}`,
     resultAll: (n) => `// ${n} entries`, resultSome: (n, t) => `// showing ${n} of ${t}`, items: 'items',
-    tags: { paused: 'paused', ending: 'shutting down', ended: 'retired', self: 'self-apply', vc: 'needs VC', foreign: 'open to founders abroad', nocard: 'no card', card: 'card required', noncommercial: 'non-commercial', over: 'over limit', hq: 'HQ' },
+    tags: { paused: 'paused', ending: 'shutting down', ended: 'retired', self: 'self-apply', vc: 'needs VC', foreign: 'open to founders abroad', nocard: 'no card', card: 'card required', noncommercial: 'non-commercial', over: 'over limit', hq: 'HQ', dealEnd: 'after the deal' },
     fresh: (d) => (d <= 0 ? 'verified today' : `verified ${d}d ago`), official: 'official ↗', free: 'FREE',
-    facts: { provider: 'provider', hq: 'hq', regions: 'regions', max: 'max', over: 'over_limit', verified: 'last_verified', official: 'official' },
+    facts: { provider: 'provider', hq: 'hq', regions: 'regions', max: 'max', deal: 'deal', over: 'over_limit', dealEnd: 'after_deal', verified: 'last_verified', official: 'official' },
     details: 'Details', gotchas: 'Gotchas', notes: 'Hands-on notes', notePost: 'original post', changelog: 'Changelog', sources: 'Sources',
     reports: 'Reported pitfalls', reportsIntro: 'What people have described in public posts, retold in our words with a link to each post. These are reports, not official rules, and things may have changed since.',
     reportsMore: (n) => `${n} older reports`, reportsShare: 'Hit something like this? Share what happened', outdated: 'may be outdated', gone: 'post removed',
@@ -125,7 +143,7 @@ const T = {
     share: 'share:', copy: 'copy link', copied: 'copied ✓', allPosts: '← all posts', enOnly: 'English',
     aboutTitle: 'About & contributing',
     aboutDesc: 'How IndiePerks tracks cloud credits and free tiers for indie developers, how the data is verified every day, and how to contribute.',
-    offerTitle: (name, kind) => (kind === 'credits' ? `How to apply for ${name}: eligibility and credits` : kind === 'support' ? `${name}: who can get it and how` : `${name}: free tier limits and rules`),
+    offerTitle: (name, kind) => (kind === 'credits' ? `How to apply for ${name}: eligibility and credits` : kind === 'saas' ? `${name}: the startup deal and who qualifies` : kind === 'support' ? `${name}: who can get it and how` : `${name}: free tier limits and rules`),
     offerDesc: (v, o) => {
       const base = `${/[.!?]$/.test(v.summary) ? v.summary : `${v.summary}.`} Verified ${o.last_verified}.`;
       const full = `${base} ${o.self_apply ? 'You can apply on your own.' : o.self_apply === false ? 'Needs a VC or accelerator referral.' : ''}`.trim();
@@ -169,9 +187,9 @@ const T = {
     all: '全部', chips: { self: '可自己申请', nocard: '不用绑卡', safe: '超额不扣钱', open: '无地区限制', showended: '显示已下线' },
     hqAny: '总部不限', hqChip: (g) => g,
     resultAll: (n) => `// 共 ${n} 条`, resultSome: (n, t) => `// 筛出 ${n} / ${t} 条`, items: '条',
-    tags: { paused: '暂停申请', ending: '即将下线', ended: '已下线', self: '可自己申请', vc: '需风投背书', foreign: '海外创始人可用', nocard: '不用绑卡', card: '要绑卡', noncommercial: '不能商用', over: '超额', hq: '总部' },
+    tags: { paused: '暂停申请', ending: '即将下线', ended: '已下线', self: '可自己申请', vc: '需风投背书', foreign: '海外创始人可用', nocard: '不用绑卡', card: '要绑卡', noncommercial: '不能商用', over: '超额', hq: '总部', dealEnd: '优惠结束后' },
     fresh: (d) => (d <= 0 ? '今天核实' : `${d} 天前核实`), official: '官方页面 ↗', free: 'FREE',
-    facts: { provider: '提供方', hq: '公司总部', regions: '地区限制', max: '最高额度', over: '超额后', verified: '上次核实', official: '官方页面' },
+    facts: { provider: '提供方', hq: '公司总部', regions: '地区限制', max: '最高额度', deal: '优惠', over: '超额后', dealEnd: '优惠结束后', verified: '上次核实', official: '官方页面' },
     details: '详情', gotchas: '要注意的坑', notes: '实测笔记', notePost: '原帖', changelog: '变更记录', sources: '数据来源',
     reports: '大家踩过的坑', reportsIntro: '这些是网友公开发布的经历，由我们转述并附上原帖链接。它们是个人报告，不是官方规则，之后情况也可能有变。',
     reportsMore: (n) => `更早的 ${n} 条`, reportsShare: '你也遇到过？说说你的经历', outdated: '可能已过时', gone: '原帖已删除',
@@ -184,7 +202,7 @@ const T = {
     share: '分享：', copy: '复制链接', copied: '已复制 ✓', allPosts: '← 所有文章', enOnly: '英文',
     aboutTitle: '关于和贡献',
     aboutDesc: 'IndiePerks 如何整理独立开发者的云额度和免费档、每天如何核实数据，以及如何参与贡献。',
-    offerTitle: (name, kind) => (kind === 'credits' ? `${name} 怎么申请：申请条件和额度` : kind === 'support' ? `${name}：申请条件和使用方法` : name.endsWith('额度') ? `${name}：限制和规则` : name.includes('免费') ? `${name}：额度限制和规则` : `${name} 免费额度：限制和规则`),
+    offerTitle: (name, kind) => (kind === 'credits' ? `${name} 怎么申请：申请条件和额度` : kind === 'saas' ? `${name} 创业优惠：折扣和申请条件` : kind === 'support' ? `${name}：申请条件和使用方法` : name.endsWith('额度') ? `${name}：限制和规则` : name.includes('免费') ? `${name}：额度限制和规则` : `${name} 免费额度：限制和规则`),
     offerDesc: (v, o) => `${v.summary}。${o.last_verified} 核实。${o.self_apply ? '可以自己申请。' : o.self_apply === false ? '需要风投或孵化器推荐。' : ''}`.replace('。。', '。'),
     catTitle: (c, cat) => CAT_TITLES.zh[cat] ?? `${c}：独立开发者能用的额度和免费档`,
     catLede: (c, n, cat) => CAT_LEDES.zh[cat]?.(n) ?? `共 ${n} 条${c}相关的额度和免费档，每条都写明申请门槛、额度限制和最近一次对照官方页面核实的日期。`,
@@ -318,6 +336,14 @@ function freshness(o, t) {
   return `<span class="fresh ${d > STALE_DAYS ? 'stale' : 'fresh'}" title="${o.last_verified}"><i></i>${t.fresh(d)}</span>`;
 }
 
+// What happens when a SaaS deal ends, worded for a subscription rather than for credits or a usage limit
+const SAAS_END = {
+  'bill-after': { en: 'renews at full price', zh: '按原价续费', sentence: { en: 'The plan carries on at the regular price unless you change or cancel it.', zh: '之后按原价继续计费，除非你换计划或取消。' } },
+  'paid-upgrade': { en: 'pay to keep it', zh: '之后要付费', sentence: { en: 'To keep the plan you move to a paid plan (or down to a free one).', zh: '想继续用要转付费计划（或者降回免费计划）。' } },
+  unknown: { en: 'not stated', zh: '页面没写', sentence: { en: 'The official page does not say. Set a reminder before the deal ends.', zh: '官方页面没有说明，优惠结束前记得设个提醒。' } },
+};
+const overLabel = (o, lang) => (o.kind === 'saas' ? SAAS_END[o.over_limit]?.[lang] : undefined) ?? OVER_LIMIT[o.over_limit][lang];
+
 function tagList(o, lang) {
   const g = T[lang].tags;
   const t = [];
@@ -330,7 +356,7 @@ function tagList(o, lang) {
   if (o.needs_card === true) t.push(['', g.card]);
   if (o.commercial_ok === false) t.push(['warn', g.noncommercial]);
   if (o.foreign_founders) t.push(['good', g.foreign]);
-  if (o.over_limit && o.over_limit !== 'unknown') t.push([o.over_limit === 'stop-no-charge' ? 'good' : 'warn', `${g.over}: ${OVER_LIMIT[o.over_limit][lang]}`]);
+  if (o.over_limit && o.over_limit !== 'unknown') t.push([o.over_limit === 'stop-no-charge' ? 'good' : 'warn', `${o.kind === 'saas' ? g.dealEnd : g.over}${lang === 'zh' ? '：' : ': '}${overLabel(o, lang)}`]);
   return t.map(([c, l]) => `<span class="tag ${c}">#${esc(l)}</span>`).join('');
 }
 
@@ -442,7 +468,7 @@ function card(o, i, lang, hl = 'h3') {
   return `<article class="card reveal" style="view-transition-name:c-${o.id};--i:${i % 12}" data-kind="${o.kind}" data-cat="${o.category}" data-self="${o.self_apply}" data-card="${o.needs_card}" data-status="${o.status}" data-over="${o.over_limit ?? ''}" data-hq="${COUNTRIES[o.hq].group}" data-region="${o.region_limit?.kind ?? ''}" data-q="${esc(search)}">
   <div class="card-head">
     <a class="cat mono" href="${p}/c/${o.category}/">${esc(o.category)}</a>
-    ${o.max_usd ? `<span class="amount mono">${usd(o.max_usd)}</span>` : o.kind === 'free-tier' ? `<span class="amount free mono">${t.free}</span>` : ''}
+    ${o.deal ? `<span class="amount mono">${esc(lang === 'zh' ? o.zh.deal : o.deal)}</span>` : o.max_usd ? `<span class="amount mono">${usd(o.max_usd)}</span>` : o.kind === 'free-tier' ? `<span class="amount free mono">${t.free}</span>` : ''}
   </div>
   <${hl}><a href="${p}/o/${o.id}/" style="view-transition-name:t-${o.id}">${esc(v.name)}</a></${hl}>
   <p class="summary">${esc(v.summary)}</p>
@@ -462,6 +488,8 @@ const sortOffers = (list) => [...list].sort((a, b) => statusOrder(a) - statusOrd
 function indexPage(lang) {
   const t = T[lang];
   const p = PREFIX[lang];
+  // SaaS tool deals live on /saas/ only, so the home page stays about credits, free tiers and programs.
+  const offers = homeOffers;
   const sorted = sortOffers(offers);
   let n = 0;
   const section = (kind) => `<section class="kind" data-kind-section="${kind}">
@@ -482,6 +510,7 @@ function indexPage(lang) {
     ['going-global', LISTS['going-global'][lang].chip],
     ['china-providers', LISTS['china-providers'][lang].chip],
     ['apply', zh ? '申请攻略' : 'application guides'],
+    ['saas', zh ? 'SaaS 工具优惠' : 'SaaS tool deals'],
   ];
   const s = SHOWCASE[lang];
   const shown = [...showcase.items].sort((a, b) => b.added.localeCompare(a.added) || a.name.localeCompare(b.name)).slice(0, 3);
@@ -511,7 +540,7 @@ ${band}
   <div class="search"><span class="mono" aria-hidden="true">&gt;</span><input type="search" id="q" placeholder="${esc(t.search)}" aria-label="search" autocomplete="off"></div>
   <div class="chips scroll" role="group" aria-label="category">
     <button type="button" class="chip cat-chip" data-cat="" aria-pressed="true">#${t.all}</button>
-    ${Object.entries(CATEGORIES).map(([k, v]) => `<button type="button" class="chip cat-chip" data-cat="${k}" aria-pressed="false">#${v[lang]}</button>`).join('')}
+    ${Object.entries(CATEGORIES).filter(([k]) => offers.some((o) => o.category === k)).map(([k, v]) => `<button type="button" class="chip cat-chip" data-cat="${k}" aria-pressed="false">#${v[lang]}</button>`).join('')}
   </div>
   <details class="more-filters">
     <summary class="mono">${zh ? '更多筛选' : 'more filters'}<span class="n"></span></summary>
@@ -526,11 +555,26 @@ ${band}
 ${section('credits')}
 ${section('free-tier')}
 ${section('support')}
+${saasBand(lang)}
 ${recent.length ? `<section class="log reveal"><h2 class="sec"><span class="mono" aria-hidden="true">// </span>${t.recent}</h2><ul>${recent.map((c) => `<li><time class="mono" datetime="${c.date}">${c.date}</time><a href="${p}/o/${c.offer.id}/">${esc(c.offer.name)}</a><span>${esc(c.note)}</span></li>`).join('')}</ul><a class="more mono" href="${p}/changes/">${t.allChanges}</a></section>` : ''}
 ${subscribeBox(lang, 'home-email')}
 ${ld({ '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE_ID, name: 'IndiePerks', alternateName: ['Indie Perks', 'indieperks.dev'], url: `${SITE}/`, inLanguage: ['en', 'zh-CN'], publisher: { '@id': ORG_ID } })}
 ${ld(ORGANIZATION)}`;
   return layout({ lang, title: '', description: t.homeDesc(offers.length), path: '/', body, active: 'perks' });
+}
+
+const homeOffers = offers.filter((o) => o.kind !== 'saas');
+
+// One line on the home page pointing to the SaaS deals, which are kept off the home list
+function saasBand(lang) {
+  const list = sortOffers(offers.filter((o) => o.kind === 'saas' && o.status !== 'ended'));
+  if (!list.length) return '';
+  const zh = lang === 'zh';
+  const p = PREFIX[lang];
+  const names = list.slice(0, 6).map((o) => o.provider).join(zh ? '、' : ', ');
+  return `<section class="kind saas-band reveal"><h2 class="sec"><span class="mono" aria-hidden="true">// </span>${KINDS.saas[lang]}<span class="count mono">${list.length}</span></h2>
+  <p class="muted">${zh ? `${esc(names)} 等工具的创业折扣和免费月份，单独成一个系列，只收有官方创业项目页面的。` : `Startup discounts and free months on ${esc(names)} and more, kept as a separate series. Only programs with an official startup page are listed.`} <a class="mono" href="${p}/saas/">${zh ? '查看全部 →' : 'see all →'}</a></p>
+</section>`;
 }
 
 // Landing pages for the two big search intents: startup credits, and free tiers
@@ -605,6 +649,43 @@ const GUIDES = {
       otherLink: '不靠风投也能申请的创业额度',
     },
   },
+  // A separate series: startup deals on SaaS tools. The bar is stricter than for credits (see KINDS.saas in lib.mjs).
+  saas: {
+    kind: 'saas',
+    other: 'startup-credits',
+    en: {
+      title: 'SaaS startup deals: Notion, HubSpot, Intercom, Atlassian and more',
+      h1: 'Startup deals on SaaS tools',
+      desc: (n) => `${n} official startup programs for SaaS tools like Notion, HubSpot, Intercom, Atlassian, Linear and Retool: the deal, who qualifies, and what you pay once it ends.`,
+      lede: (n) => `${n} official startup programs that give free months or a discount on tools you would otherwise pay for. This list is kept apart from cloud credits and free tiers, and the bar is higher: each one has an official startup program page, the deal lasts at least 6 months or has a stated dollar value, and we link to the vendor's own page, never a referral link. A product's ordinary free plan doesn't count.`,
+      self: '', vc: '',
+      howH: 'Before you apply',
+      how: [
+        'Most of these are for new customers only. Applying before you pay is usually the only way in, so check the deal before you upgrade.',
+        'Several programs need a partner: an investor, accelerator or startup community. Where you can apply on your own, the entry says so, and the self-apply deal is sometimes shorter.',
+        'Read what happens when the deal ends. Many plans renew at the full price on the card on file, so set a reminder a month before.',
+        'Discounts that step down each year (HubSpot, Intercom) are counted by their full length; the first year is the cheap one.',
+      ],
+      other: 'Looking for cloud credits instead? See the',
+      otherLink: 'startup credits you can apply for without a VC',
+    },
+    zh: {
+      title: 'SaaS 工具创业优惠：Notion、HubSpot、Intercom、Atlassian 等',
+      h1: 'SaaS 工具创业优惠',
+      desc: (n) => `共 ${n} 个 SaaS 工具的官方创业项目，包括 Notion、HubSpot、Intercom、Atlassian、Linear、Retool：优惠是什么、谁能申请、到期后付多少。`,
+      lede: (n) => `共 ${n} 个官方创业项目，给本来要付费的工具送免费月份或打折。这个系列和云额度、免费档分开，门槛也更高：每一条都有官方的创业项目页面，优惠至少 6 个月或写明了金额，链接只指向厂商自己的页面，不放推荐链接。产品本身的普通免费计划不算。`,
+      self: '', vc: '',
+      howH: '申请前先看',
+      how: [
+        '大多数只限新客户。付费之后通常就申请不了了，所以升级之前先看有没有优惠。',
+        '不少项目需要合作方（投资机构、加速器或创业社区）。能自己申请的会单独标出来，自己申请拿到的期限有时更短。',
+        '看清楚优惠结束后会怎样。很多计划会按原价从绑定的卡自动续费，提前一个月设个提醒。',
+        '逐年递减的折扣（HubSpot、Intercom）按整个周期计算，便宜的是第一年。',
+      ],
+      other: '想找云额度？看看',
+      otherLink: '不靠风投也能申请的创业额度',
+    },
+  },
 };
 
 function guidePage(slug, lang) {
@@ -613,7 +694,7 @@ function guidePage(slug, lang) {
   const p = PREFIX[lang];
   const t = T[lang];
   const list = sortOffers(offers.filter((o) => o.kind === g.kind));
-  const other = Object.keys(GUIDES).find((k) => k !== slug);
+  const other = g.other ?? Object.keys(GUIDES).find((k) => k !== slug && !GUIDES[k].other);
   let i = 0;
   const grid = (items, hl = 'h3') => `<div class="grid">${items.map((o) => card(o, i++, lang, hl)).join('\n')}</div>`;
   const sec = (h, inner) => `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${esc(h)}</h2>${inner}`;
@@ -944,7 +1025,7 @@ ${breadcrumbs([[t.home, `${p}/`], [label, `${p}/c/${cat}/`]])}`;
 function howTo(o, v, lang) {
   const zh = lang === 'zh';
   const credits = o.kind === 'credits';
-  const support = o.kind === 'support';
+  const support = o.kind === 'support' || o.kind === 'saas';
   const link = `<a href="${esc(o.url)}" rel="noopener">${zh ? '官方页面' : 'the official page'}</a>`;
   const steps = [];
   if (credits || support) {
@@ -959,9 +1040,10 @@ function howTo(o, v, lang) {
     steps.push(zh ? `在${link}注册账号${o.needs_card === false ? '，不需要绑信用卡' : o.needs_card ? '，需要绑支付方式' : ''}。` : `Sign up on ${link}${o.needs_card === false ? '; no credit card needed' : o.needs_card ? '; a payment method is required' : ''}.`);
     if (o.commercial_ok === false) steps.push(zh ? '注意：免费档不允许商用，收费产品要换付费计划。' : 'Note: the free tier is not for commercial use, so a paid product needs a paid plan.');
   }
-  if (o.over_limit) steps.push(o.over_limit === 'unknown'
+  if (o.over_limit) steps.push(o.over_limit === 'unknown' && o.kind !== 'saas'
     ? (zh ? '超额或到期后会怎样，官方页面没写，正式用之前最好先问清楚。' : 'The official page doesn\'t say what happens when you go over or the credits run out, so check before you rely on it.')
-    : (zh ? `超额或到期后：${OVER_LIMIT[o.over_limit].zh}。` : `When you go over or the credits run out: ${OVER_LIMIT[o.over_limit].en.toLowerCase()}.`));
+    : o.kind === 'saas' ? (zh ? `优惠结束后：${SAAS_END[o.over_limit]?.sentence.zh ?? `${OVER_LIMIT[o.over_limit].zh}。`}` : `When the deal ends: ${SAAS_END[o.over_limit]?.sentence.en ?? `${OVER_LIMIT[o.over_limit].en.toLowerCase()}.`}`)
+      : (zh ? `超额或到期后：${OVER_LIMIT[o.over_limit].zh}。` : `When you go over or the credits run out: ${OVER_LIMIT[o.over_limit].en.toLowerCase()}.`));
   if (o.region_limit) steps.unshift(zh ? `先看地区限制：${o.region_limit.note_zh}。` : `Check the regional limit first: ${o.region_limit.note}.`);
   if (o.status !== 'active') steps.unshift(zh ? `目前状态：${{ paused: '暂停申请', ending: '即将结束', ended: '已结束' }[o.status]}。` : `Current status: ${o.status}.`);
   const h = credits || support ? (zh ? `${v.name} 怎么申请` : `How to get ${v.name}`) : (zh ? `怎么开始用 ${v.name}` : `How to get started with ${v.name}`);
@@ -1005,7 +1087,7 @@ function faq(o, v, lang) {
     qa.push([q(`Is ${n} still available?`, '现在还能用吗？'), STATUS_SENTENCE[lang][o.status]]);
   }
   if (o.status !== 'ended') {
-    if (o.kind === 'credits') {
+    if (o.kind === 'credits' || o.kind === 'saas') {
       qa.push([q(`Do I need VC funding to get ${n}?`, '需要风投背书吗？'),
         o.self_apply === true ? (zh ? '不需要。可以自己直接申请，不用风投或孵化器推荐，具体门槛见上面的“详情”。' : 'No. You can apply on your own, with no VC or accelerator referral. The exact requirements are listed under Details above.')
           : o.self_apply === false ? (zh ? '需要。要有风投、孵化器或合作方提供的推荐码或机构 ID。' : 'Yes. It needs a referral code or organization ID from a VC, an accelerator or a partner.')
@@ -1015,7 +1097,7 @@ function faq(o, v, lang) {
     }
     if (o.needs_card != null) qa.push([q(`Does ${n} require a credit card?`, '要绑信用卡吗？'),
       o.needs_card ? (zh ? '要。需要先绑定支付方式。' : 'Yes. A payment method has to be on file.') : (zh ? '不用。注册和使用都不需要绑信用卡。' : 'No. You can sign up and use it without a credit card.')]);
-    if (o.over_limit) qa.push([o.kind === 'credits' ? q(`What happens after ${n} runs out or expires?`, '额度用完或到期后会怎样？') : q(`What happens when I go over the ${n} limits?`, '超额后会怎样？'), OVER_SENTENCE[lang][o.over_limit]]);
+    if (o.over_limit) qa.push([o.kind === 'saas' ? q(`What happens when the ${n} deal ends?`, '优惠结束后会怎样？') : o.kind === 'credits' ? q(`What happens after ${n} runs out or expires?`, '额度用完或到期后会怎样？') : q(`What happens when I go over the ${n} limits?`, '超额后会怎样？'), (o.kind === 'saas' ? SAAS_END[o.over_limit]?.sentence[lang] : undefined) ?? OVER_SENTENCE[lang][o.over_limit]]);
     if (o.commercial_ok != null) qa.push([q(`Can I use ${n} for a commercial product?`, '能用在商业项目上吗？'),
       o.commercial_ok ? (zh ? '可以，允许商用。' : 'Yes. Commercial use is allowed.') : (zh ? '不行。只限个人或非商业用途，收费产品要换付费计划。' : 'No. It is for personal or non-commercial use only, so a paid product needs a paid plan.')]);
     qa.push([q(`Does ${n} have regional restrictions?`, '有地区限制吗？'),
@@ -1087,8 +1169,9 @@ function offerPage(o, lang) {
   <dt>${t.facts.provider}</dt><dd>${esc(o.provider)}</dd>
   <dt>${t.facts.hq}</dt><dd>${esc(COUNTRIES[o.hq][lang])}</dd>
   <dt>${t.facts.regions}</dt><dd>${o.region_limit ? `<span class="warn-text">${esc(REGION_LIMITS[o.region_limit.kind][lang])}</span>${lang === 'zh' ? '：' : ': '}${esc(lang === 'zh' ? o.region_limit.note_zh : o.region_limit.note)}` : esc(lang === 'zh' ? '官方页面没写地区限制' : 'None stated on the official page')}</dd>
+  ${o.deal ? `<dt>${t.facts.deal}</dt><dd class="hl">${esc(lang === 'zh' ? o.zh.deal : o.deal)}</dd>` : ''}
   ${o.max_usd ? `<dt>${t.facts.max}</dt><dd class="hl">${usdLong(o.max_usd, lang)}</dd>` : ''}
-  ${o.over_limit ? `<dt>${t.facts.over}</dt><dd>${esc(OVER_LIMIT[o.over_limit][lang])}</dd>` : ''}
+  ${o.over_limit ? `<dt>${o.kind === 'saas' ? t.facts.dealEnd : t.facts.over}</dt><dd>${esc(overLabel(o, lang))}</dd>` : ''}
   <dt>${t.facts.verified}</dt><dd><time datetime="${o.last_verified}">${o.last_verified}</time> ${freshness(o, t)}</dd>
   <dt>${t.facts.official}</dt><dd><a href="${esc(o.url)}" rel="noopener">${esc(o.url)}</a></dd>
 </dl>
@@ -1118,7 +1201,7 @@ ${breadcrumbs([[t.home, `${p}/`], [catLabel, `${p}/c/${o.category}/`], [v.name, 
   const title = t.offerTitle(v.name, o.kind);
   const og = ogImage(`/og/${lang === 'zh' ? 'zh/' : ''}o/${o.id}.png`, {
     lang, title: v.name, sub: v.summary,
-    kicker: lang === 'zh' ? ({ credits: '#创业额度', 'free-tier': '#免费档', support: '#创业项目和服务' })[o.kind] : `#${o.kind}`,
+    kicker: lang === 'zh' ? ({ credits: '#创业额度', 'free-tier': '#免费档', support: '#创业项目和服务', saas: '#SaaS工具优惠' })[o.kind] : `#${o.kind}`,
     tags: [
       lang === 'zh' ? (o.self_apply ? '#可自己申请' : '#需要VC或推荐') : (o.self_apply ? '#self-apply' : '#needs-vc'),
       lang === 'zh' ? `#${CATEGORIES[o.category].zh.replace(/\s+/g, '')}` : `#${o.category}`,

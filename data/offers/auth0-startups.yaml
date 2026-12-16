@@ -1,0 +1,32 @@
+id: auth0-startups
+name: Auth0 for Startups
+provider: Okta (Auth0)
+hq: US
+kind: saas
+category: devtools
+summary: A year of Auth0's B2B Professional plan free, up to 100K monthly active users; for venture-backed startups under 2 years old
+deal: 12 months free
+deal_months: 12
+self_apply: false
+over_limit: unknown
+details:
+- One year free on the B2B Professional plan, with 100K monthly active users, Enterprise MFA, Inbound SCIM and 5 Enterprise Connections
+- 'All three required: venture-backed with less than $5M raised, less than $1M in annual recurring revenue, incorporated less than two years ago'
+- Apply with the form linked from the official page
+gotchas:
+- Existing paid Auth0 or Okta customers, and startups that were in the program before, don't qualify
+- After the 12 months you move to a self-service or enterprise plan; the page doesn't give the price
+url: https://auth0.com/startups
+sources:
+- url: https://auth0.com/startups
+last_verified: 2026-12-16
+zh:
+  summary: Auth0 B2B Professional 计划免费一年，最多 10 万月活用户；限成立不到 2 年、有风投支持的公司
+  deal: 免费 12 个月
+  details:
+  - B2B Professional 计划免费一年，含 10 万月活用户、企业级 MFA、Inbound SCIM 和 5 个企业连接
+  - 三条都要满足：有风投支持且融资少于 500 万美元、年经常性收入少于 100 万美元、注册成立不到两年
+  - 用官方页面上的表单申请
+  gotchas:
+  - 已经付费用 Auth0 或 Okta 的客户、以前参加过这个项目的公司不符合条件
+  - 12 个月后转自助或企业计划，页面没写价格

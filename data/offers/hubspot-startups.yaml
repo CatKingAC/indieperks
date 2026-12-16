@@ -1,0 +1,39 @@
+id: hubspot-startups
+name: HubSpot for Startups
+provider: HubSpot
+hq: US
+kind: saas
+category: customer
+summary: Up to 90% off HubSpot Professional and Enterprise in year 1; for pre-seed to Series A startups or members of a partner program
+deal: Up to 90% off year 1
+deal_months: 36
+self_apply: false
+over_limit: bill-after
+details:
+- 'Funded startups: 90% off in year 1, 50% in year 2, 25% in year 3'
+- 'Startups in an approved entrepreneurship program: 75% off in year 1, 35% in year 2'
+- Applies to net-new Professional or Enterprise products, with an annual commitment
+- 'Who qualifies: pre-seed, seed or Series A (not Series B or later), with venture funding HubSpot can verify on Crunchbase or Harmonic, or affiliation with one of HubSpot''s approved partners'
+gotchas:
+- Bootstrapped founders without a partner affiliation don't qualify
+- It's an annual commitment, and the discount steps down each year
+- Only products you don't already pay for are discounted
+url: https://www.hubspot.com/startups
+sources:
+- url: https://www.hubspot.com/startups
+- url: https://www.hubspot.com/startups/tech-stack/offers
+  note: Discount by year and eligibility (FAQ)
+  note_zh: 各年折扣和申请条件（常见问题）
+last_verified: 2026-12-16
+zh:
+  summary: HubSpot Professional 和 Enterprise 第一年最多 1 折；限种子前到 A 轮的创业公司或合作项目成员
+  deal: 首年最多 1 折
+  details:
+  - 有融资的创业公司：第一年减 90%，第二年减 50%，第三年减 25%
+  - 参加 HubSpot 认可的创业项目的公司：第一年减 75%，第二年减 35%
+  - 只适用于新购买的 Professional 或 Enterprise 产品，需要按年签约
+  - 条件：种子前、种子或 A 轮（B 轮及以后不行），融资能在 Crunchbase 或 Harmonic 上查到，或者属于 HubSpot 认可的合作方
+  gotchas:
+  - 没有融资、也不属于合作方的自筹资金团队不符合条件
+  - 按年签约，折扣逐年减少
+  - 只对你还没付费的产品打折

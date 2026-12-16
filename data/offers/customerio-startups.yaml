@@ -1,0 +1,33 @@
+id: customerio-startups
+name: Customer.io Startup Program
+provider: Customer.io
+hq: US
+kind: saas
+category: email
+summary: Up to 12 months of Customer.io's Startup plan free, 30,000 profiles, no card needed; for startups that raised under $10M
+deal: Up to 12 months free
+deal_months: 12
+self_apply: true
+needs_card: false
+over_limit: unknown
+details:
+- The Startup plan starts at $0 for up to 12 months, depending on your application; it has every Essentials feature and 30,000 profiles
+- 'Requirements: less than $10 million raised in total, never a Customer.io customer, and contact lists gathered the standard way (not bought)'
+- Apply on the official page; you create an account after applying
+gotchas:
+- Profiles past 30,000 cost $0.007 each, billed monthly, with limited support
+- Customer.io emails reminders 60 days before the term ends; the page offers a "graduation offer" afterwards but doesn't give its price
+url: https://customer.io/startup-program/
+sources:
+- url: https://customer.io/startup-program/
+last_verified: 2026-12-16
+zh:
+  summary: Customer.io Startup 计划最多免费 12 个月，含 3 万个用户档案，不用绑卡；限融资不到 1000 万美元的公司
+  deal: 最多免费 12 个月
+  details:
+  - Startup 计划最长 12 个月 0 元，具体多久看申请情况；包含 Essentials 的全部功能和 3 万个用户档案
+  - 条件：累计融资少于 1000 万美元、从没用过 Customer.io、联系人名单是正常方式收集的（不是买来的）
+  - 在官方页面申请，申请后再建账号
+  gotchas:
+  - 超过 3 万个档案每个 0.007 美元，按月计费，支持服务有限
+  - 到期前 60 天会发邮件提醒；页面说之后有“毕业优惠”，但没写价格
