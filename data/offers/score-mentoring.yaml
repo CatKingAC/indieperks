@@ -19,6 +19,8 @@ gotchas:
 url: https://www.score.org/
 sources:
 - url: https://www.score.org/
+  watch: false
+  watch_note: score.org returns HTTP 403 to the watch bot; check by hand
 last_verified: 2026-12-14
 zh:
   name: SCORE 免费创业导师
