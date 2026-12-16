@@ -1,0 +1,41 @@
+id: notion-startups
+name: Notion for Startups
+provider: Notion
+hq: US
+kind: saas
+category: productivity
+summary: Up to 6 months of Notion's Business plan free, AI credits included; 3 months if you apply without a partner
+deal: Up to 6 months free
+deal_months: 6
+self_apply: true
+over_limit: unknown
+details:
+- 6 months free on the Business plan through a Notion partner (investor, accelerator or community), 3 months if you apply on your own, 1 month for small businesses, service businesses and teams under 10 people
+- Monthly AI credits are included
+- 'Partner route: a Notion workspace, a public company website, a company email address, fewer than 100 employees, and no paid Notion plan yet'
+- The 3- and 6-month offers are for startups building scalable, tech-related products or services
+- Apply with the form linked from the official page; partner startups add the code from their partner. Notion says to allow 3-5 business days
+gotchas:
+- New, non-paying customers only; past invoices are not refunded and the offer can't be used on the Enterprise plan
+- It can be redeemed once, even if you belong to several partners, and can't be combined with other offers
+- The official page doesn't say what happens when the free months end, so set a reminder
+url: https://www.notion.com/startups
+sources:
+- url: https://www.notion.com/help/notion-for-startups
+  note: Offer tiers and eligibility
+  note_zh: 各档优惠和申请条件
+- url: https://www.notion.com/startups
+last_verified: 2026-12-16
+zh:
+  summary: Notion Business 计划最多免费 6 个月，含 AI 额度；不通过合作方自己申请是 3 个月
+  deal: 最多免费 6 个月
+  details:
+  - 通过 Notion 合作方（投资机构、加速器或社区）申请可免费 6 个月 Business 计划，自己申请 3 个月，小企业、服务型企业和 10 人以下团队 1 个月
+  - 包含每月的 AI 额度
+  - 合作方渠道的条件：有 Notion 工作区、公开的公司官网、公司邮箱、员工少于 100 人，并且还没付费用过 Notion
+  - 3 个月和 6 个月的优惠面向做可规模化的科技产品或服务的创业公司
+  - 用官方页面上的表单申请；合作方渠道要填合作方给的代码。官方说审核要 3 到 5 个工作日
+  gotchas:
+  - 只限还没付费的新客户；以前的账单不退，Enterprise 计划不能用
+  - 只能兑换一次，就算同时属于好几个合作方也一样，不能和其他优惠叠加
+  - 官方页面没写免费期结束后会怎样，记得设个提醒

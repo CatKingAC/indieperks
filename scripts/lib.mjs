@@ -20,6 +20,10 @@ export const CATEGORIES = {
   payments: { en: 'Payments & app stores', zh: '收款和应用商店' },
   legal: { en: 'Legal, tax & accounting', zh: '法律和财税' },
   accelerator: { en: 'Accelerators', zh: '加速器' },
+  // Used by SaaS tool deals (kind: saas) only
+  productivity: { en: 'Docs & project management', zh: '文档和项目管理' },
+  customer: { en: 'CRM & customer support', zh: 'CRM 和客服' },
+  analytics: { en: 'Product analytics', zh: '产品分析' },
 };
 
 export const KINDS = {
@@ -28,7 +32,13 @@ export const KINDS = {
   // Help that isn't cloud credit or a free tier: accelerators, lower store fees, free legal templates, mentoring,
   // no-fee banking. These have no usage limit, so over_limit does not apply to them.
   support: { en: 'Programs & services', zh: '创业项目和服务' },
+  // Startup deals on SaaS tools (Notion, HubSpot, Intercom…): a discount or free months on a paid plan, not cloud
+  // credit. Listed on /saas/ only, not on the home page. Stricter bar than other kinds, enforced in OfferSchema:
+  // an official startup-program page, a deal of at least SAAS_MIN_MONTHS months or a stated dollar amount, and no
+  // referral or tracking links. A SaaS product's ordinary free plan does not qualify.
+  saas: { en: 'SaaS tool deals', zh: 'SaaS 工具优惠' },
 };
+export const SAAS_MIN_MONTHS = 6;
 
 // What happens when you exceed the limit or the credits expire. One of the most important fields.
 export const OVER_LIMIT = {
@@ -48,6 +58,7 @@ export const COUNTRIES = {
   FI: { en: 'Finland', zh: '芬兰', group: 'eu' },
   DE: { en: 'Germany', zh: '德国', group: 'eu' },
   GB: { en: 'United Kingdom', zh: '英国', group: 'eu' },
+  AU: { en: 'Australia', zh: '澳大利亚', group: 'other' },
   CA: { en: 'Canada', zh: '加拿大', group: 'other' },
   JP: { en: 'Japan', zh: '日本', group: 'other' },
   KR: { en: 'South Korea', zh: '韩国', group: 'other' },
@@ -82,6 +93,10 @@ export const OfferSchema = z.strictObject({
   status: z.enum(['active', 'paused', 'ending', 'ended']).default('active'),
   summary: z.string().min(4),
   max_usd: z.number().nonnegative().nullable().optional(),
+  // SaaS tool deals only: the deal in a few words ("93% off year 1", "12 months free"), shown on the card, and the
+  // longest period the official page gives it (free or discounted months, counting every discounted year).
+  deal: z.string().min(4).max(32).optional(),
+  deal_months: z.number().int().positive().optional(),
   hq: z.enum(Object.keys(COUNTRIES)).describe('Country where the provider is headquartered'),
   region_limit: z.strictObject({
     kind: z.enum(Object.keys(REGION_LIMITS)),
@@ -129,10 +144,15 @@ export const OfferSchema = z.strictObject({
   zh: z.strictObject({
     name: z.string().optional(),
     summary: z.string(),
+    deal: z.string().min(2).max(20).optional(),
     details: z.array(z.string()).optional(),
     gotchas: z.array(z.string()).optional(),
   }).optional(),
-}).refine((o) => (o.kind === 'support') === (o.over_limit === undefined), { message: 'over_limit is required for credits and free tiers, and left out for kind: support', path: ['over_limit'] });
+}).refine((o) => (o.kind === 'support') === (o.over_limit === undefined), { message: 'over_limit is required for credits, free tiers and SaaS deals, and left out for kind: support', path: ['over_limit'] })
+  .refine((o) => (o.kind === 'saas') === (o.deal !== undefined && o.zh?.deal !== undefined), { message: 'deal and zh.deal are required for kind: saas, and only used there', path: ['deal'] })
+  .refine((o) => o.kind !== 'saas' || (o.deal_months ?? 0) >= SAAS_MIN_MONTHS || (o.max_usd ?? 0) > 0, { message: `a SaaS deal needs deal_months of at least ${SAAS_MIN_MONTHS} or a stated max_usd`, path: ['deal_months'] })
+  .refine((o) => o.kind === 'saas' || o.deal_months === undefined, { message: 'deal_months is only used for kind: saas', path: ['deal_months'] })
+  .refine((o) => o.kind !== 'saas' || ![o.url, ...o.sources.map((s) => s.url)].some((u) => new URL(u).search !== '' || hasTracking(u)), { message: 'SaaS deals link to the official page only: no query string (referral, partner or tracking parameters)', path: ['url'] });
 
 // ---------- community reports ----------
 // Pitfalls that people described in public (forums, Hacker News, GitHub issues, Reddit, X, V2EX), collected by a

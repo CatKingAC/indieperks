@@ -1,0 +1,37 @@
+id: intercom-early-stage
+name: Intercom Early Stage program
+provider: Intercom
+hq: US
+kind: saas
+category: customer
+summary: 93% off Intercom in year 1, 50% in year 2, 25% in year 3, with free Fin AI outcomes each month; for teams under 15
+deal: 93% off year 1
+deal_months: 36
+self_apply: true
+over_limit: bill-after
+details:
+- 'Discount: 93% off in year 1, 50% in year 2, 25% in year 3'
+- 'Fin AI included each month: 300 AI Agent and 100 Voice outcomes in year 1, 150 and 50 in year 2, 75 and 25 in year 3'
+- 6 Advanced seats, 6 Copilot seats and 20 Lite seats, plus 500 proactive messages a month
+- 'Requirements: raised up to $10M, fewer than 15 employees, not already an Intercom customer'
+gotchas:
+- Fin outcomes beyond the included amount, and phone, SMS and WhatsApp, are charged at list price ($0.99 per Fin outcome, $1.99 per Fin Voice outcome)
+- The discount steps down every year; leaving the program for another plan gives up the year 2 and 3 discounts
+- Teams of 15 or more don't qualify
+url: https://www.intercom.com/early-stage
+sources:
+- url: https://www.intercom.com/early-stage
+  fetch: https://www.intercom.com/_md/early-stage.md
+last_verified: 2026-12-16
+zh:
+  summary: Intercom 第一年 93% 折扣、第二年 5 折、第三年 75 折，每月送 Fin AI 处理量；限 15 人以下团队
+  deal: 首年 93% 折扣
+  details:
+  - 折扣：第一年减 93%，第二年减 50%，第三年减 25%
+  - 每月包含的 Fin AI 处理量：第一年 300 次 AI Agent 和 100 次语音，第二年 150 和 50，第三年 75 和 25
+  - 6 个 Advanced 席位、6 个 Copilot 席位、20 个 Lite 席位，每月 500 条主动消息
+  - 条件：融资不超过 1000 万美元、员工少于 15 人、还不是 Intercom 客户
+  gotchas:
+  - 超出赠送量的 Fin 处理量，以及电话、短信和 WhatsApp，按原价收费（Fin 每次 0.99 美元，Fin 语音每次 1.99 美元）
+  - 折扣逐年减少；中途换成别的计划，第二、三年的折扣就没了
+  - 15 人及以上的团队不符合条件

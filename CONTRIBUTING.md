@@ -37,6 +37,15 @@ anything private.
 - **Other help** (`kind: support`, "Programs & services"): accelerators, reduced app store fees, free legal templates and mentoring,
   business banking with no monthly fee. These have no usage limit, so leave out `over_limit`.
 - **Incorporation** programs such as Stripe Atlas (`category: company`).
+- **SaaS tool deals** (`kind: saas`, listed on `/saas/` and not on the home page): startup programs from SaaS vendors
+  such as Notion, HubSpot or Intercom. The bar is stricter, and validation checks the last three points:
+  - the vendor has an official startup program page (a reseller or perks marketplace doesn't count);
+  - the deal lasts at least 6 months (`deal_months`) or has a stated dollar value (`max_usd`);
+  - `url` and every source link to the vendor's own page with no query string, so no referral, partner or tracking links;
+  - `deal` and `zh.deal` sum it up in a few words for the card ("93% off year 1", "12 months free"), and
+    `over_limit` says what happens when the deal ends.
+
+  A SaaS product's ordinary free plan is still out of scope.
 
 We skip small SaaS products whose only perk is a free plan, coupons that expire within weeks, and anything that
 requires paying first unless it's the standard way to get the perk (Stripe Atlas, for example).

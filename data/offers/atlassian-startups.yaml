@@ -1,0 +1,36 @@
+id: atlassian-startups
+name: Atlassian for Startups
+provider: Atlassian
+hq: AU
+kind: saas
+category: productivity
+summary: Jira, Confluence, Loom and Bitbucket Premium free for 12 months for up to 50 users; needs VC or accelerator backing
+deal: 12 months free
+deal_months: 12
+self_apply: false
+over_limit: paid-upgrade
+details:
+- 'Premium editions at $0 for 12 months, up to 50 users each: Jira, Confluence, Loom Business + AI and Bitbucket'
+- Jira Service Management and Customer Service Management up to 10 seats; Jira Product Discovery with 10 creator seats and unlimited contributors
+- 'All three required: not an existing Atlassian paid customer, VC funded or part of a partner accelerator or incubator, and no more than US$10 million raised'
+- Atlassian may ask for proof of funding, such as a Crunchbase or PitchBook profile
+gotchas:
+- One 12-month period per startup; before it ends you renew (pay) or cancel each product
+- Going past 50 users (10 for the service and Product Discovery products) needs a paid upgrade
+- Atlassian Marketplace apps are not included, and the product list may change
+url: https://www.atlassian.com/software/startups
+sources:
+- url: https://www.atlassian.com/software/startups
+last_verified: 2026-12-16
+zh:
+  summary: Jira、Confluence、Loom、Bitbucket 的 Premium 版 12 个月免费，最多 50 人；需要风投或加速器背景
+  deal: 免费 12 个月
+  details:
+  - Premium 版 12 个月 0 元，每个产品最多 50 个用户：Jira、Confluence、Loom Business + AI、Bitbucket
+  - Jira Service Management 和 Customer Service Management 最多 10 个席位；Jira Product Discovery 10 个创作者席位，贡献者不限
+  - 三条都要满足：还不是 Atlassian 付费客户、拿过风投或在合作的加速器或孵化器里、外部融资不超过 1000 万美元
+  - Atlassian 可能要你提供融资证明，比如 Crunchbase 或 PitchBook 页面
+  gotchas:
+  - 每家公司只能享受一次 12 个月；到期前每个产品要选续费（付费）或取消
+  - 超过 50 个用户（服务类和 Product Discovery 是 10 个）要升级付费
+  - 不包括 Atlassian Marketplace 的应用，包含的产品也可能调整

@@ -1,0 +1,35 @@
+id: mixpanel-startups
+name: Mixpanel for Startups
+provider: Mixpanel
+hq: US
+kind: saas
+category: analytics
+summary: First year of Mixpanel's Startup plan free, up to 1 billion events; for companies under 5 years old with up to $8M raised
+deal: 12 months free
+deal_months: 12
+self_apply: true
+over_limit: paid-upgrade
+details:
+- 12 months free on the Startup plan, with 1 billion events a year, 1M session replays, Experiments and Feature Flags
+- 'Requirements: founded less than 5 years ago, raised no more than $8 million in total, never on a paid Mixpanel plan'
+- You can apply without a referral partner (pick "I do not have a referral partner" on the form)
+gotchas:
+- You must start sending data within 90 days of acceptance or you're removed from the program
+- There's no second free year; afterwards you move to the Free, Growth or Enterprise plan
+- Not available if you already redeemed another exclusive Mixpanel offer
+url: https://docs.mixpanel.com/docs/pricing/startup-program
+sources:
+- url: https://docs.mixpanel.com/docs/pricing/startup-program
+  fetch: https://docs.mixpanel.com/docs/pricing/startup-program.md
+last_verified: 2026-12-16
+zh:
+  summary: Mixpanel Startup 计划第一年免费，每年最多 10 亿个事件；限成立不到 5 年、融资不超过 800 万美元的公司
+  deal: 免费 12 个月
+  details:
+  - Startup 计划免费 12 个月，每年 10 亿个事件、100 万次会话回放，含 Experiments 和 Feature Flags
+  - 条件：成立不到 5 年、累计融资不超过 800 万美元、从没用过 Mixpanel 付费计划
+  - 没有推荐合作方也能申请（表单里选 "I do not have a referral partner"）
+  gotchas:
+  - 通过后 90 天内要开始发送数据，否则会被移出项目
+  - 没有第二年免费；之后转 Free、Growth 或 Enterprise 计划
+  - 已经领过 Mixpanel 其他专属优惠的不能再申请
