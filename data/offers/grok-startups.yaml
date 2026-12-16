@@ -1,0 +1,45 @@
+id: grok-startups
+name: Grok for Startups
+provider: SpaceXSI (xAI)
+hq: US
+kind: credits
+category: ai
+summary: One credit balance for Grok, Grok Build, Grok Bot and the Grok API, sized to about six months of your real usage; amount not published
+max_usd: null
+self_apply: false
+over_limit: bill-after
+details:
+- One shared credit balance works across Grok, Grok Build, Grok Bot and the Grok API on your team account
+- The amount is set per company from funding, revenue and current AI spend, aiming for about six months of realistic usage; the approval email states your amount
+- 20% of the credits land on approval; the other 80% unlock once you finish the initial onboarding steps
+- Accepted startups also get setup help, direct access to the team, early access to new models and features, and follow-on credits as they scale
+- The application form takes about five minutes and asks about your startup and how you plan to use Grok
+- Investors and accelerators can join as partners through a separate link on the program page
+gotchas:
+- The FAQ says reviewers check for venture backing, a live product, and a company email that matches your website; the program terms say outside funding is not required, so bootstrapped teams can apply but approval isn't promised
+- Credits expire six months after they are applied to your team account unless the approval email says otherwise; unused credits are forfeited
+- Credits can't be spent on X services such as X Premium
+- One grant per company group, and only one pending application at a time
+- After the credits run out, usage is billed at standard prices
+url: https://grok.com/startups
+sources:
+- url: https://grok.com/startups
+- url: https://spacexsi.com/legal/startup-program-terms
+  note: program terms (last updated 2026-10-27)
+  note_zh: 项目条款（2026-10-27 更新）
+last_verified: 2026-12-16
+zh:
+  summary: 一份额度通用于 Grok、Grok Build、Grok Bot 和 Grok API，按你大约六个月的实际用量来定；官方没公开金额
+  details:
+  - 同一份额度可以在团队账号的 Grok、Grok Build、Grok Bot 和 Grok API 上通用
+  - 额度按每家公司的融资、收入和当前 AI 开销来定，目标是覆盖大约六个月的实际用量，具体金额以批准邮件为准
+  - 批准后先到账 20%，完成初始接入步骤后再解锁剩下的 80%
+  - 通过后还有上手支持、和团队直接沟通、新模型和新功能抢先用，以及规模扩大后的追加额度
+  - 申请表大约五分钟填完，问的是公司情况和打算怎么用 Grok
+  - 投资机构和孵化器可以从项目页的单独入口申请成为合作方
+  gotchas:
+  - FAQ 说审核会看是否有风投、产品是否已上线、邮箱是否和官网域名一致；但条款写明不要求外部融资，所以自筹团队也能申请，只是不保证通过
+  - 额度打进团队账号后六个月过期（批准邮件另有说明除外），没用完的作废
+  - 额度不能用在 X 的服务上，比如 X Premium
+  - 每个公司集团只能拿一次，同一时间只能有一份申请在审
+  - 额度用完后按标准价格计费
