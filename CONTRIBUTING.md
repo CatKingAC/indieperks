@@ -32,6 +32,9 @@ anything private.
 
 ## What we list
 
+Only programs you can apply to yourself. Anything that needs a VC, accelerator or partner referral (or a priced
+funding round) is left out, and `npm run validate` rejects `self_apply: false`.
+
 - **Startup credits** you have to apply for (`kind: credits`).
 - **Long-term free tiers**, not short trials (`kind: free-tier`).
 - **Other help** (`kind: support`, "Programs & services"): accelerators, reduced app store fees, free legal templates and mentoring,

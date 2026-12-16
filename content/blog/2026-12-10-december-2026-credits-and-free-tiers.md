@@ -15,7 +15,7 @@ This is the December 2026 snapshot of what an indie developer can actually get f
 ## What changed this month
 
 - **Cloudflare for Startups** raised its entry tier from $5K to $10K and the top tier to $350K. New teams' credits no longer cover Workers AI. [Details](/o/cloudflare-startups/)
-- **Claude for Startups** (Anthropic) closed its current cohort; new applications are paused. [Details](/o/anthropic-startups/)
+- **Claude for Startups** (Anthropic) closed its current cohort; new applications are paused.
 - **DigitalOcean Hatch** paused applications ahead of a new version in early 2027. [Details](/o/digitalocean-startups/)
 - **Gemini API** swapped its free model lineup. [Details](/o/gemini-api-free/)
 - **Deno Deploy** is shutting down around April 2027 after the Deno team joined Cloudflare. [Details](/o/deno-deploy/)
@@ -39,7 +39,7 @@ No VC, no accelerator, no referral code.
 
 ## Credits that need a VC or partner
 
-Worth knowing if you're raising, otherwise skip: [Vercel](/o/vercel-startups/) (up to $30K), [Render](/o/render-startups/) (needs $25K+ seed), [Fly.io](/o/fly-startups/) (up to $15K), [GitHub for Startups](/o/github-startups/) ($10K), [OpenAI](/o/openai-startups/) (referral code only) and [Supabase](/o/supabase-aws-credits/) ($300, through AWS Activate).
+Worth knowing if you're raising, otherwise skip: Vercel (up to $30K), Render (needs $25K+ seed), Fly.io (up to $15K), GitHub for Startups ($10K), OpenAI (referral code only) and Supabase ($300, through AWS Activate).
 
 ## The best long-term free tiers
 

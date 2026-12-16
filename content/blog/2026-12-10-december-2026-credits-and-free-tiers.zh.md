@@ -13,7 +13,7 @@ tags: [合集, 额度, 免费档]
 ## 本月变化
 
 - **Cloudflare for Startups** 入门档从 5K 提到 10K 美元，最高档提到 350K。新团队的额度不再覆盖 Workers AI。[详情](/zh/o/cloudflare-startups/)
-- **Claude for Startups**（Anthropic）本期已满，新申请暂停。[详情](/zh/o/anthropic-startups/)
+- **Claude for Startups**（Anthropic）本期已满，新申请暂停。
 - **DigitalOcean Hatch** 暂停申请，新版本预计 2027 年初上线。[详情](/zh/o/digitalocean-startups/)
 - **Gemini API** 更换了免费模型列表。[详情](/zh/o/gemini-api-free/)
 - **Deno Deploy** 在 Deno 团队加入 Cloudflare 后，预计 2027 年 4 月左右关停。[详情](/zh/o/deno-deploy/)
@@ -37,7 +37,7 @@ tags: [合集, 额度, 免费档]
 
 ## 需要 VC 或合作方的额度
 
-正在融资的话值得了解，否则可以跳过：[Vercel](/zh/o/vercel-startups/)（最高 30K）、[Render](/zh/o/render-startups/)（需要 25K 以上种子轮）、[Fly.io](/zh/o/fly-startups/)（最高 15K）、[GitHub for Startups](/zh/o/github-startups/)（10K）、[OpenAI](/zh/o/openai-startups/)（仅限推荐码）、[Supabase](/zh/o/supabase-aws-credits/)（300 美元，通过 AWS Activate）。
+正在融资的话值得了解，否则可以跳过：Vercel（最高 30K）、Render（需要 25K 以上种子轮）、Fly.io（最高 15K）、GitHub for Startups（10K）、OpenAI（仅限推荐码）、Supabase（300 美元，通过 AWS Activate）。
 
 ## 最值得用的长期免费档
 

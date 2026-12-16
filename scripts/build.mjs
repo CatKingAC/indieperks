@@ -1722,8 +1722,29 @@ ${pages.flatMap((pg) => pg.langs.map((lang) => `<url><loc>${SITE}${PREFIX[lang]}
 </urlset>`);
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
+// Entries taken off the site (2026-12-16: only programs you can apply to yourself are listed; VC- and
+// referral-only ones were removed). Their old pages redirect permanently to their category page.
+const REMOVED = {
+  'anthropic-startups': 'ai',
+  'atlassian-startups': 'productivity',
+  'auth0-startups': 'devtools',
+  'fly-startups': 'hosting',
+  'github-startups': 'devtools',
+  'grok-startups': 'ai',
+  'hubspot-startups': 'customer',
+  'launchdarkly-startups': 'devtools',
+  'linear-startups': 'productivity',
+  'openai-startups': 'ai',
+  'render-startups': 'hosting',
+  'supabase-aws-credits': 'database',
+  'vercel-startups': 'hosting',
+  'zendesk-startups': 'customer',
+};
+const removedRedirects = Object.entries(REMOVED).flatMap(([id, cat]) => [`/o/${id}/ /c/${cat}/ 301`, `/zh/o/${id}/ /zh/c/${cat}/ 301`]).join('\n');
+
 // Old /notes/ URLs (the blog's first name) redirect permanently to /blog/.
-write('_redirects', `/notes/ /blog/ 301
+write('_redirects', `${removedRedirects}
+/notes/ /blog/ 301
 /notes/* /blog/:splat 301
 /zh/notes/ /zh/blog/ 301
 /zh/notes/* /zh/blog/:splat 301
