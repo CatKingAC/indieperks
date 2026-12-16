@@ -1,0 +1,39 @@
+id: akamai-cloud-rise
+name: Akamai Cloud Rise
+provider: Akamai (Linode)
+hq: US
+kind: credits
+category: hosting
+summary: Up to $120K in Akamai Cloud (Linode) credits for the first year, then discounted pricing in years two and three; VC funding not required
+max_usd: 120000
+self_apply: true
+needs_card: true
+over_limit: bill-after
+details:
+- Between $500 and $120,000 in infrastructure credits for the first year
+- Years two and three come with discounted cloud pricing instead of credits
+- Also includes a dedicated account manager, Customer Success and Solutions Engineering, 24/7 support and cloud consulting
+- 'Eligibility: for-profit company under seven years old, new to Akamai Cloud, with at least one of paid staff beyond the founders, real users, early revenue or VC funding'
+- Applications are usually reviewed within one to two weeks, followed by a discovery call
+gotchas:
+- You need a new account with a company-domain email, a valid credit card, a working website and a registered company
+- Credits don't roll over from month to month or into later years
+- If you go over the monthly credit limit, the extra usage is charged that month
+- Hosting providers, MSPs, system integrators and resellers aren't eligible
+url: https://www.akamai.com/cloud/start-ups/rise
+sources:
+- url: https://www.akamai.com/cloud/start-ups/rise
+last_verified: 2026-12-16
+zh:
+  summary: 第一年最多 12 万美元 Akamai Cloud（Linode）额度，第二、三年享折扣价；不要求有风投
+  details:
+  - 第一年 500 到 12 万美元基础设施额度
+  - 第二、三年没有额度，改为云服务折扣价
+  - 另有专属客户经理、客户成功和解决方案工程师、7×24 支持和云咨询
+  - 条件：成立不到 7 年的营利公司、之前没用过 Akamai Cloud，并且至少满足一条：除创始人外有付薪员工、有真实用户、有初期收入、或拿过风投
+  - 一般一到两周内审核完，然后安排一次沟通电话
+  gotchas:
+  - 要用公司域名邮箱新注册账号，绑有效信用卡，有能访问的官网和注册公司
+  - 额度不能跨月累积，也不能留到后面几年
+  - 当月用量超过额度上限的部分当月就要付费
+  - 托管服务商、MSP、系统集成商和经销商不能申请

@@ -1,0 +1,38 @@
+id: datadog-startups
+name: Datadog for Startups
+provider: Datadog
+hq: US
+kind: credits
+category: devtools
+summary: Up to one year of free Datadog, capped at $100K in credits; Series A or earlier, through a referral partner only
+max_usd: 100000
+self_apply: false
+over_limit: unknown
+details:
+- Up to one year of free access to the full Datadog platform, capped at $100K in credits
+- Includes all generally available products, plus new ones that reach GA during the program; preview products if space allows
+- 'Eligibility: Series A or earlier, and new to Datadog'
+- You can start a Datadog trial while the application is reviewed; decisions usually take 3 to 5 business days
+gotchas:
+- You must apply through an official referral partner (accelerators, VCs and similar); direct applications aren't accepted
+- Current or past Datadog customers, and companies that already had these credits, can't apply
+- You must confirm credit activation within 30 days of acceptance or the acceptance expires
+- Pick your data region carefully at signup; it can't be changed later
+- Three months of inactivity gets a warning, then 30 days to start using it before you're removed
+url: https://www.datadoghq.com/startups/
+sources:
+- url: https://www.datadoghq.com/startups/
+last_verified: 2026-12-16
+zh:
+  summary: 最长一年免费用 Datadog，额度上限 10 万美元；限 A 轮及以前，只能通过推荐合作方申请
+  details:
+  - 最长一年免费使用完整的 Datadog 平台，额度上限 10 万美元
+  - 包括所有正式发布的产品，以及项目期间新正式发布的产品；名额允许的话还能用预览产品
+  - 条件：A 轮及以前，之前没用过 Datadog
+  - 审核期间可以先开 Datadog 试用，一般 3 到 5 个工作日出结果
+  gotchas:
+  - 必须通过官方推荐合作方（加速器、风投等）申请，不接受直接申请
+  - 现在或以前是 Datadog 客户、或者拿过这个额度的公司都不能申请
+  - 通过后 30 天内要确认激活额度，否则资格失效
+  - 注册时要选好数据区域，之后改不了
+  - 连续三个月不用会收到警告，30 天内还不用就被移出项目

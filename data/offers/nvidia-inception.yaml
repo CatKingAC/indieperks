@@ -1,0 +1,34 @@
+id: nvidia-inception
+name: NVIDIA Inception
+provider: NVIDIA
+hq: US
+kind: support
+category: ai
+summary: Free program for AI startups with partner cloud credits, discounts on NVIDIA hardware and software, free training and investor introductions
+self_apply: true
+details:
+- Free to join, with no fees and no equity taken
+- Cloud credits from NVIDIA and its partners, and preferred pricing on select NVIDIA hardware and software
+- Free self-paced NVIDIA Deep Learning Institute courses and discounted workshops
+- Investor access through Inception Capital Connect, the NVIDIA VC Alliance and networking events
+- No funding or revenue needed; rolling applications with no deadlines or cohorts
+gotchas:
+- You need a registered company under 10 years old, at least one developer, a working website and a pitch deck
+- Consulting and outsourcing firms, crypto companies, cloud providers, resellers and public companies can't join
+- Hardware discounts work as a rebate through suppliers; NVIDIA doesn't sell to members directly
+url: https://www.nvidia.com/en-us/startups/
+sources:
+- url: https://www.nvidia.com/en-us/startups/
+last_verified: 2026-12-16
+zh:
+  summary: 免费加入的 AI 创业项目，有合作方云额度、NVIDIA 软硬件折扣、免费课程和投资人对接
+  details:
+  - 免费加入，不收费也不占股
+  - 有 NVIDIA 和合作方提供的云额度，部分 NVIDIA 硬件和软件有优惠价
+  - NVIDIA 深度学习学院（DLI）自学课程免费，线下工作坊打折
+  - 通过 Inception Capital Connect、NVIDIA VC Alliance 和对接活动接触投资人
+  - 不要求融资或收入；随时可以申请，没有截止日期和批次
+  gotchas:
+  - 需要已注册、成立不到 10 年的公司，至少一名开发者，有能访问的官网，还要交融资路演材料
+  - 咨询和外包公司、加密货币公司、云服务商、经销商和上市公司不能加入
+  - 硬件优惠是通过供应商返利实现的，NVIDIA 不直接卖给成员

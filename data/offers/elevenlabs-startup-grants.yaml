@@ -1,0 +1,37 @@
+id: elevenlabs-startup-grants
+name: ElevenLabs Startup Grants
+provider: ElevenLabs
+hq: US
+kind: credits
+category: ai
+summary: 12 months of free ElevenLabs access with 33M characters (over 680 hours of Agents audio) for teams under 25 people
+max_usd: 5500
+self_apply: true
+over_limit: paid-upgrade
+details:
+- 12 months of access to the full ElevenLabs platform, including 33 million characters
+- ElevenLabs puts this at more than 680 hours of Agents usage and over $5,500 in value
+- 'Eligibility: startups and small companies with fewer than 25 employees, anywhere in the world; no funding requirement is stated'
+- The application asks about your startup, your team and how you plan to use ElevenLabs; you hear back within a week if accepted
+- The grant plan and credits go to the account you applied with
+gotchas:
+- After 12 months the grant ends; you move to a paid or Enterprise plan or stop using it
+- If you use up the 33M characters early, you have to upgrade to a paid plan or contact ElevenLabs
+url: https://elevenlabs.io/startup-grants
+sources:
+- url: https://elevenlabs.io/startup-grants
+- url: https://elevenlabs.io/blog/elevenlabs-startup-grants-just-got-bigger-now-12-months-and-over-680-hours-of-conversational-ai-audio
+  note: eligibility and what happens after 12 months (announcement, 2025-08-12)
+  note_zh: 申请条件和 12 个月之后怎么办（2025-08-12 公告）
+last_verified: 2026-12-16
+zh:
+  summary: 25 人以下团队可以免费用 ElevenLabs 12 个月，含 3300 万字符（超过 680 小时的 Agents 语音）
+  details:
+  - 12 个月完整平台使用权，含 3300 万字符
+  - 官方折算为超过 680 小时的 Agents 用量，价值 5500 美元以上
+  - 条件：员工少于 25 人的创业公司或小公司，全球都能申请；页面没写融资要求
+  - 申请表问公司、团队情况和打算怎么用 ElevenLabs；通过的话一周内通知
+  - 赠送的套餐和额度会打到你申请用的那个账号上
+  gotchas:
+  - 12 个月后赠送结束，要么转付费或企业套餐，要么停用
+  - 3300 万字符提前用完的话，需要升级付费套餐或联系 ElevenLabs

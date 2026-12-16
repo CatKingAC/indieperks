@@ -1,0 +1,32 @@
+id: vultr-startups
+name: Vultr Startup Program
+provider: Vultr
+hq: US
+kind: credits
+category: hosting
+summary: Up to $100K in Vultr cloud credits plus 35% long-term discounts, for startups with a recent Series A to E round
+max_usd: 100000
+self_apply: false
+over_limit: unknown
+details:
+- Up to $100K in cloud credits and 35% long-term discounts
+- Also includes executive sponsorship, architecture reviews, dedicated management and priority support
+- 'Requirement: a recent Series A, B, C, D or E funding round'
+gotchas:
+- You must share your last 6 months of cloud compute invoices and contacts for your CTO and infrastructure lead
+- You must agree to be publicly named as a program member
+- The page doesn't say how long credits last
+url: https://discover.vultr.com/startup-program/
+sources:
+- url: https://discover.vultr.com/startup-program/
+last_verified: 2026-12-16
+zh:
+  summary: 最多 10 万美元 Vultr 云额度，外加长期 35% 折扣，要求最近完成 A 到 E 轮融资
+  details:
+  - 最多 10 万美元云额度，外加长期 35% 折扣
+  - 另有高管对接、架构评审、专人管理和优先支持
+  - 条件：最近完成过 A、B、C、D 或 E 轮融资
+  gotchas:
+  - 要提交最近 6 个月的云计算账单，以及 CTO 和基础设施负责人的联系方式
+  - 要同意被公开列为项目成员
+  - 页面没写额度有效期
