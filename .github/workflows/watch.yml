@@ -46,6 +46,13 @@ jobs:
           git add -A
           git diff --cached --quiet || git commit -q -m "snapshots $(date -u +%F)"
           git push -q origin snapshots
+      # Rebuild the site so the "last checked" dates follow today's run. Optional: create a Deploy Hook for main
+      # (Cloudflare → Workers & Pages → indieperks → Settings → Builds → Deploy Hooks) and save its URL as the
+      # DEPLOY_HOOK_URL repository secret. Without it the dates update with the next push to main.
+      - name: Rebuild the site
+        env: { DEPLOY_HOOK_URL: '${{ secrets.DEPLOY_HOOK_URL }}' }
+        if: env.DEPLOY_HOOK_URL != ''
+        run: curl -fsS -X POST "$DEPLOY_HOOK_URL" > /dev/null
       - name: Decide what to open
         id: what
         run: |

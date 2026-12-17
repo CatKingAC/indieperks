@@ -5,6 +5,8 @@
 //   { "<offer id>": { "checked": "YYYY-MM-DD", "since": "YYYY-MM-DD" } }
 //   checked: the last day every watched source was fetched and its text had not changed
 //   since:   the first day the bot took a snapshot of the entry
+//   pending: the last day a watched page's text changed; the site ignores `checked` until a maintainer's review
+//            (last_verified) catches up, or propose.mjs finds the change immaterial and clears it
 //
 // Usage: node scripts/watch.mjs [--only id1,id2] [--base-url http://localhost:8080]
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -143,7 +145,14 @@ async function main() {
   mkdirSync(OUT_DIR, { recursive: true });
   const day = report.date.slice(0, 10);
   const checkedFile = join(SNAP_DIR, 'checked.json');
-  const checked = existsSync(checkedFile) ? JSON.parse(readFileSync(checkedFile, 'utf8')) : {};
+  let checked = {};
+  try {
+    if (existsSync(checkedFile)) checked = JSON.parse(readFileSync(checkedFile, 'utf8'));
+  } catch (e) {
+    console.log(`! snapshots/checked.json is unreadable (${e.message}); starting a new one`);
+  }
+  // Drop entries that are no longer in the data (full runs only)
+  if (!only) for (const id of Object.keys(checked)) if (!offers.some((o) => o.id === id)) delete checked[id];
 
   for (const o of offers) {
     if (only && !only.has(o.id)) continue;
@@ -179,6 +188,7 @@ async function main() {
       }
       writeFileSync(file, result.text);
       clean = false;
+      (checked[o.id] ??= {}).pending = day;
       report.changed.push({ id: o.id, url: src.url, snapshot: file.replace(`${ROOT}/`, ''), ...diff });
       console.log(`~ ${o.id} ${src.url}: +${diff.added.length} -${diff.removed.length} lines`);
     }

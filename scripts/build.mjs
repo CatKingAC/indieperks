@@ -133,7 +133,7 @@ const T = {
     blogDesc: 'The IndiePerks blog: monthly roundups of cloud credits and free tiers, how to apply, and lessons learned by indie developers.',
     share: 'share:', copy: 'copy link', copied: 'copied ✓', allPosts: '← all posts', enOnly: 'English',
     aboutTitle: 'About & contributing',
-    aboutDesc: 'How IndiePerks tracks cloud credits and free tiers for indie developers, how the data is verified every day, and how to contribute.',
+    aboutDesc: 'How IndiePerks tracks cloud credits and free tiers for indie developers, how official pages are checked every day, and how to contribute.',
     offerTitle: (name, kind) => (kind === 'credits' ? fitTitle([`How to apply for ${name}: eligibility and credits`, `${name}: how to apply and who qualifies`, `${name}: how to apply`, `How to apply for ${shortName(name)}: eligibility and credits`, `${shortName(name)}: how to apply`]) : kind === 'saas' ? `${name}: the startup deal and who qualifies` : kind === 'support' ? `${name}: who can get it and how` : `${name}: free tier limits and rules`),
     offerDesc: (v, o) => {
       const base = `${/[.!?]$/.test(v.summary) ? v.summary : `${v.summary}.`} Checked ${lastChecked(o)}.`;
@@ -146,7 +146,7 @@ const T = {
     related: 'More in this category', home: 'Home', categories: 'Browse by category',
     data: 'data', contact: 'contact',
     footer: 'Data comes from official pages, and every entry shows when it was verified. Programs change often, so confirm on the official page before applying.',
-    homeDesc: (n) => `${n} startup credits, free tiers and programs for indie developers: who can apply without a VC, how to apply, and when each was last verified.`,
+    homeDesc: (n) => `${n} startup credits, free tiers and programs for indie developers: who can apply without a VC, how to apply, and when each was last checked.`,
     notFound: 'no such file or directory', backHome: 'Back to home',
     rssChanges: 'IndiePerks changes', rssBlog: 'IndiePerks blog', rssAll: 'IndiePerks',
     subTitle: 'Subscribe', subDesc: 'Get IndiePerks updates by RSS or a monthly email: new posts, and every change to cloud credits and free tiers.',
@@ -165,7 +165,7 @@ const T = {
     copyFeed: 'copy URL', moreWays: 'all ways to subscribe →',
     favTitle: 'Favorite on Google', favText: 'Add IndiePerks to your favorite sources in Google Search, and Google shows our pages more often in Top Stories and AI answers when they match what you search for.',
     favButton: 'Add to Google favorites ↗', favFoot: 'favorite on Google',
-    moreLists: 'More lists', badgeTitle: 'Badge for your README', badgeText: 'Using this in an open-source project? This badge shows its current status (the date we last verified it, or that it is paused, ending or retired) and links to its entry on IndiePerks.', badgeCopy: 'copy Markdown', altLink: (n) => `Free alternatives to ${n}, compared →`,
+    moreLists: 'More lists', badgeTitle: 'Badge for your README', badgeText: 'Using this in an open-source project? This badge shows its current status (the date we last checked it, or that it is paused, ending or retired) and links to its entry on IndiePerks.', badgeCopy: 'copy Markdown', altLink: (n) => `Free alternatives to ${n}, compared →`,
   },
   zh: {
     siteTitle: 'IndiePerks · 独立开发者创业优惠和云服务免费额度',
@@ -192,7 +192,7 @@ const T = {
     blogDesc: 'IndiePerks 博客：每月整理独立开发者能拿的云额度和免费档，以及申请方法和踩坑记录。',
     share: '分享：', copy: '复制链接', copied: '已复制 ✓', allPosts: '← 所有文章', enOnly: '英文',
     aboutTitle: '关于和贡献',
-    aboutDesc: 'IndiePerks 如何整理独立开发者的云额度和免费档、每天如何核实数据，以及如何参与贡献。',
+    aboutDesc: 'IndiePerks 如何整理独立开发者的云额度和免费档、每天如何对照官方页面核实，以及如何参与贡献。',
     offerTitle: (name, kind) => (kind === 'credits' ? `${name} 怎么申请：申请条件和额度` : kind === 'saas' ? `${name} 创业优惠：折扣和申请条件` : kind === 'support' ? `${name}：申请条件和使用方法` : name.endsWith('额度') ? `${name}：限制和规则` : name.includes('免费') ? `${name}：额度限制和规则` : `${name} 免费额度：限制和规则`),
     offerDesc: (v, o) => `${v.summary}。${lastChecked(o)} 核实。${o.self_apply ? '可以自己申请。' : o.self_apply === false ? '需要风投或孵化器推荐。' : ''}`.replace('。。', '。'),
     catTitle: (c, cat) => CAT_TITLES.zh[cat] ?? `${c}：独立开发者能用的额度和免费档`,
@@ -240,29 +240,36 @@ const today = new Date().toISOString().slice(0, 10);
 
 // When the daily watch last found each entry's official pages unchanged: snapshots/checked.json on the snapshots
 // branch, written by watch.mjs. Read from a local snapshots/ checkout if there is one, else fetched. The site still
-// builds without it and falls back to last_verified. site.js fetches the same file, so a page shows the latest
-// check even on days with no deploy.
+// builds without it and falls back to last_verified. The watch workflow triggers a rebuild after each run
+// (DEPLOY_HOOK_URL secret), so the dates on the site follow it.
 const CHECKED_URL = 'https://raw.githubusercontent.com/CatKingAC/indieperks/snapshots/checked.json';
 const CHECKED = await (async () => {
   const local = join(ROOT, 'snapshots', 'checked.json');
   try {
-    if (existsSync(local)) return JSON.parse(readFileSync(local, 'utf8'));
-    const res = await fetch(CHECKED_URL, { signal: AbortSignal.timeout(10000) });
-    return res.ok ? await res.json() : {};
+    const raw = existsSync(local) ? JSON.parse(readFileSync(local, 'utf8')) : await fetch(CHECKED_URL, { signal: AbortSignal.timeout(10000) }).then((r) => (r.ok ? r.json() : {}));
+    // The snapshots branch is unprotected, so keep only well-formed dates that aren't in the future
+    const day = (d) => (typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && d <= today ? d : undefined);
+    return Object.fromEntries(Object.entries(raw ?? {}).map(([id, e]) => [id, { checked: day(e?.checked), since: day(e?.since), pending: day(e?.pending) }]));
   } catch {
     return {};
   }
 })();
 // An entry the bot re-reads every day (at least one watched source, not retired)
 const autoChecked = (o) => o.status !== 'ended' && o.sources.some((s) => s.watch !== false);
-// The later of the maintainer's last review and the bot's last clean check
-const lastChecked = (o) => [o.last_verified, autoChecked(o) ? CHECKED[o.id]?.checked : null].filter(Boolean).sort().at(-1);
-// The rules have been unchanged since the latest recorded change, or else since the bot started tracking the entry
+// A page change the bot saw that nobody has reviewed yet (a data PR or the review issue is open). Merging the
+// review sets last_verified, which clears it.
+const pendingReview = (o) => autoChecked(o) && CHECKED[o.id]?.pending > o.last_verified;
+// The later of the maintainer's last review and the bot's last clean check (not while a change awaits review)
+const lastChecked = (o) => [o.last_verified, autoChecked(o) && !pendingReview(o) ? CHECKED[o.id]?.checked : null].filter(Boolean).sort().at(-1);
+// No change recorded since the latest entry in changes, or else since the bot started tracking the entry.
+// Counted up to the last check, never past it: after that we don't know.
 const unchangedSince = (o) => {
-  const change = o.changes.map((c) => c.date).sort().at(-1);
-  if (change) return { date: change, tracked: false };
-  const since = CHECKED[o.id]?.since;
-  return since ? { date: since, tracked: true } : null;
+  if (o.status === 'ended' || pendingReview(o)) return null;
+  const change = o.changes.map((c) => c.date).filter((d) => d <= today).sort().at(-1);
+  const since = autoChecked(o) ? CHECKED[o.id]?.since : undefined;
+  const from = change ?? since;
+  if (!from || from > lastChecked(o)) return null;
+  return { date: from, tracked: !change, days: Math.round((Date.parse(lastChecked(o)) - Date.parse(from)) / 864e5) };
 };
 
 // Localized view of an offer: Chinese falls back to English field by field.
@@ -354,14 +361,21 @@ function freshness(o, t) {
   const d = daysSince(date);
   return `<span class="fresh ${d > STALE_DAYS ? 'stale' : 'fresh'}"${autoChecked(o) ? ` data-checked="${o.id}"` : ''}><i></i>${t.fresh(`<time datetime="${date}">${date}</time>`)}</span>`;
 }
-// "Unchanged for N days": the number is worked out again in the browser (site.js), so it doesn't go stale between deploys
+const watchedText = (o, lang) => {
+  const total = o.sources.length;
+  const watched = o.sources.filter((s) => s.watch !== false).length;
+  const pages = lang === 'zh'
+    ? (watched === total ? '官方页面' : `${total} 个官方页面中的 ${watched} 个`)
+    : (watched === total ? (total === 1 ? 'the official page' : 'the official pages') : `${watched} of the ${total} official pages`);
+  return lang === 'zh' ? `机器人每天重读${pages}，没变化就记下当天日期；维护者上次人工核对是 ${o.last_verified}` : `a bot re-reads ${pages} every day and records the date when nothing changed; a maintainer last reviewed it on ${o.last_verified}`;
+};
+// "Unchanged for N days", from the last recorded change (or start of tracking) to the last check
 function unchangedFor(o, lang) {
   const u = unchangedSince(o);
   if (!u) return '';
-  const n = daysSince(u.date);
-  const days = `<b class="days" data-since="${u.date}">${n}</b>`;
-  if (lang === 'zh') return `已 ${days} 天${u.tracked ? `（从 ${u.date} 开始跟踪，一直没变）` : `（上次变化在 ${u.date}）`}`;
-  return `${days} ${n === 1 ? 'day' : 'days'}${u.tracked ? ` (no change since we started tracking it on ${u.date})` : ` (last change on ${u.date})`}`;
+  const n = u.days;
+  if (lang === 'zh') return `${n} 天${u.tracked ? `（从 ${u.date} 开始跟踪，到 ${lastChecked(o)} 核实时没有记录到变化）` : `（上次记录到变化在 ${u.date}，到 ${lastChecked(o)} 核实时没有新变化）`}`;
+  return `${n} ${n === 1 ? 'day' : 'days'}${u.tracked ? ` (no change recorded from the start of tracking on ${u.date} to the last check on ${lastChecked(o)})` : ` (last recorded change on ${u.date}; none since, as of the last check on ${lastChecked(o)})`}`;
 }
 
 // What happens when a SaaS deal ends, worded for a subscription rather than for credits or a usage limit
@@ -766,7 +780,7 @@ const LISTS = {
       chip: 'no credit card',
       title: 'Free tiers with no credit card required',
       h1: 'Free tiers you can use without a credit card',
-      desc: (l) => `${l.length} free tiers for hosting, databases, AI APIs and dev tools whose official pages say no credit card is needed, each with the date it was last verified.`,
+      desc: (l) => `${l.length} free tiers for hosting, databases, AI APIs and dev tools whose official pages say no credit card is needed, each with the date it was last checked.`,
       lede: (l) => `${l.length} free tiers where the official page says you can sign up without a payment method. No card on file is the simplest protection against a surprise bill. It is still worth knowing what happens at the limit: ${count(l, (o) => o.over_limit === 'stop-no-charge')} of these stop without charging, and for ${count(l, (o) => o.over_limit === 'unknown')} the official page does not say. The tag on each entry shows which.`,
       note: 'Only entries whose official page states that no card is needed are listed. A free tier that is missing here may simply not say.',
     },
@@ -906,7 +920,7 @@ ${breadcrumbs([[t.home, `${p}/`], [c.h1, `${p}/discontinued/`]])}`;
 
 // ---------- badges ----------
 // /badge/<id>.svg: a small "IndiePerks | verified <date>" (or paused / ending / retired) badge a project can put in its README, linking back to
-// the entry. Built with every deploy, so the date follows last_verified. Widths are estimated per character.
+// the entry. Built with every deploy, so the date follows lastChecked(). Widths are estimated per character.
 const badgeMarkdown = (o, lang) => `[![IndiePerks](${SITE}/badge/${o.id}.svg)](${SITE}${PREFIX[lang]}/o/${o.id}/)`;
 // The badge never says "verified" for an entry that is not simply open: it names the status instead
 const badgeLabel = (o) => ({ ended: 'retired', ending: 'ending', paused: 'paused' })[o.status] ?? `checked ${lastChecked(o)}`;
@@ -1213,9 +1227,11 @@ function offerPage(o, lang) {
   ${o.max_usd ? `<dt>${t.facts.max}</dt><dd class="hl">${usdLong(o.max_usd, lang)}</dd>` : ''}
   ${o.over_limit ? `<dt>${o.kind === 'saas' ? t.facts.dealEnd : t.facts.over}</dt><dd>${esc(overLabel(o, lang))}</dd>` : ''}
   <dt>${t.facts.verified}</dt><dd>${freshness(o, t)} <span class="muted small">${autoChecked(o)
-    ? (lang === 'zh' ? `机器人每天重读官方页面，没变化就记下当天日期；维护者上次人工核对是 ${o.last_verified}` : `a bot re-reads the official page every day and records the date when nothing changed; a maintainer last reviewed it on ${o.last_verified}`)
+    ? (pendingReview(o)
+      ? (lang === 'zh' ? '机器人发现官方页面有变化，等维护者核对后再更新这里' : 'the bot saw a change on the official page; this entry is updated once a maintainer has checked it')
+      : watchedText(o, lang))
     : (lang === 'zh' ? '由维护者人工核对' : 'checked by hand by a maintainer')}</span></dd>
-  ${unchangedSince(o) && o.status !== 'ended' ? `<dt>${t.facts.unchanged}</dt><dd>${unchangedFor(o, lang)}</dd>` : ''}
+  ${unchangedSince(o) ? `<dt>${t.facts.unchanged}</dt><dd>${unchangedFor(o, lang)}</dd>` : ''}
   <dt>${t.facts.official}</dt><dd><a href="${esc(o.url)}" rel="noopener">${esc(o.url)}</a></dd>
 </dl>
 ${howTo(o, v, lang)}
@@ -1813,7 +1829,7 @@ write('indexnow.json', JSON.stringify({ key: INDEXNOW_KEY, urls: pages.flatMap((
 // llms.txt (https://llmstxt.org/): a plain map of the site for AI tools. Google doesn't use it; others may.
 write('llms.txt', `# IndiePerks
 
-> Cloud credits, startup programs and long-term free tiers for indie developers. ${offers.length} entries, each with eligibility (whether you can apply on your own), whether a card is required, what happens when you exceed the limit, the official link and the date it was last verified. Official pages are checked automatically every day. Data is CC BY 4.0.
+> Cloud credits, startup programs and long-term free tiers for indie developers. ${offers.length} entries, each with eligibility (whether you can apply on your own), whether a card is required, what happens when you exceed the limit, the official link and the date it was last checked. Official pages are checked automatically every day. Data is CC BY 4.0.
 
 Base URL: ${SITE}/
 
