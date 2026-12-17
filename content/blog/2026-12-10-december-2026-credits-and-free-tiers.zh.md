@@ -37,6 +37,8 @@ tags: [合集, 额度, 免费档]
 
 ## 需要 VC 或合作方的额度
 
+_12 月 16 日更新：IndiePerks 现在只收录可以自己申请的项目，下面这些已不在网站上。_
+
 正在融资的话值得了解，否则可以跳过：Vercel（最高 30K）、Render（需要 25K 以上种子轮）、Fly.io（最高 15K）、GitHub for Startups（10K）、OpenAI（仅限推荐码）、Supabase（300 美元，通过 AWS Activate）。
 
 ## 最值得用的长期免费档
