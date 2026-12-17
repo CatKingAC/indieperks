@@ -40,13 +40,9 @@ const CAT_TITLES = {
     ai: 'Free AI API credits and LLM free tiers for developers',
     devtools: 'Free dev tools for startups: analytics, error tracking and CI',
     email: 'Free email API and email hosting for developers',
-    company: 'Incorporation perks for indie founders',
     payments: 'Lower app store fees and no-fee banking for indie developers',
     legal: 'Free legal templates, mentoring and accounting for founders',
     accelerator: 'Startup accelerators indie founders can apply to',
-    productivity: 'Startup deals on team tools: Notion and Miro',
-    customer: 'Startup discounts on customer support tools',
-    analytics: 'Product analytics startup programs',
   },
   zh: {
     hosting: '免费服务器和云托管：独立开发者能用的云额度',
@@ -54,14 +50,23 @@ const CAT_TITLES = {
     ai: '免费 AI API 和大模型额度：开发者能用的免费档',
     devtools: '免费开发工具：数据分析、错误监控和 CI',
     email: '免费邮件 API 和域名邮箱',
-    company: '注册公司优惠：独立开发者出海开公司',
     payments: '应用商店降佣和免月费企业账户：独立开发者收款',
     legal: '免费法律模板、创业导师和记账工具',
     accelerator: '独立开发者可以申请的创业加速器',
-    productivity: '团队工具创业优惠：Notion 和 Miro',
-    customer: '客服工具的创业折扣',
-    analytics: '产品分析工具的创业优惠',
   },
+};
+
+// Categories too small for a page of their own. Their entries are listed on a hub page (a SaaS group on /saas/,
+// incorporation on /going-global/), and the old /c/<cat>/ URLs redirect there. A category page that repeats a
+// hub's entries would compete with it in search.
+const CAT_HUBS = { productivity: 'saas', customer: 'saas', analytics: 'saas', company: 'going-global' };
+const PAGE_CATS = Object.keys(CATEGORIES).filter((c) => !CAT_HUBS[c]);
+const catPath = (cat) => (CAT_HUBS[cat] ? `/${CAT_HUBS[cat]}/` : `/c/${cat}/`);
+// Breadcrumb for an entry: its category page, or the hub that lists it
+const catCrumb = (cat, lang) => {
+  const hub = CAT_HUBS[cat];
+  if (!hub) return { slug: cat, label: CATEGORIES[cat][lang], path: `${PREFIX[lang]}/c/${cat}/` };
+  return { slug: hub, label: (GUIDES[hub] ?? LISTS[hub])[lang].h1, path: `${PREFIX[lang]}/${hub}/` };
 };
 
 // Ledes for categories that aren't about credits or free tiers (the default lede says "programs and free tiers")
@@ -70,17 +75,11 @@ const CAT_LEDES = {
     payments: (n) => `${n} entries on getting paid: lower app store fees, business accounts and payment tools, each with who can use it and the date it was last checked against the official page.`,
     legal: (n) => `${n} free legal, mentoring and accounting resources, each with who can use it and the date it was last checked against the official page.`,
     accelerator: (n) => `${n} accelerators you can apply to directly, with what they invest or offer, where they run, and the date each was last checked against the official page.`,
-    productivity: (n) => `${n === 1 ? '1 startup program' : `${n} startup programs`} for docs, wikis and whiteboards, each with the deal, who qualifies and the date it was last checked against the official page.`,
-    customer: (n) => `${n === 1 ? '1 startup discount' : `${n} startup discounts`} on customer messaging and support software, each with the deal, who qualifies and the date it was last checked against the official page.`,
-    analytics: (n) => `${n} product analytics startup ${n === 1 ? 'program' : 'programs'}, with the deal, who qualifies and the date it was last checked against the official page.`,
   },
   zh: {
     payments: (n) => `共 ${n} 条和收款有关的资源：应用商店降佣、企业账户和收款工具，每条都写明适用对象和最近一次对照官方页面核实的日期。`,
     legal: (n) => `共 ${n} 条免费的法律、导师和记账资源，每条都写明适用对象和最近一次对照官方页面核实的日期。`,
     accelerator: (n) => `共 ${n} 个可以直接申请的加速器，写明投资条款或提供的支持、举办地点，以及最近一次对照官方页面核实的日期。`,
-    productivity: (n) => `共 ${n} 个文档、知识库和白板工具的创业优惠，每条都写明优惠内容、申请条件和最近一次对照官方页面核实的日期。`,
-    customer: (n) => `共 ${n} 个客户沟通和客服软件的创业折扣，每条都写明优惠内容、申请条件和最近一次对照官方页面核实的日期。`,
-    analytics: (n) => `共 ${n} 个产品分析工具的创业优惠，写明优惠内容、申请条件和最近一次对照官方页面核实的日期。`,
   },
 };
 
@@ -92,13 +91,9 @@ const CAT_DESCS = {
     ai: (n) => `${n} free AI API tiers and AI startup credit programs for developers, with rate limits, eligibility and verification dates.`,
     devtools: (n) => `${n} free plans and startup programs for dev tools: analytics, error tracking and CI, with limits and verification dates.`,
     email: (n) => `${n} free email API and email hosting plans for developers, with sending limits, over-limit behavior and verification dates.`,
-    company: (n) => `${n === 1 ? '1 incorporation perk' : `${n} incorporation perks`} for indie founders, with eligibility, costs and verification dates.`,
     payments: (n) => `${n} ways to keep more of what you earn: reduced App Store and Google Play fees and no-fee business accounts, with eligibility and verification dates.`,
     legal: (n) => `${n} free legal, mentoring and accounting resources for founders: SAFE templates, free mentors and free bookkeeping, with who can use them and verification dates.`,
     accelerator: (n) => `${n} startup accelerators you can apply to directly, with what they invest or offer, where they run and verification dates.`,
-    productivity: (n) => `${n === 1 ? '1 startup deal' : `${n} startup deals`} on team tools such as Notion and Miro: free months, who qualifies, what happens after, and verification dates.`,
-    customer: (n) => `${n === 1 ? '1 startup discount' : `${n} startup discounts`} on customer messaging and support tools such as Intercom, with eligibility and verification dates.`,
-    analytics: (n) => `${n} product analytics startup ${n === 1 ? 'program' : 'programs'} with free months, eligibility and verification dates.`,
   },
   zh: {
     hosting: (n) => `${n} 条独立开发者能用的免费服务器、云托管和云额度，附申请门槛、超额规则和核实日期。`,
@@ -106,13 +101,9 @@ const CAT_DESCS = {
     ai: (n) => `${n} 条开发者能用的免费 AI API 和大模型创业额度，附速率限制、申请门槛和核实日期。`,
     devtools: (n) => `${n} 条开发工具的免费档和创业优惠：数据分析、错误监控和 CI，附额度限制和核实日期。`,
     email: (n) => `${n} 条免费邮件 API 和域名邮箱方案，附发信限制、超额规则和核实日期。`,
-    company: (n) => `${n} 条独立开发者注册公司的优惠，附申请条件、费用和核实日期。`,
     payments: (n) => `${n} 条帮独立开发者少交手续费的办法：App Store 和 Google Play 降佣、免月费企业账户，附申请条件和核实日期。`,
     legal: (n) => `${n} 条免费的法律、导师和记账资源：SAFE 融资模板、免费创业导师、免费记账工具，附适用对象和核实日期。`,
     accelerator: (n) => `${n} 个可以直接申请的创业加速器，附投资条款、举办地点和核实日期。`,
-    productivity: (n) => `${n} 条 Notion、Miro 等团队工具的创业优惠：免费几个月、谁能申请、到期后怎样，附核实日期。`,
-    customer: (n) => `${n} 条 Intercom 等客户沟通和客服工具的创业折扣，附申请条件和核实日期。`,
-    analytics: (n) => `${n} 条产品分析工具的创业优惠，附免费时长、申请条件和核实日期。`,
   },
 };
 
@@ -455,7 +446,7 @@ ${head}
 ${body}
 </main>
 <footer class="wrap foot">
-  <nav class="cats mono" aria-label="${esc(t.categories)}">${[...Object.keys(GUIDES), ...Object.keys(LISTS), 'discontinued', 'alternatives', 'apply', 'showcase'].map((g) => `<a href="${p}/${g}/">#${g}</a>`).join('')}${Object.entries(CATEGORIES).map(([k, v]) => `<a href="${p}/c/${k}/">#${esc(v[lang])}</a>`).join('')}</nav>
+  <nav class="cats mono" aria-label="${esc(t.categories)}">${[...Object.keys(GUIDES), ...Object.keys(LISTS), 'discontinued', 'alternatives', 'apply', 'showcase'].map((g) => `<a href="${p}/${g}/">#${g}</a>`).join('')}${PAGE_CATS.map((k) => `<a href="${p}/c/${k}/">#${esc(CATEGORIES[k][lang])}</a>`).join('')}</nav>
   <p>${esc(t.footer)}</p>
   <p class="mono">MIT (code) · CC BY 4.0 (data) · <a href="${REPO}">github</a> · <a href="${p}/about/">about</a> · <a href="${p}/submit/">submit</a> · <a href="${p}/showcase/">showcase</a> · <a href="${p}/subscribe/">subscribe</a> · <a href="${p}/feed.xml">rss</a> · <a href="${GOOGLE_FAVORITE}" rel="noopener">${t.favFoot}</a> · <a href="/data.json">data.json</a> · <a href="https://x.com/${X_HANDLE}">@${X_HANDLE}</a> · <a href="mailto:${CONTACT}">${CONTACT}</a></p>
 </footer>
@@ -471,7 +462,7 @@ function card(o, i, lang, hl = 'h3') {
   const search = [o.name, v.name, o.provider, o.summary, v.summary, CATEGORIES[o.category].en, CATEGORIES[o.category].zh, COUNTRIES[o.hq].en, COUNTRIES[o.hq].zh, o.id].join(' ').toLowerCase();
   return `<article class="card reveal" style="view-transition-name:c-${o.id};--i:${i % 12}" data-kind="${o.kind}" data-cat="${o.category}" data-self="${o.self_apply}" data-card="${o.needs_card}" data-status="${o.status}" data-over="${o.over_limit ?? ''}" data-hq="${COUNTRIES[o.hq].group}" data-region="${o.region_limit?.kind ?? ''}" data-q="${esc(search)}">
   <div class="card-head">
-    <a class="cat mono" href="${p}/c/${o.category}/">${esc(o.category)}</a>
+    <a class="cat mono" href="${p}${catPath(o.category)}">${esc(o.category)}</a>
     ${o.deal ? `<span class="amount mono">${esc(lang === 'zh' ? o.zh.deal : o.deal)}</span>` : o.max_usd ? `<span class="amount mono">${usd(o.max_usd)}</span>` : o.kind === 'free-tier' ? `<span class="amount free mono">${t.free}</span>` : ''}
   </div>
   <${hl}><a href="${p}/o/${o.id}/" style="view-transition-name:t-${o.id}">${esc(v.name)}</a></${hl}>
@@ -711,7 +702,7 @@ function guidePage(slug, lang) {
   const groups = g.kind === 'credits'
     ? sec(c.self, grid(list.filter((o) => o.self_apply))) + (list.some((o) => o.self_apply == null) ? sec(c.vc, grid(list.filter((o) => o.self_apply == null))) : '')
     : Object.entries(CATEGORIES).map(([k, v]) => [k, v, list.filter((o) => o.category === k)]).filter(([, , l]) => l.length)
-      .map(([k, v, l]) => sec(v[lang], grid(l)) + `<p class="mono small"><a href="${p}/c/${k}/">${esc(CAT_TITLES[lang][k])} →</a></p>`).join('');
+      .map(([k, v, l]) => sec(v[lang], grid(l)) + (CAT_HUBS[k] ? '' : `<p class="mono small"><a href="${p}/c/${k}/">${esc(CAT_TITLES[lang][k])} →</a></p>`)).join('');
   // Counts match the cards shown below: self-apply entries, and entries whose official page doesn't say
   const nSelf = list.filter((o) => o.self_apply).length;
   const n = g.kind === 'credits' ? nSelf : list.length;
@@ -982,7 +973,7 @@ function alternativesPage(o, lang) {
 ${rows.map((x, i) => row(x, i === 0)).join('\n')}
 </tbody></table></div>
 <p class="muted">${zh ? '“—”表示我们这里还没有记录，“页面没写”表示官方页面没有说明。第一行是本页的对比对象；后面的顺序是：没有地区限制的在前，其中超额不扣钱的排最前。每个名字都链接到详情页，里面有具体额度、要注意的坑和官方来源。' : 'A dash means we have not recorded it here; "Not stated" means the official page is silent. The first row is the service this page is about. After it, entries without a regional restriction come first, and among those the ones that never charge. Each name links to its page with the exact limits, the gotchas and the official sources.'}</p>
-<p class="actions"><a class="btn ghost" href="${p}/o/${o.id}/">${esc(zh ? `${v.name} 详情` : `${v.name} in detail`)}</a><a class="btn ghost" href="${p}/c/${o.category}/">${esc(t.catTitle(catLabel, o.category))}</a></p>
+<p class="actions"><a class="btn ghost" href="${p}/o/${o.id}/">${esc(zh ? `${v.name} 详情` : `${v.name} in detail`)}</a><a class="btn ghost" href="${p}${catPath(o.category)}">${esc(t.catTitle(catLabel, o.category))}</a></p>
 ${ld({ '@context': 'https://schema.org', '@type': 'ItemList', name: h1, itemListElement: alts.map((x, k) => ({ '@type': 'ListItem', position: k + 1, url: `${SITE}${p}/o/${x.id}/`, name: view(x, lang).name })) })}
 ${breadcrumbs([[t.home, `${p}/`], [zh ? '免费替代方案对比' : 'Free alternatives, compared', `${p}/alternatives/`], [h1, `${p}/alternatives/${o.id}/`]])}`;
   return layout({ lang, title, description: desc, path: `/alternatives/${o.id}/`, body, active: 'perks' });
@@ -1027,7 +1018,7 @@ function categoryPage(cat, lang) {
 <h1 class="page-title">${esc(t.catTitle(label, cat))}</h1>
 <p class="lede">${esc(t.catLede(label, list.length, cat))}</p>
 <div class="grid">${list.map((o, i) => card(o, i, lang, 'h2')).join('\n')}</div>
-<nav class="cats mono" aria-label="${esc(t.categories)}">${Object.entries(CATEGORIES).filter(([k]) => k !== cat).map(([k, v]) => `<a class="chip" href="${p}/c/${k}/">#${esc(v[lang])}</a>`).join('')}</nav>
+<nav class="cats mono" aria-label="${esc(t.categories)}">${PAGE_CATS.filter((k) => k !== cat).map((k) => `<a class="chip" href="${p}/c/${k}/">#${esc(CATEGORIES[k][lang])}</a>`).join('')}</nav>
 ${breadcrumbs([[t.home, `${p}/`], [label, `${p}/c/${cat}/`]])}`;
   return layout({ lang, title: t.catTitle(label, cat), description: t.catDesc(label, list.length, cat), path: `/c/${cat}/`, body, active: 'perks' });
 }
@@ -1167,12 +1158,13 @@ function offerPage(o, lang) {
   const p = PREFIX[lang];
   const v = view(o, lang);
   const catLabel = CATEGORIES[o.category][lang];
+  const crumb = catCrumb(o.category, lang);
   const list = (items) => `<ul class="bullets">${items.map((i) => `<li>${linkify(i)}</li>`).join('')}</ul>`;
   const editUrl = `${REPO}/edit/main/data/offers/${o.id}.yaml`;
   const issueUrl = `${REPO}/issues/new?template=report-change.yml&title=${encodeURIComponent(`[change] ${o.name}`)}`;
   const related = sortOffers(offers.filter((x) => x.category === o.category && x.id !== o.id)).slice(0, 6);
   const body = `
-<p class="crumbs mono"><a href="${p}/">~/perks</a> / <a href="${p}/c/${o.category}/">${esc(o.category)}</a> / <b>${esc(o.id)}</b></p>
+<p class="crumbs mono"><a href="${p}/">~/perks</a> / <a href="${crumb.path}">${esc(crumb.slug)}</a> / <b>${esc(o.id)}</b></p>
 <h1 class="page-title" style="view-transition-name:t-${o.id}">${esc(v.name)}</h1>
 <p class="lede">${esc(v.summary)}</p>
 <div class="tags">${tagList(o, lang)}</div>
@@ -1206,9 +1198,9 @@ ${faq(o, v, lang)}
 </details>
 ${ALTERNATIVES[o.id] ? `<p class="mono small"><a href="${p}/alternatives/${o.id}/">${esc(t.altLink(ALTERNATIVES[o.id][0]))}</a></p>` : ''}
 <p class="actions"><a class="btn" href="${issueUrl}">${t.report}</a><a class="btn ghost" href="${editUrl}">${t.edit}</a></p>
-${related.length ? `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${t.related}: <a href="${p}/c/${o.category}/">${esc(catLabel)}</a></h2><ul class="related">${related.map((r) => `<li><a href="${p}/o/${r.id}/">${esc(view(r, lang).name)}</a> <span class="muted">${esc(view(r, lang).summary)}</span></li>`).join('')}</ul>` : ''}
+${related.length ? `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${t.related}: <a href="${p}${catPath(o.category)}">${esc(catLabel)}</a></h2><ul class="related">${related.map((r) => `<li><a href="${p}/o/${r.id}/">${esc(view(r, lang).name)}</a> <span class="muted">${esc(view(r, lang).summary)}</span></li>`).join('')}</ul>` : ''}
 ${ld({ '@context': 'https://schema.org', '@type': 'WebPage', name: v.name, description: v.summary, inLanguage: HTML_LANG[lang], dateModified: offerUpdated(o), url: `${SITE}${p}/o/${o.id}/`, isPartOf: { '@type': 'WebSite', name: 'IndiePerks', url: `${SITE}/` } })}
-${breadcrumbs([[t.home, `${p}/`], [catLabel, `${p}/c/${o.category}/`], [v.name, `${p}/o/${o.id}/`]])}`;
+${breadcrumbs([[t.home, `${p}/`], [crumb.label, crumb.path], [v.name, `${p}/o/${o.id}/`]])}`;
   const title = t.offerTitle(v.name, o.kind);
   const og = ogImage(`/og/${lang === 'zh' ? 'zh/' : ''}o/${o.id}.png`, {
     lang, title: v.name, sub: v.summary,
@@ -1652,7 +1644,7 @@ const pages = [
   ...Object.keys(LISTS).map((k) => ({ path: `/${k}/`, langs: LANGS, lastmod: maxDate(offers.filter(LISTS[k].filter).map(offerUpdated)) })),
   { path: '/alternatives/', langs: LANGS, lastmod: maxDate(Object.keys(ALTERNATIVES).map(byId).flatMap((o) => [o, ...alternativesOf(o)]).map(offerUpdated)) },
   ...Object.keys(ALTERNATIVES).map(byId).map((o) => ({ path: `/alternatives/${o.id}/`, langs: LANGS, lastmod: maxDate([o, ...alternativesOf(o)].map(offerUpdated)) })),
-  ...Object.keys(CATEGORIES).map((c) => ({ path: `/c/${c}/`, langs: LANGS, lastmod: maxDate(offers.filter((o) => o.category === c).map(offerUpdated)) })),
+  ...PAGE_CATS.map((c) => ({ path: `/c/${c}/`, langs: LANGS, lastmod: maxDate(offers.filter((o) => o.category === c).map(offerUpdated)) })),
   ...offers.map((o) => ({ path: `/o/${o.id}/`, langs: LANGS, lastmod: offerUpdated(o) })),
 ];
 
@@ -1664,7 +1656,7 @@ for (const lang of LANGS) {
   write(at('about/index.html'), aboutPage(lang));
   write(at('blog/index.html'), blogIndex(lang));
   for (const n of posts[lang]) if (lang === 'en' || n.hasZh) write(at(`blog/${n.slug}/index.html`), postPage(n, lang));
-  for (const c of Object.keys(CATEGORIES)) write(at(`c/${c}/index.html`), categoryPage(c, lang));
+  for (const c of PAGE_CATS) write(at(`c/${c}/index.html`), categoryPage(c, lang));
   for (const g of Object.keys(GUIDES)) write(at(`${g}/index.html`), guidePage(g, lang));
   for (const k of Object.keys(LISTS)) write(at(`${k}/index.html`), listPage(k, lang));
   write(at('discontinued/index.html'), discontinuedPage(lang));
@@ -1751,7 +1743,10 @@ const REMOVED = {
   'vercel-startups': 'hosting',
   'zendesk-startups': 'customer',
 };
-const removedRedirects = Object.entries(REMOVED).flatMap(([id, cat]) => [`/o/${id}/ /c/${cat}/ 301`, `/zh/o/${id}/ /zh/c/${cat}/ 301`]).join('\n');
+const removedRedirects = [
+  ...Object.entries(REMOVED).flatMap(([id, cat]) => [`/o/${id}/ ${catPath(cat)} 301`, `/zh/o/${id}/ /zh${catPath(cat)} 301`]),
+  ...Object.keys(CAT_HUBS).flatMap((cat) => [`/c/${cat}/ ${catPath(cat)} 301`, `/zh/c/${cat}/ /zh${catPath(cat)} 301`]),
+].join('\n');
 
 // Old /notes/ URLs (the blog's first name) redirect permanently to /blog/.
 write('_redirects', `${removedRedirects}
@@ -1781,7 +1776,7 @@ Base URL: ${SITE}/
 
 ## Categories
 
-${Object.entries(CATEGORIES).map(([k, v]) => `- [${v.en}](/c/${k}/): ${offers.filter((o) => o.category === k).length} entries`).join('\n')}
+${PAGE_CATS.map((k) => `- [${CATEGORIES[k].en}](/c/${k}/): ${offers.filter((o) => o.category === k).length} entries`).join('\n')}
 
 ## Entries
 
@@ -1806,4 +1801,4 @@ for (const { path, spec } of ogJobs) {
   writeFileSync(file, await renderOg(spec));
 }
 console.log(`✓ rendered ${ogJobs.length} OG images`);
-console.log(`✓ built ${htmlCount} indexable pages into dist/ (${offers.length} offers, ${Object.keys(CATEGORIES).length} categories, ${posts.en.length} posts, ${LANGS.length} languages)`);
+console.log(`✓ built ${htmlCount} indexable pages into dist/ (${offers.length} offers, ${PAGE_CATS.length} category pages, ${posts.en.length} posts, ${LANGS.length} languages)`);
