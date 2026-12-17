@@ -148,7 +148,8 @@ export const OfferSchema = z.strictObject({
     details: z.array(z.string()).optional(),
     gotchas: z.array(z.string()).optional(),
   }).optional(),
-}).refine((o) => (o.kind === 'support') === (o.over_limit === undefined), { message: 'over_limit is required for credits, free tiers and SaaS deals, and left out for kind: support', path: ['over_limit'] })
+}).refine((o) => o.self_apply !== false, { message: 'IndiePerks only lists programs you can apply to yourself; leave out programs that need a VC, accelerator or partner referral', path: ['self_apply'] })
+  .refine((o) => (o.kind === 'support') === (o.over_limit === undefined), { message: 'over_limit is required for credits, free tiers and SaaS deals, and left out for kind: support', path: ['over_limit'] })
   .refine((o) => (o.kind === 'saas') === (o.deal !== undefined && o.zh?.deal !== undefined), { message: 'deal and zh.deal are required for kind: saas, and only used there', path: ['deal'] })
   .refine((o) => o.kind !== 'saas' || (o.deal_months ?? 0) >= SAAS_MIN_MONTHS || (o.max_usd ?? 0) > 0, { message: `a SaaS deal needs deal_months of at least ${SAAS_MIN_MONTHS} or a stated max_usd`, path: ['deal_months'] })
   .refine((o) => o.kind === 'saas' || o.deal_months === undefined, { message: 'deal_months is only used for kind: saas', path: ['deal_months'] })

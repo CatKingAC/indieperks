@@ -25,7 +25,7 @@ There are great lists of free tiers out there. The problem is that **this kind o
 
 | | Question | Why it matters |
 |:-:|---|---|
-| 🙋 | **Can I apply on my own?** | Many "up to $100K" programs require a VC or accelerator referral. We tag which ones a bootstrapper can get. |
+| 🙋 | **Can I apply on my own?** | Many "up to $100K" programs require a VC or accelerator referral. We only list programs a bootstrapper can apply to on their own. |
 | 💸 | **What happens when I go over?** | Requests fail, the project gets paused, or the bill starts running. That matters more than the size of the quota. |
 | 📅 | **When was this last verified?** | Every entry shows the date someone read the official page. Anything older than 60 days is flagged. |
 | 🔄 | **What changed recently?** | Each entry keeps a changelog, and the whole site has an RSS feed of policy changes. |
