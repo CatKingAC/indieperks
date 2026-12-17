@@ -16,11 +16,12 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
-      # Snapshots live on their own unprotected branch, so the bot never pushes to main.
+      # Snapshots live on their own unprotected branch, so the bot never pushes to main. Full history: watch.mjs
+      # reads it to date each entry's first snapshot (snapshots/checked.json).
       - name: Check out snapshots branch
         run: |
           if git ls-remote --exit-code --heads origin snapshots >/dev/null; then
-            git clone --depth 1 --branch snapshots "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" snapshots
+            git clone --branch snapshots "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" snapshots
           else
             mkdir -p snapshots && git -C snapshots init -b snapshots
             git -C snapshots remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"

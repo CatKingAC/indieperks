@@ -75,6 +75,35 @@
     });
   }
 
+  // "Unchanged for N days": count the days in the visitor's clock, so the number is right between deploys
+  for (const el of $$('[data-since]')) {
+    const n = Math.max(0, Math.floor((Date.now() - Date.parse(`${el.dataset.since}T00:00:00Z`)) / 864e5));
+    if (Number.isFinite(n)) {
+      el.textContent = n;
+      const unit = el.nextSibling;
+      if (unit?.nodeType === 3 && document.documentElement.lang === 'en') unit.textContent = unit.textContent.replace(/^ days?/, n === 1 ? ' day' : ' days');
+    }
+  }
+
+  // Last checked: the daily watch writes the latest clean check to the snapshots branch. Show it if it is newer
+  // than the date this page was built with (the site is only rebuilt when data changes).
+  const stamps = $$('[data-checked]');
+  if (stamps.length) {
+    fetch('https://raw.githubusercontent.com/CatKingAC/indieperks/snapshots/checked.json')
+      .then((r) => (r.ok ? r.json() : {}))
+      .then((checked) => {
+        for (const el of stamps) {
+          const d = checked[el.dataset.checked]?.checked;
+          const time = $('time', el);
+          if (!d || !time || !/^\d{4}-\d{2}-\d{2}$/.test(d) || d <= time.dateTime) continue;
+          time.dateTime = d;
+          time.textContent = d;
+          el.classList.replace('stale', 'fresh');
+        }
+      })
+      .catch(() => {});
+  }
+
   // ---------- Home page filters ----------
   const q = $('#q');
   if (!q) return;

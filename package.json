@@ -2,7 +2,7 @@
   "name": "indieperks",
   "private": true,
   "type": "module",
-  "description": "Cloud credits, startup programs and free tiers for indie developers, verified daily.",
+  "description": "Cloud credits, startup programs and free tiers for indie developers, checked daily against official pages.",
   "license": "MIT",
   "scripts": {
     "build": "node scripts/build.mjs",

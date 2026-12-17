@@ -120,8 +120,8 @@ const T = {
     hqAny: 'HQ anywhere', hqChip: (g) => `HQ ${g}`,
     resultAll: (n) => `// ${n} entries`, resultSome: (n, t) => `// showing ${n} of ${t}`, items: 'items',
     tags: { paused: 'paused', ending: 'shutting down', ended: 'retired', self: 'self-apply', vc: 'needs VC', foreign: 'open to founders abroad', nocard: 'no card', card: 'card required', noncommercial: 'non-commercial', over: 'over limit', hq: 'HQ', dealEnd: 'after the deal' },
-    fresh: (d) => (d <= 0 ? 'verified today' : `verified ${d}d ago`), official: 'official ↗', free: 'FREE',
-    facts: { provider: 'provider', hq: 'hq', regions: 'regions', max: 'max', deal: 'deal', over: 'over_limit', dealEnd: 'after_deal', verified: 'last_verified', official: 'official' },
+    fresh: (date) => `checked ${date}`, official: 'official ↗', free: 'FREE',
+    facts: { provider: 'provider', hq: 'hq', regions: 'regions', max: 'max', deal: 'deal', over: 'over_limit', dealEnd: 'after_deal', verified: 'last_checked', unchanged: 'unchanged_for', official: 'official' },
     details: 'Details', gotchas: 'Gotchas', notes: 'Hands-on notes', notePost: 'original post', changelog: 'Changelog', sources: 'Sources',
     reports: 'Reported pitfalls', reportsIntro: 'What people have described in public posts, retold in our words with a link to each post. These are reports, not official rules, and things may have changed since.',
     reportsMore: (n) => `${n} older reports`, reportsShare: 'Hit something like this? Share what happened', outdated: 'may be outdated', gone: 'post removed',
@@ -136,7 +136,7 @@ const T = {
     aboutDesc: 'How IndiePerks tracks cloud credits and free tiers for indie developers, how the data is verified every day, and how to contribute.',
     offerTitle: (name, kind) => (kind === 'credits' ? fitTitle([`How to apply for ${name}: eligibility and credits`, `${name}: how to apply and who qualifies`, `${name}: how to apply`, `How to apply for ${shortName(name)}: eligibility and credits`, `${shortName(name)}: how to apply`]) : kind === 'saas' ? `${name}: the startup deal and who qualifies` : kind === 'support' ? `${name}: who can get it and how` : `${name}: free tier limits and rules`),
     offerDesc: (v, o) => {
-      const base = `${/[.!?]$/.test(v.summary) ? v.summary : `${v.summary}.`} Verified ${o.last_verified}.`;
+      const base = `${/[.!?]$/.test(v.summary) ? v.summary : `${v.summary}.`} Checked ${lastChecked(o)}.`;
       const full = `${base} ${o.self_apply ? 'You can apply on your own.' : o.self_apply === false ? 'Needs a VC or accelerator referral.' : ''}`.trim();
       return full.length <= 160 ? full : base.length <= 160 ? base : clip(v.summary, 160); // search results cut descriptions at about 160 characters
     },
@@ -179,8 +179,8 @@ const T = {
     hqAny: '总部不限', hqChip: (g) => g,
     resultAll: (n) => `// 共 ${n} 条`, resultSome: (n, t) => `// 筛出 ${n} / ${t} 条`, items: '条',
     tags: { paused: '暂停申请', ending: '即将下线', ended: '已下线', self: '可自己申请', vc: '需风投背书', foreign: '海外创始人可用', nocard: '不用绑卡', card: '要绑卡', noncommercial: '不能商用', over: '超额', hq: '总部', dealEnd: '优惠结束后' },
-    fresh: (d) => (d <= 0 ? '今天核实' : `${d} 天前核实`), official: '官方页面 ↗', free: 'FREE',
-    facts: { provider: '提供方', hq: '公司总部', regions: '地区限制', max: '最高额度', deal: '优惠', over: '超额后', dealEnd: '优惠结束后', verified: '上次核实', official: '官方页面' },
+    fresh: (date) => `${date} 核实`, official: '官方页面 ↗', free: 'FREE',
+    facts: { provider: '提供方', hq: '公司总部', regions: '地区限制', max: '最高额度', deal: '优惠', over: '超额后', dealEnd: '优惠结束后', verified: '上次核实', unchanged: '多久没变', official: '官方页面' },
     details: '详情', gotchas: '要注意的坑', notes: '实测笔记', notePost: '原帖', changelog: '变更记录', sources: '数据来源',
     reports: '大家踩过的坑', reportsIntro: '这些是网友公开发布的经历，由我们转述并附上原帖链接。它们是个人报告，不是官方规则，之后情况也可能有变。',
     reportsMore: (n) => `更早的 ${n} 条`, reportsShare: '你也遇到过？说说你的经历', outdated: '可能已过时', gone: '原帖已删除',
@@ -194,7 +194,7 @@ const T = {
     aboutTitle: '关于和贡献',
     aboutDesc: 'IndiePerks 如何整理独立开发者的云额度和免费档、每天如何核实数据，以及如何参与贡献。',
     offerTitle: (name, kind) => (kind === 'credits' ? `${name} 怎么申请：申请条件和额度` : kind === 'saas' ? `${name} 创业优惠：折扣和申请条件` : kind === 'support' ? `${name}：申请条件和使用方法` : name.endsWith('额度') ? `${name}：限制和规则` : name.includes('免费') ? `${name}：额度限制和规则` : `${name} 免费额度：限制和规则`),
-    offerDesc: (v, o) => `${v.summary}。${o.last_verified} 核实。${o.self_apply ? '可以自己申请。' : o.self_apply === false ? '需要风投或孵化器推荐。' : ''}`.replace('。。', '。'),
+    offerDesc: (v, o) => `${v.summary}。${lastChecked(o)} 核实。${o.self_apply ? '可以自己申请。' : o.self_apply === false ? '需要风投或孵化器推荐。' : ''}`.replace('。。', '。'),
     catTitle: (c, cat) => CAT_TITLES.zh[cat] ?? `${c}：独立开发者能用的额度和免费档`,
     catLede: (c, n, cat) => CAT_LEDES.zh[cat]?.(n) ?? `共 ${n} 条${c}相关的额度和免费档，每条都写明申请门槛、额度限制和最近一次对照官方页面核实的日期。`,
     catDesc: (c, n, cat) => CAT_DESCS.zh[cat]?.(n) ?? `${n} 条独立开发者能用的额度和免费档（${c}），附申请门槛、超额规则和核实日期。`,
@@ -237,6 +237,33 @@ const linkify = (s) => esc(s).replace(/https?:\/\/[^\s）)，,]+/g, (u) => `<a h
 const usd = (n) => (n == null ? '' : n >= 10000 ? `$${n / 1000}K` : `$${n.toLocaleString('en-US')}`);
 const usdLong = (n, lang) => (n == null ? '' : lang === 'zh' ? (n >= 10000 ? `${n / 10000} 万美元` : `${n.toLocaleString('en-US')} 美元`) : `$${n.toLocaleString('en-US')}`);
 const today = new Date().toISOString().slice(0, 10);
+
+// When the daily watch last found each entry's official pages unchanged: snapshots/checked.json on the snapshots
+// branch, written by watch.mjs. Read from a local snapshots/ checkout if there is one, else fetched. The site still
+// builds without it and falls back to last_verified. site.js fetches the same file, so a page shows the latest
+// check even on days with no deploy.
+const CHECKED_URL = 'https://raw.githubusercontent.com/CatKingAC/indieperks/snapshots/checked.json';
+const CHECKED = await (async () => {
+  const local = join(ROOT, 'snapshots', 'checked.json');
+  try {
+    if (existsSync(local)) return JSON.parse(readFileSync(local, 'utf8'));
+    const res = await fetch(CHECKED_URL, { signal: AbortSignal.timeout(10000) });
+    return res.ok ? await res.json() : {};
+  } catch {
+    return {};
+  }
+})();
+// An entry the bot re-reads every day (at least one watched source, not retired)
+const autoChecked = (o) => o.status !== 'ended' && o.sources.some((s) => s.watch !== false);
+// The later of the maintainer's last review and the bot's last clean check
+const lastChecked = (o) => [o.last_verified, autoChecked(o) ? CHECKED[o.id]?.checked : null].filter(Boolean).sort().at(-1);
+// The rules have been unchanged since the latest recorded change, or else since the bot started tracking the entry
+const unchangedSince = (o) => {
+  const change = o.changes.map((c) => c.date).sort().at(-1);
+  if (change) return { date: change, tracked: false };
+  const since = CHECKED[o.id]?.since;
+  return since ? { date: since, tracked: true } : null;
+};
 
 // Localized view of an offer: Chinese falls back to English field by field.
 function view(o, lang) {
@@ -323,8 +350,18 @@ const allOffersUpdated = maxDate(offers.map(offerUpdated));
 
 // ---------- components ----------
 function freshness(o, t) {
-  const d = daysSince(o.last_verified);
-  return `<span class="fresh ${d > STALE_DAYS ? 'stale' : 'fresh'}" title="${o.last_verified}"><i></i>${t.fresh(d)}</span>`;
+  const date = lastChecked(o);
+  const d = daysSince(date);
+  return `<span class="fresh ${d > STALE_DAYS ? 'stale' : 'fresh'}"${autoChecked(o) ? ` data-checked="${o.id}"` : ''}><i></i>${t.fresh(`<time datetime="${date}">${date}</time>`)}</span>`;
+}
+// "Unchanged for N days": the number is worked out again in the browser (site.js), so it doesn't go stale between deploys
+function unchangedFor(o, lang) {
+  const u = unchangedSince(o);
+  if (!u) return '';
+  const n = daysSince(u.date);
+  const days = `<b class="days" data-since="${u.date}">${n}</b>`;
+  if (lang === 'zh') return `已 ${days} 天${u.tracked ? `（从 ${u.date} 开始跟踪，一直没变）` : `（上次变化在 ${u.date}）`}`;
+  return `${days} ${n === 1 ? 'day' : 'days'}${u.tracked ? ` (no change since we started tracking it on ${u.date})` : ` (last change on ${u.date})`}`;
 }
 
 // What happens when a SaaS deal ends, worded for a subscription rather than for credits or a usage limit
@@ -527,7 +564,7 @@ function indexPage(lang) {
     <div><dt>${t.stats[0]}</dt><dd data-countup="${offers.length}">${offers.length}</dd></div>
     <div><dt>${t.stats[1]}</dt><dd data-countup="${selfApply}">${selfApply}</dd></div>
     <div><dt>${t.stats[2]}</dt><dd data-countup="${recent90}">${recent90}</dd></div>
-    <div><dt>${t.stats[3]}</dt><dd>${esc(maxDate(offers.map((o) => o.last_verified)))}</dd></div>
+    <div><dt>${t.stats[3]}</dt><dd>${esc(maxDate(offers.map(lastChecked)))}</dd></div>
   </dl>
 </section>
 ${band}
@@ -872,7 +909,7 @@ ${breadcrumbs([[t.home, `${p}/`], [c.h1, `${p}/discontinued/`]])}`;
 // the entry. Built with every deploy, so the date follows last_verified. Widths are estimated per character.
 const badgeMarkdown = (o, lang) => `[![IndiePerks](${SITE}/badge/${o.id}.svg)](${SITE}${PREFIX[lang]}/o/${o.id}/)`;
 // The badge never says "verified" for an entry that is not simply open: it names the status instead
-const badgeLabel = (o) => ({ ended: 'retired', ending: 'ending', paused: 'paused' })[o.status] ?? `verified ${o.last_verified}`;
+const badgeLabel = (o) => ({ ended: 'retired', ending: 'ending', paused: 'paused' })[o.status] ?? `checked ${lastChecked(o)}`;
 const badgeWidth = (o) => Number(badgeSvg(o).match(/width="(\d+)"/)[1]);
 function badgeSvg(o) {
   const left = 'IndiePerks';
@@ -880,7 +917,7 @@ function badgeSvg(o) {
   const w = (x) => Math.round(x.length * 6.6 + 14);
   const lw = w(left);
   const rw = w(right);
-  const color = o.status === 'ended' ? '#7d8696' : o.status !== 'active' || daysSince(o.last_verified) > STALE_DAYS ? '#b7791f' : '#17834f';
+  const color = o.status === 'ended' ? '#7d8696' : o.status !== 'active' || daysSince(lastChecked(o)) > STALE_DAYS ? '#b7791f' : '#17834f';
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${lw + rw}" height="20" role="img" aria-label="${left}: ${right}"><title>${left}: ${right}</title><clipPath id="r"><rect width="${lw + rw}" height="20" rx="4"/></clipPath><g clip-path="url(#r)"><rect width="${lw}" height="20" fill="#12151a"/><rect x="${lw}" width="${rw}" height="20" fill="${color}"/></g><g fill="#fff" text-anchor="middle" font-family="Verdana,DejaVu Sans,Geneva,sans-serif" font-size="11"><text x="${lw / 2}" y="14">${left}</text><text x="${lw + rw / 2}" y="14">${right}</text></g></svg>`;
 }
 
@@ -950,7 +987,7 @@ function alternativesPage(o, lang) {
   <td${x.over_limit === 'stop-no-charge' ? ' class="good-text"' : ''}>${esc(OVER_LIMIT[x.over_limit ?? 'unknown'][lang])}</td>
   ${showCommercial ? `<td>${ok(x.commercial_ok)}</td>` : ''}
   <td>${esc(COUNTRIES[x.hq][lang])}${x.region_limit ? `<span class="muted">${esc(REGION_LIMITS[x.region_limit.kind][lang])}</span>` : ''}</td>
-  <td class="mono"><time datetime="${x.last_verified}">${x.last_verified}</time></td>
+  <td class="mono"><time datetime="${lastChecked(x)}">${lastChecked(x)}</time></td>
 </tr>`;
   };
   const h1 = zh ? `${label} 的免费替代方案` : `Free alternatives to ${label}`;
@@ -1110,7 +1147,7 @@ function faq(o, v, lang) {
   }
   const pages = o.sources.length === 1 ? 'the official page' : 'the official pages';
   qa.push([zh ? '这些信息是最新的吗？' : 'Is this information up to date?',
-    zh ? `上次对照官方页面核实是 ${o.last_verified}。${last ? `最近一次记录到的变化在 ${last.date}：${stop(last.note, zh)}` : '开始跟踪以来没有记录到规则变化。'}` : `It was last checked against ${pages} on ${o.last_verified}. ${last ? `The latest recorded change was on ${last.date}: ${stop(last.note, zh)}` : 'No rule change has been recorded since we started tracking it.'}`]);
+    zh ? `上次对照官方页面核实是 ${lastChecked(o)}。${last ? `最近一次记录到的变化在 ${last.date}：${stop(last.note, zh)}` : '开始跟踪以来没有记录到规则变化。'}` : `It was last checked against ${pages} on ${lastChecked(o)}. ${last ? `The latest recorded change was on ${last.date}: ${stop(last.note, zh)}` : 'No rule change has been recorded since we started tracking it.'}`]);
   const h = zh ? `${n} 常见问题` : `Common questions about ${n}`;
   return `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${esc(h)}</h2><div class="faq">${qa.map(([question, a]) => `<h3>${esc(question)}</h3><p>${esc(a)}</p>`).join('')}</div>`;
 }
@@ -1175,7 +1212,10 @@ function offerPage(o, lang) {
   ${o.deal ? `<dt>${t.facts.deal}</dt><dd class="hl">${esc(lang === 'zh' ? o.zh.deal : o.deal)}</dd>` : ''}
   ${o.max_usd ? `<dt>${t.facts.max}</dt><dd class="hl">${usdLong(o.max_usd, lang)}</dd>` : ''}
   ${o.over_limit ? `<dt>${o.kind === 'saas' ? t.facts.dealEnd : t.facts.over}</dt><dd>${esc(overLabel(o, lang))}</dd>` : ''}
-  <dt>${t.facts.verified}</dt><dd><time datetime="${o.last_verified}">${o.last_verified}</time> ${freshness(o, t)}</dd>
+  <dt>${t.facts.verified}</dt><dd>${freshness(o, t)} <span class="muted small">${autoChecked(o)
+    ? (lang === 'zh' ? `机器人每天重读官方页面，没变化就记下当天日期；维护者上次人工核对是 ${o.last_verified}` : `a bot re-reads the official page every day and records the date when nothing changed; a maintainer last reviewed it on ${o.last_verified}`)
+    : (lang === 'zh' ? '由维护者人工核对' : 'checked by hand by a maintainer')}</span></dd>
+  ${unchangedSince(o) && o.status !== 'ended' ? `<dt>${t.facts.unchanged}</dt><dd>${unchangedFor(o, lang)}</dd>` : ''}
   <dt>${t.facts.official}</dt><dd><a href="${esc(o.url)}" rel="noopener">${esc(o.url)}</a></dd>
 </dl>
 ${howTo(o, v, lang)}
@@ -1208,7 +1248,7 @@ ${breadcrumbs([[t.home, `${p}/`], [crumb.label, crumb.path], [v.name, `${p}/o/${
     tags: [
       ...(o.self_apply ? [lang === 'zh' ? '#可自己申请' : '#self-apply'] : []),
       lang === 'zh' ? `#${CATEGORIES[o.category].zh.replace(/\s+/g, '')}` : `#${o.category}`,
-      lang === 'zh' ? `核实于 ${o.last_verified}` : `verified ${o.last_verified}`,
+      lang === 'zh' ? `核实于 ${lastChecked(o)}` : `checked ${lastChecked(o)}`,
     ],
   });
   return layout({ lang, title, description: t.offerDesc(v, o), path: `/o/${o.id}/`, body, active: 'perks', og });
@@ -1290,7 +1330,7 @@ ${breadcrumbs([[t.home, `${p}/`], [t.blogTitle, `${p}/blog/`], [n.title, `${p}/b
 const ABOUT = {
   en: () => `<p>IndiePerks collects the credits, startup programs and long-term free tiers that cloud platforms, databases, AI providers and dev tools offer indie developers. Unlike other lists, every entry states:</p>
 <ul>
-  <li><strong>When it was verified</strong>: the date someone read the official page. Anything older than ${STALE_DAYS} days is flagged.</li>
+  <li><strong>When it was last checked</strong>: the last day a bot re-read the official page and found no change, or a maintainer reviewed it by hand, and how long the rules have gone unchanged. Anything not checked for ${STALE_DAYS} days is flagged.</li>
   <li><strong>Who can apply</strong>: whether the official page says you can apply on your own. Programs that only take VC or accelerator referrals are not listed.</li>
   <li><strong>What happens when you go over</strong>: the service stops, gets paused, or starts charging.</li>
   <li><strong>What changed</strong>: recent adjustments and shutdowns.</li>
@@ -1314,7 +1354,7 @@ const ABOUT = {
 <p>Content is summarized from public official pages and is for reference only; the official page always wins. Sponsorships, if any, will be clearly labeled and never affect the data or the ordering.</p>`,
   zh: () => `<p>IndiePerks 收集各家云平台、数据库、AI 平台和开发工具给独立开发者的额度、创业项目和长期免费档。和别的清单不同的是，每一条都写明：</p>
 <ul>
-  <li><strong>核实日期</strong>：哪天读过官方页面。超过 ${STALE_DAYS} 天没核实的会标黄。</li>
+  <li><strong>核实日期</strong>：机器人最近一次重读官方页面且没发现变化的日期，或维护者人工核对的日期，以及规则已经多少天没变。超过 ${STALE_DAYS} 天没核实的会标黄。</li>
   <li><strong>申请门槛</strong>：官方页面是否写明可以自己申请。只接受风投或孵化器推荐的项目不收录。</li>
   <li><strong>超额后会怎样</strong>：只停服务、会被暂停，还是会开始扣钱。</li>
   <li><strong>变更记录</strong>：最近改了什么、什么时候下线。</li>
@@ -1712,7 +1752,7 @@ mkdirSync(join(ROOT, '.email-preview'), { recursive: true });
 for (const lang of LANGS) for (const n of posts[lang]) if (lang === 'en' || n.hasZh) writeFileSync(join(ROOT, '.email-preview', `${lang}-${n.slug}.html`), emailFor(n, lang).html);
 
 for (const o of offers) write(`badge/${o.id}.svg`, badgeSvg(o));
-write('data.json', JSON.stringify({ generated: today, license: 'CC BY 4.0', source: SITE, offers: offers.map((o) => ({ ...o, sources: o.sources.map(({ watch_note, ...s }) => s) })) }, null, 2));
+write('data.json', JSON.stringify({ generated: today, license: 'CC BY 4.0', source: SITE, offers: offers.map((o) => ({ ...o, last_checked: lastChecked(o), unchanged_since: unchangedSince(o)?.date ?? null, sources: o.sources.map(({ watch_note, ...s }) => s) })) }, null, 2));
 
 // Sitemap: canonical URLs only, real lastmod dates, hreflang alternates when both languages exist.
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
@@ -1788,7 +1828,7 @@ ${PAGE_CATS.map((k) => `- [${CATEGORIES[k].en}](/c/${k}/): ${offers.filter((o) =
 
 ## Entries
 
-${sortOffers(offers).map((o) => `- [${o.name}](/o/${o.id}/): ${o.summary} (HQ ${COUNTRIES[o.hq].en}${o.region_limit ? `; ${REGION_LIMITS[o.region_limit.kind].en}` : ''}; verified ${o.last_verified})`).join('\n')}
+${sortOffers(offers).map((o) => `- [${o.name}](/o/${o.id}/): ${o.summary} (HQ ${COUNTRIES[o.hq].en}${o.region_limit ? `; ${REGION_LIMITS[o.region_limit.kind].en}` : ''}; checked ${lastChecked(o)})`).join('\n')}
 
 ## Free alternatives
 
