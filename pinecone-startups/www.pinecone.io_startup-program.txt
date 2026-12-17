@@ -1,0 +1,21 @@
+Pinecone for Startups Accelerate your AI development from POC to production
+Pinecone partners with exceptional organizations in AI/ML, search, and cloud infrastructure to help developers build remarkably better GenAI applications.
+Join the Program Become a partner
+Scale and performance simplified
+The purpose-built vector database delivering relevant results at any scale.
+Performant
+Proprietary algorithms deliver an exceptional tradeoff between recall and latency
+Serverless
+Object storage-backed serverless architecture ensures seamless scaling to meet demand.
+Reliable
+With a 99.95% uptime SLA, Pinecone is trusted by leading startups and enterprises for their production AI applications.
+Secure
+Data is encrypted at rest and in transit. Control access to your data with SSO, RBAC, Private Endpoints, Customer-managed encryption keys, and more.
+In good company
+Pinecone helps power AI for the fastest growing startups
+Get started Join the program
+Pinecone for Startups gives you free access to Pinecone's Standard Tier and Pro Support , which comes with access to any cloud/region deployment, RBAC, Backups, Import, Prometheus Metrics, a dedicated Slack channel, and much more. Startups in the program also receive usage credits and discounts.
+Your startup is eligible if:
+You have fewer than 100 employees
+You're Series A or earlier
+For questions, reach out to startups@pinecone.io .

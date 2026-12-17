@@ -1,0 +1,62 @@
+Startup Accelerator
+Build your startup on the AI Native Cloud
+Together AI gives startups the fastest path from idea to scale, across model training, fine-tuning, and inference, on the most performant and cost-efficient platform.
+Together AI Startup Accelerator
+A targeted selection-based program for startups.
+Compute credits
+Free credits to use on the platform for serverless inference, dedicated endpoints, fine-tuning and instant clusters.
+Forward deployed engineering
+Free skilled engineering resources to share their skills working in this space and help deliver highly performant solutions.
+Exclusive content
+Best practices for AI engineering areas such as benchmarking and evaluations.
+Joint GTM
+Joint GTM amplification through marketing, co-sell and other venues to reach 800K+ Together AI developers.
+Community
+Exclusive events to connect to your peers and engage with industry leading AI researchers.
+VC network
+Connection to our network of world class VCs and their ecosystem.
+Program tiers & benefits
+Build
+Eligibility criteria
+Up to $5M raised
+Benefits
+Up to $15K in free platform credits*
+3 hours of free forward-deployed engineering time
+Scale
+Eligibility criteria
+$5M–$10M raised
+Benefits
+Up to $30K in free platform credits*
+6 hours of free forward-deployed engineering time
+Grow
+Eligibility criteria
+Over $10M raised
+Benefits
+Up to $50K in free platform credits*
+10 hours of free forward-deployed engineering time
+* Credits do not apply to Reserved GPU Clusters
+Submit your application
+Share all the details below so our team can review and get back to you.
+What startups are saying
+View All Stories
+"We’re excited to be a part of the inaugural cohort of the Together AI Startup Accelerator. We’re looking forward to the partnership with Together AI, which will help advance Corridor’s mission as the security layer for AI coding."
+Ashwin Ramaswami
+CTO and Co-founder, Corridor
+"We're excited to be a part of the inaugural cohort of the Together AI Startup Accelerator. This accelerator provides us a variety of benefits - from credits and technical resources to GTM support and access to the community. We are looking forward to the partnership with Together AI and building on the AI native cloud."
+Ian Smith
+Chief of Staff & Head of Strategy, Player Zero
+"Together AI is enabling startups to shape the future of AI-native apps. This accelerator deepens their commitment to helping founders by providing the tools, resources, and support they need to scale."
+Mamoon Hamid
+Partner, Kleiner Perkins
+View All Stories
+AI natives build on Together AI
+See how Together AI powers customers building the next generation of AI products.
+How Cursor partnered with Together AI to deliver real-time, low-latency inference at scale
+Inference, GPU clusters, RESEARCH • Enterprise
+How Decagon Engineered Sub-Second Voice AI with Together AI
+Inference, GPU clusters, RESEARCH
+6x
+Cost reduction per turn vs. gpt-5 mini
+11x
+Faster Inference
+View All Stories

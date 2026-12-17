@@ -30,7 +30,6 @@ These additional resources are not guaranteed. Aiven reserves the right to switc
 to a more appropriately sized VM if one becomes available from the cloud provider.
 Free tier ​
 The Free tier is available for the following service types:
-Aiven for Apache Kafka®
 Aiven for OpenSearch®
 Aiven for PostgreSQL®
 Aiven for Valkey™

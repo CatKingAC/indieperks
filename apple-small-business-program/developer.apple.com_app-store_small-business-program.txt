@@ -41,8 +41,6 @@ Name (individual or organization)
 Team ID
 Account Holder email address
 Description of relationship between you and the account
-Can I participate in the Small Business Program if I’m on the alternative terms in the EU?
-For developers on the alternative terms in the EU in the App Store Small Business Program and for subscriptions after their first year, Apple will offer a further reduced commission of 10%.
 How do app transfers impact my participation in the program?
 App transfers are allowed. However, when an app is transferred, the proceeds for the calendar year will be associated with all accounts that initiate or accept the transfer of that app. Program eligibility is based on total proceeds from all Associated Developer Accounts and transferred apps.
 How do I access Apple Foundation Models on Private Cloud Compute?
