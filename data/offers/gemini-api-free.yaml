@@ -13,7 +13,7 @@ self_apply: true
 needs_card: false
 over_limit: unknown
 details:
-- Free models include Gemini 4 Hydrogen, Gemini 3.8 Flash, Gemini 3.5 Flash-Lite and Gemini 3.1 Flash-Lite
+- Free models include Gemini 4 Hydrogen, Gemini 3.8 Flash, Gemini 3.5 Flash-Lite, Gemini 3.1 Flash-Lite, Gemini Live 1 and Gemini Live Duplex 1
 - Gemini 4 Carbon, Gemini 4 Neon and 3.1 Pro Preview are not in the free tier
 gotchas:
 - Exact rate limits aren't in the docs; sign in to AI Studio to see your own
@@ -31,16 +31,19 @@ sources:
   fetch: https://aistudio.google.com/docs/terms.md.txt
   note: apps serving users in the EEA, Switzerland or the UK must use paid services
   note_zh: 面向欧洲经济区、瑞士或英国用户的应用必须用付费服务
-last_verified: 2026-12-08
+last_verified: 2026-12-17
 changes:
 - date: 2026-12-08
   note: 'Free model lineup changed: Gemini 4 Hydrogen is free, Carbon and Neon are not'
   note_zh: 免费档模型名单换了一批，Gemini 4 Hydrogen 在免费档，Carbon 和 Neon 不在
+- date: 2026-12-17
+  note: 'Gemini Live 1 and Gemini Live Duplex 1 were added as free-tier models'
+  note_zh: 新增 Gemini Live 1 和 Gemini Live Duplex 1 两个免费档模型
 zh:
   name: Gemini API 免费档
   summary: 一批 Gemini 模型免费可用；免费档的数据会被用来改进 Google 产品
   details:
-  - 免费模型包括 Gemini 4 Hydrogen、Gemini 3.8 Flash、Gemini 3.5 Flash-Lite、Gemini 3.1 Flash-Lite
+  - 免费模型包括 Gemini 4 Hydrogen、Gemini 3.8 Flash、Gemini 3.5 Flash-Lite、Gemini 3.1 Flash-Lite、Gemini Live 1 和 Gemini Live Duplex 1
   - Gemini 4 Carbon、Gemini 4 Neon 和 3.1 Pro Preview 不在免费档
   gotchas:
   - 具体请求次数文档里没列，要登录 AI Studio 看自己的账号
