@@ -20,6 +20,8 @@ gotchas:
 url: https://miro.com/startups/
 sources:
 - url: https://help.miro.com/hc/en-us/articles/360014912819-Miro-Program-for-Startups
+  watch: false
+  watch_note: the Miro help center returns HTTP 403 to the watch bot; check by hand
   note: Offer, eligibility and how to redeem
   note_zh: 优惠内容、条件和兑换方法
 last_verified: 2026-12-16
