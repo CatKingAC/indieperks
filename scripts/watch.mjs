@@ -1,10 +1,17 @@
 // Daily change detection: fetch every official page listed in an offer's `sources`
 // (unless `watch: false`), extract the main text, diff it against the previous
 // snapshot in snapshots/, and write the result to .watch/report.json.
+// It also keeps snapshots/checked.json, which the site reads to show when each entry was last checked:
+//   { "<offer id>": { "checked": "YYYY-MM-DD", "since": "YYYY-MM-DD" } }
+//   checked: the last day every watched source was fetched and its text had not changed
+//   since:   the first day the bot took a snapshot of the entry
+//   pending: the last day a watched page's text changed; the site ignores `checked` until a maintainer's review
+//            (last_verified) catches up, or propose.mjs finds the change immaterial and clears it
 //
 // Usage: node scripts/watch.mjs [--only id1,id2] [--base-url http://localhost:8080]
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { ROOT, loadOffers } from './lib.mjs';
 
 const UA = 'IndiePerksBot/0.1 (+https://indieperks.dev/about/)';
@@ -122,27 +129,50 @@ async function fetchText(url, fetchUrl = url) {
   }
 }
 
+// The first day an entry's snapshots were committed, from the snapshots branch history (needs a full clone)
+function firstSnapshotDay(id) {
+  try {
+    const out = execFileSync('git', ['-C', SNAP_DIR, 'log', '--reverse', '--format=%cs', '--', id], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+    return out.split('\n')[0] || null;
+  } catch {
+    return null;
+  }
+}
+
 async function main() {
   const { offers } = loadOffers();
   const report = { date: new Date().toISOString(), changed: [], failed: [], unchanged: 0, created: 0 };
   mkdirSync(OUT_DIR, { recursive: true });
+  const day = report.date.slice(0, 10);
+  const checkedFile = join(SNAP_DIR, 'checked.json');
+  let checked = {};
+  try {
+    if (existsSync(checkedFile)) checked = JSON.parse(readFileSync(checkedFile, 'utf8'));
+  } catch (e) {
+    console.log(`! snapshots/checked.json is unreadable (${e.message}); starting a new one`);
+  }
+  // Drop entries that are no longer in the data (full runs only)
+  if (!only) for (const id of Object.keys(checked)) if (!offers.some((o) => o.id === id)) delete checked[id];
 
   for (const o of offers) {
     if (only && !only.has(o.id)) continue;
     if (o.status === 'ended') continue;
-    for (const src of o.sources) {
-      if (src.watch === false) continue;
+    const watched = o.sources.filter((src) => src.watch !== false);
+    let clean = watched.length > 0; // every watched source fetched, and none changed or was new
+    for (const src of watched) {
       const file = join(SNAP_DIR, o.id, `${slugForUrl(src.url)}.txt`);
       const result = await fetchText(src.url, src.fetch);
       if (result.error) {
         report.failed.push({ id: o.id, url: src.url, error: result.error });
         console.log(`✗ ${o.id} ${src.url}：${result.error}`);
+        clean = false;
         continue;
       }
       mkdirSync(join(SNAP_DIR, o.id), { recursive: true });
       if (!existsSync(file)) {
         writeFileSync(file, result.text);
         report.created += 1;
+        clean = false;
         console.log(`+ ${o.id} ${src.url}: first snapshot`);
         continue;
       }
@@ -157,11 +187,19 @@ async function main() {
         continue;
       }
       writeFileSync(file, result.text);
+      clean = false;
+      (checked[o.id] ??= {}).pending = day;
       report.changed.push({ id: o.id, url: src.url, snapshot: file.replace(`${ROOT}/`, ''), ...diff });
       console.log(`~ ${o.id} ${src.url}: +${diff.added.length} -${diff.removed.length} lines`);
     }
+    if (watched.length) {
+      const entry = (checked[o.id] ??= {});
+      entry.since ??= firstSnapshotDay(o.id) ?? day;
+      if (clean) entry.checked = day;
+    }
     await new Promise((r) => setTimeout(r, 500)); // be polite to providers' servers
   }
+  writeFileSync(checkedFile, `${JSON.stringify(Object.fromEntries(Object.entries(checked).sort(([a], [b]) => a.localeCompare(b))), null, 2)}\n`);
 
   writeFileSync(join(OUT_DIR, 'report.json'), JSON.stringify(report, null, 2));
   console.log(`\nchanged ${report.changed.length}, failed ${report.failed.length}, unchanged ${report.unchanged}, new snapshots ${report.created}`);
