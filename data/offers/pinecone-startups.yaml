@@ -1,0 +1,30 @@
+id: pinecone-startups
+name: Pinecone Startup Program
+provider: Pinecone
+hq: US
+kind: credits
+category: database
+summary: Usage credits, discounts and free Standard tier with Pro Support for startups under 100 people at Series A or earlier; amount not published
+max_usd: null
+self_apply: true
+over_limit: unknown
+details:
+- Usage credits and discounts on Pinecone
+- Free access to the Standard tier and Pro Support, including any cloud and region, RBAC, backups, import, Prometheus metrics and a dedicated Slack channel
+- 'Eligibility: fewer than 100 employees and Series A or earlier'
+- Apply through the form on the program page; questions go to startups@pinecone.io
+gotchas:
+- The page doesn't state the credit amount, how long it lasts, or what happens after
+url: https://www.pinecone.io/startup-program/
+sources:
+- url: https://www.pinecone.io/startup-program/
+last_verified: 2026-12-16
+zh:
+  summary: 100 人以下、A 轮及以前的创业公司可拿用量额度和折扣，并免费用 Standard 档和 Pro 支持；金额没公开
+  details:
+  - Pinecone 用量额度和折扣
+  - 免费使用 Standard 档和 Pro 支持，包括任意云和区域、RBAC、备份、导入、Prometheus 指标和专属 Slack 频道
+  - 条件：员工少于 100 人，A 轮及以前
+  - 在项目页的表单申请，有问题发邮件到 startups@pinecone.io
+  gotchas:
+  - 页面没写额度金额、有效期和到期后怎么处理

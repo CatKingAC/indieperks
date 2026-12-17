@@ -1,0 +1,43 @@
+id: elevenlabs-startup-grants
+name: ElevenLabs Startup Grants
+provider: ElevenLabs
+hq: US
+kind: credits
+category: ai
+summary: 12 months of free ElevenLabs access with 33M characters (over 680 hours of Agents audio) for startups under 25 people with a monetized product
+max_usd: 5500
+self_apply: true
+over_limit: paid-upgrade
+details:
+- 12 months of access to the full ElevenLabs platform, including 33 million characters
+- ElevenLabs puts this at more than 680 hours of Agents usage and over $5,500 in value
+- 'Eligibility: startups with fewer than 25 employees when they apply, building a product with a business or monetization plan; no funding requirement is stated'
+- The application asks about your startup, your team and how you plan to use ElevenLabs; you hear back within a week if accepted
+- The grant plan and credits go to the account you applied with
+gotchas:
+- You need a monetized product use case and a business email; short-term or one-off projects and campaigns aren't considered
+- Agencies, consulting firms and SMBs aren't eligible, and neither are products for children aged 18 or under
+- One application per company; paying self-serve customers can apply, existing enterprise customers can't
+- When the 12 months end, or once you're down to 10,000 credits, the account automatically drops to the Free plan unless you chose a paid plan
+url: https://elevenlabs.io/startup-grants
+sources:
+- url: https://elevenlabs.io/startup-grants
+  note: program page and FAQ (eligibility, after 12 months)
+  note_zh: 项目页和 FAQ（申请条件、12 个月之后）
+- url: https://elevenlabs.io/blog/elevenlabs-startup-grants-just-got-bigger-now-12-months-and-over-680-hours-of-conversational-ai-audio
+  note: announcement of the 12-month grant (2025-08-12)
+  note_zh: 12 个月赠送的公告（2025-08-12）
+last_verified: 2026-12-16
+zh:
+  summary: 25 人以下团队可以免费用 ElevenLabs 12 个月，含 3300 万字符（超过 680 小时的 Agents 语音）
+  details:
+  - 12 个月完整平台使用权，含 3300 万字符
+  - 官方折算为超过 680 小时的 Agents 用量，价值 5500 美元以上
+  - 条件：申请时员工少于 25 人的创业公司，做的产品要有商业化或变现计划；页面没写融资要求
+  - 申请表问公司、团队情况和打算怎么用 ElevenLabs；通过的话一周内通知
+  - 赠送的套餐和额度会打到你申请用的那个账号上
+  gotchas:
+  - 要有变现的产品场景，并用公司邮箱申请；短期、一次性的项目和营销活动不考虑
+  - 代理公司、咨询公司和中小企业（SMB）不能申请，面向 18 岁及以下儿童的产品也不行
+  - 每家公司只能申请一次；自助付费用户可以申请，已有的企业客户不行
+  - 12 个月到期，或额度只剩 10,000 时，账号会自动降回免费套餐（除非你选了付费套餐）

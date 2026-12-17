@@ -1,0 +1,36 @@
+id: together-ai-startups
+name: Together AI Startup Accelerator
+provider: Together AI
+hq: US
+kind: credits
+category: ai
+summary: Up to $15K, $30K or $50K in platform credits depending on how much you've raised, plus hours with their engineers
+max_usd: 50000
+self_apply: true
+over_limit: unknown
+details:
+- 'Build tier (raised up to $5M): up to $15K in credits and 3 hours of forward-deployed engineering'
+- 'Scale tier (raised $5M to $10M): up to $30K in credits and 6 hours of engineering'
+- 'Grow tier (raised over $10M): up to $50K in credits and 10 hours of engineering'
+- Credits cover serverless inference, dedicated endpoints, fine-tuning and instant clusters
+- Also includes engineering best-practice content, joint marketing to Together AI's developer base, events and a VC network
+gotchas:
+- It's a selection-based program, so applying doesn't guarantee credits
+- Credits can't be used on Reserved GPU Clusters
+- The page doesn't say when credits expire
+url: https://www.together.ai/startup-accelerator
+sources:
+- url: https://www.together.ai/startup-accelerator
+last_verified: 2026-12-16
+zh:
+  summary: 按融资额分三档，最多 1.5 万、3 万或 5 万美元平台额度，另送工程师支持时长
+  details:
+  - Build 档（融资不超过 500 万美元）：最多 1.5 万美元额度 + 3 小时驻场工程师支持
+  - Scale 档（融资 500 万到 1000 万美元）：最多 3 万美元额度 + 6 小时工程支持
+  - Grow 档（融资超过 1000 万美元）：最多 5 万美元额度 + 10 小时工程支持
+  - 额度可用于 Serverless 推理、专用端点、微调和即时集群
+  - 另有工程最佳实践资料、面向 Together AI 开发者的联合推广、活动和投资人网络
+  gotchas:
+  - 是择优录取的项目，申请了不一定给
+  - 额度不能用在预留 GPU 集群上
+  - 页面没写额度什么时候过期
