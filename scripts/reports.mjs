@@ -77,7 +77,7 @@ function writeRoundup() {
   const en = `---
 title: "Pitfalls indie developers hit in ${enMonth} ${y}"
 date: ${date}
-summary: ${total} free-tier and startup-credit problems we collected from public posts this month (${types('en')}), each linked to the original post.
+summary: ${total} free-tier and startup-credit problems we collected from public posts this month, from paused accounts to surprise bills, each linked to the original post.
 tags: [pitfalls, free-tier, credits]
 ---
 
