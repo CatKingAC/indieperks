@@ -1,0 +1,112 @@
+---
+title: "Amplitude for startups | One year of Growth free"
+description: "Qualifying startups get one year of Amplitude Growth free, with up to 100M monthly events. For teams with fewer than 20 employees and less than $10M raised."
+canonical: "https://amplitude.com/startups"
+---
+# Amplitude for startups | One year of Growth free
+Qualifying startups get one year of Amplitude Growth free, with up to 100M monthly events. For teams with fewer than 20 employees and less than $10M raised.
+Source: https://amplitude.com/startups
+---
+Amplitude for startups
+# One year of Amplitude Growth, free
+Get product analytics, session replay, experimentation, and more with up to 100 million events per month. Your first year of Growth is free, with no credit card required.
+[Get started](https://app.amplitude.com/signup?signUpSource=scholarship)
+For startups with fewer than 20 employees and less than $10M raised. Create your account to apply.
+Hey, what do you want to know?
+## Trusted by teams from
+BeReal
+Chipper
+Fanvue
+Felix
+Finch
+GPTZero
+Granola
+Humand
+Huspy
+Ideogram
+Me\&U
+Mesh
+Monarch
+Praktika
+Redo
+TheyDo
+Veed
+## No cliff. No surprise bill.
+Free years usually end with a bill you didn't plan for. Here's what yours looks like.
+Year 1
+### 100% off
+Growth plan features, unlimited teammates, and no credit card required for your first year.
+[View pricing ](/pricing)
+Year 2
+### 40% off
+annual Plus plan.
+[View pricing ](/pricing)
+Or stay free, for good
+Drop to the free 2M-events/month plan and keep your data and dashboards. No penalty.
+[See the free plan](/pricing)
+## Start with one product. Grow into the platform.
+Watch
+See real sessions from day one. No engineering resources needed.
+Session Replay
+Ask
+Ask a question in plain language. Skip the dashboard.
+Global Chat
+Ship
+Flag it, test it, and prove it worked.
+Feature Experimentation
+Grow
+Turn new signups into daily habits.
+Guides and Surveys
+Scale
+Keep data clean and trustworthy as volume grows.
+Data Governance
+Session Replay
+## Powerful enough for the Fortune 100, priced for a team of four.
+96%
+of startups who apply get in
+50%
+of the Fortune 100 use Amplitude. One day, that'll be you.
+2,400+
+founders in our [Slack community](https://bit.ly/cohort-community)
+Founding Team
+“An Amplitude dashboard is much more powerful than a data room when speaking to investors.”
+## Here’s how startup offers compare.
+| | Amplitude | PostHog | Mixpanel | LogRocket |
+| ------------------------------------ | -------------------------- | --------------------- | --------------------- | ----------------------- |
+| Eligibility limit | $10M raised 20 employees | $5M raised 2 yrs old | $8M raised 5 yrs old | Free plan only |
+| Duration | One year | One year | One year | 1,000 monthly sessions |
+| Included volume | 100M events/mo \~200k MTU | Usage-based | 80M events/mo | Usage-based |
+| Behavioral analytics | Included | Partial | Included | Partial |
+| Session Replay | Included | Included | Included | Included |
+| Experimentation & feature flags | Included | Partial | Not included | Not included |
+| AI natural-language queries (no SQL) | Included | Partial | Partial | Not included |
+| MCP server (Claude, Cursor, Copilot) | Included | Included | Included | Included |
+| Warehouse-native CDP & Activation | Included | Not included | Included | Not included |
+| AI anomaly detection & alerts | Included | Partial | Partial | Partial |
+| Unlimited seats | Included | Included | Not included | Not included |
+### Good questions
+###### Is it really free for a year?
+Yes. Qualifying startups receive one year of the Growth plan at no cost, with no credit card required. The offer includes up to 100 million events per month. See the year-two options above for what comes next.
+###### Do I apply before or after signing up?
+After. Create your free account first, then apply for the Startup Plan from inside your workspace. The application is built into the product - there's no separate form to chase down.
+###### How aggressive is the pricing after my free year?
+Sixty days before your year ends, we send a projected price based on your real usage - then we talk. Startup alumni keep discounts on Plus and Growth annual plans.
+###### If my startup doesn't reach PMF, can I stay free or renegotiate?
+Yes. You can drop to the free 2M-events/month plan anytime and keep your data and dashboards - no penalty, no lock-in. Still building toward PMF? Email scholarship\@amplitude.com to discuss extensions or adjust terms for founders who need more runway.
+###### How hard is it to switch?
+Most teams migrate in a day with our SDKs, templates and tracking guides. Cohort helps if you get stuck.
+###### Who qualifies?
+The standard offer is for startups with fewer than 20 employees and less than $10 million raised. Separate partner programs can have different eligibility requirements. If you're unsure whether you qualify, email scholarship\@amplitude.com.
+###### What are the limits?
+The Startups plan includes one year of Growth, metered at either 100 million events per month or 200,000 monthly tracked users (MTUs). These are alternative usage meters, not a fixed conversion between events and users. To request a switch between meters, email scholarship\@amplitude.com.
+###### How do I apply?
+Create a free Amplitude account, then complete the Startups application shown after signup. If it doesn't appear, go to Settings > Organization Settings > Plans & Billing and scroll down to the application. If you're already on a paid plan, see the [application instructions](https://amplitude.com/docs/admin/billing-use/plans-and-billing#apply) for your current plan.
+###### I use another tool like Mixpanel or PostHog. Can I migrate my data?
+Yes. Our migration guides cover moving from tools like Mixpanel, Heap, PostHog, Google Analytics, and more. Most teams are up and running in a day with our SDKs, templates, and tracking plans.
+###### Can I get this deal if I'm part of YC?
+We have a separate deal for YC folks - check out Bookface.
+###### What level of customer support do I get?
+Startup Plan teams get standard support plus our community and a dedicated startup success team for onboarding and best practices. Priority and enterprise SLAs are available once you move to a paid plan.
+## Sign up. Apply. You're in.
+Two minutes to a live workspace. Most applications are approved within hours. As soon as your account is created, you’ll be prompted to apply.
+[Get started](https://app.amplitude.com/signup?signUpSource=scholarship)

@@ -29,7 +29,7 @@ Frequently Asked Questions
 Who's eligible for Fly.io startup credits?
 Registered bootstrapped companies and startups backed by a VC or accelerator can apply. Angel or friends-and-family funding alone doesn't qualify for the venture-backed tier. See the tiers above for details. You must not have received Fly.io startup credits before.
 How do you verify my application?
-If you're bootstrapped, enter your company's EIN or local equivalent, such as a VAT number or company registration number. We check that the registered business name matches your website or product. If you're backed by a VC or accelerator, name them in the form. We may ask you to verify the backing.
+If you're bootstrapped, choose the country where your company is registered and enter its EIN or local equivalent, such as a VAT number or company registration number. We check that the registered business name matches your website or product. If you're backed by a VC or accelerator, name them in the form. We may ask you to verify the backing.
 What can I spend the credits on?
 Usage. Credits are added to your Fly.io organization and apply to usage across Machines, Sprites, Managed Postgres, volumes, and bandwidth. They don't cover support plans or Machine reservations, which are billed separately.
 Do the credits expire?

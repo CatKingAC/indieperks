@@ -1,0 +1,55 @@
+Search help center
+Notion helps companies move faster and extend runway by consolidating multiple tools into one workspace—docs, wiki, project management, and AI.
+Our Notion for Startups program offers eligible companies up to 6 months free of Notion’s Business Plan (which includes monthly AI credits ). Terms and conditions apply.
+Partner-affiliated startups: Get 6 months free on the Business Plan ( including monthly AI credits ). Request a code from your partner and include it in the application. See the full partner list and apply here .
+Non-partner startups: Get 3 months free on a new Business Plan ( including monthly AI credits ). Apply here .
+SMBs (including service-based businesses) or teams under 10 employees: Get 1 month free on a new Business Plan ( including monthly AI credits ). Apply here .
+How to use the offer
+If approved, we’ll email you to confirm the free Business Plan has been applied to your workspace. The upgrade takes effect right away, so you can start using Business Plan features immediately.
+Which offer can I receive?
+If you’re affiliated with one of our partners and meet the program requirements, you may be eligible for 6 months free of Notion’s Business Plan (including Notion AI). If you’re not affiliated with a partner but still meet the requirements, you may be eligible for 3 months free of the Business Plan (including Notion AI).
+If you’re an SMB (including service-based businesses) or have fewer than 10 employees , you may be eligible for a 1 month offer instead. This typically applies when a company doesn’t meet our startup eligibility criteria or we’re unable to fully verify startup status based on the information provided.
+Submit our form to check your eligibility.
+What are the program requirements?
+We offer different trial lengths depending on your eligibility and how you apply (partner-affiliated vs. non-partner). If you work with one of our partners and want to be considered for the 6 month offer, you must:
+Have a valid Notion domain .
+Provide a public company website and a company email address .
+Have fewer than 100 employees .
+Be a new, non-paying Notion customer (i.e., not currently on a paid plan).
+If you’re not affiliated with a partner , you may still qualify for a 3 month offer if you meet our startup eligibility criteria and we can verify your application details.
+If your company is an SMB (including service-based businesses) , has fewer than 10 employees , or we’re unable to fully verify startup eligibility based on the information provided, you may be eligible for a 1 month offer instead.
+Note: The 3 month and 6 month offers are intended for startups building scalable, tech-related products or services. Incomplete or unclear information (e.g., an inactive website, limited company presence, or insufficient business details) can also impact our ability to verify eligibility.
+Where can I get my partner’s key to redeem the 6 months?
+If you are a startup working with one of our partners, please reach out to your partner directly for their unique code and fill out this form .
+If you are still having issues locating the partner’s key, please reach out to [email protected] .
+If I work with more than one partner, can I redeem multiple offers?
+No, you can only redeem a Notion offer one time, even if you work with more than one of our partners. Startup offers may only be applied once and may not be used not in combination with any other offers or codes.
+Please visit our Terms and Conditions for more information.
+I submitted the form, but I haven't heard back yet.
+Please allow up to 3-5 business days for us to get back to you with an update! If you are working with one of our partners, reach out to them directly for their unique code.
+I'm already paying for a Notion plan and eligible for the discount. Can I get a refund?
+If you are already paying for a Notion plan, we won't be able to issue a refund for your previous invoices. The offer is only available to new, non-paying Notion customers.
+Can I apply my startup offer to an Enterprise Plan?
+No, the startup offer is only applicable to net new Business Plans, meaning you weren’t on a paid plan when granted the offer.
+What are your terms and conditions for redeeming startup offer?
+Our terms and conditions can be found here .
+How do I become a partner of Notion for Startups program?
+We work with more than a thousand VCs/accelerators, communities, and tech platforms around the world like AWS Activate, Stripe Atlas, Hubspot, Slack, Shopify, JP Morgan, and more. We offer their portfolio 6 months free of the Business plan. If interested, please fill out this form to apply as a partner.
+Once you've applied, our team will reach out to you within two to five business days if your company is a good fit for our program. Feel free to check out notion.com/startups for more info.
+Where can I find startup-related templates or resources?
+To get started, here are customized resources for startups:
+Startup in a box : Real Notion pages made by startups for startups. It’s organized by stages of a company so you can quickly reference what’s most relevant for you.
+Notion Champions : Learn and swap best practices from the community as you implement Notion for your team, get early access to beta features, and more.
+Notion Academy : Watch video-based tutorials on how to custom build workflows for your team.
+Why did I receive a 1 month trial instead of 3 or 6 months?
+You received a 1 month trial because either:
+You have under 10 employees – SMBs with fewer than 10 employees receive our 1 month trial offer, or
+You're an SMB or service-based business rather than a startup, or
+We couldn't fully verify your startup status with the information provided in your application
+The 3 month and 6 month offers are designed specifically for startups building scalable tech-related products or services. SMBs, service-based businesses, consultancies, agencies, and companies under 10 employees receive the 1 month trial.
+You may have also received a 1 month trial if one or more of the following apply:
+Inactive or incomplete website: Your website appears to be a domain parking page, shows errors, or doesn't clearly describe your business
+Limited business presence: Only personal social media profiles were provided instead of company pages
+Insufficient information: Not enough details were available to verify your business legitimacy
+Solo applicant: The application suggests a single individual rather than a company
+Up next Learn how you can trial Notion's paid plans.

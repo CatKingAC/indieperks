@@ -1,0 +1,148 @@
+Linear for startups
+Plan, build, and scale your product with a shared system
+designed for fast-moving teams and AI agents.
+Get started Become a partner
+One system for
+product work
+Your team and your agents take work from first idea to shipped code together, with the context behind every decision carried the whole way.
+Capture context across your stack
+Customer requests, support tickets, and product feedback stream from integrations into Linear so you can build with context at hand.
+Plan from idea to launch
+Write specs with Linear Agent based on your context and codebase. Pull in information from other tools by adding their MCP servers.
+Agents drive work forwards
+Delegate your issues to agents and coding tools. Linear keeps context, decisions, and follow-ups connected for the team.
+Review and ship in context
+Review PRs and agent output alongside the issue, project, and customer signal behind every change.
+Built to scale
+with you
+From foundation models to supersonic jets, the
+world’s most ambitious products are planned,
+built, and shipped with Linear.
+80%
+of the fastest growing software companies run on Linear
+66%
+of the top AI startups
+use Linear
+Linear was the only piece of software in this domain where engineers actually enjoyed using it and keeping it updated.
+Gabriel Peal · Staff Software Engineer
+The way we decide whether something actually gets fixed is if it’s an issue in Linear.
+Andrew Milich · Head of Engineering
+Linear helps us be action biased. We’ve been using it since day one.
+Nik Koblov · Head of Engineering
+Linear was the only piece of software in this domain where engineers actually enjoyed using it and keeping it updated.
+Gabriel Peal · Staff Software Engineer
+The way we decide whether something actually gets fixed is if it’s an issue in Linear.
+Andrew Milich · Head of Engineering
+Linear helps us be action biased. We’ve been using it since day one.
+Nik Koblov · Head of Engineering
+Linear powers over 50,000 product teams. From ambitious startups to major enterprises.
+Customer stories →
+Become a startup
+program partner
+Linear partners with venture capital firms, startup accelerators, and communities to provide dedicated offers to the startups they support.
+Dedicated partner link after approval
+No codes to manage or distribute
+Eligible startups redeem directly with Linear
+Thanks, we’ll be in touch.
+We’ll review your application and reach out about becoming a Linear startup program partner.
+a16z
+Accel
+Sequoia
+Index Ventures
+Kleiner Perkins
+NEA
+General Catalyst
+Greylock
+Bessemer Venture Partners
+Thrive Capital
+First Round Capital
+Redpoint Ventures
+CRV
+Initialized
+Felicis
+Lux Capital
+Bain Capital Ventures
+8VC
+FirstMark
+500 Global
+Techstars
+Antler
+STATION F
+Founders Factory
+On Deck
+South Park Commons
+Neo
+AI2 Incubator
+Stripe Atlas
+Mercury
+Brex
+Clerky
+Ramp
+Point Nine
+Seedcamp
+LocalGlobe
+Creandum
+Cherry Ventures
+Speedinvest
+Project A
+HV Capital
+Octopus Ventures
+firstminute capital
+Kima Ventures
+La Famiglia
+Lifeline Ventures
+Molten Ventures
+Visionaries Club
+Madrona Ventures
+Forum Ventures
+Peak XV
+Z47
+Nexus Venture Partners
+Kae Capital
+3one4 Capital
+Titan Capital
+Blackbird Ventures
+Airtree
+Square Peg
+Startmate
+Icehouse Ventures
+Latitud Ventures
+VentureFriends
+Pear VC
+Startup Wise Guys
+Le Wagon
+10x Founders
+13books
+13books Capital
+1752vc
+2080 Ventures
+20VC
+360 Capital
+40Jemz Ventures
+50 Partners
+6AM Accelerator
+7percent Ventures
+886 Studios
+Can’t find your partner? Ask them to join the Linear startup program .
+Questions
+and answers
+What’s included in the Linear startup program?
+The Linear startup program is designed to help early-stage startups discover a better, faster way to build and ship great products. Startups affiliated with a partner in Linear’s startup program receive free access to Linear’s Business plan .
+Who is eligible?
+To redeem the offer you must be affiliated with an official Linear partner . The offer is only valid for non-paying Linear users with less than 50 employees.
+I’m not affiliated with a Linear partner, can I still apply?
+Only companies affiliated with an official Linear partner can participate in the program. Linear does, however, offer a generous free plan that includes all major features, allows unlimited workspace members, and 250 issues (plus unlimited archived issues). If your investor is not part of the program and you think they should be, ask them to apply .
+Our company is larger than 50 employees, can I still apply?
+The Linear startup program is designed for early-stage startups. Only companies with fewer than 50 employees are eligible to participate. If your company is larger, please contact our sales team .
+What if I don’t see my partner?
+You can see all participating partners of the Linear startup program on this page . If your partner is not part of the program, you can ask them to apply to become a partner .
+Can I ask my investor or accelerator to apply?
+Yes. Ask your investor or accelerator to fill out this form to apply to become a Linear partner and we’ll get back to you.
+How do I redeem through a partner?
+Follow the redemption link provided by your partner, or enter your partner code when prompted. You need to be an admin of your Linear workspace and logged into your account to redeem the offer.
+What happens when the free period ends?
+When your discount period ends, your Business subscription automatically renews at the standard rate unless you switch plans or cancel beforehand.
+I have more questions
+Please contact our support team .
+How can I apply?
+To apply, ask your partner for their dedicated partner link and follow it to redeem the offer. If your team already uses Linear, you’ll need to be a workspace admin to redeem.

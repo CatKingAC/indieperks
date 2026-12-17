@@ -30,6 +30,7 @@ Unlimited custom dashboards
 Unlimited metric alerts with anomaly detection
 Advanced quota management
 SAML + SCIM support
+BAA for HIPAA workloads
 start trial
 Enterprise
 Custom
@@ -155,6 +156,9 @@ Yes
 SAML + SCIM support
 Yes
 Yes
+BAA
+Yes
+Yes
 Technical account manager
 Yes
 Dedicated customer support
@@ -167,6 +171,7 @@ Insights lookback
 Metric alerts with anomaly detection
 Advanced quota management
 SAML + SCIM support
+BAA
 Technical account manager
 Dedicated customer support
 Estimate your monthly cost

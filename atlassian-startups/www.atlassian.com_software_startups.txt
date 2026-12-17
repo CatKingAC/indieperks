@@ -1,0 +1,95 @@
+Eligible startups can get the Premium edition of our products for $0 for 12 months for up to 50 users. Conditions apply. Learn more
+ATLASSIAN FOR STARTUPS
+$0 for 12 months
+Give your team and agents the context to work together and the confidence to move fast, from MVP to IPO.
+Apply today
+From MVP to IPO
+Powered by Rovo, AI that knows your business, let nothing fall through the cracks. Streamline work and smash your goals with Atlassian for Startups.
+Supercharge
+Plan and track
+Collaborate
+Service & Ops
+Discover
+Code, deploy, and improve
+Scale smarter, not harder, with Rovo as your AI teammate
+Your AI teammate never stops! Effortlessly search across all your apps, automate complex tasks, and build custom agents for your workflows.
+Up to 50 seats
+Video not supported.
+Plan and track work with the #1 project management tool used by agile teams
+Track work and automate tasks to focus on building cool s#!t.
+Up to 50 seats
+Video not supported.
+Collaborate anywhere, keep everyone on the same page, and accelerate productivity
+Bring your big ideas to life and connect your team's work to expedite tasks.
+Up to 50 seats
+Collaborate anywhere and share AI-powered videos to boost productivity.
+Up to 50 seats
+Video not supported.
+Deliver fast, reliable support that scales with your startup
+Support employees and keep critical services running as your company grows.
+Up to 10 seats
+Deliver smarter customer service with complete context and improve with every interaction.
+Up to 10 seats
+Video not supported.
+From ideas to impact, build what matters
+Capture ideas, prioritize, and align everyone with product roadmaps.
+Up to 10 creator seats and unlimited contributor seats
+Video not supported.
+Empower engineers. Spark developer joy.
+Manage git repositories, collaborate on code, and automate your CI/CD with AI.
+Up to 50 seats
+Video not supported.
+Trusted by top VCs around the world
+“ I've interviewed a thousand of the best founders in the last decade. The single commonality of the best teams is speed. The fastest and best companies run on Atlassian because it is the best. ” Harry Stebbings
+Founder
+“ I've seen, and helped build, iconic tech companies. Atlassian is where a lot of the real work happens. The Atlassian platform and apps are the backbone that takes teams from messy startup to legendary public company. ” Joff Redfern
+Partner
+“ We back teams that ship. Atlassian keeps those teams aligned, moving fast, and scaling without process pain. ” Enrique Salem
+Partner
+“ Startups that use Atlassian’s tools often have more sophisticated, collaborative workflows that empower them to consistently ship better products and deliver more value to their customers. ” Rich Wong
+General Partner
+“ Early-stage startups that run on Atlassian’s apps don’t just move faster, they build resilient workflows that help them scale from first non-founder hire to global team. ” Andrew Chen
+General Partner
+Used by startups around the world
+“ Tracking features for a rich AI application like Tabnine is very challenging. Using Jira Product Discovery, we connected our entire workflow from discovery to delivery, helping us significantly accelerate feature delivery. ” Eran Yahav
+Co-founder and CTO
+FAQ
+Which products do I get?
+With Atlassian for Startups, you get:
+Jira Premium – Sprint planning, agile development, async collaboration; up to 50 seats
+Confluence Premium – Startup templates (business plans, competitive, team health, etc) and knowledge management; up to 50 seats
+Loom Business + AI – Screen recording tool with advanced video editing; up to 50 seats
+Service Collection – Lightweight, flexible service management for scaling teams and personalized, cross-functional support; up to 10 seats
+Product Collection - Bring together customer insights, product prioritization, and delivery into one place to build with confidence; up to 10 creator seats and unlimited contributor seats
+Bitbucket Premium – SCM + CI/CD pipelines; up to 50 seats
+Atlassian Marketplace apps are not currently included in the Atlassian for Startups offer.
+The list of products may be modified over time. The Cloud products provided under this program are considered “Free or Beta Products” under Section 17 of the Atlassian Customer Agreement .
+Is my company eligible for Atlassian for Startups?
+Your company must meet all of the following criteria to be eligible for Atlassian for Startups:
+Your company is not an existing Atlassian paid customer
+VC funded or associated with a partner accelerator and/or incubator
+Have not raised more than US$10 million in external funding
+If your company meets the criteria above, you are eligible to apply for Atlassian for Startups and, if approved, you get included Atlassian Cloud products for $0 for 12 months for up to 50 users, except for Jira Product Discovery, which includes 10 free creator users and unlimited contributors.
+How do you verify applications?
+Our team reviews every application to confirm accuracy and eligibility. If we have questions about your application, our team will reach out via email. You may be asked to provide additional information in order to verify eligibility, such as proof of funding (e.g., Crunchbase or Pitchbook profile).
+What is the duration of the Atlassian for Startups program?
+Atlassian for Startups is an ongoing program and each eligible startup can enroll for one 12-month period.
+What should I expect at the end of the 12-month Atlassian for Startups period?
+Before the end of your 12-month offer period, you will have the option to renew or cancel any of the Atlassian for Startups products you are using at that time.
+What happens if I need to add more seats before the end of 12-month program?
+If you need to expand beyond the 50-user maximum (or for Service Collection or Jira Product Discovery specifically, the 10-user maximum), you will need to upgrade to a paid version of the app(s).
+For example, if you are using Confluence Premium as part of Atlassian for Startups, and you want to grow from 50 users to 75 users, you will receive an annual quote for the 51-100 user tier for Confluence Premium.
+For more general pricing inquiries, we encourage you to explore Atlassian’s Cloud Pricing Calculator .
+Is Usage-Based Pricing (UBP) applicable to Atlassian for Startups customers?
+Yes, in certain situations Usage-Based Pricing (UBP) is applicable to Atlassian for Startups customers.
+Fore more details about UBP, please see:
+https://www.atlassian.com/resources/usage
+https://support.atlassian.com/subscriptions-and-billing/docs/usage-charges-and-billing/
+https://www.atlassian.com/licensing/usage-based-pricing#how-allowances-work
+Are there other helpful Atlassian resources for startups?
+Yes! Building a startup is hard. Don’t go through it alone. Our Startups group on the Atlassian Community is a great place to network with and learn from others. Connect with like-minded folks for inspiration and support.
+You also get access to the Atlassian for Startups Customer Success team. They’ll help you get quickly started with our products and unlock value throughout the 12-month program.
+How can I share the Atlassian for Startups offer with my portfolio companies?
+If you are a VC, incubator or accelerator and would like to share the Atlassian for Startups offer with your portfolio companies, please email startups@atlassian.com and the Atlassian for Startups team will coordinate enablement content specific for your organization.
+What terms and conditions govern this program?
+If you are accepted into this program, the Atlassian Customer Agreement will govern your usage of the Atlassian Cloud products. The Cloud products provided under this program are considered “Free or Beta Products” under Section 17 of the Atlassian Customer Agreement.

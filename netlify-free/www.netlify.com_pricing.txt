@@ -29,6 +29,9 @@ Pick your level of credits.
 $ 20 See pricing in your dashboard / month with
 unlimited members
 Everything in Personal, plus:
+Monthly credits from plan
+Unused credits on paid tiers roll over for one month.
+How tiers work
 Share settings and secrets as a team
 Look back a month to fix what broke
 Work at the same time without waiting
