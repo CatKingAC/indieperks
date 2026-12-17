@@ -20,7 +20,7 @@ export const CATEGORIES = {
   payments: { en: 'Payments & app stores', zh: '收款和应用商店' },
   legal: { en: 'Legal, tax & accounting', zh: '法律和财税' },
   accelerator: { en: 'Accelerators', zh: '加速器' },
-  // Used by SaaS tool deals (kind: saas) only
+  // Used by SaaS tool deals (kind: saas) only; the build fails if another kind uses them (they link to /saas/)
   productivity: { en: 'Docs & whiteboards', zh: '文档和白板' },
   customer: { en: 'Customer support', zh: '客服' },
   analytics: { en: 'Product analytics', zh: '产品分析' },

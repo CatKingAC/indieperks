@@ -698,11 +698,11 @@ function guidePage(slug, lang) {
   const other = g.other ?? Object.keys(GUIDES).find((k) => k !== slug && !GUIDES[k].other);
   let i = 0;
   const grid = (items, hl = 'h3') => `<div class="grid">${items.map((o) => card(o, i++, lang, hl)).join('\n')}</div>`;
-  const sec = (h, inner) => `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${esc(h)}</h2>${inner}`;
+  const sec = (h, inner, id) => `<h2 class="sec reveal"${id ? ` id="${id}"` : ''}><span class="mono" aria-hidden="true">// </span>${esc(h)}</h2>${inner}`;
   const groups = g.kind === 'credits'
     ? sec(c.self, grid(list.filter((o) => o.self_apply))) + (list.some((o) => o.self_apply == null) ? sec(c.vc, grid(list.filter((o) => o.self_apply == null))) : '')
     : Object.entries(CATEGORIES).map(([k, v]) => [k, v, list.filter((o) => o.category === k)]).filter(([, , l]) => l.length)
-      .map(([k, v, l]) => sec(v[lang], grid(l)) + (CAT_HUBS[k] ? '' : `<p class="mono small"><a href="${p}/c/${k}/">${esc(CAT_TITLES[lang][k])} →</a></p>`)).join('');
+      .map(([k, v, l]) => sec(v[lang], grid(l), k) + (CAT_HUBS[k] ? '' : `<p class="mono small"><a href="${p}/c/${k}/">${esc(CAT_TITLES[lang][k])} →</a></p>`)).join('');
   // Counts match the cards shown below: self-apply entries, and entries whose official page doesn't say
   const nSelf = list.filter((o) => o.self_apply).length;
   const n = g.kind === 'credits' ? nSelf : list.length;
@@ -973,7 +973,7 @@ function alternativesPage(o, lang) {
 ${rows.map((x, i) => row(x, i === 0)).join('\n')}
 </tbody></table></div>
 <p class="muted">${zh ? '“—”表示我们这里还没有记录，“页面没写”表示官方页面没有说明。第一行是本页的对比对象；后面的顺序是：没有地区限制的在前，其中超额不扣钱的排最前。每个名字都链接到详情页，里面有具体额度、要注意的坑和官方来源。' : 'A dash means we have not recorded it here; "Not stated" means the official page is silent. The first row is the service this page is about. After it, entries without a regional restriction come first, and among those the ones that never charge. Each name links to its page with the exact limits, the gotchas and the official sources.'}</p>
-<p class="actions"><a class="btn ghost" href="${p}/o/${o.id}/">${esc(zh ? `${v.name} 详情` : `${v.name} in detail`)}</a><a class="btn ghost" href="${p}${catPath(o.category)}">${esc(t.catTitle(catLabel, o.category))}</a></p>
+<p class="actions"><a class="btn ghost" href="${p}/o/${o.id}/">${esc(zh ? `${v.name} 详情` : `${v.name} in detail`)}</a><a class="btn ghost" href="${catCrumb(o.category, lang).path}">${esc(CAT_HUBS[o.category] ? catCrumb(o.category, lang).label : t.catTitle(catLabel, o.category))}</a></p>
 ${ld({ '@context': 'https://schema.org', '@type': 'ItemList', name: h1, itemListElement: alts.map((x, k) => ({ '@type': 'ListItem', position: k + 1, url: `${SITE}${p}/o/${x.id}/`, name: view(x, lang).name })) })}
 ${breadcrumbs([[t.home, `${p}/`], [zh ? '免费替代方案对比' : 'Free alternatives, compared', `${p}/alternatives/`], [h1, `${p}/alternatives/${o.id}/`]])}`;
   return layout({ lang, title, description: desc, path: `/alternatives/${o.id}/`, body, active: 'perks' });
@@ -1198,7 +1198,7 @@ ${faq(o, v, lang)}
 </details>
 ${ALTERNATIVES[o.id] ? `<p class="mono small"><a href="${p}/alternatives/${o.id}/">${esc(t.altLink(ALTERNATIVES[o.id][0]))}</a></p>` : ''}
 <p class="actions"><a class="btn" href="${issueUrl}">${t.report}</a><a class="btn ghost" href="${editUrl}">${t.edit}</a></p>
-${related.length ? `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${t.related}: <a href="${p}${catPath(o.category)}">${esc(catLabel)}</a></h2><ul class="related">${related.map((r) => `<li><a href="${p}/o/${r.id}/">${esc(view(r, lang).name)}</a> <span class="muted">${esc(view(r, lang).summary)}</span></li>`).join('')}</ul>` : ''}
+${related.length ? `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${t.related}: <a href="${p}${catPath(o.category)}${CAT_HUBS[o.category] && GUIDES[CAT_HUBS[o.category]] ? `#${o.category}` : ''}">${esc(catLabel)}</a></h2><ul class="related">${related.map((r) => `<li><a href="${p}/o/${r.id}/">${esc(view(r, lang).name)}</a> <span class="muted">${esc(view(r, lang).summary)}</span></li>`).join('')}</ul>` : ''}
 ${ld({ '@context': 'https://schema.org', '@type': 'WebPage', name: v.name, description: v.summary, inLanguage: HTML_LANG[lang], dateModified: offerUpdated(o), url: `${SITE}${p}/o/${o.id}/`, isPartOf: { '@type': 'WebSite', name: 'IndiePerks', url: `${SITE}/` } })}
 ${breadcrumbs([[t.home, `${p}/`], [crumb.label, crumb.path], [v.name, `${p}/o/${o.id}/`]])}`;
   const title = t.offerTitle(v.name, o.kind);
@@ -1743,9 +1743,17 @@ const REMOVED = {
   'vercel-startups': 'hosting',
   'zendesk-startups': 'customer',
 };
+// Every entry in a hubbed category must be listed on its hub, or its breadcrumb would point at a page without it
+for (const o of offers) {
+  const hub = CAT_HUBS[o.category];
+  if (hub && !(GUIDES[hub] ? o.kind === GUIDES[hub].kind : LISTS[hub].filter(o))) {
+    throw new Error(`${o.id}: category ${o.category} sends readers to /${hub}/, which doesn't list this entry (move it to another category, or give the category its own page again)`);
+  }
+}
 const removedRedirects = [
   ...Object.entries(REMOVED).flatMap(([id, cat]) => [`/o/${id}/ ${catPath(cat)} 301`, `/zh/o/${id}/ /zh${catPath(cat)} 301`]),
-  ...Object.keys(CAT_HUBS).flatMap((cat) => [`/c/${cat}/ ${catPath(cat)} 301`, `/zh/c/${cat}/ /zh${catPath(cat)} 301`]),
+  // With and without the trailing slash: the page is gone, so the assets layer no longer adds the slash itself
+  ...Object.keys(CAT_HUBS).flatMap((cat) => [`/c/${cat}/`, `/c/${cat}`].flatMap((from) => [`${from} ${catPath(cat)} 301`, `/zh${from} /zh${catPath(cat)} 301`])),
 ].join('\n');
 
 // Old /notes/ URLs (the blog's first name) redirect permanently to /blog/.
