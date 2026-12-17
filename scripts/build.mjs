@@ -44,7 +44,7 @@ const CAT_TITLES = {
     payments: 'Lower app store fees and no-fee banking for indie developers',
     legal: 'Free legal templates, mentoring and accounting for founders',
     accelerator: 'Startup accelerators indie founders can apply to',
-    productivity: 'Startup deals on Notion, Miro and other team tools',
+    productivity: 'Startup deals on team tools: Notion and Miro',
     customer: 'Startup discounts on customer support tools',
     analytics: 'Product analytics startup programs',
   },
@@ -58,7 +58,7 @@ const CAT_TITLES = {
     payments: '应用商店降佣和免月费企业账户：独立开发者收款',
     legal: '免费法律模板、创业导师和记账工具',
     accelerator: '独立开发者可以申请的创业加速器',
-    productivity: 'Notion、Miro 等团队工具的创业优惠',
+    productivity: '团队工具创业优惠：Notion 和 Miro',
     customer: '客服工具的创业折扣',
     analytics: '产品分析工具的创业优惠',
   },
@@ -70,16 +70,16 @@ const CAT_LEDES = {
     payments: (n) => `${n} entries on getting paid: lower app store fees, business accounts and payment tools, each with who can use it and the date it was last checked against the official page.`,
     legal: (n) => `${n} free legal, mentoring and accounting resources, each with who can use it and the date it was last checked against the official page.`,
     accelerator: (n) => `${n} accelerators you can apply to directly, with what they invest or offer, where they run, and the date each was last checked against the official page.`,
-    productivity: (n) => `${n} startup programs for docs, wikis, whiteboards and project management tools, each with the deal, who qualifies and the date it was last checked against the official page.`,
-    customer: (n) => `${n} startup discounts on CRM and customer support software, each with the deal, who qualifies and the date it was last checked against the official page.`,
+    productivity: (n) => `${n === 1 ? '1 startup program' : `${n} startup programs`} for docs, wikis and whiteboards, each with the deal, who qualifies and the date it was last checked against the official page.`,
+    customer: (n) => `${n === 1 ? '1 startup discount' : `${n} startup discounts`} on customer messaging and support software, each with the deal, who qualifies and the date it was last checked against the official page.`,
     analytics: (n) => `${n} product analytics startup ${n === 1 ? 'program' : 'programs'}, with the deal, who qualifies and the date it was last checked against the official page.`,
   },
   zh: {
     payments: (n) => `共 ${n} 条和收款有关的资源：应用商店降佣、企业账户和收款工具，每条都写明适用对象和最近一次对照官方页面核实的日期。`,
     legal: (n) => `共 ${n} 条免费的法律、导师和记账资源，每条都写明适用对象和最近一次对照官方页面核实的日期。`,
     accelerator: (n) => `共 ${n} 个可以直接申请的加速器，写明投资条款或提供的支持、举办地点，以及最近一次对照官方页面核实的日期。`,
-    productivity: (n) => `共 ${n} 个文档、知识库、白板和项目管理工具的创业优惠，每条都写明优惠内容、申请条件和最近一次对照官方页面核实的日期。`,
-    customer: (n) => `共 ${n} 个 CRM 和客服软件的创业折扣，每条都写明优惠内容、申请条件和最近一次对照官方页面核实的日期。`,
+    productivity: (n) => `共 ${n} 个文档、知识库和白板工具的创业优惠，每条都写明优惠内容、申请条件和最近一次对照官方页面核实的日期。`,
+    customer: (n) => `共 ${n} 个客户沟通和客服软件的创业折扣，每条都写明优惠内容、申请条件和最近一次对照官方页面核实的日期。`,
     analytics: (n) => `共 ${n} 个产品分析工具的创业优惠，写明优惠内容、申请条件和最近一次对照官方页面核实的日期。`,
   },
 };
@@ -143,7 +143,7 @@ const T = {
     share: 'share:', copy: 'copy link', copied: 'copied ✓', allPosts: '← all posts', enOnly: 'English',
     aboutTitle: 'About & contributing',
     aboutDesc: 'How IndiePerks tracks cloud credits and free tiers for indie developers, how the data is verified every day, and how to contribute.',
-    offerTitle: (name, kind) => (kind === 'credits' ? fitTitle([`How to apply for ${shortName(name)}: eligibility and credits`, `${shortName(name)}: how to apply and who qualifies`, `${shortName(name)}: how to apply`]) : kind === 'saas' ? `${name}: the startup deal and who qualifies` : kind === 'support' ? `${name}: who can get it and how` : `${name}: free tier limits and rules`),
+    offerTitle: (name, kind) => (kind === 'credits' ? fitTitle([`How to apply for ${name}: eligibility and credits`, `${name}: how to apply and who qualifies`, `${name}: how to apply`, `How to apply for ${shortName(name)}: eligibility and credits`, `${shortName(name)}: how to apply`]) : kind === 'saas' ? `${name}: the startup deal and who qualifies` : kind === 'support' ? `${name}: who can get it and how` : `${name}: free tier limits and rules`),
     offerDesc: (v, o) => {
       const base = `${/[.!?]$/.test(v.summary) ? v.summary : `${v.summary}.`} Verified ${o.last_verified}.`;
       const full = `${base} ${o.self_apply ? 'You can apply on your own.' : o.self_apply === false ? 'Needs a VC or accelerator referral.' : ''}`.trim();
@@ -585,7 +585,7 @@ function saasBand(lang) {
 // Title and description helpers: drop a parenthetical program name, pick the first title that fits, clip on a word
 const shortName = (name) => name.replace(/\s*[(（][^)）]*[)）]\s*/g, ' ').trim();
 const fitTitle = (options) => options.find((x) => x.length <= 65) ?? options[options.length - 1];
-const clip = (text, max) => (text.length <= max ? text : `${text.slice(0, max - 1).replace(/[\s,;:]+\S*$/, '')}…`);
+const clip = (text, max) => (text.length <= max ? text : `${text.slice(0, max).replace(/[\s,;:]+\S*$/, '')}…`);
 const META_ISSUES = [];
 
 const GUIDES = {
@@ -594,7 +594,7 @@ const GUIDES = {
     en: {
       title: 'Startup credits without a VC: what you can apply for and how',
       h1: 'Startup credits you can apply for without a VC',
-      desc: (n) => `${n} cloud, database and AI startup credit programs open to founders without VC backing: how to apply, who qualifies, and what happens when the credits run out.`,
+      desc: (n) => `${n} cloud, database and AI startup credit programs you can apply for without a VC: how to apply, who qualifies, and what happens when the credits run out.`,
       lede: (n, u) => `Cloud providers hand out startup credits to win you early. ${n} of the programs below say on their official page that bootstrapped and indie founders can apply directly${u ? `. For the other ${u}, the official page doesn't say either way` : ''}. Programs that only take VC or accelerator referrals aren't listed. Every entry links to the official page and shows the date we last checked it.`,
       self: 'Apply on your own', vc: "Official page doesn't say who can apply",
       howH: 'How to apply for startup credits',
@@ -610,7 +610,7 @@ const GUIDES = {
     zh: {
       title: '独立开发者创业优惠：不靠风投也能申请的云额度和申请方法',
       h1: '不靠风投也能申请的创业额度',
-      desc: (n) => `共 ${n} 个不需要风投背书也能申请的云服务、数据库和 AI 创业扶持项目，附申请方法、申请条件和额度用完后的规则。`,
+      desc: (n) => `共 ${n} 个不需要风投背书、可以自己申请的云服务、数据库和 AI 创业扶持项目，附申请方法、申请条件和额度用完后的规则。`,
       lede: (n, u) => `各家云厂商都用创业额度来吸引早期团队。下面有 ${n} 个项目的官方页面写明自筹资金的独立开发者可以直接申请${u ? `，另外 ${u} 个官方页面没写清楚` : ''}。只接受风投或孵化器推荐的项目不收录。每一条都链接到官方页面，并写明最近一次核实的日期。`,
       self: '可以自己申请', vc: '官方页面没写能否自己申请',
       howH: '创业额度怎么申请',
@@ -688,7 +688,7 @@ const GUIDES = {
       howH: '申请前先看',
       how: [
         '大多数只限新客户。付费之后通常就申请不了了，所以升级之前先看有没有优惠。',
-        '这里的项目都可以自己直接申请。有些通过投资机构或加速器等合作方能拿到更大的优惠，条目里写的是自己申请能拿到的那一档。',
+        '这里的项目都可以自己直接申请。有些通过投资机构或加速器等合作方能拿到更大的优惠，条目里会写明自己申请能拿到哪一档。',
         '看清楚优惠结束后会怎样。很多计划会按原价从绑定的卡自动续费，提前一个月设个提醒。',
         '逐年递减的折扣（比如 Intercom）按整个周期计算，便宜的是第一年。',
       ],
@@ -712,17 +712,18 @@ function guidePage(slug, lang) {
     ? sec(c.self, grid(list.filter((o) => o.self_apply))) + (list.some((o) => o.self_apply == null) ? sec(c.vc, grid(list.filter((o) => o.self_apply == null))) : '')
     : Object.entries(CATEGORIES).map(([k, v]) => [k, v, list.filter((o) => o.category === k)]).filter(([, , l]) => l.length)
       .map(([k, v, l]) => sec(v[lang], grid(l)) + `<p class="mono small"><a href="${p}/c/${k}/">${esc(CAT_TITLES[lang][k])} →</a></p>`).join('');
-  const nSelf = list.filter((o) => o.self_apply && o.status === 'active').length;
+  // Counts match the cards shown below: self-apply entries, and entries whose official page doesn't say
+  const nSelf = list.filter((o) => o.self_apply).length;
   const n = g.kind === 'credits' ? nSelf : list.length;
   const body = `<p class="crumbs mono"><a href="${p}/">~/perks</a> / <b>${slug}</b></p>
 <h1 class="page-title">${esc(c.h1)}</h1>
-<p class="lede">${esc(c.lede(n, g.kind === 'credits' ? list.filter((o) => o.self_apply == null && o.status === 'active').length : 0))}</p>
+<p class="lede">${esc(c.lede(n, g.kind === 'credits' ? list.filter((o) => o.self_apply == null).length : 0))}</p>
 ${sec(c.howH, `<ol class="bullets steps">${c.how.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>`)}
 ${groups}
 <p class="lede">${esc(c.other)} <a href="${p}/${other}/">${esc(c.otherLink)}</a>.</p>
 ${ld({ '@context': 'https://schema.org', '@type': 'ItemList', name: c.h1, itemListElement: list.map((o, k) => ({ '@type': 'ListItem', position: k + 1, url: `${SITE}${p}/o/${o.id}/`, name: view(o, lang).name })) })}
 ${breadcrumbs([[t.home, `${p}/`], [c.h1, `${p}/${slug}/`]])}`;
-  return layout({ lang, title: c.title, description: c.desc(list.length), path: `/${slug}/`, body, active: 'perks' });
+  return layout({ lang, title: c.title, description: c.desc(n), path: `/${slug}/`, body, active: 'perks' });
 }
 
 // ---------- filtered lists ----------
@@ -1798,11 +1799,11 @@ ${Object.entries(ALTERNATIVES).map(([id, [label]]) => `- [Free alternatives to $
 `);
 
 const htmlCount = pages.reduce((n, pg) => n + pg.langs.length, 0);
+if (META_ISSUES.length) throw new Error(`Overlong titles or descriptions:\n  ${META_ISSUES.join('\n  ')}`);
 for (const { path, spec } of ogJobs) {
   const file = join(DIST, ...path.split('/').filter(Boolean));
   mkdirSync(join(file, '..'), { recursive: true });
   writeFileSync(file, await renderOg(spec));
 }
 console.log(`✓ rendered ${ogJobs.length} OG images`);
-if (META_ISSUES.length) throw new Error(`Overlong titles or descriptions:\n  ${META_ISSUES.join('\n  ')}`);
 console.log(`✓ built ${htmlCount} indexable pages into dist/ (${offers.length} offers, ${Object.keys(CATEGORIES).length} categories, ${posts.en.length} posts, ${LANGS.length} languages)`);

@@ -39,6 +39,8 @@ No VC, no accelerator, no referral code.
 
 ## Credits that need a VC or partner
 
+_Update, December 16: IndiePerks now lists only programs you can apply to yourself, so the programs below are no longer on the site._
+
 Worth knowing if you're raising, otherwise skip: Vercel (up to $30K), Render (needs $25K+ seed), Fly.io (up to $15K), GitHub for Startups ($10K), OpenAI (referral code only) and Supabase ($300, through AWS Activate).
 
 ## The best long-term free tiers
