@@ -22,7 +22,9 @@ sources:
 - url: https://www.alibabacloud.com/ja/startup/terms-and-conditions
   note: program terms
   note_zh: 项目条款
-last_verified: 2026-12-11
+last_verified: 2026-12-17
+changes:
+- {date: 2026-12-17, note: "The page's temporary-closure notice was removed and a 'Register Now' survey link was added, so applications appear to be open again.", note_zh: "页面移除了暂缓申请的提示，并新增“立即注册”问卷链接，申请似乎已重新开放。"}
 zh:
   name: 阿里云国际站创业扶持计划
   summary: 最高 12 万美元云额度，外加最多 20 亿 Model Studio（通义千问）免费 token，网页表单申请
