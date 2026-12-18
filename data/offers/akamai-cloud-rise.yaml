@@ -23,6 +23,8 @@ gotchas:
 url: https://www.akamai.com/cloud/start-ups/rise
 sources:
 - url: https://www.akamai.com/cloud/start-ups/rise
+  watch: false
+  watch_note: akamai.com returns HTTP 403 to the watch bot; check by hand
 last_verified: 2026-12-16
 zh:
   summary: 第一年最多 12 万美元 Akamai Cloud（Linode）额度，第二、三年享折扣价；不要求有风投
