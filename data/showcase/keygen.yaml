@@ -1,6 +1,7 @@
 id: keygen
 name: Keygen
 url: https://keygen.sh
+maker: ezekg
 category: payments
 summary: Software licensing and distribution API. Issue license keys, check activations and ship releases to licensed users.
 summary_zh: 软件授权和分发 API：签发许可证密钥、校验激活，把版本发给已授权的用户。

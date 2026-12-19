@@ -2,6 +2,7 @@ id: healthchecks
 name: Healthchecks.io
 url: https://healthchecks.io
 repo: https://github.com/healthchecks/healthchecks
+maker: cuu508
 category: analytics
 summary: Cron job monitoring. Your job pings a URL when it runs, and you get an alert when a ping is late or missing.
 summary_zh: 定时任务监控。任务每次运行时请求一个网址，没按时请求就给你发告警。

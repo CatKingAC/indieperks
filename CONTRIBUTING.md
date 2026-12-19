@@ -105,7 +105,7 @@ plan or discount disappears, are removed.
 - Links to showcase products, makers and repos carry `rel="ugc"` (user-generated content), as Google recommends for
   links that users submit. Don't submit an entry for the backlink.
 - `editor_pick: true` is set by maintainers only, for tools a maintainer has used and vouches for. Those entries show
-  `#editor-pick` and their product link is a normal followed link. CI flags a pull request from anyone else that sets
+  `#editor-pick`, are listed first, and their product link is a normal followed link. CI flags a pull request from anyone else that sets
   the flag or changes or removes a picked entry, and a maintainer reviews every pull request.
 - The showcase is free and there are no paid placements. If paid or sponsored placements are ever added, their links
   must use `rel="sponsored"`.
@@ -145,8 +145,8 @@ Run `npm run validate` before opening the pull request.
   "Listed on IndiePerks" badge (`/badge/listed-on-indieperks.svg`) with Markdown and HTML snippets.
 
 **Curated entries (maintainers)**: `curated: true`, written only from the maker's public pages (pricing, docs, FAQ),
-with no `editor_pick` (their links stay `rel="ugc"`). Set `maker` only when the handle is certain, e.g. the repo lives
-under the maker's personal account; otherwise leave it out. CI rejects `curated: true` on an entry added by anyone
+with no `editor_pick` (their links stay `rel="ugc"`). Set `maker` only when the handle is certain (the repo lives
+under that account, or the GitHub profile names the product); otherwise leave it out. CI rejects `curated: true` on an entry added by anyone
 else.
 
 ## Application guides

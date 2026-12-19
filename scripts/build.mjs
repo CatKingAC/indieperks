@@ -588,7 +588,7 @@ function indexPage(lang) {
     ['saas', zh ? 'SaaS 工具优惠' : 'SaaS tool deals'],
   ];
   const s = SHOWCASE[lang];
-  const shown = [...showcase.items].sort((a, b) => b.added.localeCompare(a.added) || a.name.localeCompare(b.name)).slice(0, 3);
+  const shown = showcaseOrder(showcase.items).slice(0, 3);
   const band = showcase.items.length ? `<section class="showband" aria-labelledby="showband-h">
   <div class="showband-head">
     <div><h2 class="sec" id="showband-h"><span class="mono" aria-hidden="true">// </span>${s.short}<span class="count mono">${showcase.items.length}</span></h2>
@@ -1611,6 +1611,8 @@ ${listPageLd(lang, 'WebPage', s.title, s.desc, '/submit/')}`;
 }
 
 // ---------- community showcase ----------
+// Editor picks always come first (home band and /showcase/), then newest, then by name.
+const showcaseOrder = (items) => [...items].sort((a, b) => Number(b.editor_pick) - Number(a.editor_pick) || b.added.localeCompare(a.added) || a.name.localeCompare(b.name));
 const SHOWCASE = {
   en: {
     title: 'Tools made by indie developers, for indie developers', short: 'Community showcase',
@@ -1679,7 +1681,7 @@ function showcaseBadge(lang) {
 
 function showcasePage(lang) {
   const s = SHOWCASE[lang];
-  const items = [...showcase.items].sort((a, b) => b.added.localeCompare(a.added) || a.name.localeCompare(b.name));
+  const items = showcaseOrder(showcase.items);
   const body = `<h1 class="page-title">${s.title}</h1>
 <p class="lede">${s.lede}</p>
 <p class="lede">${s.curatedNote}</p>

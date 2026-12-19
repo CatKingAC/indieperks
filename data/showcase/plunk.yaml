@@ -2,6 +2,7 @@ id: plunk
 name: Plunk
 url: https://www.useplunk.com
 repo: https://github.com/useplunk/plunk
+maker: driaug
 category: launch
 summary: Email platform for transactional and marketing emails, with contacts and automations, hosted in the EU.
 summary_zh: 邮件平台，可发事务邮件和营销邮件，带联系人管理和自动化，托管在欧盟。

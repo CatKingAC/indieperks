@@ -2,6 +2,7 @@ id: openstatus
 name: OpenStatus
 url: https://www.openstatus.dev
 repo: https://github.com/openstatusHQ/openstatus
+maker: thibaultleouay
 category: analytics
 summary: Uptime monitoring and status pages, with the code published under AGPL-3.0.
 summary_zh: 在线状态监控和状态页，代码以 AGPL-3.0 开源。

@@ -1,13 +1,13 @@
 id: webhook-site
 name: Webhook.site
 url: https://webhook.site
-repo: https://github.com/fredsted/webhook.site
+repo: https://github.com/webhooksite/webhook.site
 maker: fredsted
 category: build
 summary: Gives you a unique URL and email address that show every incoming request, for testing and debugging webhooks.
 summary_zh: 给你一个专属网址和邮箱地址，实时显示收到的每个请求，用来测试和调试 Webhook。
-free_plan: Free URLs without an account, with a capped number of requests each; they expire and are deleted after 7 days.
-free_plan_zh: 不注册就能用免费网址，每个网址有请求数上限，7 天后过期并删除。
+free_plan: Free URLs need no signup; they expire after 1 week and keep up to 50 requests.
+free_plan_zh: 免费网址不用注册，1 周后过期，最多保留 50 个请求。
 open_source: true
 curated: true
 added: 2026-12-19

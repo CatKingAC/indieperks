@@ -1,7 +1,7 @@
 id: tally
 name: Tally
 url: https://tally.so
-category: ops
+category: launch
 summary: Form builder that works like a text document, for sign-up forms, surveys, waitlists and feedback.
 summary_zh: 像写文档一样做表单，可用于报名表、问卷、等候名单和用户反馈。
 free_plan: Unlimited forms and submissions for free within the fair use policy; paid plans add things like custom domains.
