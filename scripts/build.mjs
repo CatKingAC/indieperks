@@ -149,6 +149,7 @@ const T = {
     footer: 'Data comes from official pages, and every entry shows when it was verified. Programs change often, so confirm on the official page before applying.',
     homeDesc: ({ total, core, saas }) => `${total} perks for indie developers: ${core} startup credits, free tiers and programs, plus ${saas} SaaS deals. See who can apply without a VC and when each was checked.`,
     notFound: 'no such file or directory', backHome: 'Back to home',
+    notFoundDesc: 'This page does not exist. Browse startup credits and free tiers for indie developers on the IndiePerks homepage.',
     rssChanges: 'IndiePerks changes', rssBlog: 'IndiePerks blog', rssAll: 'IndiePerks',
     subTitle: 'Subscribe', subDesc: 'Get IndiePerks updates by RSS or a monthly email: new posts, and every change to cloud credits and free tiers.',
     subLede: 'Two ways to keep up. Pick whatever fits how you read.',
@@ -204,6 +205,7 @@ const T = {
     footer: '数据来自各家官方页面，每条都标了核实日期。额度和条件经常调整，申请前请点开官方链接确认。',
     homeDesc: ({ total, core, saas }) => `独立开发者优惠共 ${total} 条：${core} 条创业额度、免费额度和创业项目，另有 ${saas} 个 SaaS 优惠。写清能否自己申请、超额会怎样，每条标注核实日期。`,
     notFound: '没有这个页面', backHome: '回到首页',
+    notFoundDesc: '没有这个页面。可以回到 IndiePerks 首页，查看独立开发者可用的创业额度和免费额度。',
     rssChanges: 'IndiePerks 变更', rssBlog: 'IndiePerks 博客', rssAll: 'IndiePerks 中文',
     subTitle: '订阅', subDesc: '用 RSS 或每月一封邮件订阅 IndiePerks：新文章，以及云额度和免费档的每一次变化。',
     subLede: '两种方式，按你的阅读习惯选一个就行。',
@@ -560,6 +562,8 @@ function indexPage(lang) {
   const offers = homeOffers;
   const sorted = sortOffers(offers);
   let n = 0;
+  // Every entry listed on the page, in the order shown (by section), for the ItemList markup
+  const homeList = ['credits', 'free-tier', 'support'].flatMap((kind) => sorted.filter((o) => o.kind === kind));
   const section = (kind) => `<section class="kind" data-kind-section="${kind}">
   <h2 class="sec"><span class="mono" aria-hidden="true">// </span>${KINDS[kind][lang]}<span class="count mono" data-count-for="${kind}"></span></h2>
   <div class="grid">${sorted.filter((o) => o.kind === kind).map((o) => card(o, n++, lang)).join('\n')}</div>
@@ -627,7 +631,8 @@ ${saasBand(lang)}
 ${recent.length ? `<section class="log reveal"><h2 class="sec"><span class="mono" aria-hidden="true">// </span>${t.recent}</h2><ul>${recent.map((c) => `<li><time class="mono" datetime="${c.date}">${c.date}</time><a href="${p}/o/${c.offer.id}/">${esc(c.offer.name)}</a><span>${esc(c.note)}</span></li>`).join('')}</ul><a class="more mono" href="${p}/changes/">${t.allChanges}</a></section>` : ''}
 ${subscribeBox(lang, 'home-email')}
 ${ld({ '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE_ID, name: 'IndiePerks', alternateName: ['Indie Perks', 'indieperks.dev'], url: `${SITE}/`, inLanguage: ['en', 'zh-CN'], publisher: { '@id': ORG_ID } })}
-${ld(ORGANIZATION)}`;
+${ld(ORGANIZATION)}
+${ld({ '@context': 'https://schema.org', '@type': 'ItemList', name: zh ? '独立开发者创业额度、免费额度和创业项目' : 'Startup credits, free tiers and programs for indie developers', numberOfItems: homeList.length, itemListElement: homeList.map((o, k) => ({ '@type': 'ListItem', position: k + 1, url: `${SITE}${p}/o/${o.id}/`, name: view(o, lang).name })) })}`;
   return layout({ lang, title: '', description: t.homeDesc(COUNTS), path: '/', body, active: 'perks' });
 }
 
@@ -1130,7 +1135,8 @@ function howTo(o, v, lang) {
 }
 
 // Plain questions people search for, answered only from the entry's own fields: nothing here may say more than
-// the data does. Visible text, no FAQPage markup (Google retired FAQ rich results in 2026).
+// the data does. Google retired FAQ rich results in 2026, so the FAQPage markup is not for Google's results; it gives
+// other search and AI tools the same questions and answers in structured form, word for word as shown on the page.
 const OVER_SENTENCE = {
   en: {
     'stop-no-charge': 'The service stops at the limit. It never charges you.',
@@ -1189,7 +1195,8 @@ function faq(o, v, lang) {
   qa.push([zh ? '这些信息是最新的吗？' : 'Is this information up to date?',
     zh ? `上次对照官方页面核实是 ${lastChecked(o)}。${last ? `最近一次记录到的变化在 ${last.date}：${stop(last.note, zh)}` : '开始跟踪以来没有记录到规则变化。'}` : `It was last checked against ${pages} on ${lastChecked(o)}. ${last ? `The latest recorded change was on ${last.date}: ${stop(last.note, zh)}` : 'No rule change has been recorded since we started tracking it.'}`]);
   const h = zh ? `${n} 常见问题` : `Common questions about ${n}`;
-  return `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${esc(h)}</h2><div class="faq">${qa.map(([question, a]) => `<h3>${esc(question)}</h3><p>${esc(a)}</p>`).join('')}</div>`;
+  return `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${esc(h)}</h2><div class="faq">${qa.map(([question, a]) => `<h3>${esc(question)}</h3><p>${esc(a)}</p>`).join('')}</div>
+${ld({ '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: HTML_LANG[lang], url: `${SITE}${PREFIX[lang]}/o/${o.id}/`, mainEntity: qa.map(([question, a]) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: a } })) })}`;
 }
 
 // How the entry was verified, in a sentence: which pages, when, and what the daily bot does with them.
@@ -1764,7 +1771,7 @@ for (const lang of LANGS) {
     title: T[lang].rssAll, link: `${SITE}${PREFIX[lang]}/`, self: feedUrl(lang, 'all'), description: T[lang].subDesc, lang,
     items: [...postItems, ...changeItems].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 60),
   }));
-  write(at('404.html'), layout({ lang, title: '404', description: T[lang].notFound, path: '/404', alt: false, noindex: true, body: `<section class="hero"><p class="term mono"><span class="prompt">$</span> cd this-page</p><h1>404<br><em>${T[lang].notFound}</em></h1><p><a class="btn" href="${PREFIX[lang]}/">${T[lang].backHome}</a></p></section>` }));
+  write(at('404.html'), layout({ lang, title: '404', description: T[lang].notFoundDesc, path: '/404', alt: false, noindex: true, body: `<section class="hero"><p class="term mono"><span class="prompt">$</span> cd this-page</p><h1>404<br><em>${T[lang].notFound}</em></h1><p><a class="btn" href="${PREFIX[lang]}/">${T[lang].backHome}</a></p></section>` }));
 }
 
 // Raw Markdown (absolute links) and the dev.to manifest, for the Worker's cross-posting job
