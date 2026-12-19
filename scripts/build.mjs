@@ -8,6 +8,7 @@ import { marked } from 'marked';
 import { markSvg } from './brand.mjs';
 import { renderOg } from './og.mjs';
 import { renderEmail } from './email.mjs';
+import { SEO } from './seo.mjs';
 import { ROOT, loadOffers, loadShowcase, REPORT_TYPES, REPORT_CONFIDENCE, REPORT_STALE_DAYS, SHOWCASE_CATEGORIES, CATEGORIES, KINDS, OVER_LIMIT, COUNTRIES, HQ_GROUPS, REGION_LIMITS, daysSince, STALE_DAYS } from './lib.mjs';
 
 export const SITE = 'https://indieperks.dev';
@@ -112,7 +113,7 @@ const T = {
     siteTitle: 'IndiePerks · Startup credits and free tiers for indie developers',
     switchLabel: '中文', heroCmd: 'indieperks --for indie-devs --verified',
     heroH1: 'Cloud <em>credits</em> and <em>free tiers</em><br>indie developers can actually get',
-    heroLede: (n) => `Cloudflare, Google, AWS, Vercel, Supabase, the AI platforms, and providers from China and Europe. Every entry tells you <b>whether you can apply on your own</b>, <b>where the company is based and who it's open to</b>, <b>what happens when you go over</b>, and <b>when it was last verified</b>. ${n} entries, open source, and a bot checks the official pages every day.`,
+    heroLede: ({ total, core, saas }) => `Cloudflare, Google, AWS, Vercel, Supabase, the AI platforms, and providers from China and Europe. Every entry tells you <b>whether you can apply on your own</b>, <b>where the company is based and who it's open to</b>, <b>what happens when you go over</b>, and <b>when it was last verified</b>. ${total} entries (${core} startup credits, free tiers and programs, plus ${saas} SaaS deals), open source, and a bot checks the official pages every day.`,
     stats: ['offers', 'self-apply', 'changes / 90d', 'last check'],
     recent: 'Recent changes', allChanges: 'all changes →',
     search: 'Search Cloudflare, databases, AI…   press / to focus',
@@ -146,7 +147,7 @@ const T = {
     related: 'More in this category', home: 'Home', categories: 'Browse by category',
     data: 'data', contact: 'contact',
     footer: 'Data comes from official pages, and every entry shows when it was verified. Programs change often, so confirm on the official page before applying.',
-    homeDesc: (n) => `${n} startup credits, free tiers and programs for indie developers: who can apply without a VC, how to apply, and when each was last checked.`,
+    homeDesc: ({ total, core, saas }) => `${total} perks for indie developers: ${core} startup credits, free tiers and programs, plus ${saas} SaaS deals. See who can apply without a VC and when each was checked.`,
     notFound: 'no such file or directory', backHome: 'Back to home',
     rssChanges: 'IndiePerks changes', rssBlog: 'IndiePerks blog', rssAll: 'IndiePerks',
     subTitle: 'Subscribe', subDesc: 'Get IndiePerks updates by RSS or a monthly email: new posts, and every change to cloud credits and free tiers.',
@@ -171,7 +172,7 @@ const T = {
     siteTitle: 'IndiePerks · 独立开发者创业优惠和云服务免费额度',
     switchLabel: 'English', heroCmd: 'indieperks --lang zh --verified',
     heroH1: '独立开发者能拿的<br><em>云额度</em>和<em>免费档</em>',
-    heroLede: (n) => `Cloudflare、Google、AWS、Vercel、Supabase、各家 AI 平台，还有中国和欧洲的云厂商。每一条都写清楚<b>能不能自己申请</b>、<b>公司在哪、有没有地区限制</b>、<b>超额以后会怎样</b>，以及<b>哪天核实的</b>。共 ${n} 条，开源维护，机器人每天盯着官方页面。`,
+    heroLede: ({ total, core, saas }) => `Cloudflare、Google、AWS、Vercel、Supabase、各家 AI 平台，还有中国和欧洲的云厂商。每一条都写清楚<b>能不能自己申请</b>、<b>公司在哪、有没有地区限制</b>、<b>超额以后会怎样</b>，以及<b>哪天核实的</b>。共 ${total} 条（${core} 条创业额度、免费额度和创业项目，另有 ${saas} 个 SaaS 优惠），开源维护，机器人每天盯着官方页面。`,
     stats: ['offers', 'self-apply', 'changes / 90d', 'last check'],
     recent: '最近变化', allChanges: '全部变化 →',
     search: '搜索 Cloudflare、数据库、AI…   按 / 聚焦',
@@ -201,7 +202,7 @@ const T = {
     related: '同类的其他项目', home: '首页', categories: '按类别浏览',
     data: '数据', contact: '联系',
     footer: '数据来自各家官方页面，每条都标了核实日期。额度和条件经常调整，申请前请点开官方链接确认。',
-    homeDesc: (n) => `独立开发者创业优惠、云服务免费额度和创业项目大全，共 ${n} 条：不靠风投能不能申请、怎么申请、超额会怎样，每条标注核实日期。`,
+    homeDesc: ({ total, core, saas }) => `独立开发者优惠共 ${total} 条：${core} 条创业额度、免费额度和创业项目，另有 ${saas} 个 SaaS 优惠。写清能否自己申请、超额会怎样，每条标注核实日期。`,
     notFound: '没有这个页面', backHome: '回到首页',
     rssChanges: 'IndiePerks 变更', rssBlog: 'IndiePerks 博客', rssAll: 'IndiePerks 中文',
     subTitle: '订阅', subDesc: '用 RSS 或每月一封邮件订阅 IndiePerks：新文章，以及云额度和免费档的每一次变化。',
@@ -261,6 +262,25 @@ const autoChecked = (o) => o.status !== 'ended' && o.sources.some((s) => s.watch
 const pendingReview = (o) => autoChecked(o) && CHECKED[o.id]?.pending > o.last_verified;
 // The later of the maintainer's last review and the bot's last clean check (not while a change awaits review)
 const lastChecked = (o) => [o.last_verified, autoChecked(o) && !pendingReview(o) ? CHECKED[o.id]?.checked : null].filter(Boolean).sort().at(-1);
+
+// Hand-written title and description for a page (scripts/seo.mjs), or null to use the template. Falls back when an
+// entry the copy relies on was verified again since, or when the alternatives it names are no longer the ones listed.
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const SEO_USED = new Set();
+const SEO_STALE = new Set();
+function seoOverride(path, lang, { checked, n, altIds } = {}) {
+  const s = SEO[path];
+  if (!s) return null;
+  SEO_USED.add(path);
+  const changed = Object.entries(s.basis ?? {}).filter(([id, date]) => offers.find((o) => o.id === id)?.last_verified !== date).map(([id]) => id);
+  if (s.alts && (!altIds || [...s.alts].sort().join() !== [...altIds].sort().join())) changed.push('list of alternatives');
+  if (changed.length) {
+    SEO_STALE.add(`${path}: ${changed.join(', ')} changed since the copy was written; using the template until scripts/seo.mjs is updated`);
+    return null;
+  }
+  const c = { checked, n, year: checked.slice(0, 4), month: `${MONTHS[Number(checked.slice(5, 7)) - 1]} ${checked.slice(0, 4)}` };
+  return { title: s[lang].title(c), description: s[lang].desc(c) };
+}
 // No change recorded since the latest entry in changes, or else since the bot started tracking the entry.
 // Counted up to the last check, never past it: after that we don't know.
 const unchangedSince = (o) => {
@@ -480,6 +500,8 @@ ${alt ? `<meta property="og:locale:alternate" content="${lang === 'en' ? 'zh_CN'
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(og ? (title || t.siteTitle) : t.siteTitle)}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title || t.siteTitle)}">
+<meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${ogImage}">
 <meta name="twitter:site" content="@${X_HANDLE}">
 <meta name="twitter:creator" content="@${X_HANDLE}">
@@ -572,7 +594,7 @@ function indexPage(lang) {
 <section class="hero">
   <p class="term mono" aria-hidden="true"><span class="prompt">$</span> <span class="typed">${t.heroCmd}</span></p>
   <h1>${t.heroH1}</h1>
-  <p class="lede">${t.heroLede(offers.length)}</p>
+  <p class="lede">${t.heroLede(COUNTS)}</p>
   <nav class="quick mono" aria-label="${zh ? '常用清单' : 'Popular lists'}">${quick.map(([k, h]) => `<a href="${p}/${k}/">${esc(h)} <span aria-hidden="true">→</span></a>`).join('')}<a class="add" href="${p}/submit/">+ ${zh ? '提交优惠' : 'submit a perk'}</a></nav>
   <dl class="stats mono">
     <div><dt>${t.stats[0]}</dt><dd data-countup="${offers.length}">${offers.length}</dd></div>
@@ -606,10 +628,13 @@ ${recent.length ? `<section class="log reveal"><h2 class="sec"><span class="mono
 ${subscribeBox(lang, 'home-email')}
 ${ld({ '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE_ID, name: 'IndiePerks', alternateName: ['Indie Perks', 'indieperks.dev'], url: `${SITE}/`, inLanguage: ['en', 'zh-CN'], publisher: { '@id': ORG_ID } })}
 ${ld(ORGANIZATION)}`;
-  return layout({ lang, title: '', description: t.homeDesc(offers.length), path: '/', body, active: 'perks' });
+  return layout({ lang, title: '', description: t.homeDesc(COUNTS), path: '/', body, active: 'perks' });
 }
 
 const homeOffers = offers.filter((o) => o.kind !== 'saas');
+// One way to count entries everywhere (home page, llms.txt): everything in data.json, split into the credits, free
+// tiers and programs shown on the home page and the SaaS deals that live on /saas/.
+const COUNTS = { total: offers.length, core: homeOffers.length, saas: offers.length - homeOffers.length };
 
 // One line on the home page pointing to the SaaS deals, which are kept off the home list
 function saasBand(lang) {
@@ -1005,14 +1030,15 @@ function alternativesPage(o, lang) {
 </tr>`;
   };
   const h1 = zh ? `${label} 的免费替代方案` : `Free alternatives to ${label}`;
-  const title = zh ? `${label} 的免费替代方案：${alts.length} 个免费档对比` : `Free alternatives to ${label}: ${alts.length} free tiers compared`;
+  const seo = seoOverride(`/alternatives/${o.id}/`, lang, { checked: maxDate(rows.map(lastChecked)), n: alts.length, altIds: alts.map((x) => x.id) });
+  const title = seo?.title ?? (zh ? `${label} 的免费替代方案：${alts.length} 个免费档对比` : `Free alternatives to ${label}: ${alts.length} free tiers compared`);
   const status = o.status === 'active' ? '' : (zh ? `${v.name} ${{ paused: '目前暂停接受新申请', ending: '即将结束', ended: '已经下线' }[o.status]}。` : `${v.name} ${{ paused: 'is paused for new sign-ups', ending: 'is ending', ended: 'has been retired' }[o.status]}. `);
   const lede = zh
     ? `${status}这里挑了 ${alts.length} 个可以替代 ${v.name} 的免费档，和它放在一张表里对比。${COMPARE_HINT.zh[o.category]}`
     : `${status}${alts.length} free tiers that can stand in for ${v.name}, side by side with it in one table. ${COMPARE_HINT.en[o.category]}`;
-  const desc = zh
+  const desc = seo?.description ?? (zh
     ? `${label} 的 ${alts.length} 个免费替代方案对比：要不要绑卡、超额后会怎样、公司总部在哪，每条都标注核实日期。`
-    : `${alts.length} free alternatives to ${label} compared: card required or not, what happens at the limit, where the company is based, and when each was verified.`;
+    : `${alts.length} free alternatives to ${label} compared: card required or not, what happens at the limit, where the company is based, and when each was verified.`);
   const cols = [zh ? '免费档' : 'Free tier', showCard && (zh ? '要绑卡吗' : 'Card required'), zh ? '超额后' : 'Over the limit', showCommercial && (zh ? '能商用吗' : 'Commercial use'), zh ? '公司总部' : 'Based in', zh ? '核实日期' : 'Verified'].filter(Boolean);
   const body = `<p class="crumbs mono"><a href="${p}/">~/perks</a> / <a href="${p}/alternatives/">alternatives</a> / <b>${esc(o.id)}</b></p>
 <h1 class="page-title">${esc(h1)}</h1>
@@ -1257,7 +1283,8 @@ ${ALTERNATIVES[o.id] ? `<p class="mono small"><a href="${p}/alternatives/${o.id}
 ${related.length ? `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${t.related}: <a href="${p}${catPath(o.category)}${CAT_HUBS[o.category] && GUIDES[CAT_HUBS[o.category]] ? `#${o.category}` : ''}">${esc(catLabel)}</a></h2><ul class="related">${related.map((r) => `<li><a href="${p}/o/${r.id}/">${esc(view(r, lang).name)}</a> <span class="muted">${esc(view(r, lang).summary)}</span></li>`).join('')}</ul>` : ''}
 ${ld({ '@context': 'https://schema.org', '@type': 'WebPage', name: v.name, description: v.summary, inLanguage: HTML_LANG[lang], dateModified: offerUpdated(o), url: `${SITE}${p}/o/${o.id}/`, isPartOf: { '@type': 'WebSite', name: 'IndiePerks', url: `${SITE}/` } })}
 ${breadcrumbs([[t.home, `${p}/`], [crumb.label, crumb.path], [v.name, `${p}/o/${o.id}/`]])}`;
-  const title = t.offerTitle(v.name, o.kind);
+  const seo = seoOverride(`/o/${o.id}/`, lang, { checked: lastChecked(o) });
+  const title = seo?.title ?? t.offerTitle(v.name, o.kind);
   const og = ogImage(`/og/${lang === 'zh' ? 'zh/' : ''}o/${o.id}.png`, {
     lang, title: v.name, sub: v.summary,
     kicker: lang === 'zh' ? ({ credits: '#创业额度', 'free-tier': '#免费档', support: '#创业项目和服务', saas: '#SaaS工具优惠' })[o.kind] : `#${o.kind}`,
@@ -1267,7 +1294,7 @@ ${breadcrumbs([[t.home, `${p}/`], [crumb.label, crumb.path], [v.name, `${p}/o/${
       lang === 'zh' ? `核实于 ${lastChecked(o)}` : `checked ${lastChecked(o)}`,
     ],
   });
-  return layout({ lang, title, description: t.offerDesc(v, o), path: `/o/${o.id}/`, body, active: 'perks', og });
+  return layout({ lang, title, description: seo?.description ?? t.offerDesc(v, o), path: `/o/${o.id}/`, body, active: 'perks', og });
 }
 
 function changesPage(lang) {
@@ -1338,7 +1365,7 @@ ${subscribeBox(lang)}
 ${ld({ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: n.title, description: n.summary, inLanguage: HTML_LANG[lang], datePublished: `${n.date}T00:00:00Z`, dateModified: `${n.updated}T00:00:00Z`, author: [author], publisher: { '@type': 'Organization', name: 'IndiePerks', url: `${SITE}/`, logo: { '@type': 'ImageObject', url: `${SITE}/apple-touch-icon.png` } }, image: [`${SITE}${og}`], mainEntityOfPage: url })}
 ${breadcrumbs([[t.home, `${p}/`], [t.blogTitle, `${p}/blog/`], [n.title, `${p}/blog/${n.slug}/`]])}`;
   return layout({
-    lang, title: n.title, description: n.summary, path: `/blog/${n.slug}/`, body, active: 'blog', alt: n.hasZh, ogType: 'article', og,
+    lang, title: n.seo_title ?? n.title, description: n.description ?? n.summary, path: `/blog/${n.slug}/`, body, active: 'blog', alt: n.hasZh, ogType: 'article', og,
     head: `<meta property="article:published_time" content="${n.date}T00:00:00Z">\n<meta property="article:modified_time" content="${n.updated}T00:00:00Z">\n<meta property="article:author" content="https://x.com/${X_HANDLE}">`,
   });
 }
@@ -1782,7 +1809,8 @@ ${pages.flatMap((pg) => pg.langs.map((lang) => `<url><loc>${SITE}${PREFIX[lang]}
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
 // Entries taken off the site (2026-12-16: only programs you can apply to yourself are listed; VC- and
-// referral-only ones were removed). Their old pages redirect permanently to their category page.
+// referral-only ones were removed). Credit programs redirect permanently to /startup-credits/, the closest match for
+// someone looking for that program's credits; SaaS deals go to their category page (the /saas/ hub).
 const REMOVED = {
   'anthropic-startups': 'ai',
   'atlassian-startups': 'productivity',
@@ -1799,6 +1827,11 @@ const REMOVED = {
   'vercel-startups': 'hosting',
   'zendesk-startups': 'customer',
 };
+const REMOVED_CREDITS = new Set(['anthropic-startups', 'fly-startups', 'github-startups', 'grok-startups', 'openai-startups', 'render-startups', 'supabase-aws-credits', 'vercel-startups']);
+for (const id of [...Object.keys(REMOVED), ...REMOVED_CREDITS]) {
+  if (offers.some((o) => o.id === id)) throw new Error(`${id} is listed in REMOVED but is back in data/offers; take it out of REMOVED`);
+  if (!REMOVED[id]) throw new Error(`REMOVED_CREDITS: ${id} is not in REMOVED`);
+}
 // Every entry in a hubbed category must be listed on its hub, or its breadcrumb would point at a page without it
 for (const o of offers) {
   const hub = CAT_HUBS[o.category];
@@ -1807,7 +1840,10 @@ for (const o of offers) {
   }
 }
 const removedRedirects = [
-  ...Object.entries(REMOVED).flatMap(([id, cat]) => [`/o/${id}/ ${catPath(cat)} 301`, `/zh/o/${id}/ /zh${catPath(cat)} 301`]),
+  ...Object.entries(REMOVED).flatMap(([id, cat]) => {
+    const to = REMOVED_CREDITS.has(id) ? '/startup-credits/' : catPath(cat);
+    return [`/o/${id}/ ${to} 301`, `/zh/o/${id}/ /zh${to} 301`];
+  }),
   // With and without the trailing slash: the page is gone, so the assets layer no longer adds the slash itself
   ...Object.keys(CAT_HUBS).flatMap((cat) => [`/c/${cat}/`, `/c/${cat}`].flatMap((from) => [`${from} ${catPath(cat)} 301`, `/zh${from} /zh${catPath(cat)} 301`])),
 ].join('\n');
@@ -1829,7 +1865,7 @@ write('indexnow.json', JSON.stringify({ key: INDEXNOW_KEY, urls: pages.flatMap((
 // llms.txt (https://llmstxt.org/): a plain map of the site for AI tools. Google doesn't use it; others may.
 write('llms.txt', `# IndiePerks
 
-> Cloud credits, startup programs and long-term free tiers for indie developers. ${offers.length} entries, each with eligibility (whether you can apply on your own), whether a card is required, what happens when you exceed the limit, the official link and the date it was last checked. Official pages are checked automatically every day. Data is CC BY 4.0.
+> Cloud credits, startup programs and long-term free tiers for indie developers. ${COUNTS.total} entries (${COUNTS.core} startup credits, free tiers and programs, plus ${COUNTS.saas} SaaS deals), each with eligibility (whether you can apply on your own), whether a card is required, what happens when you exceed the limit, the official link and the date it was last checked. Official pages are checked automatically every day. Data is CC BY 4.0.
 
 Base URL: ${SITE}/
 
@@ -1858,6 +1894,9 @@ ${Object.entries(ALTERNATIVES).map(([id, [label]]) => `- [Free alternatives to $
 `);
 
 const htmlCount = pages.reduce((n, pg) => n + pg.langs.length, 0);
+for (const path of Object.keys(SEO)) if (!SEO_USED.has(path)) throw new Error(`scripts/seo.mjs: no page at ${path}`);
+// Shown as a warning annotation on the pull request when the build runs in GitHub Actions
+for (const w of SEO_STALE) console.warn(process.env.GITHUB_ACTIONS ? `::warning title=SEO copy fell back to the template::${w}` : `⚠ seo: ${w}`);
 if (META_ISSUES.length) throw new Error(`Overlong titles or descriptions:\n  ${META_ISSUES.join('\n  ')}`);
 for (const { path, spec } of ogJobs) {
   const file = join(DIST, ...path.split('/').filter(Boolean));
