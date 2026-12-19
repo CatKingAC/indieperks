@@ -45,7 +45,7 @@ export const SEO = {
     },
     zh: {
       title: () => 'Google Cloud 永久免费档：e2-micro 虚拟机和 Cloud Run',
-      desc: (c) => `Google Cloud 永久免费档：一台 e2-micro 虚拟机（限俄勒冈、爱荷华、南卡罗来纳），30 GB 标准持久盘，每月 1 GB 北美出站流量，Cloud Run 每月 200 万次请求。${c.checked} 核实。`,
+      desc: (c) => `Google Cloud 永久免费档：一台 e2-micro 虚拟机（限俄勒冈、爱荷华、南卡罗来纳），30 GB 磁盘，每月 1 GB 北美出站流量和 200 万次 Cloud Run 请求。${c.checked} 核实。`,
     },
   },
   '/o/google-for-startups/': {
@@ -89,14 +89,14 @@ export const SEO = {
     },
     zh: {
       title: () => 'Oracle Cloud 永久免费：Arm 2 OCPU、12 GB 内存、200 GB 存储',
-      desc: (c) => `Oracle 永久免费档：Arm A1 实例合计 2 OCPU、12 GB 内存，块存储 200 GB。注册要绑信用卡，利用率太低的实例可能被回收。${c.checked} 核实。`,
+      desc: (c) => `Oracle 永久免费档：Arm A1 实例合计 2 OCPU、12 GB 内存，块存储 200 GB。注册要绑卡，利用率太低的实例可能被回收。${c.checked} 核实。`,
     },
   },
   '/o/alibaba-model-studio-free/': {
     basis: { 'alibaba-model-studio-free': '2026-12-11' },
     en: {
       title: () => 'Alibaba Model Studio Free Quota: ~1M Tokens per Model, 90 Days',
-      desc: (c) => `New users get about 1M free tokens per Qwen model, valid 90 days. After that, usage is billed unless you turn on "Free Quota Only". Checked ${c.month}.`,
+      desc: (c) => `New users get about 1M free tokens per Qwen model, valid 90 days. Once it runs out, calls are billed unless you turn on "Free Quota Only". Checked ${c.month}.`,
     },
     zh: {
       title: () => '阿里云百炼免费额度：每模型约100万token，90天有效',
@@ -118,7 +118,7 @@ export const SEO = {
     basis: { 'render-free': '2026-12-08' },
     en: {
       title: (c) => `Render Free Plan Limits & ${c.n} Free Alternatives (${c.year})`,
-      desc: (c) => `Render free plan limits: 750 hours a month, sleeps after 15 idle minutes, free Postgres expires after 30 days. Compared with ${c.n} free alternatives, ${c.month}.`,
+      desc: (c) => `Render free plan limits: 750 hours a month, sleeps after 15 idle minutes, free Postgres expires after 30 days. Compared side by side with ${c.n} free alternatives.`,
     },
     zh: {
       title: (c) => `Render 免费版限制和 ${c.n} 个免费替代方案（${c.year}）`,

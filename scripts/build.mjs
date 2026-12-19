@@ -1810,7 +1810,7 @@ write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`)
 
 // Entries taken off the site (2026-12-16: only programs you can apply to yourself are listed; VC- and
 // referral-only ones were removed). Credit programs redirect permanently to /startup-credits/, the closest match for
-// someone looking for that program's credits; SaaS deals go to their category page (the /saas/ hub).
+// someone looking for that program's credits; SaaS deals go to their category page.
 const REMOVED = {
   'anthropic-startups': 'ai',
   'atlassian-startups': 'productivity',
