@@ -490,6 +490,7 @@ ${hreflang}
 <link rel="alternate" type="application/rss+xml" title="${esc(t.rssAll)}" href="${SITE}${p}/feed.xml">
 <link rel="alternate" type="application/rss+xml" title="${esc(t.rssBlog)}" href="${SITE}${p}/blog.xml">
 <link rel="alternate" type="application/rss+xml" title="${esc(t.rssChanges)}" href="${SITE}${p}/changes.xml">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
 <meta property="og:site_name" content="IndiePerks">
 <meta property="og:title" content="${esc(title || t.siteTitle)}">
 <meta property="og:description" content="${esc(description)}">
@@ -523,7 +524,7 @@ ${body}
 <footer class="wrap foot">
   <nav class="cats mono" aria-label="${esc(t.categories)}">${[...Object.keys(GUIDES), ...Object.keys(LISTS), 'discontinued', 'alternatives', 'apply', 'showcase'].map((g) => `<a href="${p}/${g}/">#${g}</a>`).join('')}${PAGE_CATS.map((k) => `<a href="${p}/c/${k}/">#${esc(CATEGORIES[k][lang])}</a>`).join('')}</nav>
   <p>${esc(t.footer)}</p>
-  <p class="mono">MIT (code) · CC BY 4.0 (data) · <a href="${REPO}">github</a> · <a href="${p}/about/">about</a> · <a href="${p}/submit/">submit</a> · <a href="${p}/showcase/">showcase</a> · <a href="${p}/subscribe/">subscribe</a> · <a href="${p}/feed.xml">rss</a> · <a href="${GOOGLE_FAVORITE}" rel="noopener">${t.favFoot}</a> · <a href="/data.json">data.json</a> · <a href="https://x.com/${X_HANDLE}">@${X_HANDLE}</a> · <a href="mailto:${CONTACT}">${CONTACT}</a></p>
+  <p class="mono">MIT (code) · CC BY 4.0 (data) · <a href="${REPO}">github</a> · <a href="${p}/about/">about</a> · <a href="${p}/submit/">submit</a> · <a href="${p}/showcase/">showcase</a> · <a href="${p}/subscribe/">subscribe</a> · <a href="${p}/feed.xml">rss</a> · <a href="${GOOGLE_FAVORITE}" rel="noopener">${t.favFoot}</a> · <a href="/data.json">data.json</a> · <a href="/llms.txt">llms.txt</a> · <a href="https://x.com/${X_HANDLE}">@${X_HANDLE}</a> · <a href="mailto:${CONTACT}">${CONTACT}</a></p>
 </footer>
 <script src="${asset('site.js')}" defer></script>
 </body>
@@ -1860,6 +1861,8 @@ write('_redirects', `${removedRedirects}
 /notes/ /blog/ 301
 /notes/* /blog/:splat 301
 /zh/notes/ /zh/blog/ 301
+/notes /blog/ 301
+/zh/notes /zh/blog/ 301
 /zh/notes/* /zh/blog/:splat 301
 /notes.xml /blog.xml 301
 /zh/notes.xml /zh/blog.xml 301
@@ -1879,6 +1882,7 @@ Base URL: ${SITE}/
 ## Data
 
 - [data.json](/data.json): every entry as JSON, the source of truth for this site
+- [llms-full.txt](/llms-full.txt): every entry in plain text with its rules, links and check date
 - [Recent changes](/changes/): adjustments and shutdowns, newest first
 
 ## Categories
@@ -1900,6 +1904,40 @@ ${Object.entries(ALTERNATIVES).map(([id, [label]]) => `- [Free alternatives to $
 - [中文版](/zh/): Simplified Chinese edition
 `);
 
+// llms-full.txt: every entry in plain text, generated from the same data as data.json. Only what the YAML records;
+// a field the official page doesn't state is written as "not stated".
+const yesNo = (b) => (b == null ? 'not stated' : b ? 'yes' : 'no');
+write('llms-full.txt', `# IndiePerks: full data
+
+> Every entry on ${SITE}/ in plain text: ${COUNTS.total} entries (${COUNTS.core} startup credits, free tiers and programs, plus ${COUNTS.saas} SaaS deals). Generated from data.json at every build. Data is CC BY 4.0; please credit IndiePerks with a link. Rules change often, so confirm on the official page before applying.
+
+${sortOffers(offers).map((o) => {
+  const zhv = view(o, 'zh');
+  return [
+    `## ${o.name}`,
+    '',
+    `- Provider: ${o.provider} (HQ ${COUNTRIES[o.hq].en})`,
+    `- Type: ${KINDS[o.kind].en}`,
+    ...(o.status !== 'active' ? [`- Status: ${o.status}`] : []),
+    `- Summary: ${o.summary}`,
+    ...(o.deal ? [`- Deal: ${o.deal}${o.deal_months ? ` (up to ${o.deal_months} months)` : ''}`] : []),
+    ...(o.max_usd ? [`- Maximum value: ${usdLong(o.max_usd, 'en')}`] : []),
+    `- Can apply on your own: ${yesNo(o.self_apply)}`,
+    `- Credit card required: ${yesNo(o.needs_card)}`,
+    ...(o.commercial_ok != null ? [`- Commercial use allowed: ${yesNo(o.commercial_ok)}`] : []),
+    // Support entries have no limit to go over, so the field is left out for them
+    ...(o.over_limit ? [`- ${o.kind === 'saas' ? 'After the deal ends' : 'Over the limit'}: ${overLabel(o, 'en')}`] : []),
+    `- Regional limit: ${o.region_limit ? `${REGION_LIMITS[o.region_limit.kind].en}: ${o.region_limit.note}` : 'none stated'}`,
+    ...(o.details.length ? ['- Details:', ...o.details.map((d) => `  - ${d}`)] : []),
+    ...(o.gotchas.length ? ['- Gotchas:', ...o.gotchas.map((d) => `  - ${d}`)] : []),
+    `- Official page: ${o.url}`,
+    `- Last checked: ${lastChecked(o)}`,
+    `- English page: ${SITE}/o/${o.id}/`,
+    `- Chinese page (${zhv.name}): ${SITE}/zh/o/${o.id}/`,
+  ].join('\n');
+}).join('\n\n')}
+`);
+
 const htmlCount = pages.reduce((n, pg) => n + pg.langs.length, 0);
 for (const path of Object.keys(SEO)) if (!SEO_USED.has(path)) throw new Error(`scripts/seo.mjs: no page at ${path}`);
 // Shown as a warning annotation on the pull request when the build runs in GitHub Actions
@@ -1911,4 +1949,27 @@ for (const { path, spec } of ogJobs) {
   writeFileSync(file, await renderOg(spec));
 }
 console.log(`✓ rendered ${ogJobs.length} OG images`);
+
+// Paths without the trailing slash: the assets layer would answer them with a 307 to the slashed URL, so every page
+// gets an explicit 301 instead (_redirects runs before asset matching). Removed entries go straight to their target.
+function pageDirs(dir, rel = '') {
+  return readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory()).flatMap((d) => {
+    const r = `${rel}/${d.name}`;
+    return [...(existsSync(join(dir, d.name, 'index.html')) ? [r] : []), ...pageDirs(join(dir, d.name), r)];
+  });
+}
+{
+  const lines = readFileSync(join(DIST, '_redirects'), 'utf8').split('\n').filter(Boolean);
+  const removedSlashless = lines.filter((l) => /^\/(zh\/)?o\/[^/ ]+\/ /.test(l)).map((l) => l.replace(/\/ /, ' '));
+  const slashless = pageDirs(DIST).map((d) => `${d} ${d}/ 301`);
+  const dynamic = lines.filter((l) => l.split(' ')[0].includes('*') || l.split(' ')[0].includes('/:'));
+  const stat = [...lines.filter((l) => !dynamic.includes(l)), ...removedSlashless, ...slashless];
+  const sources = [...stat, ...dynamic].map((l) => l.split(' ')[0]);
+  const dupes = sources.filter((x, i) => sources.indexOf(x) !== i);
+  if (dupes.length) throw new Error(`_redirects: more than one rule for ${[...new Set(dupes)].join(', ')}`);
+  if (stat.length > 2000 || dynamic.length > 100) throw new Error(`_redirects: ${stat.length} static (max 2000) and ${dynamic.length} dynamic (max 100) rules; move some to Cloudflare Bulk Redirects`);
+  // Static rules first, as Cloudflare asks
+  write('_redirects', `${[...stat, ...dynamic].join('\n')}\n`);
+  console.log(`✓ _redirects: ${stat.length} static rules (${slashless.length} slashless page paths), ${dynamic.length} dynamic`);
+}
 console.log(`✓ built ${htmlCount} indexable pages into dist/ (${offers.length} offers, ${PAGE_CATS.length} category pages, ${posts.en.length} posts, ${LANGS.length} languages)`);
