@@ -1861,6 +1861,8 @@ write('_redirects', `${removedRedirects}
 /notes/ /blog/ 301
 /notes/* /blog/:splat 301
 /zh/notes/ /zh/blog/ 301
+/notes /blog/ 301
+/zh/notes /zh/blog/ 301
 /zh/notes/* /zh/blog/:splat 301
 /notes.xml /blog.xml 301
 /zh/notes.xml /zh/blog.xml 301
@@ -1918,12 +1920,14 @@ ${sortOffers(offers).map((o) => {
     `- Type: ${KINDS[o.kind].en}`,
     ...(o.status !== 'active' ? [`- Status: ${o.status}`] : []),
     `- Summary: ${o.summary}`,
+    ...(o.deal ? [`- Deal: ${o.deal}${o.deal_months ? ` (up to ${o.deal_months} months)` : ''}`] : []),
     ...(o.max_usd ? [`- Maximum value: ${usdLong(o.max_usd, 'en')}`] : []),
     `- Can apply on your own: ${yesNo(o.self_apply)}`,
     `- Credit card required: ${yesNo(o.needs_card)}`,
     ...(o.commercial_ok != null ? [`- Commercial use allowed: ${yesNo(o.commercial_ok)}`] : []),
-    `- Over the limit: ${OVER_LIMIT[o.over_limit ?? 'unknown'].en}`,
-    `- Regional limit: ${o.region_limit ? o.region_limit.note : 'none stated'}`,
+    // Support entries have no limit to go over, so the field is left out for them
+    ...(o.over_limit ? [`- ${o.kind === 'saas' ? 'After the deal ends' : 'Over the limit'}: ${overLabel(o, 'en')}`] : []),
+    `- Regional limit: ${o.region_limit ? `${REGION_LIMITS[o.region_limit.kind].en}: ${o.region_limit.note}` : 'none stated'}`,
     ...(o.details.length ? ['- Details:', ...o.details.map((d) => `  - ${d}`)] : []),
     ...(o.gotchas.length ? ['- Gotchas:', ...o.gotchas.map((d) => `  - ${d}`)] : []),
     `- Official page: ${o.url}`,
@@ -1960,6 +1964,9 @@ function pageDirs(dir, rel = '') {
   const slashless = pageDirs(DIST).map((d) => `${d} ${d}/ 301`);
   const dynamic = lines.filter((l) => l.split(' ')[0].includes('*') || l.split(' ')[0].includes('/:'));
   const stat = [...lines.filter((l) => !dynamic.includes(l)), ...removedSlashless, ...slashless];
+  const sources = [...stat, ...dynamic].map((l) => l.split(' ')[0]);
+  const dupes = sources.filter((x, i) => sources.indexOf(x) !== i);
+  if (dupes.length) throw new Error(`_redirects: more than one rule for ${[...new Set(dupes)].join(', ')}`);
   if (stat.length > 2000 || dynamic.length > 100) throw new Error(`_redirects: ${stat.length} static (max 2000) and ${dynamic.length} dynamic (max 100) rules; move some to Cloudflare Bulk Redirects`);
   // Static rules first, as Cloudflare asks
   write('_redirects', `${[...stat, ...dynamic].join('\n')}\n`);
