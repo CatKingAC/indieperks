@@ -4,8 +4,8 @@ title: "Intercom for Startups: Early Stage Program Pricing"
 description: "Eligible startups get 1 year of Fin free plus the Intercom helpdesk from $65/month, with 93% off in year one—including 300 Fin outcomes per month. Everything you need to deliver perfect customer experiences from sales to support."
 ---
 Early Stage Startup Pricing
-# Get 96% off Intercom \+ 1 year of Fin free
-Fin AI Agent delivers seamless and personal experiences across the entire customer journey. The Early Stage Program includes 400 free Fin outcomes per month, plus the Intercom Helpdesk from $30.
+# Get 93% off Intercom \+ 1 year of Fin free
+Fin AI Agent delivers seamless and personal experiences across the entire customer journey. The Early Stage Program includes 400 free Fin outcomes per month, plus the Intercom Helpdesk from $65.
 [Apply now](https://www.intercom.com/signup?solution_id=26)
 Go headless
 - Claude
@@ -18,17 +18,17 @@ Go headless
 Join 12,500+ fast-growing startups using Fin + Intercom
 ## Discounted pricing year on year.
 Year 1
-### 96% off
+### 93% off
 Including 300 Fin AI Agent outcomes and 100 Fin Voice outcomes per month. Phone, SMS, and WhatsApp charged at list price.
-[View pricing →](https://www.intercom.com/help/en/articles/18297256-early-stage-program-30-per-month-in-year-1-96-off)
+[View pricing →](https://www.intercom.com/help/en/articles/15359850-early-stage-program-pre-june-29-2026)
 Year 2
 ### 50% off
 Including 150 Fin AI Agent outcomes and 50 Fin Voice outcomes per month. Phone, SMS, and WhatsApp charged at list price.
-[View pricing →](https://www.intercom.com/help/en/articles/18297256-early-stage-program-30-per-month-in-year-1-96-off)
+[View pricing →](https://www.intercom.com/help/en/articles/15359850-early-stage-program-pre-june-29-2026)
 Year 3
 ### 25% off
 Including 75 Fin AI Agent outcomes and 25 Fin Voice outcomes per month. Phone, SMS, and WhatsApp charged at list price.
-[View pricing →](https://www.intercom.com/help/en/articles/18297256-early-stage-program-30-per-month-in-year-1-96-off)
+[View pricing →](https://www.intercom.com/help/en/articles/15359850-early-stage-program-pre-june-29-2026)
 ## A complete solution for your team and your AI agents
 Intercom helpdesk and Fin AI Agent are built together, so you have full visibility across your entire operation, and your team and Fin can collaborate seamlessly to deliver perfect customer experiences.
 [Apply now](https://www.intercom.com/signup?solution_id=26)
@@ -95,14 +95,14 @@ One person and Fin handle nearly triple the volume. Fin resolves 81% of conversa
 [Read the story](https://fin.ai/customers/debbie)
 ## FAQs
 ### What does the Intercom Early Stage Startup Program cover?
-Get access to the best AI-first Intercom helpdesk at startup discount pricing from just $30/month, with 96% off in your first year, 50% off in your second year, and 25% off in your third year.
+Get access to the best AI-first Intercom helpdesk at startup discount pricing from just $65/month, with 93% off in your first year, 50% off in your second year, and 25% off in your third year.
 Your Early Stage plan includes the following:
-- 6 Advanced Seats ([see all features](https://www.intercom.com/help/en/articles/18297256-early-stage-program-30-per-month-in-year-1-96-off))
+- 6 Advanced Seats ([see all features](https://www.intercom.com/help/en/articles/15359850-early-stage-program-pre-june-29-2026))
 - 6 Copilot Seats
 - 20 Lite Seats
 - Proactive Support Plus (500 messages sent per month)
 Plus a free year of Fin AI Agent, including: 300 Fin AI Agent outcomes per month for chat and email, and 100 Fin Voice outcomes per month for calls.
-Your 96% discount applies to usage-based costs for email, pro conversations (over 1k per month), messages sent (over 500 per month) and additional seats (over 6).
+Your 93% discount applies to usage-based costs for email, pro conversations (over 1k per month), messages sent (over 500 per month) and additional seats (over 6).
 **The discount does not apply to additional Fin AI Agent or Fin Voice outcomes,** phone, SMS & WhatsApp, which are charged at list price. [See usage-based costs](https://www.intercom.com/help/en/articles/9061703-usage-based-channels).
 ### How much does Fin AI Agent cost?
 Fin AI Agent is billed per outcome, so you only pay for the value it delivers.
@@ -115,7 +115,7 @@ Fin Voice is charged separately at $1.99 per outcome, counted separately from yo
 [Learn more about outcomes](https://www.intercom.com/help/en/articles/8205718-fin-ai-agent-outcomes).
 ### What happens after the first year?
 Your discount steps down over time:
-- 96% off in Year 1
+- 93% off in Year 1
 - 50% off in Year 2
 - 25% off in Year 3
 Free Fin usage also reduces over time.

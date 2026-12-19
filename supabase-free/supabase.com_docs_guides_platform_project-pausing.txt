@@ -1,5 +1,3 @@
-DOCS
-Sign up
 Updated Sep 22, 2026
 Supabase pauses Free Plan projects that show low activity over a 7-day period to save server resources. This guide explains how pausing works, how to restore a paused project, and how to avoid pausing altogether.
 Projects under a paid plan cannot be paused and are not subject to automatic pausing for inactivity. To pause a project currently under a paid plan, first transfer the project to an organization on the Free plan.
@@ -21,6 +19,3 @@ Restore window
 Once the project is paused, there is a 1-year window to restore the project on the platform from within Supabase Studio. The time limit exists because backups are only retained for a limited period, and platform changes may not be backward compatible with older backups. Unlike active projects, static backups can't be updated to accommodate such changes.
 Preventing automatic project pausing
 To prevent future automatic pausing, upgrade to the Pro Plan from Billing Settings . Paid projects cannot be paused and are not subject to pausing for inactivity.
-Is this helpful?
-AI tools
-Connect your AI agent Ask ChatGPT Ask Claude Prefer on Google

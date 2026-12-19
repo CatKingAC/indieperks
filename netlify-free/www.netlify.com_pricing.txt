@@ -103,6 +103,8 @@ Preview Servers Cloud-hosted development environment for instant changes without
 (then $15 each)
 (then $15 each)
 Custom
+Remove Powered by Netlify badge Hide the Powered by Netlify badge that new public projects on the Free plan show by default.
+— Not included
 Scope environment variables per deploy context Customize environment variables for different deploy contexts, i.e. staging vs. production.
 — Not included
 — Not included
