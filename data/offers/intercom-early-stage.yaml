@@ -4,13 +4,13 @@ provider: Intercom
 hq: US
 kind: saas
 category: customer
-summary: 96% off Intercom in year 1, 50% in year 2, 25% in year 3, with free Fin AI outcomes each month; for teams under 15
-deal: 96% off year 1
+summary: 93% off Intercom in year 1, 50% in year 2, 25% in year 3, with free Fin AI outcomes each month; for teams under 15
+deal: 93% off year 1
 deal_months: 36
 self_apply: true
 over_limit: bill-after
 details:
-- 'Discount: 96% off in year 1, 50% in year 2, 25% in year 3'
+- 'Discount: 93% off in year 1, 50% in year 2, 25% in year 3'
 - 'Fin AI included each month: 300 AI Agent and 100 Voice outcomes in year 1, 150 and 50 in year 2, 75 and 25 in year 3'
 - 6 Advanced seats, 6 Copilot seats and 20 Lite seats, plus 500 proactive messages a month
 - 'Requirements: raised up to $10M, fewer than 15 employees, not already an Intercom customer'
@@ -22,16 +22,19 @@ url: https://www.intercom.com/early-stage
 sources:
 - url: https://www.intercom.com/early-stage
   fetch: https://www.intercom.com/_md/early-stage.md
-last_verified: 2026-12-17
+last_verified: 2026-12-19
 changes:
 - date: 2026-12-17
   note: Year 1 discount increased from 93% to 96%, lowering the starting price from $65 to $30 a month.
   note_zh: 首年折扣从 93% 提高到 96%，起价从每月 65 美元降至 30 美元。
+- date: 2026-12-19
+  note: Year 1 discount reverted from 96% to 93%, raising the starting price from $30 to $65 a month.
+  note_zh: 首年折扣从 96% 恢复为 93%，起价从每月 30 美元涨至 65 美元。
 zh:
-  summary: Intercom 第一年 96% 折扣、第二年 5 折、第三年 75 折，每月送 Fin AI 处理量；限 15 人以下团队
-  deal: 首年 96% 折扣
+  summary: Intercom 第一年 93% 折扣、第二年 5 折、第三年 75 折，每月送 Fin AI 处理量；限 15 人以下团队
+  deal: 首年 93% 折扣
   details:
-  - 折扣：第一年减 96%，第二年减 50%，第三年减 25%
+  - 折扣：第一年减 93%，第二年减 50%，第三年减 25%
   - 每月包含的 Fin AI 处理量：第一年 300 次 AI Agent 和 100 次语音，第二年 150 和 50，第三年 75 和 25
   - 6 个 Advanced 席位、6 个 Copilot 席位、20 个 Lite 席位，每月 500 条主动消息
   - 条件：融资不超过 1000 万美元、员工少于 15 人、还不是 Intercom 客户
