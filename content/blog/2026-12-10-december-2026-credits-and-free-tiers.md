@@ -1,6 +1,8 @@
 ---
 title: "Indie dev credits and free tiers: December 2026 roundup"
 date: 2026-12-10
+seo_title: "Indie Dev Credits & Free Tiers: December 2026 Roundup"
+description: December 2026 roundup of startup credits for bootstrapped indie devs, plus free hosting, database, AI and email tiers, each checked against official pages.
 newsletter: true
 summary: Startup credits you can get without a VC, plus the best free tiers for hosting, databases, AI and email, checked against official pages.
 tags: [roundup, credits, free-tier]
