@@ -562,8 +562,10 @@ function indexPage(lang) {
   const offers = homeOffers;
   const sorted = sortOffers(offers);
   let n = 0;
-  // Every entry listed on the page, in the order shown (by section), for the ItemList markup
-  const homeList = ['credits', 'free-tier', 'support'].flatMap((kind) => sorted.filter((o) => o.kind === kind));
+  // Sections in page order; the ItemList markup lists the same entries in the same order, minus retired ones
+  // (hidden until "show retired" is on)
+  const KIND_SECTIONS = ['credits', 'free-tier', 'support'];
+  const homeList = KIND_SECTIONS.flatMap((kind) => sorted.filter((o) => o.kind === kind)).filter((o) => o.status !== 'ended');
   const section = (kind) => `<section class="kind" data-kind-section="${kind}">
   <h2 class="sec"><span class="mono" aria-hidden="true">// </span>${KINDS[kind][lang]}<span class="count mono" data-count-for="${kind}"></span></h2>
   <div class="grid">${sorted.filter((o) => o.kind === kind).map((o) => card(o, n++, lang)).join('\n')}</div>
@@ -624,15 +626,13 @@ ${band}
   </details>
   <p class="result mono" aria-live="polite"></p>
 </section>
-${section('credits')}
-${section('free-tier')}
-${section('support')}
+${KIND_SECTIONS.map(section).join('\n')}
 ${saasBand(lang)}
 ${recent.length ? `<section class="log reveal"><h2 class="sec"><span class="mono" aria-hidden="true">// </span>${t.recent}</h2><ul>${recent.map((c) => `<li><time class="mono" datetime="${c.date}">${c.date}</time><a href="${p}/o/${c.offer.id}/">${esc(c.offer.name)}</a><span>${esc(c.note)}</span></li>`).join('')}</ul><a class="more mono" href="${p}/changes/">${t.allChanges}</a></section>` : ''}
 ${subscribeBox(lang, 'home-email')}
 ${ld({ '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE_ID, name: 'IndiePerks', alternateName: ['Indie Perks', 'indieperks.dev'], url: `${SITE}/`, inLanguage: ['en', 'zh-CN'], publisher: { '@id': ORG_ID } })}
 ${ld(ORGANIZATION)}
-${ld({ '@context': 'https://schema.org', '@type': 'ItemList', name: zh ? '独立开发者创业额度、免费额度和创业项目' : 'Startup credits, free tiers and programs for indie developers', numberOfItems: homeList.length, itemListElement: homeList.map((o, k) => ({ '@type': 'ListItem', position: k + 1, url: `${SITE}${p}/o/${o.id}/`, name: view(o, lang).name })) })}`;
+${ld({ '@context': 'https://schema.org', '@type': 'ItemList', name: zh ? '独立开发者创业额度、免费额度和创业项目' : 'Startup credits, free tiers and programs for indie developers', url: `${SITE}${p}/`, numberOfItems: homeList.length, itemListElement: homeList.map((o, k) => ({ '@type': 'ListItem', position: k + 1, url: `${SITE}${p}/o/${o.id}/`, name: view(o, lang).name })) })}`;
   return layout({ lang, title: '', description: t.homeDesc(COUNTS), path: '/', body, active: 'perks' });
 }
 
@@ -1196,7 +1196,7 @@ function faq(o, v, lang) {
     zh ? `上次对照官方页面核实是 ${lastChecked(o)}。${last ? `最近一次记录到的变化在 ${last.date}：${stop(last.note, zh)}` : '开始跟踪以来没有记录到规则变化。'}` : `It was last checked against ${pages} on ${lastChecked(o)}. ${last ? `The latest recorded change was on ${last.date}: ${stop(last.note, zh)}` : 'No rule change has been recorded since we started tracking it.'}`]);
   const h = zh ? `${n} 常见问题` : `Common questions about ${n}`;
   return `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${esc(h)}</h2><div class="faq">${qa.map(([question, a]) => `<h3>${esc(question)}</h3><p>${esc(a)}</p>`).join('')}</div>
-${ld({ '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: HTML_LANG[lang], url: `${SITE}${PREFIX[lang]}/o/${o.id}/`, mainEntity: qa.map(([question, a]) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: a } })) })}`;
+${ld({ '@context': 'https://schema.org', '@type': 'FAQPage', '@id': `${SITE}${PREFIX[lang]}/o/${o.id}/#webpage`, inLanguage: HTML_LANG[lang], url: `${SITE}${PREFIX[lang]}/o/${o.id}/`, mainEntity: qa.map(([question, a]) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: a } })) })}`;
 }
 
 // How the entry was verified, in a sentence: which pages, when, and what the daily bot does with them.
@@ -1288,7 +1288,7 @@ ${faq(o, v, lang)}
 ${ALTERNATIVES[o.id] ? `<p class="mono small"><a href="${p}/alternatives/${o.id}/">${esc(t.altLink(ALTERNATIVES[o.id][0]))}</a></p>` : ''}
 <p class="actions"><a class="btn" href="${issueUrl}">${t.report}</a><a class="btn ghost" href="${editUrl}">${t.edit}</a></p>
 ${related.length ? `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${t.related}: <a href="${p}${catPath(o.category)}${CAT_HUBS[o.category] && GUIDES[CAT_HUBS[o.category]] ? `#${o.category}` : ''}">${esc(catLabel)}</a></h2><ul class="related">${related.map((r) => `<li><a href="${p}/o/${r.id}/">${esc(view(r, lang).name)}</a> <span class="muted">${esc(view(r, lang).summary)}</span></li>`).join('')}</ul>` : ''}
-${ld({ '@context': 'https://schema.org', '@type': 'WebPage', name: v.name, description: v.summary, inLanguage: HTML_LANG[lang], dateModified: offerUpdated(o), url: `${SITE}${p}/o/${o.id}/`, isPartOf: { '@type': 'WebSite', name: 'IndiePerks', url: `${SITE}/` } })}
+${ld({ '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${SITE}${p}/o/${o.id}/#webpage`, name: v.name, description: v.summary, inLanguage: HTML_LANG[lang], dateModified: offerUpdated(o), url: `${SITE}${p}/o/${o.id}/`, isPartOf: { '@type': 'WebSite', name: 'IndiePerks', url: `${SITE}/` } })}
 ${breadcrumbs([[t.home, `${p}/`], [crumb.label, crumb.path], [v.name, `${p}/o/${o.id}/`]])}`;
   const seo = seoOverride(`/o/${o.id}/`, lang, { checked: lastChecked(o) });
   const title = seo?.title ?? t.offerTitle(v.name, o.kind);
