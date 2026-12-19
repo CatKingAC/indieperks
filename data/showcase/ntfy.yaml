@@ -1,0 +1,13 @@
+id: ntfy
+name: ntfy
+url: https://ntfy.sh
+repo: https://github.com/binwiederhier/ntfy
+maker: binwiederhier
+category: ops
+summary: Send push notifications to your phone or desktop with a plain HTTP request, from scripts, servers or cron jobs.
+summary_zh: 用一个普通的 HTTP 请求给手机或电脑发推送通知，脚本、服务器、定时任务都能用。
+free_plan: The public ntfy.sh server is free to use without signup as long as you don't abuse it. Open source, so you can self-host.
+free_plan_zh: 公共服务器 ntfy.sh 不用注册就能免费用，不滥用即可。开源，也可以自己部署。
+open_source: true
+curated: true
+added: 2026-12-19

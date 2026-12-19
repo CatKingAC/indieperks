@@ -1,0 +1,12 @@
+id: statichost-eu
+name: statichost.eu
+url: https://statichost.eu
+category: build
+summary: Static site hosting in Europe. Builds from your Git repo and serves it on a Europe-wide CDN with HTTPS and custom domains.
+summary_zh: 欧洲的静态网站托管：从 Git 仓库构建，通过覆盖全欧洲的 CDN 发布，支持 HTTPS 和自定义域名。
+free_plan: Free Hobby plan with 1 site, 10 GB bandwidth and 100 build minutes; no credit card required.
+free_plan_zh: 免费 Hobby 档：1 个网站、10 GB 流量、100 分钟构建时间，不需要信用卡。
+indie_offer: Open source plan for qualifying projects, terms set case by case (contact support).
+indie_offer_zh: 符合条件的开源项目有专门方案，条件逐个商定（需联系客服）。
+curated: true
+added: 2026-12-19

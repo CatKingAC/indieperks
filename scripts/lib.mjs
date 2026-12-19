@@ -266,7 +266,8 @@ export function daysSince(date, now = new Date()) {
 export const STALE_DAYS = 60;
 
 // ---------- community showcase ----------
-// Tools that indie developers built for other indie developers, submitted by their makers through a pull request.
+// Tools that indie developers built for other indie developers, submitted by their makers through a pull request
+// or added by a maintainer from the maker's public pages (curated: true).
 // Kept apart from the offers: these are not verified by IndiePerks and never appear in the perks lists or data.json offers.
 export const SHOWCASE_DIR = join(ROOT, 'data', 'showcase');
 
@@ -294,7 +295,9 @@ export const ShowcaseSchema = z.strictObject({
   url: cleanUrl,
   repo: cleanUrl.optional(),
   // GitHub handle of the maker who opened the pull request. Makers submit their own products only.
-  maker: z.string().regex(/^[A-Za-z0-9-]{1,39}$/, 'maker must be a GitHub handle without @'),
+  // A curated entry (added by a maintainer) carries the maker's handle only when it is certain, e.g. the repo
+  // lives under their personal account; that handle can then claim and edit the entry.
+  maker: z.string().regex(/^[A-Za-z0-9-]{1,39}$/, 'maker must be a GitHub handle without @').optional(),
   category: z.enum(Object.keys(SHOWCASE_CATEGORIES)),
   // One plain sentence on what it does for an indie developer. No superlatives; 140 characters at most.
   summary: z.string().min(10).max(140),
@@ -308,8 +311,12 @@ export const ShowcaseSchema = z.strictObject({
   // Maintainer only (CI rejects it in anyone else's pull request): a tool the maintainer has used and vouches for.
   // Its product link is a normal followed link; every other showcase link is rel="ugc".
   editor_pick: z.boolean().default(false),
+  // Maintainer only: added by a maintainer from the maker's public pages, not submitted by the maker. Shown as
+  // #curated. The maker can claim, edit or remove it; a claimed entry drops this flag.
+  curated: z.boolean().default(false),
   added: isoDate,
 }).refine((s) => s.free_plan || s.indie_offer, { message: 'needs free_plan or indie_offer: the showcase only lists tools indie developers can use for free or at a discount' })
+  .refine((s) => s.maker || s.curated, { message: 'maker is required (your GitHub handle); only curated entries may leave it out', path: ['maker'] })
   .refine((s) => !s.open_source || s.repo, { message: 'open_source: true needs a repo link' });
 
 export function loadShowcase() {

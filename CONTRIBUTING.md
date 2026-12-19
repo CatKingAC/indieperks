@@ -78,8 +78,11 @@ and allowed value, is in [`scripts/lib.mjs`](scripts/lib.mjs); the README has an
 ## Community showcase
 
 The [showcase](https://indieperks.dev/showcase/) lists tools that indie developers built to help other indie developers.
-It is separate from the perks data: entries are written by their makers, labeled "community-submitted" on the site,
-and not verified by IndiePerks.
+It is separate from the perks data and not verified by IndiePerks.
+
+Some entries are submitted by their makers; others are added by the maintainer from the maker's public pages and
+marked #curated (`curated: true`). Makers can claim, edit or remove their listing anytime (see
+[Claim, edit or remove a listing](#claim-edit-or-remove-a-listing)).
 
 **What gets in**
 
@@ -123,11 +126,28 @@ free_plan: Free up to 10K pageviews a month                          # what you 
 # open_source: true              # needs repo
 # repo: https://github.com/you/my-tool
 # editor_pick: maintainers only, don't set it
+# curated: maintainers only, don't set it
 # summary_zh / free_plan_zh / indie_offer_zh: optional Simplified Chinese for /zh/
 added: 2026-12-14                # the day you open the pull request
 ```
 
 Run `npm run validate` before opening the pull request.
+
+### Claim, edit or remove a listing
+
+- **Your product is marked #curated and shows no maker handle**: open an issue or email
+  [support@indieperks.dev](mailto:support@indieperks.dev). A maintainer adds your GitHub handle as `maker` (after
+  checking you're behind the product), and from then on you can edit the file yourself, or we take the entry down if
+  you'd rather not be listed.
+- **The entry already shows your handle** (`maker`): edit or delete `data/showcase/<id>.yaml` in a pull request. When
+  you edit a curated entry you can drop `curated: true`; it then shows as a normal community entry.
+- Every card has its own link, `https://indieperks.dev/showcase/#<id>`, and the showcase page has a
+  "Listed on IndiePerks" badge (`/badge/listed-on-indieperks.svg`) with Markdown and HTML snippets.
+
+**Curated entries (maintainers)**: `curated: true`, written only from the maker's public pages (pricing, docs, FAQ),
+with no `editor_pick` (their links stay `rel="ugc"`). Set `maker` only when the handle is certain, e.g. the repo lives
+under the maker's personal account; otherwise leave it out. CI rejects `curated: true` on an entry added by anyone
+else.
 
 ## Application guides
 
