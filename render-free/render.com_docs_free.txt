@@ -25,7 +25,7 @@ Custom domains
 Managed TLS certificates
 Service previews
 Log streams
-Rollbacks (only to the two most recent previous deploys)
+Rollbacks
 Most limitations below are specific to web services on the Free compute plan.
 Spinning down on idle
 Render spins down a Free web service that goes 15 minutes without receiving any inbound traffic. This includes both HTTP requests and WebSocket messages from existing connections.

@@ -6,7 +6,7 @@ description: "Eligible startups get 1 year of Fin free plus the Intercom helpdes
 Early Stage Startup Pricing
 # Get 93% off Intercom \+ 1 year of Fin free
 Fin AI Agent delivers seamless and personal experiences across the entire customer journey. The Early Stage Program includes 400 free Fin outcomes per month, plus the Intercom Helpdesk from $65.
-[Apply now](https://www.intercom.com/signup?solution_id=26)
+[Claim startup offer](https://www.intercom.com/signup?solution_id=26)
 Go headless
 - Claude
 - Cursor
@@ -31,7 +31,7 @@ Including 75 Fin AI Agent outcomes and 25 Fin Voice outcomes per month. Phone, S
 [View pricing →](https://www.intercom.com/help/en/articles/15359850-early-stage-program-pre-june-29-2026)
 ## A complete solution for your team and your AI agents
 Intercom helpdesk and Fin AI Agent are built together, so you have full visibility across your entire operation, and your team and Fin can collaborate seamlessly to deliver perfect customer experiences.
-[Apply now](https://www.intercom.com/signup?solution_id=26)
+[Claim startup offer](https://www.intercom.com/signup?solution_id=26)
 ![Decorative background image](/ims-image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2F4bgok82s%2Fmonorepo-static-assets%2Fbe816b66f5bea05d715c01902b842bd3f672837b-1800x936.webp&w=3840&q=75)
 ![Product image](/ims-image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2F4bgok82s%2Fmonorepo-static-assets%2Fc82c4bcb844c7135892aa3de3cebbd144a675156-2498x1300.webp&w=3840&q=75)
 ![Product image](/ims-image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2F4bgok82s%2Fmonorepo-static-assets%2Fc82c4bcb844c7135892aa3de3cebbd144a675156-2498x1300.webp&w=3840&q=75)
@@ -148,4 +148,4 @@ Interviews, insights, podcasts, and best practices from the Intercom team and le
 ![](/ims-image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2F4bgok82s%2Fmonorepo-static-assets%2F6e5b20b70600bb25366e6bd67b01e3b0c1f43efe-600x554.webp&w=3840&q=75)
 ![](/ims-image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2F4bgok82s%2Fmonorepo-static-assets%2F8cfdda737b6cc309c239b719d503743246941cb1-600x622.webp&w=3840&q=75)
 ## Get started with our Early Stage Program today
-[Apply now](https://www.intercom.com/signup?solution_id=26)
+[Claim startup offer](https://www.intercom.com/signup?solution_id=26)
