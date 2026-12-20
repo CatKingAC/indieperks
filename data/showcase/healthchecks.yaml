@@ -1,0 +1,15 @@
+id: healthchecks
+name: Healthchecks.io
+url: https://healthchecks.io
+repo: https://github.com/healthchecks/healthchecks
+maker: cuu508
+category: analytics
+summary: Cron job monitoring. Your job pings a URL when it runs, and you get an alert when a ping is late or missing.
+summary_zh: 定时任务监控。任务每次运行时请求一个网址，没按时请求就给你发告警。
+free_plan: Hobbyist plan is $0 a month for 20 jobs with 100 log entries each. The code is open source (BSD) for self-hosting.
+free_plan_zh: Hobbyist 档每月 0 美元，可监控 20 个任务，每个保留 100 条日志。代码开源（BSD），可以自己部署。
+indie_offer: Business plan free of charge for open-source projects and nonprofits (contact them to set it up).
+indie_offer_zh: 开源项目和非营利组织可以免费用 Business 档（需联系他们开通）。
+open_source: true
+curated: true
+added: 2026-12-20

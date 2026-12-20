@@ -1,0 +1,13 @@
+id: aptabase
+name: Aptabase
+url: https://aptabase.com
+repo: https://github.com/aptabase/aptabase
+maker: goenning
+category: analytics
+summary: Privacy-friendly product analytics for mobile, desktop and web apps, with EU or US data residency.
+summary_zh: 面向移动端、桌面端和网页应用的隐私友好型产品统计，数据可选存在欧盟或美国。
+free_plan: Free up to 20,000 events a month, unlimited apps. The code is open source (AGPL-3.0) if you'd rather self-host.
+free_plan_zh: 每月 2 万个事件以内免费，应用数量不限。代码开源（AGPL-3.0），也可以自己部署。
+open_source: true
+curated: true
+added: 2026-12-20

@@ -2,6 +2,8 @@
 // - an entry may only be added, edited or deleted by its maker (or a maintainer);
 // - only a maintainer may set editor_pick (which makes the product link a normal followed link), and only a
 //   maintainer may edit or delete an entry that has it;
+// - only a maintainer may add an entry marked curated: true. A curated entry with a maker handle can be claimed,
+//   edited or removed by that maker; one without a handle is claimed by asking a maintainer;
 // - a showcase pull request from anyone else changes one entry and nothing outside data/showcase/, so each product
 //   is reviewed on its own. A maker may list several products, one pull request each.
 // CI runs this file as it is on the base branch (not the pull request's copy), on the PR merge commit, so HEAD^1 is
@@ -40,7 +42,9 @@ const errors = [];
 for (const { status, file } of show) {
   const before = status === 'A' ? null : at('HEAD^1', file);
   const after = status === 'D' ? null : at('HEAD', file);
-  if (before && !same(before.maker)) errors.push(`${file}: this entry belongs to @${before.maker}; only its maker or a maintainer can change or remove it.`);
+  if (before && !before.maker) errors.push(`${file}: this entry was added by a maintainer and has no maker handle yet. To claim it, open an issue or email support@indieperks.dev, and a maintainer will add your handle.`);
+  else if (before && !same(before.maker)) errors.push(`${file}: this entry belongs to @${before.maker}; only its maker or a maintainer can change or remove it.`);
+  if (after?.curated === true && before?.curated !== true) errors.push(`${file}: curated is set by maintainers only. Remove it.`);
   if (after && !same(after.maker)) errors.push(`${file}: maker must be @${author}, the account opening this pull request. Makers submit their own products only.`);
   if (before?.editor_pick === true) errors.push(`${file}: this entry is an editor's pick; only a maintainer can change or remove it.`);
   if (after?.editor_pick === true) errors.push(`${file}: editor_pick is set by maintainers only. Remove it.`);

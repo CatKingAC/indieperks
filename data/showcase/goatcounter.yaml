@@ -1,0 +1,13 @@
+id: goatcounter
+name: GoatCounter
+url: https://www.goatcounter.com
+repo: https://github.com/arp242/goatcounter
+maker: arp242
+category: analytics
+summary: Simple web analytics without tracking cookies or personal data, as a hosted service or a single binary you run yourself.
+summary_zh: 简单的网站访问统计，不用跟踪 Cookie、不收集个人数据。可以用托管版，也可以自己跑一个二进制文件。
+free_plan: The hosted service is free for reasonable public use, including personal sites and small-to-medium businesses.
+free_plan_zh: 托管版在合理使用范围内免费，个人网站和中小型企业都可以用。
+open_source: true
+curated: true
+added: 2026-12-20

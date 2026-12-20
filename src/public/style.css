@@ -316,6 +316,13 @@ ul.rules li { color: color-mix(in srgb, var(--fg) 88%, var(--muted)); margin: 4p
 .card.show .perks li { margin: 2px 0; }
 .card.show .perks .mono { font-size: 12px; margin-right: 4px; }
 .card.show .meta a { position: relative; z-index: 1; }
+/* /showcase/#<id>: land below the sticky top bar (58px) and show which card the link pointed to */
+.card.show { scroll-margin-top: 78px; }
+.card.show:target { border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+.card.show h2 .anchor { position: relative; z-index: 1; color: var(--dim); font-size: 14px; font-weight: 400; margin-left: 2px; opacity: .55; transition: opacity .2s, color .2s; }
+.card.show:hover h2 .anchor, .card.show h2 .anchor:focus-visible, .card.show:target h2 .anchor { opacity: 1; }
+.card.show h2 .anchor:hover { color: var(--accent); text-decoration: none; }
+#claim, #badge { scroll-margin-top: 78px; }
 /* The submit link lives in the footer and the home page on small phones */
 @media (max-width: 560px) { .top nav a[href$="/submit/"]:not([aria-current]) { display: none; } }
 .card.show .good-text { color: var(--accent); }

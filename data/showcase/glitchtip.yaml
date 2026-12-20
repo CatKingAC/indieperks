@@ -1,0 +1,12 @@
+id: glitchtip
+name: GlitchTip
+url: https://glitchtip.com
+repo: https://gitlab.com/glitchtip
+category: analytics
+summary: Error tracking that accepts events from Sentry SDKs, so you can point an existing Sentry setup at it.
+summary_zh: 错误追踪工具，兼容 Sentry 的 SDK，现有的 Sentry 接入改个地址就能用。
+free_plan: Hosted plan free forever up to 1,000 events a month with 30 days of retention. Open source, so you can also self-host.
+free_plan_zh: 托管版每月 1000 个事件以内永久免费，保留 30 天。开源，也可以自己部署。
+open_source: true
+curated: true
+added: 2026-12-20

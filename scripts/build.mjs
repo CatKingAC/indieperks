@@ -588,14 +588,14 @@ function indexPage(lang) {
     ['saas', zh ? 'SaaS 工具优惠' : 'SaaS tool deals'],
   ];
   const s = SHOWCASE[lang];
-  const shown = [...showcase.items].sort((a, b) => b.added.localeCompare(a.added) || a.name.localeCompare(b.name)).slice(0, 3);
+  const shown = showcaseOrder(showcase.items).slice(0, 3);
   const band = showcase.items.length ? `<section class="showband" aria-labelledby="showband-h">
   <div class="showband-head">
     <div><h2 class="sec" id="showband-h"><span class="mono" aria-hidden="true">// </span>${s.short}<span class="count mono">${showcase.items.length}</span></h2>
     <p class="muted">${zh ? '独立开发者做给独立开发者的工具，每个都有免费档或独立开发者折扣。' : 'Tools made by indie developers, for indie developers. Each one has a free plan or an indie discount.'}</p></div>
     <p class="showband-cta mono"><a class="btn" href="${p}/showcase/">${zh ? '查看全部 →' : 'see all →'}</a><a class="chip add" href="${p}/submit/">+ ${zh ? '提交你的工具' : 'add your tool'}</a></p>
   </div>
-  <ul class="showband-items">${shown.map((x) => `<li><a href="${esc(x.url)}" rel="${x.editor_pick ? 'noopener' : 'noopener ugc'}">${esc(x.name)}</a>${x.editor_pick ? ` <span class="tag good" title="${s.pickTitle}">${s.pick}</span>` : ''}${MAINTAINERS.includes(x.maker) ? ` <span class="tag warn" title="${s.ownTitle}">${s.own}</span>` : ''}<span class="muted">${esc(zh ? x.summary_zh ?? x.summary : x.summary)}</span></li>`).join('')}</ul>
+  <ul class="showband-items">${shown.map((x) => `<li><a href="${esc(x.url)}" rel="${x.editor_pick ? 'noopener' : 'noopener ugc'}">${esc(x.name)}</a>${x.editor_pick ? ` <span class="tag good" title="${s.pickTitle}">${s.pick}</span>` : ''}${x.maker && MAINTAINERS.includes(x.maker) ? ` <span class="tag warn" title="${s.ownTitle}">${s.own}</span>` : ''}<span class="muted">${esc(zh ? x.summary_zh ?? x.summary : x.summary)}</span></li>`).join('')}</ul>
 </section>` : '';
   const body = `
 <section class="hero">
@@ -1561,7 +1561,7 @@ ${listPageLd(lang, 'CollectionPage', a.short, a.desc, '/apply/')}`;
 
 // ---------- submit ----------
 // How to send a new perk, a correction, a first-hand note or a showcase entry. Everything goes through the public repo.
-const SUBMIT_UPDATED = '2026-12-14'; // bump when the submit or showcase page text changes (sitemap lastmod)
+const SUBMIT_UPDATED = '2026-12-19'; // bump when the submit or showcase page text changes (sitemap lastmod)
 const issueForm = (template) => `${REPO}/issues/new?template=${template}.yml`;
 const CONTRIB = `${REPO}/blob/main/CONTRIBUTING.md`;
 const SUBMIT = {
@@ -1611,27 +1611,37 @@ ${listPageLd(lang, 'WebPage', s.title, s.desc, '/submit/')}`;
 }
 
 // ---------- community showcase ----------
+// Editor picks always come first (home band and /showcase/), then newest, then by name.
+const showcaseOrder = (items) => [...items].sort((a, b) => Number(b.editor_pick) - Number(a.editor_pick) || b.added.localeCompare(a.added) || a.name.localeCompare(b.name));
 const SHOWCASE = {
   en: {
     title: 'Tools made by indie developers, for indie developers', short: 'Community showcase',
-    desc: 'Tools made by indie developers for indie developers, each with a free plan or an indie discount and submitted by its maker.',
-    lede: 'Products that indie developers built to help other indie developers. Every entry has a free plan or a discount for indie developers, and was submitted by its own maker through a pull request.',
-    notice: '<b>Community-submitted.</b> These are not perks we verify: descriptions come from the makers, and IndiePerks does not check pricing for any entry. We do not vouch for the products either, except those marked #editor-pick, which a maintainer has used. Products made by the maintainer’s own company are marked #maintainer-made. They are kept separate from the perks lists and data.json.',
+    desc: 'Tools made by indie developers for indie developers, each with a free plan or an indie discount. Submitted by their makers or curated from public pages.',
+    lede: 'Products that indie developers built to help other indie developers. Every entry has a free plan or a discount for indie developers.',
+    curatedNote: 'Some entries are submitted by their makers; others are added by the maintainer from the maker’s public pages and marked #curated. Makers can claim, edit or remove their listing anytime.',
+    notice: '<b>Community-submitted and curated.</b> These are not perks we verify: descriptions come from the makers or, for #curated entries, from the makers’ public pages, and IndiePerks does not check pricing for any entry. We do not vouch for the products either, except those marked #editor-pick, which a maintainer has used. Products made by the maintainer’s own company are marked #maintainer-made. They are kept separate from the perks lists and data.json.',
+    curated: '#curated', curatedTitle: 'Added by the maintainer from the maker’s public pages. The maker can claim, edit or remove it.', anchor: (n) => `Link to ${n} on this page`,
+    claimTitle: 'Claim, edit or remove a listing', claim: 'Is your product marked #curated? Open an issue or email <a href="mailto:' + CONTACT + '">' + CONTACT + '</a> and we will add your GitHub handle, so you can edit the entry yourself, or take it down. If the entry already shows your handle, edit its file in <code>data/showcase/</code> with a pull request. <a href="' + CONTRIB + '#claim-edit-or-remove-a-listing">Details →</a>',
+    badgeTitle: 'Badge for your site or README', badgeText: 'Listed here? Link back with this badge. Replace <code>your-id</code> with your entry’s id (the part after # when you click the # next to its name), or leave it out to link the whole page.', badgeMd: 'copy Markdown', badgeHtml: 'copy HTML', copied: 'copied ✓',
     free: 'free plan', offer: 'indie offer', pick: '#editor-pick', pickTitle: 'A maintainer has used this tool and vouches for it', own: '#maintainer-made', ownTitle: "Disclosure: this product is made by the IndiePerks maintainer's company", os: 'open source', by: 'by', code: 'code ↗',
     empty: '// no entries yet. Built something that helps indie developers? Be the first.',
     addTitle: 'Add your tool', add: 'Open a pull request that adds one file to <code>data/showcase/</code>. A maintainer reviews it against the rules below. <a href="' + CONTRIB + '#community-showcase">How to submit →</a>',
-    rules: ['It helps indie developers build, launch, sell or run a product.', 'It is live and usable today, not a waitlist or a landing page.', 'It has a free plan, or a clear discount for indie developers.', 'You are the maker, and you submit it yourself. Several products are fine, one pull request each.', 'Plain description, no superlatives, no referral or tracking links.'],
+    rules: ['It helps indie developers build, launch, sell or run a product.', 'It is live and usable today, not a waitlist or a landing page.', 'It has a free plan, or a clear discount for indie developers.', 'You are the maker, and you submit it yourself. Several products are fine, one pull request each. (Only the maintainer adds #curated entries.)', 'Plain description, no superlatives, no referral or tracking links.'],
     rulesTitle: 'What gets in',
   },
   zh: {
     title: '独立开发者做给独立开发者的工具', short: '社区作品',
-    desc: '独立开发者做的、能帮其他独立开发者开发、上线和运营产品的工具。每个都有免费档或独立开发者折扣，由作者本人提交。',
-    lede: '独立开发者做的、帮助其他独立开发者的产品。每一条都有免费档，或者给独立开发者的折扣，并且由作者本人通过 Pull Request 提交。',
-    notice: '<b>社区提交。</b>这些不是我们核实的优惠：介绍由作者提供，IndiePerks 一律不核实价格。我们也不为产品背书，标了 #编辑推荐 的除外，那些是维护者用过的。维护者自己公司的产品会标 #维护者自家产品。它们和优惠清单、data.json 分开存放。',
+    desc: '独立开发者做的、能帮其他独立开发者开发、上线和运营产品的工具。每个都有免费档或独立开发者折扣，由作者提交或维护者根据公开页面收录。',
+    lede: '独立开发者做的、帮助其他独立开发者的产品。每一条都有免费档，或者给独立开发者的折扣。',
+    curatedNote: '部分条目由作者本人提交，也有一些由维护者根据作者公开页面代为收录，标为 #编辑收录。作者可随时认领、修改或要求移除。',
+    notice: '<b>社区提交和编辑收录。</b>这些不是我们核实的优惠：介绍由作者提供，标 #编辑收录 的条目来自作者的公开页面，IndiePerks 一律不核实价格。我们也不为产品背书，标了 #编辑推荐 的除外，那些是维护者用过的。维护者自己公司的产品会标 #维护者自家产品。它们和优惠清单、data.json 分开存放。',
+    curated: '#编辑收录', curatedTitle: '由维护者根据作者公开页面收录。作者可以认领、修改或要求移除。', anchor: (n) => `本页 ${n} 的链接`,
+    claimTitle: '认领、修改或移除条目', claim: '你的产品标了 #编辑收录？开一个 Issue 或发邮件到 <a href="mailto:' + CONTACT + '">' + CONTACT + '</a>，我们会加上你的 GitHub 账号，之后你可以自己修改条目，也可以要求下架。条目上已经显示你的账号的话，直接开 Pull Request 修改 <code>data/showcase/</code> 下对应的文件。<a href="' + CONTRIB + '#claim-edit-or-remove-a-listing">详细说明（英文）→</a>',
+    badgeTitle: '放在网站或 README 里的徽章', badgeText: '已经收录在这里？可以用这个徽章链接回来。把 <code>your-id</code> 换成你的条目 id（点名字旁边的 # 后，网址里 # 后面那一段），也可以删掉 #your-id，直接链接到整个页面。', badgeMd: '复制 Markdown', badgeHtml: '复制 HTML', copied: '已复制 ✓',
     free: '免费档', offer: '独立开发者优惠', pick: '#编辑推荐', pickTitle: '维护者用过并认可这个工具', own: '#维护者自家产品', ownTitle: '声明：这是 IndiePerks 维护者公司的产品', os: '开源', by: '作者', code: '源码 ↗',
     empty: '// 还没有作品。做了帮助独立开发者的工具？欢迎成为第一个。',
     addTitle: '提交你的工具', add: '开一个 Pull Request，在 <code>data/showcase/</code> 下加一个文件。维护者会按下面的规则审核。<a href="' + CONTRIB + '#community-showcase">提交方法（英文）→</a>',
-    rules: ['能帮独立开发者开发、上线、收款或运营产品。', '现在就能用，不是等候名单或只有落地页。', '有免费档，或者明确的独立开发者折扣。', '你是作者本人并亲自提交。可以提交多个产品，每个产品单独开一个 Pull Request。', '介绍平实，不用夸张形容词，不带推荐链接或跟踪参数。'],
+    rules: ['能帮独立开发者开发、上线、收款或运营产品。', '现在就能用，不是等候名单或只有落地页。', '有免费档，或者明确的独立开发者折扣。', '你是作者本人并亲自提交。可以提交多个产品，每个产品单独开一个 Pull Request。（#编辑收录 条目只由维护者添加。）', '介绍平实，不用夸张形容词，不带推荐链接或跟踪参数。'],
     rulesTitle: '收录标准',
   },
 };
@@ -1640,24 +1650,47 @@ function showcaseCard(x, i, lang) {
   const s = SHOWCASE[lang];
   const zh = lang === 'zh';
   const perk = [x.free_plan && [s.free, zh ? x.free_plan_zh ?? x.free_plan : x.free_plan], x.indie_offer && [s.offer, zh ? x.indie_offer_zh ?? x.indie_offer : x.indie_offer]].filter(Boolean);
-  return `<article class="card show reveal" style="--i:${i % 12}">
-  <div class="card-head"><span class="cat mono">${esc(SHOWCASE_CATEGORIES[x.category][lang])}</span><span class="tags">${x.editor_pick ? `<span class="tag good" title="${s.pickTitle}">${s.pick}</span>` : ''}${MAINTAINERS.includes(x.maker) ? `<span class="tag warn" title="${s.ownTitle}">${s.own}</span>` : ''}<span class="tag mono">#community</span></span></div>
-  <h2><a href="${esc(x.url)}" rel="${x.editor_pick ? 'noopener' : 'noopener ugc'}">${esc(x.name)}</a></h2>
+  // id="<entry id>" so /showcase/#<id> lands on the card (linked from outreach emails and the badge)
+  return `<article class="card show reveal" id="${esc(x.id)}" style="--i:${i % 12}">
+  <div class="card-head"><span class="cat mono">${esc(SHOWCASE_CATEGORIES[x.category][lang])}</span><span class="tags">${x.editor_pick ? `<span class="tag good" title="${s.pickTitle}">${s.pick}</span>` : ''}${x.maker && MAINTAINERS.includes(x.maker) ? `<span class="tag warn" title="${s.ownTitle}">${s.own}</span>` : ''}${x.curated ? `<span class="tag mono" title="${s.curatedTitle}">${s.curated}</span>` : `<span class="tag mono">#community</span>`}</span></div>
+  <h2><a href="${esc(x.url)}" rel="${x.editor_pick ? 'noopener' : 'noopener ugc'}">${esc(x.name)}</a> <a class="anchor mono" href="#${esc(x.id)}" aria-label="${esc(s.anchor(x.name))}" title="${esc(s.anchor(x.name))}">#</a></h2>
   <p class="summary">${esc(zh ? x.summary_zh ?? x.summary : x.summary)}</p>
   <ul class="perks">${perk.map(([k, v]) => `<li><span class="mono good-text">${k}</span> ${esc(v)}</li>`).join('')}</ul>
-  <div class="meta mono"><a class="by" href="https://github.com/${esc(x.maker)}" rel="noopener ugc">${s.by} @${esc(x.maker)}</a>${x.open_source ? `<a href="${esc(x.repo)}" rel="noopener ugc">${s.os} · ${s.code}</a>` : ''}</div>
+  <div class="meta mono">${x.maker ? `<a class="by" href="https://github.com/${esc(x.maker)}" rel="noopener ugc">${s.by} @${esc(x.maker)}</a>` : '<span></span>'}${x.open_source ? `<a href="${esc(x.repo)}" rel="noopener ugc">${s.os} · ${s.code}</a>` : ''}</div>
 </article>`;
+}
+
+// "Listed on IndiePerks" badge (src/public/badge/listed-on-indieperks.svg) with copy-ready snippets. The link
+// carries a your-id placeholder for the maker to replace with their entry id (each card has id="<entry id>").
+const LISTED_BADGE = '/badge/listed-on-indieperks.svg';
+const LISTED_BADGE_SIZE = (() => { const svg = readFileSync(join(ROOT, 'src', 'public', LISTED_BADGE)); return { w: Number(String(svg).match(/width="(\d+)"/)[1]), h: Number(String(svg).match(/height="(\d+)"/)[1]) }; })();
+function showcaseBadge(lang) {
+  const s = SHOWCASE[lang];
+  const href = `${SITE}${PREFIX[lang]}/showcase/#your-id`;
+  const md = `[![Listed on IndiePerks](${SITE}${LISTED_BADGE})](${href})`;
+  const html = `<a href="${href}"><img src="${SITE}${LISTED_BADGE}" alt="Listed on IndiePerks" width="${LISTED_BADGE_SIZE.w}" height="${LISTED_BADGE_SIZE.h}"></a>`;
+  return `<details class="embed" id="badge"><summary class="mono small">${s.badgeTitle}</summary>
+<p class="muted">${s.badgeText}</p>
+<p><img src="${LISTED_BADGE}" alt="Listed on IndiePerks" width="${LISTED_BADGE_SIZE.w}" height="${LISTED_BADGE_SIZE.h}" loading="lazy"></p>
+<code class="snippet">${esc(md)}</code>
+<p><button type="button" class="chip" data-copy="${esc(md)}" data-copied="${esc(s.copied)}">#${s.badgeMd}</button></p>
+<code class="snippet">${esc(html)}</code>
+<p><button type="button" class="chip" data-copy="${esc(html)}" data-copied="${esc(s.copied)}">#${s.badgeHtml}</button></p>
+</details>`;
 }
 
 function showcasePage(lang) {
   const s = SHOWCASE[lang];
-  const items = [...showcase.items].sort((a, b) => b.added.localeCompare(a.added) || a.name.localeCompare(b.name));
+  const items = showcaseOrder(showcase.items);
   const body = `<h1 class="page-title">${s.title}</h1>
 <p class="lede">${s.lede}</p>
+<p class="lede">${s.curatedNote}</p>
 <p class="notice">${s.notice}</p>
 ${items.length ? `<div class="grid">${items.map((x, i) => showcaseCard(x, i, lang)).join('\n')}</div>` : `<p class="muted mono">${s.empty}</p>`}
 <section class="subsec reveal"><h2 class="sec"><span class="mono" aria-hidden="true">// </span>${s.addTitle}</h2><p class="muted">${s.add}</p>
-<h3>${s.rulesTitle}</h3><ul class="rules">${s.rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ul></section>
+<h3>${s.rulesTitle}</h3><ul class="rules">${s.rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
+<h3 id="claim">${s.claimTitle}</h3><p class="muted">${s.claim}</p>
+${showcaseBadge(lang)}</section>
 ${items.length ? listPageLd(lang, 'CollectionPage', s.short, s.desc, '/showcase/') : ''}`;
   // An empty page has nothing worth indexing; it starts being indexed with the first entry.
   return layout({ lang, title: s.short, description: s.desc, path: '/showcase/', body, active: 'showcase', noindex: !items.length });

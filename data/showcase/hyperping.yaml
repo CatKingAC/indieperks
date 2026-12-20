@@ -1,0 +1,10 @@
+id: hyperping
+name: Hyperping
+url: https://hyperping.com
+category: analytics
+summary: Uptime monitoring with status pages and alerts, checking HTTP endpoints, ports, ping and page keywords.
+summary_zh: 在线状态监控，带状态页和告警，可检查 HTTP 接口、端口、Ping 和页面关键词。
+free_plan: Free plan for personal projects; 20 monitors on 5-minute checks, 1 basic status page, 1 server agent and 1 seat.
+free_plan_zh: 面向个人项目的免费档：20 个监控、每 5 分钟检查一次、1 个基础状态页、1 个服务器 agent、1 个席位。
+curated: true
+added: 2026-12-20

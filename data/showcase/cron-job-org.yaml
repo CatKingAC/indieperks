@@ -1,0 +1,13 @@
+id: cron-job-org
+name: cron-job.org
+url: https://cron-job.org
+repo: https://github.com/pschlan/cron-job.org
+maker: pschlan
+category: ops
+summary: Calls a URL on a schedule, as often as once a minute, so a site or API without its own scheduler can run recurring jobs.
+summary_zh: 按计划定时请求一个网址，最快每分钟一次，让没有定时任务功能的网站或 API 也能跑周期任务。
+free_plan: The service is free of charge with fair use; no cap on the number of jobs. Jobs time out after 30 seconds.
+free_plan_zh: 服务免费，合理使用即可，不限任务数量。单次任务 30 秒超时。
+open_source: true
+curated: true
+added: 2026-12-20

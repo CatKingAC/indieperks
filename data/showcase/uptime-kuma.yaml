@@ -1,0 +1,13 @@
+id: uptime-kuma
+name: Uptime Kuma
+url: https://github.com/louislam/uptime-kuma
+repo: https://github.com/louislam/uptime-kuma
+maker: louislam
+category: analytics
+summary: Self-hosted uptime monitoring for websites, APIs, ports and containers, with status pages and 90+ notification services.
+summary_zh: 自己部署的在线状态监控，可监控网站、API、端口和容器，带状态页，支持 90 多种通知渠道。
+free_plan: Free and open source (MIT). You run it on your own server, so there are no plan limits.
+free_plan_zh: 免费开源（MIT）。部署在你自己的服务器上，没有套餐限制。
+open_source: true
+curated: true
+added: 2026-12-20
