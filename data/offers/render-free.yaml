@@ -10,6 +10,7 @@ over_limit: stop-no-card
 details:
 - Free web services get 750 instance hours a month; static sites deploy free
 - 'Free Postgres: 1 GB'
+- Rollbacks are available
 gotchas:
 - Services sleep after 15 minutes without traffic; the next request takes about a minute to wake them
 - Local files are lost on sleep, restart or redeploy
@@ -17,19 +18,24 @@ gotchas:
 url: https://render.com/docs/free
 sources:
 - url: https://render.com/docs/free
-last_verified: 2026-12-08
+last_verified: 2026-12-20
 notes:
 - date: 2026-12-14
   text: "I use the free Postgres for demos. It is not deleted on the day it expires: there is a 14-day grace period, upgrading to a paid instance keeps the data, and Render emails you before it expires."
   text_zh: "我自己也拿免费数据库做演示。到期当天不会直接删，后面还有 14 天宽限，升级付费档就能保住数据，快到期时 Render 也会发邮件提醒。"
   by: CatKingAC
   url: https://x.com/CatKingAC/status/2132480569523286478
+changes:
+- date: 2026-12-20
+  note: "Rollbacks are no longer limited to the two most recent previous deploys on the free tier."
+  note_zh: "免费档的回滚不再仅限于最近两次部署。"
 zh:
   name: Render 免费档
   summary: 免费 web 服务每月 750 小时，15 分钟无流量就休眠；免费 Postgres 30 天过期
   details:
   - 免费 web 服务每月 750 实例小时，静态站免费部署
   - 免费 Postgres 1 GB
+  - 支持回滚
   gotchas:
   - 15 分钟没流量就休眠，下次请求约一分钟才能起来
   - 休眠、重启或重新部署时本地文件会丢
