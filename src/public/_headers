@@ -14,6 +14,14 @@
 /data.json
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=3600
+# Security headers for every response (merged with the path rules above, so /badge/* and /data.json keep CORS).
+# HSTS: HTTPS only for 1 year, subdomains included, eligible for the browser preload list.
+# CSP is deliberately loose: it limits <base>, plugins and framing but not scripts or styles, because pages use
+# inline style attributes and the Kit signup form posts to app.kit.com. Tighten script-src/style-src only after testing.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests
