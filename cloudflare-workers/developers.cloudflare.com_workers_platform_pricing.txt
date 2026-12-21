@@ -338,7 +338,7 @@ Requests that hit the Durable Objects in-memory cache or that use the multi-key 
 Durable Objects billing examples
 For more information and examples of Durable Objects billing , refer to Durable Objects Pricing .
 Vectorize
-Vectorize is currently only available on the Workers paid plan.
+Vectorize is available on both the Workers Free and Workers Paid plans.
 Workers Free
 Workers Paid
 Total queried vector dimensions

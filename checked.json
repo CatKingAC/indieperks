@@ -1,12 +1,12 @@
 {
   "airwallex-explore": {
     "since": "2026-12-14",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "aiven-free": {
     "pending": "2026-12-17",
     "since": "2026-12-12",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "akamai-cloud-rise": {
     "since": "2026-12-17"
@@ -14,211 +14,212 @@
   "alibaba-cloud-startups": {
     "pending": "2026-12-17",
     "since": "2026-12-12",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "alibaba-model-studio-free": {
     "since": "2026-12-12",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "amplitude-startups": {
     "since": "2026-12-17",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "apple-small-business-program": {
     "since": "2026-12-14",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "aws-activate": {
     "since": "2026-12-11",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "aws-free-plan": {
     "since": "2026-12-11",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "cloudflare-email": {
     "since": "2026-12-11",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "cloudflare-startups": {
     "since": "2026-12-11",
-    "checked": "2026-12-20",
+    "checked": "2026-12-21",
     "pending": "2026-12-19"
   },
   "cloudflare-storage": {
     "since": "2026-12-11",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "cloudflare-workers": {
     "since": "2026-12-11",
-    "checked": "2026-12-20"
+    "checked": "2026-12-20",
+    "pending": "2026-12-21"
   },
   "cohere-trial": {
     "since": "2026-12-12",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "customerio-startups": {
     "since": "2026-12-17",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "deno-deploy": {
     "since": "2026-12-11",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "digitalocean-startups": {
     "since": "2026-12-11",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "elevenlabs-startup-grants": {
     "since": "2026-12-17",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "firebase-spark": {
     "since": "2026-12-11",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "fly-free": {
     "since": "2026-12-11",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "gemini-api-free": {
     "since": "2026-12-11",
-    "checked": "2026-12-20",
+    "checked": "2026-12-21",
     "pending": "2026-12-19"
   },
   "github-actions-free": {
     "since": "2026-12-11",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "github-pages": {
     "since": "2026-12-11",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "google-cloud-always-free": {
     "since": "2026-12-11",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "google-cloud-trial": {
     "since": "2026-12-11",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "google-for-startups": {
     "since": "2026-12-11",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "google-for-startups-accelerator": {
     "since": "2026-12-14",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "google-play-15-percent": {
     "since": "2026-12-14",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "groq-free": {
     "since": "2026-12-11",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "intercom-early-stage": {
     "since": "2026-12-17",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "mercury": {
     "since": "2026-12-14",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "microsoft-for-startups": {
     "since": "2026-12-11",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "miracleplus": {
     "since": "2026-12-14",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "mixpanel-startups": {
     "since": "2026-12-17",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "mongodb-atlas-m0": {
     "since": "2026-12-11",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "mongodb-startups": {
     "since": "2026-12-11",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "neon-free": {
     "since": "2026-12-11",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "neon-startups": {
     "since": "2026-12-11",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "netlify-free": {
     "since": "2026-12-11",
-    "checked": "2026-12-20",
+    "checked": "2026-12-21",
     "pending": "2026-12-19"
   },
   "notion-startups": {
     "since": "2026-12-17",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "nvidia-inception": {
     "since": "2026-12-17",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "openrouter-free": {
     "since": "2026-12-11",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "oracle-always-free": {
     "since": "2026-12-11",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "ovhcloud-startups": {
     "since": "2026-12-12",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "pinecone-startups": {
     "since": "2026-12-17",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "posthog-free": {
     "since": "2026-12-11",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "posthog-startups": {
     "since": "2026-12-11",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "railway-free": {
     "since": "2026-12-11",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "render-free": {
     "since": "2026-12-11",
-    "checked": "2026-12-19",
+    "checked": "2026-12-21",
     "pending": "2026-12-20"
   },
   "resend-free": {
     "since": "2026-12-11",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "retool-startups": {
     "since": "2026-12-17",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "scaleway-startups": {
     "since": "2026-12-12",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "sentry-developer": {
     "since": "2026-12-11",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "sentry-startups": {
     "since": "2026-12-11",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "siliconflow-free": {
     "since": "2026-12-12",
@@ -226,39 +227,39 @@
   },
   "stripe-atlas": {
     "since": "2026-12-11",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "supabase-free": {
     "since": "2026-12-11",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "tencent-edgeone-free": {
     "since": "2026-12-12",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "tencent-nvidia-startups": {
     "since": "2026-12-12",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "tencent-rtc-startups": {
     "since": "2026-12-12",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "together-ai-startups": {
     "since": "2026-12-17",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "turso-free": {
     "since": "2026-12-11",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "upstash-redis-free": {
     "since": "2026-12-11",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "vercel-hobby": {
     "since": "2026-12-11",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "volcengine-ark-free": {
     "since": "2026-12-12",
@@ -266,22 +267,22 @@
   },
   "wave-starter": {
     "since": "2026-12-14",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "workers-ai-free": {
     "since": "2026-12-11",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "y-combinator": {
     "since": "2026-12-14",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "yc-safe": {
     "since": "2026-12-14",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   },
   "zhipu-glm-flash-free": {
     "since": "2026-12-12",
-    "checked": "2026-12-20"
+    "checked": "2026-12-21"
   }
 }
