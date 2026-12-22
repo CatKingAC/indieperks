@@ -15,6 +15,7 @@ gotchas:
 - By default usage continues and is billed pay-as-you-go once the quota runs out; enable "Free Quota Only" per model in the console to stop instead (calls return HTTP 403)
 - Unused quota expires after 90 days and is not reissued
 - On the China site the quota is only issued after Chinese real-name verification
+- Free quotas for some models have been removed for new users (see the Removed free quotas page); quotas already granted stay usable until they run out or expire, and new models still get free quotas
 url: https://www.alibabacloud.com/help/en/model-studio/new-free-quota
 sources:
 - url: https://www.alibabacloud.com/help/en/model-studio/new-free-quota
@@ -22,7 +23,10 @@ sources:
 - url: https://help.aliyun.com/zh/model-studio/new-free-quota
   note: China site
   note_zh: 国内站
-last_verified: 2026-12-11
+- url: https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas
+  note: models whose free quota was removed
+  note_zh: 已下架免费额度的模型
+last_verified: 2026-12-22
 zh:
   name: 阿里云百炼新人免费额度
   summary: 新用户每个通义千问模型约 100 万免费 token，90 天有效；要开“免费额度用完即停”，否则超出按量扣费
@@ -34,3 +38,4 @@ zh:
   - 默认额度用完后继续调用会按量计费；在控制台给每个模型打开“免费额度用完即停”才会停（返回 HTTP 403）
   - 90 天没用完的额度直接作废，不补发
   - 国内站要完成实名认证才发放免费额度
+  - 部分模型的免费额度已对新用户下架（见“已下架的免费额度”页面）；已发放的额度可用到用完或过期，新上线的模型仍会发放免费额度
