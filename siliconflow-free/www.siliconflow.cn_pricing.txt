@@ -151,6 +151,9 @@ Kolors Kwai-Kolors/Kolors
 openmoss
 MOSS-Image OpenMOSS-Team/MOSS-Image
 生成图片 每图片 ¥ 0.30
+SenseNova
+SenseNova-U1.6-8B-MoT sensenova/SenseNova-U1.6-8B-MoT
+生成图片 每图片 ¥ 0.30
 Tongyi-MAI
 Z-Image-Turbo Tongyi-MAI/Z-Image-Turbo
 生成图片 每图片 ¥ 0.10

@@ -9,6 +9,8 @@ Information about your products or services, website, monthly turnover and busin
 Details of the company's directors, beneficial owners and applicant.
 Identity documents for the relevant individuals.
 Any ownership chart or activity-specific documents requested for your business.
+Accepting payments
+If your business is registered in mainland China, you can use Payments to accept Afterpay and Clearpay. To accept card payments, apply with a business registered in another country or region where Payments is available , such as Hong Kong.
 Apply for an account
 1. Create your Airwallex account
 Enter your email address to start. Answer the questions about your expected transaction volume, company size and the Airwallex products you're interested in.

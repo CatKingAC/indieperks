@@ -1,9 +1,7 @@
-On this page
-Hobby billing cycle
-Comparing Hobby and Pro plans
-Upgrading to Pro
+Plans
 Vercel Hobby Plan
 The Hobby plan is free and includes a generous set of features on a per month basis:
+Note
 All prices shown are in USD and exclude value-added tax (VAT), goods and services tax (GST), and other applicable taxes. Taxes are calculated based on your billing address and added to your invoice where required by law. Learn more about taxes .
 Resource
 Hobby Included Usage
@@ -71,10 +69,8 @@ Unlimited
 Deployments per day
 6,000
 Analytics
-50,000 included Events
-1 month of data
-On-demand events
-Web Analytics Plus add-on
+50,000 included Events 1 month of data
+On-demand events Web Analytics Plus add-on
 Email support
 Yes
 RBAC available
@@ -132,9 +128,4 @@ Optionally, add team members. Developer seats cost $20 per user / month , while 
 Enter your card details
 Click Confirm and Upgrade
 If you would like to end your paid plan, you can downgrade to Hobby .
-Last updated November 12, 2026
-Previous
-Plans
-Next
-Pro Plan
-Was this helpful?
+Previous Plans Next Pro Plan
