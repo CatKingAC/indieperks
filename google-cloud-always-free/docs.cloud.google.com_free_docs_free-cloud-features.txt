@@ -333,6 +333,16 @@ check the product's pricing page to see whether it includes
 Free Tier offerings.
 Google Cloud product
 Free Tier usage limits
+API Gateway
+2 million API calls per month.
+The Free Tier usage limit applies only to API calls.
+Outbound data transfer is billed at standard rates.
+API calls are tracked through Service Control, and this monthly usage
+limit is shared with your other services that Service Control
+tracks (such as Cloud Endpoints APIs) in the same billing
+account.
+Learn about
+API Gateway pricing .
 App Engine
 Free Tier benefits for App Engine are applicable only to usage within the Standard Environment:
 28 hours per day of
@@ -685,4 +695,4 @@ community meetup
 of knowledgeable Google Cloud enthusiasts.
 Back to FAQ
 Except as otherwise noted, the content of this page is licensed under the Creative Commons Attribution 4.0 License , and code samples are licensed under the Apache 2.0 License . For details, see the Google Developers Site Policies . Java is a registered trademark of Oracle and/or its affiliates.
-Last updated 2026-12-18 UTC.
+Last updated 2026-12-22 UTC.

@@ -6,9 +6,27 @@ Insights
 Migrate
 Resources
 Offers
+AI for Startups
+Choose Your Path
+AWS Startup Advisor
+Prompt & Agent Library
+Generative AI Articles
+Resources
+All Programs
+Learning Resources
+Startup Resources
+Business Guidance
+Founders Stories
+Building Solutions
+Showcase
+Activate Providers
+Lofts
+Events
+Support
 AWS Activate Credits
 Built for startups from pre-seed to scale
 Apply now
+Apply using your AI agent
 How today’s startups build for tomorrow
 Move from prototype to production faster. Apply for up to $200,000 in AWS Activate Credits, with additional credits available for AI startups ready to scale.
 Find the right tier for you
