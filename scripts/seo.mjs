@@ -38,7 +38,7 @@ export const SEO = {
     },
   },
   '/o/google-cloud-always-free/': {
-    basis: { 'google-cloud-always-free': '2026-12-08' },
+    basis: { 'google-cloud-always-free': '2026-12-23' },
     en: {
       title: () => 'Google Cloud Always Free Tier: e2-micro VM & Cloud Run',
       desc: () => 'Google Cloud Always Free: one e2-micro VM (Oregon, Iowa or South Carolina), 30 GB disk, 1 GB North America egress and 2M Cloud Run requests a month.',
@@ -93,7 +93,7 @@ export const SEO = {
     },
   },
   '/o/alibaba-model-studio-free/': {
-    basis: { 'alibaba-model-studio-free': '2026-12-11' },
+    basis: { 'alibaba-model-studio-free': '2026-12-22' },
     en: {
       title: () => 'Alibaba Model Studio Free Quota: ~1M Tokens per Model, 90 Days',
       desc: (c) => `New users get about 1M free tokens per Qwen model, valid 90 days. Once it runs out, calls are billed unless you turn on "Free Quota Only". Checked ${c.month}.`,
@@ -115,7 +115,7 @@ export const SEO = {
     },
   },
   '/alternatives/render-free/': {
-    basis: { 'render-free': '2026-12-08' },
+    basis: { 'render-free': '2026-12-20' },
     en: {
       title: (c) => `Render Free Plan Limits & ${c.n} Free Alternatives (${c.year})`,
       desc: (c) => `Render free plan limits: 750 hours a month, sleeps after 15 idle minutes, free Postgres expires after 30 days. Compared side by side with ${c.n} free alternatives.`,
