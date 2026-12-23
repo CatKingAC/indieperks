@@ -11,7 +11,7 @@ devto: true
 devto_tags: [indiehackers, cloud, startup, webdev]
 ---
 
-This is the December 2026 snapshot of what an indie developer can actually get for free. Every item links to its entry on IndiePerks, which shows the official page, the eligibility rules, what happens when you go over the limit and the date it was last checked. The numbers were first verified against the official pages on December 8, 2026, and every linked entry was rechecked against the current IndiePerks data on December 23, 2026.
+This is the December 2026 snapshot of what an indie developer can actually get for free. Every item links to its entry on IndiePerks, which shows the official page, the eligibility rules, what happens when you go over the limit and the date it was last checked. The numbers were first verified against the official pages on December 8, 2026, and compared again with the current IndiePerks entries on December 23, 2026.
 
 **The short version:** without a VC you can still apply for up to about $163K in credits from Cloudflare ($10K), Google ($2K), AWS ($1K) and Microsoft (up to $150K, unlocked in stages), plus database and dev-tool credits on top. And a free stack of Cloudflare Workers, Neon or Turso, Resend and PostHog can run a real product for $0 a month.
 
@@ -30,7 +30,7 @@ No VC, no accelerator, no referral code.
 | Program | Up to | Notes |
 | --- | --- | --- |
 | [Cloudflare for Startups](/o/cloudflare-startups/) | $10K self-apply ($350K top tier) | Bootstrapped and under $1M raised; company email required |
-| [Google for Startups Cloud](/o/google-for-startups/) | $2K Start tier ($350K top tier) | The Start tier is in the FAQ and doesn't say funding is required |
+| [Google for Startups Cloud](/o/google-for-startups/) | $2K Start tier ($350K top tier) | The Start tier is in the FAQ and doesn't say funding is required, but asks for a company under 2 years old, a working MVP and plans to raise VC soon |
 | [AWS Activate Founders](/o/aws-activate/) | $1K ($200K Portfolio tier) | Founders tier is self-apply; up to $5K for some teams |
 | [Microsoft for Startups](/o/microsoft-for-startups/) | $150K Azure | Business verification unlocks the first $5K |
 | [Google Cloud free trial](/o/google-cloud-trial/) | $300 | 90 days, a personal account is enough |
@@ -82,6 +82,6 @@ These don't expire. The column that matters most is what happens when you hit th
 
 ## A $0 stack that won't surprise you with a bill
 
-If you're launching something small, pick tiers that stop instead of charging: Cloudflare Workers for hosting, Neon or Turso for the database, R2 for files, Resend for email, PostHog for analytics and Sentry for errors. Of these, Workers, PostHog and Sentry are the ones recorded as stopping without a charge. The official pages for Neon, Turso and Resend don't say what happens over the limit, and R2 storage past the free tier is billed, so keep an eye on usage there. Then apply for Cloudflare's $10K and Google's Start tier the day you have a company email.
+If you're launching something small, start with tiers that stop instead of charging: Cloudflare Workers for hosting, PostHog for analytics and Sentry for errors. Add Neon or Turso for the database and Resend for email, but watch your usage, because their official pages don't say what happens over the limit. R2 works for files, but storage past the free 10 GB is billed. Then apply for Cloudflare's $10K and Google's Start tier the day you have a company email.
 
 Spotted something out of date? Every entry has a "Report a change" button, or you can [edit the data on GitHub](https://github.com/CatKingAC/indieperks). Programs change often, so always confirm on the official page before you apply.

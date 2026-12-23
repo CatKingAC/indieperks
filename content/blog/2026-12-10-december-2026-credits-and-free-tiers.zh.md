@@ -8,7 +8,7 @@ summary: 不靠 VC 也能自己申请的创业额度，加上托管、数据库�
 tags: [合集, 额度, 免费档]
 ---
 
-这是 2026 年 12 月的快照：一个独立开发者现在到底能免费拿到什么。每一项都链接到 IndiePerks 上的条目，里面有官方链接、申请条件、超额后会怎样，以及最后核对日期。文中数字最初在 2026 年 12 月 8 日对照官方页面核对，并在 2026 年 12 月 23 日按 IndiePerks 当前数据把所有带链接的条目重新核对了一遍。
+这是 2026 年 12 月的快照：一个独立开发者现在到底能免费拿到什么。每一项都链接到 IndiePerks 上的条目，里面有官方链接、申请条件、超额后会怎样，以及最后核对日期。文中数字最初在 2026 年 12 月 8 日对照官方页面核对，并在 2026 年 12 月 23 日与 IndiePerks 当前条目重新比对过。
 
 **一句话版本：** 没有 VC，你也能自己申请 Cloudflare（1 万美元）、Google（2000 美元）、AWS（1000 美元）和微软（最高 15 万美元，分阶段解锁）的额度，合计最高约 16.3 万美元，再叠加数据库和开发工具的额度。而一套 Cloudflare Workers + Neon 或 Turso + Resend + PostHog 的免费组合，足够让一个真实产品每月 0 元跑起来。
 
@@ -27,7 +27,7 @@ tags: [合集, 额度, 免费档]
 | 项目 | 最高 | 说明 |
 | --- | --- | --- |
 | [Cloudflare for Startups](/zh/o/cloudflare-startups/) | 自助 10K 美元（最高档 350K） | 未融资或融资低于 100 万美元；需要公司邮箱 |
-| [Google for Startups Cloud](/zh/o/google-for-startups/) | Start 档 2K 美元（最高档 350K） | Start 档写在 FAQ 里，没说必须融资 |
+| [Google for Startups Cloud](/zh/o/google-for-startups/) | Start 档 2K 美元（最高档 350K） | Start 档写在 FAQ 里，没说必须融资，但要求成立不满两年、有可用的 MVP、近期计划找 VC 融资 |
 | [AWS Activate Founders](/zh/o/aws-activate/) | 1K 美元（Portfolio 档 200K） | Founders 档可自助申请，部分团队最高 5K |
 | [Microsoft for Startups](/zh/o/microsoft-for-startups/) | 150K 美元 Azure | 完成企业验证后解锁首笔 5K |
 | [Google Cloud 免费试用](/zh/o/google-cloud-trial/) | 300 美元 | 90 天，个人账号即可 |
@@ -79,6 +79,6 @@ _12 月 16 日更新：IndiePerks 现在只收录可以自己申请的项目，�
 
 ## 一套不会突然扣费的 0 元组合
 
-如果你要上线一个小产品，优先选"到上限就停"而不是"到上限就扣费"的免费档：Cloudflare Workers 托管、Neon 或 Turso 做数据库、R2 存文件、Resend 发邮件、PostHog 做分析、Sentry 抓错误。其中条目里明确记为“只停服务、不扣钱”的是 Workers、PostHog 和 Sentry；Neon、Turso 和 Resend 的官方页面没写超额后会怎样，R2 超出免费额度的存储会计费，这几个要留意用量。等你有了公司邮箱，当天就去申请 Cloudflare 的 10K 和 Google 的 Start 档。
+如果你要上线一个小产品，优先选"到上限就停"而不是"到上限就扣费"的免费档：Cloudflare Workers 托管、PostHog 做分析、Sentry 抓错误。数据库可以加 Neon 或 Turso，邮件用 Resend，但它们的官方页面没写超额后会怎样，要留意用量。文件可以放 R2，超出免费 10 GB 的存储会计费。等你有了公司邮箱，当天就去申请 Cloudflare 的 10K 和 Google 的 Start 档。
 
 发现有过时的信息？每个条目都有"报告变更"按钮，也可以直接[在 GitHub 上修改数据](https://github.com/CatKingAC/indieperks)。各家政策变化很快，申请前请务必以官方页面为准。
