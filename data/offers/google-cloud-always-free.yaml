@@ -11,13 +11,19 @@ details:
 - One e2-micro VM in Oregon, Iowa or South Carolina
 - 30 GB standard persistent disk, 1 GB North America egress a month
 - 'Cloud Run: 2M requests a month'
+- 'API Gateway: 2 million API calls a month (outbound data transfer billed at standard rates)'
 url: https://docs.cloud.google.com/free/docs/free-cloud-features
 sources:
 - url: https://docs.cloud.google.com/free/docs/free-cloud-features
-last_verified: 2026-12-08
+last_verified: 2026-12-23
+changes:
+- date: 2026-12-23
+  note: Added API Gateway's 2 million free API calls per month to the details.
+  note_zh: 在详情中新增了 API Gateway 每月 200 万次免费 API 调用。
 zh:
   summary: 一台 e2-micro 虚拟机（限美国三个区域）+ Cloud Run 每月 200 万次请求
   details:
   - 一台 e2-micro 虚拟机，限俄勒冈、爱荷华、南卡罗来纳三个区域
   - 30 GB 标准持久盘，北美出站流量每月 1 GB
   - Cloud Run 每月 200 万次请求
+  - API Gateway：每月 200 万次 API 调用（出站数据传输按标准费率计费）
