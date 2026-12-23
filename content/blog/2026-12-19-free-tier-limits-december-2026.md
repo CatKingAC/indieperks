@@ -1,6 +1,8 @@
 ---
 title: "Free Tiers: What Happens When You Hit the Limit (Dec 2026)"
 date: 2026-12-19
+updated: 2026-12-23
+description: "Of 37 free tiers, 11 stop at the limit (Cloudflare Workers, Netlify), 5 may pause you (Supabase, Vercel), 1 bills by default (Alibaba) and 17 don't say."
 summary: We checked 74 cloud, AI and dev-tool perks. 11 free tiers stop at the limit, 5 may pause you, 1 bills by default, and 36 entries don't say.
 tags: [free-tier, data, overage]
 ---
@@ -60,7 +62,7 @@ These 5 don't bill you for going over, but the service can pause your project or
 
 ## Bills you, or needs a paid plan
 
-Only **1 of the 37 free tiers** is marked as switching to standard billing: [Alibaba Cloud Model Studio Free Quota](/o/alibaba-model-studio-free/). By default, usage continues and is billed pay-as-you-go once the quota runs out. You can enable "Free Quota Only" per model in the console to stop instead (calls then return HTTP 403). The quota is usually 1M tokens per model, valid for 90 days.
+Only **1 of the 37 free tiers** is marked as switching to standard billing: [Alibaba Cloud Model Studio Free Quota](/o/alibaba-model-studio-free/). By default, usage continues and is billed pay-as-you-go once the quota runs out. You can enable "Free Quota Only" per model in the console to stop instead (calls then return HTTP 403). The quota is usually 1M tokens per model, valid for 90 days. Alibaba Cloud has [removed the free quota for some models](https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas) for new users; quotas already granted stay usable until they run out or expire, and new models still get one.
 
 Three free tiers stop until you move to a paid plan:
 

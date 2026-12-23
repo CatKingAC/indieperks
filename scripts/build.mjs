@@ -21,7 +21,8 @@ const BLOG_DIR = join(ROOT, 'content', 'blog');
 const CONTACT = 'support@indieperks.dev';
 // Google "favorites" (formerly preferred sources): readers who add the site see it more often in Top Stories and AI answers
 const GOOGLE_FAVORITE = 'https://www.google.com/preferences/favorites?q=indieperks.dev';
-const ABOUT_UPDATED = '2026-12-14'; // bump when the About page text changes (sitemap lastmod)
+const ABOUT_UPDATED = '2026-12-23'; // bump when the About page text changes (sitemap lastmod)
+const SUBSCRIBE_UPDATED = '2026-12-14'; // same for the Subscribe page
 // Kit (kit.com) form ids for the monthly email, one form per language. They are public by design (Kit's own embed
 // code shows them). While an id is null the email box is hidden and only the RSS feeds are offered.
 const KIT_FORMS = { en: process.env.KIT_FORM_EN || '10315875', zh: process.env.KIT_FORM_ZH || '10315879' };
@@ -133,6 +134,7 @@ const T = {
     blogTitle: 'Blog', blogLede: 'Occasional write-ups for indie developers: monthly roundups, applying for credits, combining free tiers, lessons learned.', noPosts: '// no posts yet',
     blogDesc: 'The IndiePerks blog: monthly roundups of cloud credits and free tiers, how to apply, and lessons learned by indie developers.',
     share: 'share:', copy: 'copy link', copied: 'copied ✓', allPosts: '← all posts', enOnly: 'English',
+    published: 'Published', lastUpdated: 'Last updated', relatedPosts: 'Related posts', latestPosts: 'Latest posts', morePosts: 'all posts →',
     aboutTitle: 'About & contributing',
     aboutDesc: 'How IndiePerks tracks cloud credits and free tiers for indie developers, how official pages are checked every day, and how to contribute.',
     offerTitle: (name, kind) => (kind === 'credits' ? fitTitle([`How to apply for ${name}: eligibility and credits`, `${name}: how to apply and who qualifies`, `${name}: how to apply`, `How to apply for ${shortName(name)}: eligibility and credits`, `${shortName(name)}: how to apply`]) : kind === 'saas' ? `${name}: the startup deal and who qualifies` : kind === 'support' ? `${name}: who can get it and how` : `${name}: free tier limits and rules`),
@@ -193,6 +195,7 @@ const T = {
     blogTitle: '博客', blogLede: '给独立开发者的不定期文章：每月合集、额度怎么申请、免费档怎么搭、踩过的坑。', noPosts: '// 还没有文章',
     blogDesc: 'IndiePerks 博客：每月整理独立开发者能拿的云额度和免费档，以及申请方法和踩坑记录。',
     share: '分享：', copy: '复制链接', copied: '已复制 ✓', allPosts: '← 所有文章', enOnly: '英文',
+    published: '发布', lastUpdated: '更新', relatedPosts: '相关文章', latestPosts: '最新文章', morePosts: '所有文章 →',
     aboutTitle: '关于和贡献',
     aboutDesc: 'IndiePerks 如何整理独立开发者的云额度和免费档、每天如何对照官方页面核实，以及如何参与贡献。',
     offerTitle: (name, kind) => (kind === 'credits' ? `${name} 怎么申请：申请条件和额度` : kind === 'saas' ? `${name} 创业优惠：折扣和申请条件` : kind === 'support' ? `${name}：申请条件和使用方法` : name.endsWith('额度') ? `${name}：限制和规则` : name.includes('免费') ? `${name}：额度限制和规则` : `${name} 免费额度：限制和规则`),
@@ -371,6 +374,25 @@ function loadApplyGuides() {
 const applyGuides = loadApplyGuides();
 const applyGuideFor = (id) => applyGuides.find((g) => g.slug === id);
 const postUrl = (n, lang) => `${lang === 'zh' && n.hasZh ? '/zh' : ''}/blog/${n.slug}/`;
+// Posts that exist in this language (posts.zh also lists English-only posts, for the /zh/blog/ index)
+const postsIn = (lang) => posts[lang].filter((n) => lang === 'en' || n.hasZh);
+const postList = (list, lang) => `<ul class="related">${list.map((n) => `<li><a href="${postUrl(n, lang)}">${esc(n.title)}</a> <span class="muted">${esc(n.summary)}</span></li>`).join('')}</ul>`;
+// Other posts in the same language: most shared tags first, then newest
+const relatedPosts = (n, lang) => {
+  const shared = (x) => x.tags.filter((g) => n.tags.includes(g)).length;
+  return postsIn(lang).filter((x) => x.slug !== n.slug).sort((a, b) => shared(b) - shared(a) || b.date.localeCompare(a.date)).slice(0, 3);
+};
+// Posts whose text links to an offer's page
+const postsAbout = (id, lang) => postsIn(lang).filter((n) => new RegExp(`href="(?:/zh)?/o/${id}/[#"]`).test(n.html));
+// Give each h2 an id made from its text, so sections can be linked. Editing a heading changes its id.
+function headingIds(html) {
+  const seen = {};
+  return html.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, inner) => {
+    const base = inner.replace(/<[^>]+>|&#?\w+;/g, ' ').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'section';
+    seen[base] = (seen[base] ?? 0) + 1;
+    return `<h2 id="${base}${seen[base] > 1 ? `-${seen[base]}` : ''}">${inner}</h2>`;
+  });
+}
 
 // ---------- dates for sitemap lastmod ----------
 const maxDate = (ds) => ds.filter(Boolean).sort().at(-1);
@@ -575,6 +597,7 @@ function indexPage(lang) {
   const selfApply = offers.filter((o) => o.self_apply && o.status === 'active').length;
   const recent90 = allChanges(lang).filter((c) => daysSince(c.date) <= 90).length;
   const recent = allChanges(lang).slice(0, 3);
+  const latest = postsIn(lang).slice(0, 3);
   const chip = (id) => `<button type="button" class="chip" data-filter="${id}" aria-pressed="false">#${t.chips[id]}</button>`;
   const zh = lang === 'zh';
   // Six shortcuts in the hero; every other list page stays linked from the footer.
@@ -630,6 +653,7 @@ ${band}
 ${KIND_SECTIONS.map(section).join('\n')}
 ${saasBand(lang)}
 ${recent.length ? `<section class="log reveal"><h2 class="sec"><span class="mono" aria-hidden="true">// </span>${t.recent}</h2><ul>${recent.map((c) => `<li><time class="mono" datetime="${c.date}">${c.date}</time><a href="${p}/o/${c.offer.id}/">${esc(c.offer.name)}</a><span>${esc(c.note)}</span></li>`).join('')}</ul><a class="more mono" href="${p}/changes/">${t.allChanges}</a></section>` : ''}
+${latest.length ? `<section class="log reveal"><h2 class="sec"><span class="mono" aria-hidden="true">// </span>${t.latestPosts}</h2><ul>${latest.map((n) => `<li><time class="mono" datetime="${n.date}">${n.date}</time><a href="${postUrl(n, lang)}">${esc(n.title)}</a><span>${esc(n.summary)}</span></li>`).join('')}</ul><a class="more mono" href="${p}/blog/">${t.morePosts}</a></section>` : ''}
 ${subscribeBox(lang, 'home-email')}
 ${ld({ '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE_ID, name: 'IndiePerks', alternateName: ['Indie Perks', 'indieperks.dev'], url: `${SITE}/`, inLanguage: ['en', 'zh-CN'], publisher: { '@id': ORG_ID } })}
 ${ld(ORGANIZATION)}
@@ -1248,6 +1272,7 @@ function offerPage(o, lang) {
   const editUrl = `${REPO}/edit/main/data/offers/${o.id}.yaml`;
   const issueUrl = `${REPO}/issues/new?template=report-change.yml&title=${encodeURIComponent(`[change] ${o.name}`)}`;
   const related = sortOffers(offers.filter((x) => x.category === o.category && x.id !== o.id)).slice(0, 6);
+  const mentions = postsAbout(o.id, lang);
   const body = `
 <p class="crumbs mono"><a href="${p}/">~/perks</a> / <a href="${crumb.path}">${esc(crumb.slug)}</a> / <b>${esc(o.id)}</b></p>
 <h1 class="page-title" style="view-transition-name:t-${o.id}">${esc(v.name)}</h1>
@@ -1286,6 +1311,7 @@ ${faq(o, v, lang)}
 <code class="snippet">${esc(badgeMarkdown(o, lang))}</code>
 <p><button type="button" class="chip" data-copy="${esc(badgeMarkdown(o, lang))}" data-copied="${esc(t.copied)}">#${t.badgeCopy}</button></p>
 </details>
+${mentions.length ? `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${t.relatedPosts}</h2>${postList(mentions, lang)}` : ''}
 ${ALTERNATIVES[o.id] ? `<p class="mono small"><a href="${p}/alternatives/${o.id}/">${esc(t.altLink(ALTERNATIVES[o.id][0]))}</a></p>` : ''}
 <p class="actions"><a class="btn" href="${issueUrl}">${t.report}</a><a class="btn ghost" href="${editUrl}">${t.edit}</a></p>
 ${related.length ? `<h2 class="sec reveal"><span class="mono" aria-hidden="true">// </span>${t.related}: <a href="${p}${catPath(o.category)}${CAT_HUBS[o.category] && GUIDES[CAT_HUBS[o.category]] ? `#${o.category}` : ''}">${esc(catLabel)}</a></h2><ul class="related">${related.map((r) => `<li><a href="${p}/o/${r.id}/">${esc(view(r, lang).name)}</a> <span class="muted">${esc(view(r, lang).summary)}</span></li>`).join('')}</ul>` : ''}
@@ -1351,7 +1377,8 @@ function postPage(n, lang) {
     ['Weibo', `https://service.weibo.com/share/share.php?url=${u}&title=${ti}`],
     ['Telegram', `https://t.me/share/url?url=${u}&text=${ti}`],
   ];
-  const author = { '@type': 'Person', name: X_HANDLE, url: `https://x.com/${X_HANDLE}` };
+  const author = { '@type': 'Person', name: X_HANDLE, url: `${SITE}${p}/about/#maintainer`, sameAs: [`https://x.com/${X_HANDLE}`, `https://github.com/${X_HANDLE}`] };
+  const related = relatedPosts(n, lang);
   const og = ogImage(`/og/${lang === 'zh' ? 'zh/' : ''}blog/${n.slug}.png`, {
     lang, title: n.title, sub: n.summary, kicker: lang === 'zh' ? '#博客' : '#blog',
     tags: [...n.tags.slice(0, 2).map((g) => `#${g}`), n.date],
@@ -1359,8 +1386,8 @@ function postPage(n, lang) {
   const body = `<p class="crumbs mono"><a href="${p}/blog/">~/blog</a> / <b>${esc(n.slug)}</b></p>
 <article class="prose">
   <h1 class="page-title" style="view-transition-name:n-${n.slug}">${esc(n.title)}</h1>
-  <p class="mono muted"><time datetime="${n.date}">${n.date}</time>${n.updated !== n.date ? ` · updated <time datetime="${n.updated}">${n.updated}</time>` : ''} · <a href="https://x.com/${X_HANDLE}" rel="author">@${X_HANDLE}</a>${n.tags.length ? ` · ${n.tags.map((g) => `#${esc(g)}`).join(' ')}` : ''}</p>
-  ${n.html}
+  <p class="mono muted">${t.published} <time datetime="${n.date}">${n.date}</time>${n.updated !== n.date ? ` · ${t.lastUpdated} <time datetime="${n.updated}">${n.updated}</time>` : ''} · <a href="${p}/about/#maintainer" rel="author">@${X_HANDLE}</a>${n.tags.length ? ` · ${n.tags.map((g) => `#${esc(g)}`).join(' ')}` : ''}</p>
+  ${headingIds(n.html)}
 </article>
 <div class="share" aria-label="share">
   ${xShareButton(url, n.title, lang)}
@@ -1368,6 +1395,7 @@ function postPage(n, lang) {
   ${shares.map(([name, href]) => `<a class="chip" href="${href}" target="_blank" rel="noopener">#${name}</a>`).join('')}
   <button type="button" class="chip" data-copy="${url}" data-copied="${esc(t.copied)}">#${t.copy}</button>
 </div>
+${related.length ? `<section><h2 class="sec"><span class="mono" aria-hidden="true">// </span>${t.relatedPosts}</h2>${postList(related, lang)}</section>` : ''}
 ${subscribeBox(lang)}
 <p class="actions"><a class="btn ghost" href="${p}/blog/">${t.allPosts}</a></p>
 ${ld({ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: n.title, description: n.summary, inLanguage: HTML_LANG[lang], datePublished: `${n.date}T00:00:00Z`, dateModified: `${n.updated}T00:00:00Z`, author: [author], publisher: { '@type': 'Organization', name: 'IndiePerks', url: `${SITE}/`, logo: { '@type': 'ImageObject', url: `${SITE}/apple-touch-icon.png` } }, image: [`${SITE}${og}`], mainEntityOfPage: url })}
@@ -1388,6 +1416,15 @@ const ABOUT = {
 </ul>
 <h2>How it stays fresh</h2>
 <p>A bot fetches the official page of every entry daily and compares it with the last snapshot. When a page changes, an LLM drafts the update and must quote the official text as evidence; a pull request is opened, and a maintainer reviews it before it's merged. Every week it also scans Hacker News and similar lists for new programs.</p>
+<h2 id="maintainer">Who maintains it</h2>
+<p>IndiePerks is run by <a href="https://github.com/${X_HANDLE}" rel="me">@${X_HANDLE}</a> on GitHub (<a href="https://x.com/${X_HANDLE}" rel="me">@${X_HANDLE}</a> on X), who started it in December 2026 after a post on X listing credits and free tiers showed how fast this information changes. <a href="/blog/hello-indieperks/">Why I built IndiePerks</a> has the story.</p>
+<p>How the data is checked:</p>
+<ul>
+  <li>Limits and conditions come from the provider's own pages, linked under each entry's sources. When those pages don't say what happens over the limit, the entry says "not stated".</li>
+  <li>Changes the bot finds are compared with the official text before they are merged. Pages the bot can't read are marked for manual checks.</li>
+  <li>Hands-on notes and problems reported by users are kept apart from the official terms and link to the original post when there is one.</li>
+  <li>Blog posts take their numbers from the entries. When a post is corrected, its "Last updated" date changes.</li>
+</ul>
 <h2>How to contribute</h2>
 <ul>
   <li>Found something outdated or wrong: click "Report a change or mistake" on the entry, or <a href="${REPO}/issues/new/choose">open an issue</a>.</li>
@@ -1412,6 +1449,15 @@ const ABOUT = {
 </ul>
 <h2>怎么保持更新</h2>
 <p>机器人每天抓取每一条的官方页面，和上次的快照比对。页面有变化时，用大模型整理出改动，并附上官方原文作为证据，自动开一个 Pull Request，由维护者人工核对后合并。每周还会扫一遍 Hacker News 和同类清单，把可能的新项目列出来。</p>
+<h2 id="maintainer">谁在维护</h2>
+<p>IndiePerks 由 GitHub 上的 <a href="https://github.com/${X_HANDLE}" rel="me">@${X_HANDLE}</a>（X 上同名：<a href="https://x.com/${X_HANDLE}" rel="me">@${X_HANDLE}</a>）维护。2026 年 12 月在 X 上发了一篇额度和免费档的整理后，发现这类信息改得太快，于是做成了这个网站，经过见<a href="/zh/blog/hello-indieperks/">《为什么做 IndiePerks》</a>。</p>
+<p>数据怎么核对：</p>
+<ul>
+  <li>额度和条件来自服务商自己的页面，链接列在每个条目的来源里。页面没写超额后会怎样的，条目会注明“页面没写”。</li>
+  <li>机器人发现的变化，先对照官方原文，再合并。机器人读不到的页面会标为人工核对。</li>
+  <li>实测笔记和用户反馈的坑与官方条款分开放，有原帖的附上链接。</li>
+  <li>博客文章的数字取自条目。文章更正后，“更新”日期会跟着改。</li>
+</ul>
 <h2>怎么贡献</h2>
 <ul>
   <li>发现过期或错误：在对应页面点「报告变化或错误」，或者<a href="${REPO}/issues/new/choose">开一个 Issue</a>。</li>
@@ -1755,13 +1801,13 @@ if (existsSync(join(ROOT, 'src', 'public'))) cpSync(join(ROOT, 'src', 'public'),
 const pages = [
   { path: '/', langs: LANGS, lastmod: allOffersUpdated },
   { path: '/changes/', langs: LANGS, lastmod: allOffersUpdated },
-  { path: '/subscribe/', langs: LANGS, lastmod: ABOUT_UPDATED },
+  { path: '/subscribe/', langs: LANGS, lastmod: SUBSCRIBE_UPDATED },
   { path: '/submit/', langs: LANGS, lastmod: SUBMIT_UPDATED },
   ...(applyGuides.length ? [{ path: '/apply/', langs: LANGS, lastmod: maxDate(applyGuides.flatMap((g) => [g.en.updated, g.zh.updated])) }] : []),
   ...applyGuides.map((g) => ({ path: `/apply/${g.slug}/`, langs: LANGS, lastmod: maxDate([g.en.updated, g.zh.updated]) })),
   ...(showcase.items.length ? [{ path: '/showcase/', langs: LANGS, lastmod: maxDate([SUBMIT_UPDATED, ...showcase.items.map((x) => x.added)]) }] : []),
   { path: '/about/', langs: LANGS, lastmod: maxDate([ABOUT_UPDATED, allOffersUpdated]) },
-  { path: '/blog/', langs: LANGS, lastmod: maxDate([...posts.en.map((n) => n.updated), ABOUT_UPDATED]) },
+  { path: '/blog/', langs: LANGS, lastmod: maxDate([...posts.en, ...posts.zh].map((n) => n.updated)) },
   ...posts.en.map((n) => ({ path: `/blog/${n.slug}/`, langs: n.hasZh ? LANGS : ['en'], lastmod: maxDate([n.updated, posts.zh.find((z) => z.slug === n.slug)?.updated]) })),
   ...Object.keys(GUIDES).map((g) => ({ path: `/${g}/`, langs: LANGS, lastmod: maxDate(offers.filter((o) => o.kind === GUIDES[g].kind).map(offerUpdated)) })),
   { path: '/discontinued/', langs: LANGS, lastmod: maxDate(discontinued().map(offerUpdated)) ?? allOffersUpdated },
