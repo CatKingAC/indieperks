@@ -1,8 +1,9 @@
 ---
 title: "Indie dev credits and free tiers: December 2026 roundup"
 date: 2026-12-10
-seo_title: "Indie Dev Credits & Free Tiers: December 2026 Roundup"
-description: December 2026 roundup of startup credits for bootstrapped indie devs, plus free hosting, database, AI and email tiers, each checked against official pages.
+updated: 2026-12-23
+seo_title: "Bootstrapped Startup Credits and Free Tiers (December 2026)"
+description: Apply without a VC for $10K from Cloudflare, $2K from Google and up to $150K from Microsoft, plus the best free hosting, database, AI and email tiers.
 newsletter: true
 summary: Startup credits you can get without a VC, plus the best free tiers for hosting, databases, AI and email, checked against official pages.
 tags: [roundup, credits, free-tier]
@@ -10,9 +11,9 @@ devto: true
 devto_tags: [indiehackers, cloud, startup, webdev]
 ---
 
-This is the December 2026 snapshot of what an indie developer can actually get for free. Every item links to its entry on IndiePerks, which shows the official page, the eligibility rules, what happens when you go over the limit and the date it was last checked. All of it was verified against the official pages on December 8, 2026.
+This is the December 2026 snapshot of what an indie developer can actually get for free. Every item links to its entry on IndiePerks, which shows the official page, the eligibility rules, what happens when you go over the limit and the date it was last checked. The numbers were first verified against the official pages on December 8, 2026, and compared again with the current IndiePerks entries on December 23, 2026.
 
-**The short version:** without a VC you can still stack around $380K in self-apply credits from Cloudflare, Google, AWS and Microsoft, plus database and dev-tool credits on top. And a free stack of Cloudflare Workers, Neon or Turso, Resend and PostHog can run a real product for $0 a month.
+**The short version:** without a VC you can still apply for up to about $163K in credits from Cloudflare ($10K), Google ($2K), AWS ($1K) and Microsoft (up to $150K, unlocked in stages), plus database and dev-tool credits on top. And a free stack of Cloudflare Workers, Neon or Turso, Resend and PostHog can run a real product for $0 a month.
 
 ## What changed this month
 
@@ -29,12 +30,12 @@ No VC, no accelerator, no referral code.
 | Program | Up to | Notes |
 | --- | --- | --- |
 | [Cloudflare for Startups](/o/cloudflare-startups/) | $10K self-apply ($350K top tier) | Bootstrapped and under $1M raised; company email required |
-| [Google for Startups Cloud](/o/google-for-startups/) | $2K Start tier ($350K top tier) | The Start tier is in the FAQ and doesn't say funding is required |
-| [AWS Activate Founders](/o/aws-activate/) | $1K ($200K Portfolio tier) | Founders tier is self-apply |
+| [Google for Startups Cloud](/o/google-for-startups/) | $2K Start tier ($350K top tier) | The Start tier is in the FAQ and doesn't say funding is required, but asks for a company under 2 years old, a working MVP and plans to raise VC soon |
+| [AWS Activate Founders](/o/aws-activate/) | $1K ($200K Portfolio tier) | Founders tier is self-apply; up to $5K for some teams |
 | [Microsoft for Startups](/o/microsoft-for-startups/) | $150K Azure | Business verification unlocks the first $5K |
 | [Google Cloud free trial](/o/google-cloud-trial/) | $300 | 90 days, a personal account is enough |
 | [Neon for Startups](/o/neon-startups/) | $1K self-apply ($200K VC tier) | Bootstrapped and under $1M raised |
-| [MongoDB for Startups](/o/mongodb-startups/) | $15K Atlas | Has a tier for bootstrapped teams |
+| [MongoDB for Startups](/o/mongodb-startups/) | $15K Atlas | Has a tier for bootstrapped teams; the page doesn't state its amount |
 | [PostHog for Startups](/o/posthog-startups/) | $50K for 12 months | Can't be used on AI tools since September |
 | [Sentry for Startups](/o/sentry-startups/) | $5K for 12 months | Self-apply |
 | [Stripe Atlas](/o/stripe-atlas/) | $2.5K Stripe credit | $500 to incorporate in the US, plus partner perks |
@@ -68,7 +69,7 @@ These don't expire. The column that matters most is what happens when you hit th
 **AI**
 
 - [Gemini API](/o/gemini-api-free/): a set of models is free, but free-tier data is used to improve Google products.
-- [Groq](/o/groq-free/): gpt-oss models at 1,000 requests a day each.
+- [Groq](/o/groq-free/): gpt-oss models at 100 requests a day each, cut from 1,000 in December.
 - [Workers AI](/o/workers-ai-free/): 10K Neurons a day.
 - [OpenRouter](/o/openrouter-free/): 50 free requests a day, 1,000 after a one-time purchase of 10 credits.
 - Gone: [GitHub Models](/o/github-models/) was retired on July 30, 2026.
@@ -81,6 +82,6 @@ These don't expire. The column that matters most is what happens when you hit th
 
 ## A $0 stack that won't surprise you with a bill
 
-If you're launching something small, pick tiers that stop instead of charging: Cloudflare Workers for hosting, Neon or Turso for the database, R2 for files, Resend for email, PostHog for analytics and Sentry for errors. Then apply for Cloudflare's $10K and Google's Start tier the day you have a company email.
+If you're launching something small, start with tiers that stop instead of charging: Cloudflare Workers for hosting, PostHog for analytics and Sentry for errors. Add Neon or Turso for the database and Resend for email, but watch your usage, because their official pages don't say what happens over the limit. R2 works for files, but storage past the free 10 GB is billed. Then apply for Cloudflare's $10K and Google's Start tier the day you have a company email.
 
 Spotted something out of date? Every entry has a "Report a change" button, or you can [edit the data on GitHub](https://github.com/CatKingAC/indieperks). Programs change often, so always confirm on the official page before you apply.
