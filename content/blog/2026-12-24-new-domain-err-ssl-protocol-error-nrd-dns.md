@@ -5,7 +5,7 @@ description: "A new domain can show ERR_SSL_PROTOCOL_ERROR because a DNS filter 
 date: 2026-12-24
 summary: "Our 13-day-old domain failed for one reviewer with ERR_SSL_PROTOCOL_ERROR while SSL Labs gave A+. A DNS rule blocking newly registered domains was the cause."
 tags: [ssl, dns, launch]
-devto: false
+devto: true
 devto_tags: [webdev, security, cloudflare, indiehackers]
 ---
 
