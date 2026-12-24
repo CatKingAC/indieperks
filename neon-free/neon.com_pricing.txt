@@ -307,7 +307,7 @@ Available
 Available
 Unlimited
 Multiple options
-Last updated on December 14, 2026
+Last updated on December 23, 2026
 Included in every Neon project, on every plan, by default. Lakebase Postgres and the backend around it, with high availability and compliance built in.
 High availability.
 Neon’s storage is multi-AZ by default, without the need for HA standbys.

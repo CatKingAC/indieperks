@@ -4,6 +4,29 @@ Free Tier Categories
 Featured Offers for Business
 Terms and Conditions
 More
+Free Tier Categories
+Artificial Intelligence
+Machine Learning
+Database
+Web Apps
+DevOps
+Storage
+Analytics
+End User Computing
+Containers
+Compute
+Migration
+Application Integration
+Internet of Things
+Cloud Security
+Networking and Content Delivery
+Featured Offers for Business
+AWS for Startups
+AWS for Small Business
+More
+FAQs
+Legacy Free Tier
+How to Create an Account
 AWS Free Tier
 Get started for free with up to $200 in credits
 Create a free account

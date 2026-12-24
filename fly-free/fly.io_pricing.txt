@@ -137,22 +137,22 @@ Cumulative CPU usage measured by cpu.stat
 $0.0385 / CPU-hour
 Memory time
 Actual memory usage
-$0.021875 / GB-hour
+$0.021875 / GiB-hour
 Sprites Storage
-Billed in GB-hours at two rates, which differ in when they stop.
+Billed in GiB-hours at two rates, which differ in when they stop.
 Tier
 Rate
-Per GB-month
+Per GiB-month
 Hot
 Bills while the Sprite is awake
-$0.000683 / GB-hour
+$0.000683 / GiB-hour
 $0.50
 Cold
 Bills for as long as you keep it
-$0.000027 / GB-hour
+$0.000027 / GiB-hour
 $0.02
 Per-month figures are the hourly rate over a 730-hour month.
-Example: a Sprite with 5GB stored, asleep for a whole month, bills only cold storage: 5GB × $0.02 = $0.10 for the month.
+Example: a Sprite with 5GiB stored, asleep for a whole month, bills only cold storage: 5GiB × $0.02 = $0.10 for the month.
 Billed hourly, with nothing to pick up front
 CPU, memory and hot storage bill while a Sprite is awake. Cold storage bills until you delete the data.
 Estimate your usage

@@ -10,6 +10,8 @@ Removed free quotas
 Alibaba Cloud Model Studio no longer offers free quotas for some models to new users.
 If you activate Model Studio after a model’s free quota is removed, you won’t receive a free quota for that model. If you already have a free quota for the model, you can continue to use it until it runs out or expires.
 Model Studio will continue to offer free quotas for new users when new models are released. For details, see Free quota for new users .
+2026-12-23
+cosyvoice-v3-plus deepseek-v4-flash-0731 fun-asr glm-5.3 happyhorse-1.0-video-edit happyhorse-1.1-i2v happyhorse-1.1-r2v happyhorse-1.1-t2v kimi-k2.7-code qwen-vl-ocr qwen3-asr-flash qwen3-asr-flash-filetrans qwen3-asr-flash-realtime qwen3-livetranslate-flash qwen3-rerank qwen3-tts-flash qwen3-tts-flash-realtime qwen3-vl-plus qwen3.7-plus text-embedding-v4 wan2.1-i2v-plus wan2.1-i2v-turbo wan2.1-kf2v-plus wan2.1-t2i-plus wan2.1-t2i-turbo wan2.1-t2v-plus wan2.1-t2v-turbo wan2.1-vace-plus z-image-turbo
 2026-11-19
 qwen3.7-flash qwen3.7-max
 2026-11-15
