@@ -11,13 +11,13 @@ devto_tags: [webdev, security, cloudflare, indiehackers]
 
 If a brand-new domain shows `ERR_SSL_PROTOCOL_ERROR` for one person while everyone else loads it fine, the visitor's DNS may be sending them somewhere other than your server. Some DNS filters block newly registered domains and answer with the address of a block page. That address has no certificate for your domain, so the browser reports a TLS error instead of a readable block page.
 
-That happened to us. Our domain, indieperks.dev, was registered on December 10, 2026. About two weeks later, an open-source directory maintainer reviewing our submission told us the site failed with `ERR_SSL_PROTOCOL_ERROR` on their machine, sometimes with `ERR_CONNECTION_RESET`. We checked the certificate, the TLS settings and Cloudflare's protocol options, and turned two of those options off. None of it helped. One command on the reviewer's machine found the cause.
+That happened to us. Our domain, indieperks.dev, was registered on December 10, 2026. Ten days later, an open-source directory maintainer reviewing our submission told us the site failed with `ERR_SSL_PROTOCOL_ERROR` on their machine, sometimes with `ERR_CONNECTION_RESET`. We checked the certificate, the TLS settings and Cloudflare's protocol options, and turned two of those options off. None of it helped. One command on the reviewer's machine found the cause.
 
 *Facts below were re-checked on December 24, 2026.*
 
 ## What happened
 
-On December 20 they asked us to check our TLS and security settings. We made sure `http://` and `www.` redirect with `301` and added the security headers listed below. On December 23 they reported the same error again, this time noting it also happened in private mode. They also pointed out, fairly, that visitors who hit an SSL error may assume a site is a scam.
+On December 20 they reported the error and asked us to check our TLS and security settings. We made sure `http://` and `www.` redirect with `301` and added the security headers listed below. On December 23 they reported the same error again, this time noting it also happened in private mode. They also pointed out, fairly, that visitors who hit an SSL error may assume a site is a scam.
 
 Over the next day the error kept showing up on their home connection, on mobile data, in private mode and while connected to a VPN in the Netherlands. From our side, nothing looked wrong.
 
@@ -70,7 +70,7 @@ That returned `HTTP/2 200`. The reviewer then told us they had turned on **"Bloc
 
 ## Why a DNS block looks like an SSL error
 
-[AdGuard's documentation](https://adguard-dns.io/kb/private-dns/setting-up-filtering/security-features/) describes the filter this way: it "detects the lifetime of a domain and blocks it if it was created recently", and notes that "sometimes this can cause false positives". The window is commonly 30 days from registration; an [AdGuard DNS feature request](https://github.com/AdguardTeam/AdGuardDNS/issues/989) describes the setting as limited to 30 days. NextDNS has similar "Newly Registered Domains" options.
+[AdGuard's documentation](https://adguard-dns.io/kb/private-dns/setting-up-filtering/security-features/) describes the filter this way: it "detects the lifetime of a domain and blocks it if it was created recently", and notes that "sometimes this can cause false positives". The window is 30 days: [AdGuard's announcement of the feature](https://adguard-dns.io/en/blog/adguard-dns-v2-4.html) says it blocks domains registered less than 30 days ago. NextDNS has a similar "Newly Registered Domains" option, [also set to 30 days](https://help.nextdns.io/t/p8ymd3h/customization-of-duration-of-newly-registered-domains).
 
 For plain HTTP, a DNS block can show a warning page. For HTTPS, the browser first has to finish a TLS handshake with whatever address DNS returned. When that address can't prove it is your domain, the handshake fails, and the error says nothing about DNS. That is why it looks like a certificate problem, and why it follows the person across networks, private mode and VPNs: their DNS settings go with them.
 
@@ -80,9 +80,9 @@ Our registration date, from the [.dev registry's RDAP record](https://pubapi.reg
 
 | What you see | Likely cause | One-line check |
 |---|---|---|
-| One person gets `ERR_SSL_PROTOCOL_ERROR`; others and outside probes get `200` | Their DNS returns a block-page or sinkhole address | Ask them for `curl -Iv https://example.com` and compare the `IPv4:` line with your real addresses |
-| The `IPv4:` line shows an unfamiliar address, and the domain is under 30 days old | A "newly registered domains" rule in their DNS filter | `dig -x <that IP> +short` to see who runs it, then `curl -Iv --resolve example.com:443:<your IP> https://example.com/` |
-| Everyone fails, including outside probes | A real server or CDN problem: expired certificate, wrong certificate for the hostname, HTTP served on port 443 | `openssl s_client -connect example.com:443 -servername example.com` and check the certificate and `Verify return code` |
+| One person gets `ERR_SSL_PROTOCOL_ERROR`; others and outside probes get `200` | Their DNS returns a block-page or sinkhole address | Ask them for `curl -Iv https://example.com` and compare the address on the `IPv4:` or `Trying` line with your real addresses |
+| That line shows an unfamiliar address, and the domain is under 30 days old | A "newly registered domains" rule in their DNS filter | `dig -x <that IP> +short` to see who runs it, then `curl -Iv --resolve example.com:443:<your IP> https://example.com/` |
+| Everyone fails, including outside probes | A real server or CDN problem: no certificate issued for the hostname yet, or plain HTTP served on port 443. (An expired or mismatched certificate usually shows a `NET::ERR_CERT_...` error instead) | `openssl s_client -connect example.com:443 -servername example.com` and check the certificate and `Verify return code` |
 | Fails only on `www` or only over `http://` | Missing certificate coverage or a broken redirect | `curl -sI https://www.example.com/` and `curl -sI http://example.com/` |
 | Fails only in some browsers or on some networks after a CDN protocol change | A protocol compatibility issue on the path | Compare DNS `HTTPS` records before and after: `curl -s "https://dns.google/resolve?name=example.com&type=HTTPS"` |
 
@@ -99,7 +99,7 @@ Our registration date, from the [.dev registry's RDAP record](https://pubapi.reg
 If you're putting a new project online, these free hosting options are on IndiePerks with their limits and last check dates:
 
 - [Cloudflare Workers Free](/o/cloudflare-workers/): 100K requests a day; over the limit, requests fail and you aren't charged.
-- [GitHub Pages](/o/github-pages/): free static hosting.
+- [GitHub Pages](/o/github-pages/): free static hosting, but not for online stores.
 - [Netlify Free](/o/netlify-free/): 300 credits a month as a hard cap.
 - [Render Free](/o/render-free/): free web services that sleep after 15 idle minutes.
 
@@ -117,7 +117,7 @@ It is an AdGuard DNS block-page address. Its reverse DNS name is `dns.adguard-dn
 
 ### How long does the newly registered domains block last?
 
-The window is commonly 30 days from registration. After that, a legitimate domain normally resolves again for those users, unless another rule blocks it. Check the registration date with RDAP to see where your domain is in that window.
+AdGuard DNS and NextDNS both use 30 days from registration. After that, a legitimate domain normally resolves again for those users, unless another rule blocks it. Check the registration date with RDAP to see where your domain is in that window.
 
 ### Should I disable Cloudflare ECH or HTTP/3 to fix ERR_SSL_PROTOCOL_ERROR?
 

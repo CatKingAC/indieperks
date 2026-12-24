@@ -157,11 +157,16 @@ a.cat:hover { color: var(--accent); text-decoration: none; }
 .note-card h2, .note-card h3 { margin: 6px 0; font-size: 19px; }
 .note-card p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
 .prose { max-width: 720px; }
+h1, .prose h2, .prose h3 { overflow-wrap: break-word; }
 .prose h2 { font-size: 20px; margin: 36px 0 10px; }
 .prose h2[id] { scroll-margin-top: 78px; }
 .prose p, .prose li { color: color-mix(in srgb, var(--fg) 88%, var(--muted)); }
 .prose strong { color: var(--fg); }
 .prose pre { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; overflow-x: auto; }
+.prose table { display: block; width: max-content; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 18px 0; font-size: 14.5px; }
+.prose th, .prose td { min-width: 130px; padding: 9px 12px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+.prose th { background: var(--card); }
+.prose td code { overflow-wrap: anywhere; }
 .prose blockquote { margin: 16px 0; padding: 4px 16px; border-left: 3px solid var(--accent); color: var(--muted); }
 code { font-family: var(--mono); background: var(--bg-2); border: 1px solid var(--line); padding: 1px 5px; border-radius: 4px; font-size: 88%; }
 pre code { border: 0; padding: 0; background: none; }
