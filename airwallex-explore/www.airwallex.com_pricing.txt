@@ -54,7 +54,7 @@ Open multiple accounts per entity
 Collect and hold in 20+ currencies
 Free batch transfers to 120+ countries
 Access to interbank FX rates
-Earn 3.72% on USD with Yield*
+Earn 3.74% on USD with Yield*
 Spend
 Unlimited multi-currency corporate cards with zero international fees²
 Up to 2% cash rebates on local USD spend⁵
@@ -83,7 +83,7 @@ $12 per user/month²
 Get started
 Everything in Explore, plus:
 Business Accounts
-Earn 3.87% on USD with Yield*
+Earn 3.89% on USD with Yield*
 Spend
 Purchase orders and requests
 Late submission policies and automatic card freezing rules
@@ -105,7 +105,7 @@ Custom pricing
 Contact sales
 Everything in Grow, plus:
 Business Accounts
-Earn 3.99% on USD with Yield*
+Earn 4.01% on USD with Yield*
 Spend
 3-way matching for goods receipts and invoices powered by AI
 Enterprise Capabilities
@@ -138,7 +138,7 @@ Convert currencies at market-leading rates for AUD, USD, HKD, CNY, EUR, GBP, SGD
 1% for all other currencies
 Yield
 Earn returns on USD funds. Learn more about Yield
-Up to 3.99% returns on USD*
+Up to 4.01% returns on USD*
 Borderless Cash
 Global Accounts to collect in 20+ currencies
 Multi-currency funds management
@@ -164,9 +164,9 @@ Automated FX transactions and transfers via API
 International batch transfers
 Yield
 Competitive net returns on USD*
-3.72% on USD*
-3.87% on USD*
-3.99% on USD*
+3.74% on USD*
+3.89% on USD*
+4.01% on USD*
 Spend
 Corporate Cards
 Unlimited multi-currency corporate cards
@@ -306,7 +306,7 @@ Convert currencies at market-leading rates for AUD, USD, HKD, CNY, EUR, GBP, SGD
 1% for all other currencies
 Yield
 Earn returns on USD funds. Learn more about Yield
-Up to 3.99% returns on USD*
+Up to 4.01% returns on USD*
 Borderless Cash
 Global Accounts to collect in 20+ currencies
 Multi-currency funds management
@@ -326,7 +326,7 @@ Automated FX transactions and transfers via API
 International batch transfers
 Yield
 Competitive net returns on USD*
-3.72% on USD*
+3.74% on USD*
 Spend
 Corporate Cards
 Unlimited multi-currency corporate cards
@@ -450,7 +450,7 @@ In addition to the monthly fee, existing transaction fees for FX, Transfers, and
 I'm a current Airwallex customer, will I be able to continue on my current pricing?
 For current customers that signed up to Airwallex before June 1st 2025, your current transaction pricing will not change and you will be placed in the Explore tier that has no monthly fee on July 1st 2025. If you wish to try our more advanced capabilities in the Grow or Accelerate tiers you'll be able to upgrade your plan.
 See more FAQs
-*Indicative rate is based on the 7-day annualized historical rate of the underlying funds as of December 24, 2026, net of fees. Airwallex Yield brokerage services are offered through Airwallex Capital US LLC (“Airwallex Capital US”). Airwallex Capital US is a registered broker-dealer and member of FINRA/SIPC. Past performance does not guarantee future returns. Airwallex Capital US does not provide investment advice or recommendations, and this information does not take into account your investment profile or financial situation. Airwallex Capital US is a member of the Securities Investor Protection Corporation (SIPC), which protects securities customers of its members up to $500,000 (including $250,000 for claims for cash). All claims outlined in this page are pertinent to businesses and are not relevant to individuals.
+*Indicative rate is based on the 7-day annualized historical rate of the underlying funds as of December 25, 2026, net of fees. Airwallex Yield brokerage services are offered through Airwallex Capital US LLC (“Airwallex Capital US”). Airwallex Capital US is a registered broker-dealer and member of FINRA/SIPC. Past performance does not guarantee future returns. Airwallex Capital US does not provide investment advice or recommendations, and this information does not take into account your investment profile or financial situation. Airwallex Capital US is a member of the Securities Investor Protection Corporation (SIPC), which protects securities customers of its members up to $500,000 (including $250,000 for claims for cash). All claims outlined in this page are pertinent to businesses and are not relevant to individuals.
 You could lose money by investing in the Fund. Although the Fund seeks to preserve the value of your investment at $1.00 per share, it cannot guarantee it will do so. An investment in the Fund is not a bank account and is not insured or guaranteed by the Federal Deposit Insurance Corporation or any other government agency. The Fund's sponsor is not required to reimburse the Fund for losses, and you should not expect that the sponsor will provide financial support to the Fund at any time, including during periods of market stress.
 Returns in Airwallex Yield are generated via investments in AAA-rated money market funds, such as those from JP Morgan Asset Management, and are based on the dividend that is paid on the underlying investments. For more details, you can access fund prospectus here .
 For a detailed description of fees and expenses associated with the Airwallex Yield account, click here .
