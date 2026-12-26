@@ -21,7 +21,8 @@ gotchas:
 url: https://www.intercom.com/early-stage
 sources:
 - url: https://www.intercom.com/early-stage
-  fetch: https://www.intercom.com/_md/early-stage.md
+  fetch: https://www.intercom.com/help/en/articles/18297256-early-stage-program-30-per-month-in-year-1-96-off
+  watch_note: "The landing page and its _md copy randomly serve an old 93%/$65 variant and the current 96%/$30 one, so the bot flip-flopped (#65, #84). Watch the help article for the offer new joiners get (from 2026-11-16) instead."
 last_verified: 2026-12-17
 changes:
 - date: 2026-12-17
