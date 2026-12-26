@@ -13,7 +13,7 @@
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-8a93a1?style=flat-square&labelColor=0a0b0d)](../data/LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-3ef0a0?style=flat-square&labelColor=0a0b0d)](#contributing)
 
-[**Ver el sitio →**](https://indieperks.dev) &nbsp;·&nbsp; [Cambios recientes](https://indieperks.dev/changes/) &nbsp;·&nbsp; [RSS](https://indieperks.dev/changes.xml) &nbsp;·&nbsp; [JSON API](https://indieperks.dev/data.json) &nbsp;·&nbsp; [Reportar un cambio](https://github.com/CatKingAC/indieperks/issues/new/choose)
+[**Ver el sitio →**](https://indieperks.dev) &nbsp;·&nbsp; [Añade tu herramienta](../CONTRIBUTING.md#community-showcase) &nbsp;·&nbsp; [Cambios recientes](https://indieperks.dev/changes/) &nbsp;·&nbsp; [RSS](https://indieperks.dev/changes.xml) &nbsp;·&nbsp; [JSON API](https://indieperks.dev/data.json) &nbsp;·&nbsp; [Reportar un cambio](https://github.com/CatKingAC/indieperks/issues/new/choose)
 
 </div>
 
@@ -39,6 +39,16 @@ Ya existen buenas listas de planes gratuitos. El problema es que **esta informac
 - **Planes gratuitos a largo plazo**: Workers, R2, D1, Vercel Hobby, Netlify, Neon, Supabase, Turso, Firebase, Gemini API, Groq, OpenRouter y más.
 - **Letra pequeña**: restricciones de uso comercial, recuperación por inactividad, si piden tarjeta, reglas de caducidad.
 - **Cierres**: programas pausados o cancelados, para que no pierdas una tarde solicitándolos.
+
+## 📣 ¿Has creado algo para desarrolladores indie? Publícalo aquí
+
+El [showcase de la comunidad](https://indieperks.dev/showcase/) reúne herramientas que desarrolladores indie han creado para otros desarrolladores indie. Si has hecho una, puedes añadirla tú mismo, gratis.
+
+- **Quién puede participar:** creadores de un producto ya disponible que ayude a desarrolladores indie a crear, lanzar, vender o gestionar el suyo. Debe tener un plan gratuito o un descuento para desarrolladores indie.
+- **Cómo:** abre un PR que añada un breve archivo YAML en [`data/showcase/`](../data/showcase). Si tienes varios productos, abre un PR para cada uno.
+- Un mantenedor revisa cada entrada. No hay espacios de pago.
+
+[**Añade tu herramienta (guía en inglés) →**](../CONTRIBUTING.md#community-showcase) &nbsp;·&nbsp; [Ver el showcase](https://indieperks.dev/showcase/)
 
 ## ⚙️ Cómo se mantiene al día
 
@@ -72,6 +82,7 @@ flowchart LR
 
 1. **Lo más fácil**: [abre un issue](https://github.com/CatKingAC/indieperks/issues/new/choose) con el enlace oficial y la cita correspondiente.
 2. **Editar directamente**: cada oferta es un archivo YAML en [`data/offers/`](../data/offers). Copia uno existente, edítalo y abre un PR. El CI comprueba el formato por ti.
+3. **¿Has creado una herramienta para desarrolladores indie?** Añádela al [showcase de la comunidad](https://indieperks.dev/showcase/) con un PR. Debe tener un plan gratuito o un descuento para desarrolladores indie.
 
 > [!IMPORTANT]
 > **Una sola regla: solo fuentes oficiales.** Blogs, hilos de Reddit, la memoria o respuestas de IA no cuentan. Enlaza la página del propio proveedor y cítala.

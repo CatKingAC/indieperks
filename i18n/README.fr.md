@@ -13,7 +13,7 @@
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-8a93a1?style=flat-square&labelColor=0a0b0d)](../data/LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-3ef0a0?style=flat-square&labelColor=0a0b0d)](#contributing)
 
-[**Voir le site →**](https://indieperks.dev) &nbsp;·&nbsp; [Changements récents](https://indieperks.dev/changes/) &nbsp;·&nbsp; [RSS](https://indieperks.dev/changes.xml) &nbsp;·&nbsp; [JSON API](https://indieperks.dev/data.json) &nbsp;·&nbsp; [Signaler un changement](https://github.com/CatKingAC/indieperks/issues/new/choose)
+[**Voir le site →**](https://indieperks.dev) &nbsp;·&nbsp; [Ajouter votre outil](../CONTRIBUTING.md#community-showcase) &nbsp;·&nbsp; [Changements récents](https://indieperks.dev/changes/) &nbsp;·&nbsp; [RSS](https://indieperks.dev/changes.xml) &nbsp;·&nbsp; [JSON API](https://indieperks.dev/data.json) &nbsp;·&nbsp; [Signaler un changement](https://github.com/CatKingAC/indieperks/issues/new/choose)
 
 </div>
 
@@ -39,6 +39,16 @@ Il existe déjà d'excellentes listes d'offres gratuites. Le problème, c'est qu
 - **Offres gratuites durables** : Workers, R2, D1, Vercel Hobby, Netlify, Neon, Supabase, Turso, Firebase, Gemini API, Groq, OpenRouter, etc.
 - **Pièges** : restrictions d'usage commercial, récupération des ressources inactives, carte bancaire obligatoire, règles d'expiration.
 - **Fermetures** : programmes suspendus ou arrêtés, pour ne pas perdre un après-midi à postuler.
+
+## 📣 Vous avez créé un outil pour les développeurs indépendants ? Présentez-le ici
+
+La [vitrine de la communauté](https://indieperks.dev/showcase/) présente des outils créés par des développeurs indépendants pour d'autres développeurs indépendants. Si vous en avez créé un, vous pouvez l'ajouter vous-même, gratuitement.
+
+- **Qui peut participer :** les créateurs d'un produit déjà en ligne qui aide les développeurs indépendants à créer, lancer, vendre ou gérer le leur. Il doit avoir une offre gratuite ou une réduction pour les développeurs indépendants.
+- **Comment :** ouvrez une PR qui ajoute un court fichier YAML dans [`data/showcase/`](../data/showcase). Pour plusieurs produits, ouvrez une PR par produit.
+- Un mainteneur examine chaque entrée. Il n'y a pas d'emplacements payants.
+
+[**Ajouter votre outil (guide en anglais) →**](../CONTRIBUTING.md#community-showcase) &nbsp;·&nbsp; [Voir la vitrine](https://indieperks.dev/showcase/)
 
 ## ⚙️ Comment les données restent à jour
 
@@ -72,6 +82,7 @@ Vous avez trouvé une info périmée, fausse ou manquante ? Pas besoin de coder.
 
 1. **Le plus simple** : [ouvrez une issue](https://github.com/CatKingAC/indieperks/issues/new/choose) avec le lien officiel et la citation pertinente.
 2. **Modifier directement** : chaque offre est un fichier YAML dans [`data/offers/`](../data/offers). Copiez-en un, modifiez-le et ouvrez une PR. La CI vérifie le format pour vous.
+3. **Vous avez créé un outil pour les développeurs indépendants ?** Ajoutez-le à la [vitrine de la communauté](https://indieperks.dev/showcase/) avec une PR. Il doit avoir une offre gratuite ou une réduction pour les développeurs indépendants.
 
 > [!IMPORTANT]
 > **Une seule règle : uniquement des sources officielles.** Articles de blog, fils Reddit, souvenirs et réponses d'IA ne comptent pas. Liez la page du fournisseur et citez-la.

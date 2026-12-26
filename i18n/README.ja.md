@@ -13,7 +13,7 @@
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-8a93a1?style=flat-square&labelColor=0a0b0d)](../data/LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-3ef0a0?style=flat-square&labelColor=0a0b0d)](#contributing)
 
-[**サイトを見る →**](https://indieperks.dev) &nbsp;·&nbsp; [最近の変更](https://indieperks.dev/changes/) &nbsp;·&nbsp; [RSS](https://indieperks.dev/changes.xml) &nbsp;·&nbsp; [JSON API](https://indieperks.dev/data.json) &nbsp;·&nbsp; [変更を報告](https://github.com/CatKingAC/indieperks/issues/new/choose)
+[**サイトを見る →**](https://indieperks.dev) &nbsp;·&nbsp; [ツールを追加](../CONTRIBUTING.md#community-showcase) &nbsp;·&nbsp; [最近の変更](https://indieperks.dev/changes/) &nbsp;·&nbsp; [RSS](https://indieperks.dev/changes.xml) &nbsp;·&nbsp; [JSON API](https://indieperks.dev/data.json) &nbsp;·&nbsp; [変更を報告](https://github.com/CatKingAC/indieperks/issues/new/choose)
 
 </div>
 
@@ -39,6 +39,16 @@
 - **長期無料枠**：Workers、R2、D1、Vercel Hobby、Netlify、Neon、Supabase、Turso、Firebase、Gemini API、Groq、OpenRouter など。
 - **落とし穴**：商用利用の制限、アイドル時の回収、カード登録の要否、有効期限。
 - **終了したもの**：停止・終了したプログラム。申し込みで午後を無駄にしないために。
+
+## 📣 個人開発者向けのツールを作りましたか？ここで紹介できます
+
+[コミュニティショーケース](https://indieperks.dev/showcase/)では、個人開発者が個人開発者のために作ったツールを紹介しています。あなたのツールも無料で、自分で追加できます。
+
+- **対象：** 個人開発者の開発、リリース、販売、運営に役立つ公開済みプロダクトの作者。無料プランまたは個人開発者向けの割引が必要です。
+- **方法：** [`data/showcase/`](../data/showcase) に短い YAML ファイルを 1 つ追加する PR を送ってください。複数のプロダクトがある場合は、1 つにつき 1 つの PR にしてください。
+- すべての掲載内容をメンテナーが審査します。有料の掲載枠はありません。
+
+[**ツールを追加する（英語の手順） →**](../CONTRIBUTING.md#community-showcase) &nbsp;·&nbsp; [ショーケースを見る](https://indieperks.dev/showcase/)
 
 ## ⚙️ 鮮度を保つ仕組み
 
@@ -72,6 +82,7 @@ flowchart LR
 
 1. **いちばん簡単**：公式リンクと該当箇所の引用を添えて [Issue を作成](https://github.com/CatKingAC/indieperks/issues/new/choose) してください。
 2. **直接編集**：各項目は [`data/offers/`](../data/offers) にある YAML ファイル 1 つです。既存のファイルをコピーして編集し、PR を送ってください。形式は CI がチェックします。
+3. **個人開発者向けのツールを作りましたか？** PR で[コミュニティショーケース](https://indieperks.dev/showcase/)に追加してください。無料プランまたは個人開発者向けの割引が必要です。
 
 > [!IMPORTANT]
 > **ルールはひとつだけ：公式の情報源のみ。** ブログ、Reddit、記憶、AI の回答は不可です。提供元自身のページにリンクし、引用してください。

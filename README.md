@@ -13,7 +13,7 @@
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-8a93a1?style=flat-square&labelColor=0a0b0d)](data/LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-3ef0a0?style=flat-square&labelColor=0a0b0d)](#-contributing)
 
-[**Browse the site →**](https://indieperks.dev) &nbsp;·&nbsp; [Recent changes](https://indieperks.dev/changes/) &nbsp;·&nbsp; [RSS](https://indieperks.dev/changes.xml) &nbsp;·&nbsp; [JSON API](https://indieperks.dev/data.json) &nbsp;·&nbsp; [Report a change](https://github.com/CatKingAC/indieperks/issues/new/choose)
+[**Browse the site →**](https://indieperks.dev) &nbsp;·&nbsp; [Add your tool](CONTRIBUTING.md#community-showcase) &nbsp;·&nbsp; [Recent changes](https://indieperks.dev/changes/) &nbsp;·&nbsp; [RSS](https://indieperks.dev/changes.xml) &nbsp;·&nbsp; [JSON API](https://indieperks.dev/data.json) &nbsp;·&nbsp; [Report a change](https://github.com/CatKingAC/indieperks/issues/new/choose)
 
 </div>
 
@@ -36,6 +36,16 @@ There are great lists of free tiers out there. The problem is that **this kind o
 - **Long-term free tiers** — Workers, R2, D1, Vercel Hobby, Netlify, Neon, Supabase, Turso, Firebase, Gemini API, Groq, OpenRouter and more.
 - **Gotchas** — commercial-use restrictions, idle reclamation, card requirements, expiry rules.
 - **Sunsets** — programs that were paused or shut down, so you don't waste an afternoon applying.
+
+## 📣 Built something for indie developers? Get it listed
+
+The [community showcase](https://indieperks.dev/showcase/) features tools that indie developers built for other indie developers. If you made one, you can add it yourself, for free.
+
+- **Who can submit:** makers of a live product that helps indie developers build, launch, sell or run theirs. It needs a free plan or a discount for indie developers.
+- **How:** open a pull request that adds one short YAML file to [`data/showcase/`](data/showcase). Listing several products? Open one pull request for each.
+- A maintainer reviews every entry. There are no paid placements.
+
+[**Add your tool →**](CONTRIBUTING.md#community-showcase) &nbsp;·&nbsp; [Browse the showcase](https://indieperks.dev/showcase/)
 
 ## ⚙️ How it stays fresh
 
