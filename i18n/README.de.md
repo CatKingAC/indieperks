@@ -13,7 +13,7 @@
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-8a93a1?style=flat-square&labelColor=0a0b0d)](../data/LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-3ef0a0?style=flat-square&labelColor=0a0b0d)](#contributing)
 
-[**Zur Website →**](https://indieperks.dev) &nbsp;·&nbsp; [Letzte Änderungen](https://indieperks.dev/changes/) &nbsp;·&nbsp; [RSS](https://indieperks.dev/changes.xml) &nbsp;·&nbsp; [JSON API](https://indieperks.dev/data.json) &nbsp;·&nbsp; [Änderung melden](https://github.com/CatKingAC/indieperks/issues/new/choose)
+[**Zur Website →**](https://indieperks.dev) &nbsp;·&nbsp; [Tool eintragen](../CONTRIBUTING.md#community-showcase) &nbsp;·&nbsp; [Letzte Änderungen](https://indieperks.dev/changes/) &nbsp;·&nbsp; [RSS](https://indieperks.dev/changes.xml) &nbsp;·&nbsp; [JSON API](https://indieperks.dev/data.json) &nbsp;·&nbsp; [Änderung melden](https://github.com/CatKingAC/indieperks/issues/new/choose)
 
 </div>
 
@@ -39,6 +39,16 @@ Es gibt bereits gute Listen mit Free Tiers. Das Problem: **Solche Informationen 
 - **Dauerhafte Free Tiers**: Workers, R2, D1, Vercel Hobby, Netlify, Neon, Supabase, Turso, Firebase, Gemini API, Groq, OpenRouter und mehr.
 - **Fallstricke**: Einschränkungen für kommerzielle Nutzung, Rückforderung bei Inaktivität, Kreditkartenpflicht, Ablaufregeln.
 - **Eingestellt**: pausierte oder beendete Programme, damit du keinen Nachmittag mit einer Bewerbung verschwendest.
+
+## 📣 Du hast etwas für Indie-Entwickler gebaut? Stell es hier vor
+
+Der [Community-Showcase](https://indieperks.dev/showcase/) zeigt Tools, die Indie-Entwickler für andere Indie-Entwickler gebaut haben. Wenn du eins gebaut hast, kannst du es selbst und kostenlos eintragen.
+
+- **Wer mitmachen kann:** alle, die ein bereits nutzbares Produkt gebaut haben, das Indie-Entwicklern beim Entwickeln, Launchen, Verkaufen oder Betreiben hilft. Es braucht einen kostenlosen Tarif oder einen Rabatt für Indie-Entwickler.
+- **So geht's:** Öffne einen PR, der eine kurze YAML-Datei in [`data/showcase/`](../data/showcase) hinzufügt. Bei mehreren Produkten bitte einen PR pro Produkt.
+- Ein Maintainer prüft jeden Eintrag. Bezahlte Platzierungen gibt es nicht.
+
+[**Tool eintragen (Anleitung auf Englisch) →**](../CONTRIBUTING.md#community-showcase) &nbsp;·&nbsp; [Showcase ansehen](https://indieperks.dev/showcase/)
 
 ## ⚙️ Wie die Daten aktuell bleiben
 
@@ -72,6 +82,7 @@ Etwas Veraltetes, Falsches oder Fehlendes gefunden? Du musst keinen Code schreib
 
 1. **Am einfachsten**: [Öffne ein Issue](https://github.com/CatKingAC/indieperks/issues/new/choose) mit dem offiziellen Link und dem passenden Zitat.
 2. **Direkt bearbeiten**: Jedes Angebot ist eine YAML-Datei in [`data/offers/`](../data/offers). Kopiere eine bestehende, bearbeite sie und öffne einen PR. Die CI prüft das Format für dich.
+3. **Du hast ein Tool für Indie-Entwickler gebaut?** Trag es per PR in den [Community-Showcase](https://indieperks.dev/showcase/) ein. Es braucht einen kostenlosen Tarif oder einen Rabatt für Indie-Entwickler.
 
 > [!IMPORTANT]
 > **Eine Regel: nur offizielle Quellen.** Blogartikel, Reddit-Threads, Erinnerungen und KI-Antworten zählen nicht. Verlinke die Seite des Anbieters selbst und zitiere sie.

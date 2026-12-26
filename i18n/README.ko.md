@@ -13,7 +13,7 @@
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-8a93a1?style=flat-square&labelColor=0a0b0d)](../data/LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-3ef0a0?style=flat-square&labelColor=0a0b0d)](#contributing)
 
-[**사이트 보기 →**](https://indieperks.dev) &nbsp;·&nbsp; [최근 변경](https://indieperks.dev/changes/) &nbsp;·&nbsp; [RSS](https://indieperks.dev/changes.xml) &nbsp;·&nbsp; [JSON API](https://indieperks.dev/data.json) &nbsp;·&nbsp; [변경 제보](https://github.com/CatKingAC/indieperks/issues/new/choose)
+[**사이트 보기 →**](https://indieperks.dev) &nbsp;·&nbsp; [도구 등록하기](../CONTRIBUTING.md#community-showcase) &nbsp;·&nbsp; [최근 변경](https://indieperks.dev/changes/) &nbsp;·&nbsp; [RSS](https://indieperks.dev/changes.xml) &nbsp;·&nbsp; [JSON API](https://indieperks.dev/data.json) &nbsp;·&nbsp; [변경 제보](https://github.com/CatKingAC/indieperks/issues/new/choose)
 
 </div>
 
@@ -39,6 +39,16 @@
 - **장기 무료 티어**: Workers, R2, D1, Vercel Hobby, Netlify, Neon, Supabase, Turso, Firebase, Gemini API, Groq, OpenRouter 등.
 - **주의할 점**: 상업적 이용 제한, 유휴 리소스 회수, 카드 등록 여부, 만료 규칙.
 - **종료된 프로그램**: 중단되거나 종료된 프로그램. 신청하느라 오후를 날리지 않도록.
+
+## 📣 인디 개발자를 위한 도구를 만드셨나요? 여기에 소개하세요
+
+[커뮤니티 쇼케이스](https://indieperks.dev/showcase/)는 인디 개발자가 다른 인디 개발자를 위해 만든 도구를 소개합니다. 직접 만든 도구가 있다면 무료로 직접 등록할 수 있습니다.
+
+- **등록 대상:** 인디 개발자의 개발, 출시, 판매, 운영을 돕는 제품을 이미 공개한 제작자. 무료 플랜이나 인디 개발자 할인이 있어야 합니다.
+- **등록 방법:** [`data/showcase/`](../data/showcase)에 짧은 YAML 파일 하나를 추가하는 PR을 보내 주세요. 제품이 여러 개라면 제품마다 PR을 하나씩 열어 주세요.
+- 모든 항목은 메인테이너가 검토합니다. 유료 노출은 없습니다.
+
+[**도구 등록하기(영어 안내) →**](../CONTRIBUTING.md#community-showcase) &nbsp;·&nbsp; [쇼케이스 둘러보기](https://indieperks.dev/showcase/)
 
 ## ⚙️ 최신 상태를 유지하는 방법
 
@@ -72,6 +82,7 @@ flowchart LR
 
 1. **가장 쉬운 방법**: 공식 링크와 관련 문장을 첨부해 [이슈를 열어 주세요](https://github.com/CatKingAC/indieperks/issues/new/choose).
 2. **직접 수정**: 각 항목은 [`data/offers/`](../data/offers)에 있는 YAML 파일 하나입니다. 기존 파일을 복사해 수정하고 PR을 보내 주세요. 형식은 CI가 검사합니다.
+3. **인디 개발자를 위한 도구를 만드셨나요?** PR로 [커뮤니티 쇼케이스](https://indieperks.dev/showcase/)에 추가해 주세요. 무료 플랜이나 인디 개발자 할인이 있어야 합니다.
 
 > [!IMPORTANT]
 > **규칙은 하나: 공식 출처만 인정합니다.** 블로그, Reddit, 기억, AI 답변은 인정되지 않습니다. 제공사 자체 페이지를 링크하고 인용해 주세요.

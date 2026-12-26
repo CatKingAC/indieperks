@@ -13,7 +13,7 @@
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-8a93a1?style=flat-square&labelColor=0a0b0d)](../data/LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-3ef0a0?style=flat-square&labelColor=0a0b0d)](#contributing)
 
-[**打开网站 →**](https://indieperks.dev) &nbsp;·&nbsp; [最近变化](https://indieperks.dev/changes/) &nbsp;·&nbsp; [RSS](https://indieperks.dev/changes.xml) &nbsp;·&nbsp; [JSON API](https://indieperks.dev/data.json) &nbsp;·&nbsp; [报告变化](https://github.com/CatKingAC/indieperks/issues/new/choose)
+[**打开网站 →**](https://indieperks.dev) &nbsp;·&nbsp; [提交你的工具](../CONTRIBUTING.md#community-showcase) &nbsp;·&nbsp; [最近变化](https://indieperks.dev/changes/) &nbsp;·&nbsp; [RSS](https://indieperks.dev/changes.xml) &nbsp;·&nbsp; [JSON API](https://indieperks.dev/data.json) &nbsp;·&nbsp; [报告变化](https://github.com/CatKingAC/indieperks/issues/new/choose)
 
 </div>
 
@@ -39,6 +39,16 @@
 - **长期免费档**：Workers、R2、D1、Vercel Hobby、Netlify、Neon、Supabase、Turso、Firebase、Gemini API、Groq、OpenRouter 等。
 - **坑**：商用限制、闲置回收、要不要绑卡、到期规则。
 - **已下线**：暂停或关闭的项目，省得你白花一下午去申请。
+
+## 📣 做了给独立开发者用的工具？来这里展示
+
+[社区作品](https://indieperks.dev/zh/showcase/)专门展示独立开发者做给独立开发者用的工具。你也做了一个的话，可以自己提交，免费。
+
+- **谁能提交：** 产品已经上线、能帮独立开发者开发、发布、销售或运营产品的作者。产品要有免费档，或者给独立开发者的折扣。
+- **怎么提交：** 开一个 PR，在 [`data/showcase/`](../data/showcase) 下加一个很短的 YAML 文件。有多个产品的话，每个产品单独开一个 PR。
+- 每一条都由维护者审核，没有付费展位。
+
+[**提交你的工具（英文说明） →**](../CONTRIBUTING.md#community-showcase) &nbsp;·&nbsp; [看看社区作品](https://indieperks.dev/zh/showcase/)
 
 ## ⚙️ 怎么保持新鲜
 
@@ -72,6 +82,7 @@ flowchart LR
 
 1. **最简单**：[开一个 Issue](https://github.com/CatKingAC/indieperks/issues/new/choose)，附上官方链接和相关原文。
 2. **直接修改**：每条数据是 [`data/offers/`](../data/offers) 里的一个 YAML 文件。复制一个现有文件改好，开 PR 就行，CI 会帮你检查格式。
+3. **做了给独立开发者用的工具？** 开 PR 把它加进[社区作品](https://indieperks.dev/zh/showcase/)，要求有免费档或独立开发者折扣。
 
 > [!IMPORTANT]
 > **只有一条规则：只认官方来源。** 博客、Reddit 帖子、印象和 AI 的回答都不算。请链接服务商自己的页面并引用原文。
