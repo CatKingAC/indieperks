@@ -1,155 +1,193 @@
----
-url: https://www.intercom.com/early-stage
-title: "Intercom for Startups: Early Stage Program Pricing"
-description: "Eligible startups get 1 year of Fin free and the Intercom Helpdesk from $65/month, with 93% off in year one. For startups with up to $10M in funding."
----
-Early Stage Startup Pricing
-# Get 93% off Intercom \+ 1 year of Fin free
-Fin AI Agent delivers seamless and personal experiences across the entire customer journey. The Early Stage Program includes 400 free Fin outcomes per month, plus the Intercom Helpdesk from $65.
-[Claim startup offer](https://www.intercom.com/signup?solution_id=26)
-Go headless
-- Claude
-- Cursor
-- Codex
-- ChatGPT
-[Via MCP](https://developers.intercom.com/docs/guides/mcp)
-![Early Stage Program](/ims-image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2F4bgok82s%2Fmonorepo-static-assets%2F8fc2cca3a15af0835cb4706c17f6586190975344-2880x2880.webp&w=3840&q=75)
-![Fin AI Agent for startups](/ims-image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2F4bgok82s%2Fmonorepo-static-assets%2F5fb6b40667ef6ca39352b6348a690dbd133e3f49-1512x1512.webp&w=3840&q=75)
-Join 12,500+ fast-growing startups using Fin + Intercom
-## Discounted pricing year on year.
+Use this article to check what the Early Stage program Year 1 offer at $30 per month includes, see how Early Stage program pricing changes in Year 2 and Year 3, apply for the Early Stage program, or switch from the Early Stage program to another plan.
+Note: This article covers the Early Stage program for customers who joined the program from 16th November, 2026 on the $30 per month Year 1 offer. If your checkout or billing page shows a different Year 1 price, see Early Stage program instead. Contact support if you have questions about your current subscription.
+What is Intercom's Early Stage program?
+Intercom's Early Stage program is aimed at helping eligible startups gain access to Intercom at a discounted rate. Launched in 2016, the program has over 12,000 startup customers as alumni. Our goal is to help startups grow with us by offering incremental pricing discounts. This allows startups the time they need to scale up while enjoying the full range of Intercom features.
+What are the benefits of the Early Stage program?
+Access to the Advanced plan , Proactive Support Plus and Pro .
+Enjoy deep discounts for your first three years while scaling your business.
+Get up to 300 Fin AI Agent outcomes and 100 Fin Voice outcomes free per month to deliver exceptional customer experiences while dramatically reducing costs.
+Learn faster with the Early Stage Academy and the AI Startup Pack, offering over $500k in exclusive partner discounts.
+Early Stage program details
+What's included in the Early Stage program plan?
+You will be on the Advanced plan . Here’s a quick breakdown of what's included in your monthly plan:
+6 full seats
+6 Copilot seats
+20 lite seats
+300 free Fin AI Agent outcomes *
+100 free Fin Voice outcomes
+Proactive Support Plus add-on
+Pro add-on
+2,000 free Operator credits per month, included with the Pro add-on
+How many free Fin AI Agent outcomes do I get each month in the Early Stage program?
+Your monthly free Fin AI Agent outcomes depend on when you joined the Early Stage Program and when you progressed into year 2 or year 3 of the program:
+WHEN YOU JOINED THE PROGRAM
+FREE OUTCOMES
+After April 3rd, 2025
+300 / month
+Before April 3rd, 2025
+10 / month
+WHEN YOU MOVED TO YEAR 2
+After January 4th, 2026
+150 / month
+Before January 4th, 2026
+10 / month
+WHEN YOU MOVED TO YEAR 3
+After January 4th, 2026
+75 / month
+Before January 4th, 2026
+10 / month
+If you'd like to move to the most recent program year, contact Support through the Intercom Messenger.
+How much does the Early Stage program cost?
+In the first year, you'll be getting this plan for just $30 per month, reflecting a 96% discount off the original list price of $903.
+Some usage-based charges still apply for Fin and Fin Voice beyond your included outcomes, SMS, outbound WhatsApp, and Phone, which are charged at list price. See details below.
+Breakdown of monthly pricing for your plan
+The table below shows the monthly price of the Early Stage program plan in Year 1, Year 2, and Year 3, including seats, add-ons, and the discount applied each year.
 Year 1
-### 93% off
-Including 300 Fin AI Agent outcomes and 100 Fin Voice outcomes per month. Phone, SMS, and WhatsApp charged at list price.
-[View pricing →](https://www.intercom.com/help/en/articles/15359850-early-stage-program-pre-june-29-2026)
 Year 2
-### 50% off
-Including 150 Fin AI Agent outcomes and 50 Fin Voice outcomes per month. Phone, SMS, and WhatsApp charged at list price.
-[View pricing →](https://www.intercom.com/help/en/articles/15359850-early-stage-program-pre-june-29-2026)
 Year 3
-### 25% off
-Including 75 Fin AI Agent outcomes and 25 Fin Voice outcomes per month. Phone, SMS, and WhatsApp charged at list price.
-[View pricing →](https://www.intercom.com/help/en/articles/15359850-early-stage-program-pre-june-29-2026)
-## A complete solution for your team and your AI agents
-Intercom helpdesk and Fin AI Agent are built together, so you have full visibility across your entire operation, and your team and Fin can collaborate seamlessly to deliver perfect customer experiences.
-[Claim startup offer](https://www.intercom.com/signup?solution_id=26)
-![Decorative background image](/ims-image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2F4bgok82s%2Fmonorepo-static-assets%2Fbe816b66f5bea05d715c01902b842bd3f672837b-1800x936.webp&w=3840&q=75)
-![Product image](/ims-image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2F4bgok82s%2Fmonorepo-static-assets%2Fc82c4bcb844c7135892aa3de3cebbd144a675156-2498x1300.webp&w=3840&q=75)
-![Product image](/ims-image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2F4bgok82s%2Fmonorepo-static-assets%2Fc82c4bcb844c7135892aa3de3cebbd144a675156-2498x1300.webp&w=3840&q=75)
-![Decorative background image](/ims-image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2F4bgok82s%2Fmonorepo-static-assets%2Fbe90a0ecf503cb15b5041a09054ebcdf7a9d8d5e-1800x936.webp&w=3840&q=75)
-![Product image](/ims-image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2F4bgok82s%2Fmonorepo-static-assets%2Fc6ba6fe5d957c23a27f1197ccbc92730fe926df0-2498x1300.webp&w=3840&q=75)
-![Product image](/ims-image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2F4bgok82s%2Fmonorepo-static-assets%2Fc6ba6fe5d957c23a27f1197ccbc92730fe926df0-2498x1300.webp&w=3840&q=75)
-![Decorative background image](/ims-image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2F4bgok82s%2Fmonorepo-static-assets%2Fb2fafa55a6aeb143f4d00712679ef4617705e232-1800x936.webp&w=3840&q=75)
-![Product image](/ims-image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2F4bgok82s%2Fmonorepo-static-assets%2F2aeb916cc472c96fe678b255cc710aa733fb6446-1464x1464.webp&w=3840&q=75)
-![Product UI](/ims-image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2F4bgok82s%2Fmonorepo-static-assets%2F3e3b9d89402838dcc51ef0705c6caa53c215bcfc-2498x1300.webp&w=3840&q=75)
-![Decorative background image](/ims-image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2F4bgok82s%2Fmonorepo-static-assets%2Fea1afc9ecd2ebfae160fff1884dc58a73919addd-2498x1300.webp&w=3840&q=75)
-![Product image](/ims-image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2F4bgok82s%2Fmonorepo-static-assets%2Fe5a5b1441492f76159777728ce0eb8901f10ad60-1160x1160.webp&w=3840&q=75)
-![Product UI](/ims-image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2F4bgok82s%2Fmonorepo-static-assets%2Ffae1a8bc15fe1f1a029390472de5c8dc5fa3684b-2498x1300.webp&w=3840&q=75)
-### Intercom, the fully-featured helpdesk
-### Integrated with Fin AI Agent
-### AI-powered Insights
-### Self-improving system
-### Intercom, the fully-featured helpdesk
-![Decorative background image](/ims-image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2F4bgok82s%2Fmonorepo-static-assets%2Fbe816b66f5bea05d715c01902b842bd3f672837b-1800x936.webp&w=3840&q=75)
-![Product image](/ims-image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2F4bgok82s%2Fmonorepo-static-assets%2Ff6f4a14a18b3d6af83988308f7647912b2feba0c-1464x1464.webp&w=3840&q=75)
-![Product image](/ims-image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2F4bgok82s%2Fmonorepo-static-assets%2Fc82c4bcb844c7135892aa3de3cebbd144a675156-2498x1300.webp&w=3840&q=75)
-### Integrated with Fin AI Agent
-### AI-powered Insights
-### Self-improving system
-## Trusted by fast-growing
-startups worldwide
-ChatPRD
-Gamma
-> “This morning I logged in and thought – Fin has made my life a thousand times better. I’m a very happy customer.”“This morning I logged in and thought – Fin has made my life a thousand times better. I’m a very happy customer.”
-Claire VoFounder of ChatPRD
-> “My perception of what Fin could do completely changed. It went from being just another bot to something we could trust – smart enough to learn fast, pick up nuance, and deliver accurate answers.”“My perception of what Fin could do completely changed. It went from being just another bot to something we could trust – smart enough to learn fast, pick up nuance, and deliver accurate answers.”
-Hilary DudekHead of Customer Experience at Gamma
-> “This morning I logged in and thought – Fin has made my life a thousand times better. I’m a very happy customer.”“This morning I logged in and thought – Fin has made my life a thousand times better. I’m a very happy customer.”
-Claire VoFounder of ChatPRD
-> “My perception of what Fin could do completely changed. It went from being just another bot to something we could trust – smart enough to learn fast, pick up nuance, and deliver accurate answers.”“My perception of what Fin could do completely changed. It went from being just another bot to something we could trust – smart enough to learn fast, pick up nuance, and deliver accurate answers.”
-Hilary DudekHead of Customer Experience at Gamma
-## Eligibility requirements.
-### Early stage
-Up to $10M in funding.
-### Small team
-Fewer than 15 employees.
-### New customer
-Not currently an Intercom customer.
-## Startups already running on Fin.
-![Chalkie logo](/ims-image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2F4bgok82s%2Fmonorepo-static-assets%2F5edf1b735b1d4f7a48df5a41b52743cfb1bbc08e-204x56.png&w=640&q=75)
-87%
-### resolution rate
-Support volume grew 27x in six months. Fin resolves 87% of it, and Chalkie's support team is still just one person and Fin.
-[Read the story](https://fin.ai/customers/chalkie)
-2x
-### the volume, same team
-Hatz AI went live with Fin in a single weekend. Fin now resolves 80% of the conversations it touches.
-[Read the story](https://fin.ai/customers/hatz-ai)
-58%
-### more volume, no new hires
-Moving Fin to the start of every conversation tripled its resolutions. Fin now resolves around 60% of what it touches.
-[Read the story](https://fin.ai/customers/heyreach)
-![Debbie logo](/ims-image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2F4bgok82s%2Fmonorepo-static-assets%2F72d42a7a8fb4b97e1862fe9c3a18a8bf16287ce3-170x56.png&w=384&q=75)
-70%
-### CSAT, up from 50%
-One person and Fin handle nearly triple the volume. Fin resolves 81% of conversations without a human stepping in.
-[Read the story](https://fin.ai/customers/debbie)
-## FAQs
-### Can startups get Intercom for free?
-Not entirely. Eligible startups get Fin free for one year, with 300 Fin AI Agent outcomes and 100 Fin Voice outcomes a month, and the Intercom Helpdesk at 93% off, from $65 a month. The discount is 50% in year two and 25% in year three.
-### Who is eligible for the Early Stage program?
-Startups with up to $10M in funding and fewer than 15 employees that are not currently Intercom customers.
-### What does the Intercom Early Stage Startup Program cover?
-Get access to the best AI-first Intercom helpdesk at startup discount pricing from just $65/month, with 93% off in your first year, 50% off in your second year, and 25% off in your third year.
-Your Early Stage plan includes the following:
-- 6 Advanced Seats ([see all features](https://www.intercom.com/help/en/articles/15359850-early-stage-program-pre-june-29-2026))
-- 6 Copilot Seats
-- 20 Lite Seats
-- Proactive Support Plus (500 messages sent per month)
-Plus a free year of Fin AI Agent, including: 300 Fin AI Agent outcomes per month for chat and email, and 100 Fin Voice outcomes per month for calls.
-Your 93% discount applies to usage-based costs for email, pro conversations (over 1k per month), messages sent (over 500 per month) and additional seats (over 6).
-**The discount does not apply to additional Fin AI Agent or Fin Voice outcomes,** phone, SMS & WhatsApp, which are charged at list price. [See usage-based costs](https://www.intercom.com/help/en/articles/9061703-usage-based-channels).
-### How much does Fin AI Agent cost?
-You pay for Fin AI Agent per outcome, so you only pay for the value it delivers.
-Your first year includes 300 Fin AI Agent outcomes and 100 Fin Voice outcomes per month.
-**Fin AI Agent pricing**
-**$0.99 per outcome**
-- **Resolution** — No further help is requested after the last AI answer.
-- **Procedure handoff** — Fin completes a Procedure designed to handoff to a human.
-Fin Voice is charged separately at $1.99 per outcome, counted separately from your Fin AI Agent outcomes. Intercom Phone numbers and call minutes are charged at list price.
-[Learn more about outcomes](https://www.intercom.com/help/en/articles/8205718-fin-ai-agent-outcomes).
-### What happens after the first year?
-Your discount steps down over time:
-- 93% off in Year 1
-- 50% off in Year 2
-- 25% off in Year 3
-Free Fin usage also reduces over time.
-- 300 Fin AI Agent outcomes and 100 Fin Voice outcomes in Year 1
-- 150 and 50 in Year 2
-- 75 and 25 in Year 3
-If the costs become too high after your first year, you can move to our Essential plan starting at $39 per seat per month.
-Year 2 and Year 3 discounts are reserved for customers who stay on the program. Switching to a self-serve or sales-led plan means forfeiting those savings.
-### What if we’re larger than 15 employees?
-If your company has more than 15 employees, you’re not eligible for the Early Stage Program. However, you can start a free trial of any of our regular plans on the [pricing page](https://www.intercom.com/pricing), or reach out through Messenger to speak with the sales team about other options.
-### How can I become a partner?
-If you’re an accelerator, incubator, or VC and want to offer the Early Stage discount to your portfolio companies, you can apply through our partner application [form](https://forms.gle/tNcRo3KPUjfeHSVb6). We’ll review your application and get back to you with next steps.
-## Other helpful resources.
-### Exclusive deals on startup tools
-Program members get credits and discounts worth $500K on Stripe, Notion, Linear and more.
-[Learn more](https://fin.ai/startup-pack)
-### Early Stage Academy
-Deep-dive courses from Fin experts covering customer service, engagement, and automation strategies for startups.
-[Learn more](https://academy.fin.ai/)
-### Everywhere You Build
-Connect Fin to your stack via API, CLI, and MCP — built for teams that move fast and ship on their own terms.
-[Learn more](https://developers.intercom.com/docs/references/introduction)
-### Ideas & Research
-Interviews, insights, podcasts, and best practices from the Intercom team and leading startups.
-[Learn more](https://ideas.fin.ai/)
-![](/ims-image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2F4bgok82s%2Fmonorepo-static-assets%2F6775acd906358b4ae5febbcf12407af091c08109-600x600.webp&w=3840&q=75)
-![](/ims-image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2F4bgok82s%2Fmonorepo-static-assets%2F5253ae86ee17a6e951782b763cb0643603b6dc3c-600x658.webp&w=3840&q=75)
-![](/ims-image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2F4bgok82s%2Fmonorepo-static-assets%2F4199bec6da45a129a6906c939a88d89177da048f-600x600.webp&w=3840&q=75)
-![](/ims-image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2F4bgok82s%2Fmonorepo-static-assets%2Ff9a00b7510ef64e724c69a4d0165c716501b4ee9-600x858.webp&w=3840&q=75)
-![](/ims-image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2F4bgok82s%2Fmonorepo-static-assets%2F6e5b20b70600bb25366e6bd67b01e3b0c1f43efe-600x554.webp&w=3840&q=75)
-![](/ims-image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2F4bgok82s%2Fmonorepo-static-assets%2F8cfdda737b6cc309c239b719d503743246941cb1-600x622.webp&w=3840&q=75)
-## Get started with our Early Stage Program today
-[Claim startup offer](https://www.intercom.com/signup?solution_id=26)
+Full seats
+Price per seat
+$99
+$99
+$99
+Copilot per seat
+$35
+$35
+$35
+Proactive Support Plus
+$99
+$99
+$99
+Pro*
+$0
+$0
+$0
+Total monthly list price
+$903
+$903
+$903
+Discount
+96%
+50%
+25%
+Total monthly price after discount
+$30
+$451.50
+$677.25
+You may add more seats to your plan if you wish. Additional seats will be discounted at the same rate as the overall discount in that year (96% year one, 50% year two, 25% year three).
+You can't reduce the number of seats to lower the cost of your plan, as all 6 seats are included as part of the Early Stage program. If you find the costs of Early Stage Year 1 too high, you can switch to the Essential plan starting at $39/month for 1 seat or $29/month for 1 seat if you choose the annual option.
+Which usage-based channels get the Early Stage program discount?
+The Early Stage discount also applies to usage-based channels with the exception of Fin AI Agent and Fin Voice outcomes beyond your included allowance, SMS, outbound WhatsApp, and Phone, which are charged at list price. Operator credit overages above 2,000 credits per month are also charged at list price and are not eligible for the program discount.
+Usage-based channel
+Discount applied
+Email
+All Bulk Email Sent prices will be discounted at the same rate as the overall discount in that year (96% year one, 50% year two, 25% year three).
+Messages Sent
+All Messages Sent prices will be discounted at the same rate as the overall discount in that year (96% year one, 50% year two, 25% year three).
+Fin AI Agent
+Free Fin AI Agent outcomes included in the amount depends on when you joined the program .
+Additional outcomes will be charged at list price.
+SMS
+SMS Segments can be used but no discount will be applied, they will be charged at list price.
+WhatsApp
+WhatsApp messages are available but no discount will be applied. They're billed at WhatsApp messaging rates , based on the message category and the recipient's country. Inbound WhatsApp messages from your customers are free.
+Phone
+Phone is available but no discount will be applied, calls will be charged at list price.
+Note : WhatsApp messages are billed per message, based on the message category and the recipient's country. See WhatsApp messaging rates for current rates.
+Fin Voice
+Fin Voice: Fin Voice is available on the Early Stage program. Your plan includes 100 free Fin Voice outcomes per month in Year 1, 50 per month in Year 2, and 25 per month in Year 3. Fin Voice outcomes are counted separately from your Fin AI Agent outcomes for chat and email. Additional Fin Voice outcomes are charged at list price. Intercom Phone numbers, call minutes, and recordings are charged separately at list price and are not discounted.
+Operator credits
+The Pro add-on includes 2,000 free Operator credits per month across all three program years. Credits measure everything Operator does — analyzing support data, debugging Fin, authoring procedures, and improving your content and guidance.
+If you go over 2,000 credits in any month, additional usage is charged at $0.01 per credit at list price — the program discount does not apply to Operator credit overages, regardless of your program year.
+For full details on viewing usage, setting alerts and limits, and managing pay-as-you-go, see how Operator credits work on your Pro plan .
+What features are not included?
+Any features from our Expert plan and Regional Hosting are not available for the Early Stage program.
+Important: Fin and Fin Voice beyond included outcomes, SMS, WhatsApp, Phone usage, and Operator credit overages above 2,000 credits are not discounted.
+If you find the costs are too high in year two and beyond, you can always move to our Essential plan starting at $39/month for 1 seat or $29/month if you choose the annual option.
+How do I apply for the Early Stage program?
+Who is eligible for the Early Stage program?
+Early stage: The startup should have raised up to $10 million in funding
+Small company: The startup should have fewer than 15 employees
+New customer: The startup must currently not be an Intercom customer
+To grow your startup with Intercom’s Early Stage program, apply here .
+Some applications can be automatically approved and others go to review, the approval process typically takes 1 to 2 business days. If you're approved, you'll be notified via email. It's important to provide accurate information for our team to approve your application.
+Once your Early Stage program application is approved, you have 7 days to start your subscription. If you don't activate your subscription within 7 days, the application expires and reapplication will be required.
+Note: US-based nonprofit organizations may be eligible for a nonprofit discount.
+Transitioning from the Early Stage program
+Before switching plans
+Switching from Early Stage to another plan (such as Essential) can affect pricing and seat counts. Keep in mind:
+Per-seat costs increase — Essential is billed at $39 per seat.
+Usage discounts end — messages, emails, and other usage-based items return to list pricing.
+How to switch from the Early Stage program to another plan
+Important: Once you switch from the Early Stage program to a standard plan through the Customer Support migration process, you can't go back to the Early Stage program, and you permanently forfeit any remaining Early Stage discounts or benefits.
+Go to Settings > Subscription > Billing > Payment details and select Cancel subscription at the bottom of the page. Submit the cancellation.
+Contact Intercom Support and let them know you've submitted the cancellation and which plan you'd like to move to (Essential, Advanced, or Expert). Support will process the cancellation immediately on the backend.
+After Support confirms the Early Stage subscription has been removed, go to the Subscription tab and select your new plan.
+If you're on a contracted plan, contact your Account Manager instead of using the monthly plan cancellation flow.
+Cost optimization tips for the Early Stage program
+Remove inactive teammates to reduce seat charges.
+Downgrade plans carefully — switching out of the Early Stage program is permanent, and you can't go back once you've moved.
+Use the Pricing Calculator to estimate your costs before switching.
+What other benefits come with the Early Stage program?
+Early Stage Academy
+Here you'll find practical tips and best practice advice on topics like:
+Setting up Intercom.
+Automating customer queries using Fin, an AI agent.
+Tips for running an effective support program, whether you're an experienced hand or brand new.
+Access to Early Stage Academy is included in your plan to enable you and your team to get the most from Intercom.
+AI Startup Pack
+The AI Startup Pack is a collection of over $500k worth of credits & discounts from our favorite startup solutions to help our customers grow even faster. We’ve collated exclusive deals from Linear, Attio, Notion, Stripe, Mercury, Brex & more.
+FAQs
+Why does my Early Stage price differ from what a colleague or another article shows?
+Your Early Stage Year 1 price can differ from what a colleague or another article shows because Intercom periodically tests different Year 1 offers for the Early Stage program. The price shown on your checkout page when you applied is the price that applies to your workspace for your first year, and it's also shown on your billing page .
+Year 2 and Year 3 pricing is the same for everyone on the Early Stage program. Contact support if your billing page doesn't match what you were shown at checkout.
+What happens if I'm not accepted to the program?
+If you don't meet the eligibility criteria for the Early Stage program, we have plans available here for all businesses, or you can chat to our Sales team.
+What happens in Year 2 of the Early Stage program?
+You can move to the second year of the Early Stage program with the 50% year two discount applied, or downgrade to an Essential plan at list price, or chat to our Sales team about the Expert plan. The Essential plan offers pricing at $39/month per seat or $29/month (billed annually). Features include Shared Inbox, Chatbots, email, SMS, WhatsApp, public help centers, and ticketing systems. For more details, use Intercom's Pricing Calculator .
+What happens in Year 3 of the Early Stage program?
+You can move to the third year of the Early Stage program with the 25% year three discount applied, or downgrade to an Essential plan at list price, or chat to our Sales team about the Expert plan.
+What happens at the end of the program?
+At the end of year three you'll graduate from the Early Stage program onto one of our plans at list price. 30 days out from your graduation date we will share options. You can choose a different plan if that suits your needs better.
+How do I restart my trial?
+If you need to restart your trial or request a refund, please contact Customer Support via the Messenger and ask to talk to our team.
+I’ve started a trial with Intercom, can I still join the program?
+Yes, if you've already started an Intercom trial and you meet the Early Stage program eligibility criteria you can still apply here .
+Can existing Intercom customers apply for the early stage?
+No, companies with an active Intercom subscription or on an annual plan are not eligible for the Early Stage program. Applicants must be new customers at the time of application.
+Is there a specific requirement to receive program benefits?
+Yes, startups must meet all of the criteria outlined in the Early Stage program terms to qualify for all Early Stage program benefits.
+Can I join the program a second time?
+The Early Stage program is a one-time opportunity for each startup. Once you switch from the Early Stage program to a standard plan, you will permanently forfeit any remaining Early Stage discounts or benefits. You cannot rejoin the Early Stage program after leaving it. Once you leave the Early Stage program, you are not eligible to rejoin, even if you choose to upgrade to a more expensive plan like Expert or Advanced.
+Is this a monthly subscription or annual contract?
+The Early Stage program is a monthly subscription, and you can cancel it at any time from your workspace Billing page. If you would prefer to explore annual contracts, please reach out to our Sales team in the Messenger.
+Can we change this subscription at any time?
+Yes, you can change your Early Stage program subscription at any time. Because the Early Stage program is a monthly subscription, you can cancel or upgrade from your workspace Billing page. Once you switch to a standard plan through the Customer Support migration process, you can't go back to the Early Stage program. If you would prefer to explore annual contracts, please reach out to our Sales team in the Messenger.
+What happens to my data if I cancel my subscription?
+See how to delete your workspace data .
+How do I switch from the Early Stage plan to the Essential plan in Intercom?
+To switch from Early Stage to a standard plan (Essential, Advanced, or Expert), go to Settings > Subscription > Billing > Payment details and select Cancel subscription at the bottom of the page. Once you've submitted the cancellation, contact Intercom Support and let them know which plan you'd like to move to — Support will process the cancellation immediately on the backend, after which new plan options will appear in your Subscription tab.
+If Support processes the cancellation immediately during your current billing period, you'll automatically receive credit for the unused Early Stage days in that period. If you wait until the end of the billing period, no prorated credit is applied. Your Early Stage discounts do not carry over — Essential is charged at the standard rate of $39 per seat per month, or $29 per seat per month when billed annually.
+Are there any limitations to the Early Stage program?
+Fixed seat allocation: The Early Stage program includes six full seats as part of a fixed package. You cannot reduce this number to lower costs or adjust the plan for fewer users. All six seats are billed regardless of actual usage. You can add seats beyond six, and your discount applies for each additional seat.
+Restrictions on add-ons: Add-ons included in the Early Stage program cannot be removed. Customers needing tailored configurations may need to switch to a plan like Advanced, where add-ons can be managed more flexibly.
+Non-reinstatement: Once you leave the Early Stage program, reapplying is not an option. This is a one-time plan designed for startups and early-stage businesses.
+No temporary Expert plan upgrade: Early Stage plan customers can't temporarily upgrade to the Expert plan. Switching out of the Early Stage program is permanent — once the migration period has ended, reverting back isn't possible.
+What support does Intercom offer during plan transitions?
+Intercom's team can guide you through Early Stage program plan migration, workspace optimization, and best practices for using Intercom tools effectively.
+Does the Early Stage discount apply to the Expert plan?
+No, the Early Stage program is only available on the Advanced plan. Expert plan features, including multibrand Messenger, multibrand Help Center, SLAs (service level agreements) and HIPAA (Health Insurance Portability and Accountability Act) support are not included in the Early Stage program. SAML single sign-on (SSO) is included on every plan, including the Early Stage program. If you need Expert features, you'll need to purchase the Expert plan at standard pricing. The Early Stage discount does not apply to Expert. Early Stage plan customers can't temporarily upgrade to the Expert plan. If you switch out of the Early Stage program, you can't revert back once the migration period has ended.
+Are phone numbers and call usage included for free on the Early Stage plan?
+Phone numbers and call usage are not included for free on the Early Stage plan. Phone is available to use, but calls and phone numbers are billed separately at list price with no Early Stage discount applied. To stop future phone charges, remove the phone number from your workspace in Settings > Channels > Phone — this stops new charges going forward, but any charges already incurred while the number was active remain. Fin Voice outcomes themselves are included in your plan (100 per month in Year 1, 50 in Year 2, and 25 in Year 3), but the phone number and call minutes that Fin Voice uses are billed at list price.
+Does the Early Stage graduation date indicate when account credits expire?
+No, the Early Stage graduation date does not indicate when account credits expire. The graduation date marks when your discount tier steps down — for example, from the 96% discount in Year 1 to the 50% discount in Year 2 — which is separate from any account credit balance or its own expiry date.
+💡 Tip
+Need more help? Get support from our Community Forum
+Find answers and get help from Intercom Support and Community Experts
+Did this answer your question?
+Related Articles
+How to manage your subscription
+Pricing FAQs
+Understand how billing works for a monthly or annual subscription
+Copilot included and unlimited usage
+Pro add-on
