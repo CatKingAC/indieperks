@@ -9,5 +9,7 @@ summary_zh: 邮件平台，可发事务邮件和营销邮件，带联系人管�
 free_plan: Free plan with 1,000 emails a month and unlimited contacts; free-plan emails carry Plunk branding. Open source (AGPL-3.0).
 free_plan_zh: 免费档每月 1000 封邮件，联系人不限；免费档邮件带 Plunk 标识。开源（AGPL-3.0）。
 open_source: true
+check:
+  - https://www.useplunk.com/pricing
 curated: true
 added: 2026-12-20

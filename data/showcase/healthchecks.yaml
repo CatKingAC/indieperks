@@ -11,5 +11,7 @@ free_plan_zh: Hobbyist 档每月 0 美元，可监控 20 个任务，每个保�
 indie_offer: Business plan free of charge for open-source projects and nonprofits (contact them to set it up).
 indie_offer_zh: 开源项目和非营利组织可以免费用 Business 档（需联系他们开通）。
 open_source: true
+check:
+  - https://healthchecks.io/pricing/
 curated: true
 added: 2026-12-20

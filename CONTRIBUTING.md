@@ -100,6 +100,9 @@ marked #curated (`curated: true`). Makers can claim, edit or remove their listin
 A maintainer reviews every entry and can decline anything that doesn't fit. Entries whose site goes down, or whose free
 plan or discount disappears, are removed.
 
+The daily watch opens every product page and repo, and compares the product page and the entry's `check` pages with the
+day before. When a site stays down, a repo is archived or a page no longer matches the entry, a maintainer looks at it.
+
 **Links**
 
 - Links to showcase products, makers and repos carry `rel="ugc"` (user-generated content), as Google recommends for
@@ -127,6 +130,7 @@ free_plan: Free up to 10K pageviews a month                          # what you 
 # repo: https://github.com/you/my-tool
 # editor_pick: maintainers only, don't set it
 # curated: maintainers only, don't set it
+# check: [https://mytool.dev/pricing]  # optional, 3 at most: pages with your free plan, compared daily, not shown
 # summary_zh / free_plan_zh / indie_offer_zh: optional Simplified Chinese for /zh/
 added: 2026-12-14                # the day you open the pull request
 ```

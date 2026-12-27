@@ -9,5 +9,7 @@ summary_zh: 在线状态监控和状态页，代码以 AGPL-3.0 开源。
 free_plan: Free Hobby plan with 1 monitor checked every 10 minutes at most and 1 status page with 3 components.
 free_plan_zh: 免费 Hobby 档：1 个监控，最快每 10 分钟检查一次；1 个状态页，含 3 个组件。
 open_source: true
+check:
+  - https://www.openstatus.dev/pricing
 curated: true
 added: 2026-12-20

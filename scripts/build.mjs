@@ -1607,7 +1607,7 @@ ${listPageLd(lang, 'CollectionPage', a.short, a.desc, '/apply/')}`;
 
 // ---------- submit ----------
 // How to send a new perk, a correction, a first-hand note or a showcase entry. Everything goes through the public repo.
-const SUBMIT_UPDATED = '2026-12-19'; // bump when the submit or showcase page text changes (sitemap lastmod)
+const SUBMIT_UPDATED = '2026-12-27'; // bump when the submit or showcase page text changes (sitemap lastmod)
 const issueForm = (template) => `${REPO}/issues/new?template=${template}.yml`;
 const CONTRIB = `${REPO}/blob/main/CONTRIBUTING.md`;
 const SUBMIT = {
@@ -1665,7 +1665,7 @@ const SHOWCASE = {
     desc: 'Tools made by indie developers for indie developers, each with a free plan or an indie discount. Submitted by their makers or curated from public pages.',
     lede: 'Products that indie developers built to help other indie developers. Every entry has a free plan or a discount for indie developers.',
     curatedNote: 'Some entries are submitted by their makers; others are added by the maintainer from the maker’s public pages and marked #curated. Makers can claim, edit or remove their listing anytime.',
-    notice: '<b>Community-submitted and curated.</b> These are not perks we verify: descriptions come from the makers or, for #curated entries, from the makers’ public pages, and IndiePerks does not check pricing for any entry. We do not vouch for the products either, except those marked #editor-pick, which a maintainer has used. Products made by the maintainer’s own company are marked #maintainer-made. They are kept separate from the perks lists and data.json.',
+    notice: '<b>Community-submitted and curated.</b> These are not perks we verify: descriptions come from the makers or, for #curated entries, from the makers’ public pages, and we do not verify their claims. A bot checks daily that each product is still online and whether its public pages changed. We do not vouch for the products either, except those marked #editor-pick, which a maintainer has used. Products made by the maintainer’s own company are marked #maintainer-made. They are kept separate from the perks lists and data.json.',
     curated: '#curated', curatedTitle: 'Added by the maintainer from the maker’s public pages. The maker can claim, edit or remove it.', anchor: (n) => `Link to ${n} on this page`,
     claimTitle: 'Claim, edit or remove a listing', claim: 'Is your product marked #curated? Open an issue or email <a href="mailto:' + CONTACT + '">' + CONTACT + '</a> and we will add your GitHub handle, so you can edit the entry yourself, or take it down. If the entry already shows your handle, edit its file in <code>data/showcase/</code> with a pull request. <a href="' + CONTRIB + '#claim-edit-or-remove-a-listing">Details →</a>',
     badgeTitle: 'Badge for your site or README', badgeText: 'Listed here? Link back with this badge. Replace <code>your-id</code> with your entry’s id (the part after # when you click the # next to its name), or leave it out to link the whole page.', badgeMd: 'copy Markdown', badgeHtml: 'copy HTML', copied: 'copied ✓',
@@ -1680,7 +1680,7 @@ const SHOWCASE = {
     desc: '独立开发者做的、能帮其他独立开发者开发、上线和运营产品的工具。每个都有免费档或独立开发者折扣，由作者提交或维护者根据公开页面收录。',
     lede: '独立开发者做的、帮助其他独立开发者的产品。每一条都有免费档，或者给独立开发者的折扣。',
     curatedNote: '部分条目由作者本人提交，也有一些由维护者根据作者公开页面代为收录，标为 #编辑收录。作者可随时认领、修改或要求移除。',
-    notice: '<b>社区提交和编辑收录。</b>这些不是我们核实的优惠：介绍由作者提供，标 #编辑收录 的条目来自作者的公开页面，IndiePerks 一律不核实价格。我们也不为产品背书，标了 #编辑推荐 的除外，那些是维护者用过的。维护者自己公司的产品会标 #维护者自家产品。它们和优惠清单、data.json 分开存放。',
+    notice: '<b>社区提交和编辑收录。</b>这些不是我们核实的优惠：介绍由作者提供，标 #编辑收录 的条目来自作者的公开页面，我们不核实其中的说法，只是每天由程序检查产品是否还在线、公开页面有没有变化。我们也不为产品背书，标了 #编辑推荐 的除外，那些是维护者用过的。维护者自己公司的产品会标 #维护者自家产品。它们和优惠清单、data.json 分开存放。',
     curated: '#编辑收录', curatedTitle: '由维护者根据作者公开页面收录。作者可以认领、修改或要求移除。', anchor: (n) => `本页 ${n} 的链接`,
     claimTitle: '认领、修改或移除条目', claim: '你的产品标了 #编辑收录？开一个 Issue 或发邮件到 <a href="mailto:' + CONTACT + '">' + CONTACT + '</a>，我们会加上你的 GitHub 账号，之后你可以自己修改条目，也可以要求下架。条目上已经显示你的账号的话，直接开 Pull Request 修改 <code>data/showcase/</code> 下对应的文件。<a href="' + CONTRIB + '#claim-edit-or-remove-a-listing">详细说明（英文）→</a>',
     badgeTitle: '放在网站或 README 里的徽章', badgeText: '已经收录在这里？可以用这个徽章链接回来。把 <code>your-id</code> 换成你的条目 id（点名字旁边的 # 后，网址里 # 后面那一段），也可以删掉 #your-id，直接链接到整个页面。', badgeMd: '复制 Markdown', badgeHtml: '复制 HTML', copied: '已复制 ✓',

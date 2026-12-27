@@ -7,12 +7,17 @@
 //   since:   the first day the bot took a snapshot of the entry
 //   pending: the last day a watched page's text changed; the site ignores `checked` until a maintainer's review
 //            (last_verified) catches up, or propose.mjs finds the change immaterial and clears it
+// Showcase entries are checked too: the product page and repo must still be there, and the text of the product page and
+// the entry's `check` pages is diffed like an offer page. State is in snapshots/showcase.json:
+//   { "<entry id>": { "checked": "YYYY-MM-DD", "failing": { "<url>": <runs in a row> } } }
+// A failure is reported on its 2nd run in a row, then every 7th, so one bad night or a site that blocks bots doesn't
+// raise an issue every day.
 //
 // Usage: node scripts/watch.mjs [--only id1,id2] [--base-url http://localhost:8080]
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { ROOT, loadOffers } from './lib.mjs';
+import { ROOT, loadOffers, loadShowcase } from './lib.mjs';
 
 const UA = 'IndiePerksBot/0.1 (+https://indieperks.dev/about/)';
 const SNAP_DIR = join(ROOT, 'snapshots');
@@ -123,7 +128,7 @@ async function fetchText(url, fetchUrl = url) {
     if (!baseOverride && /(signin|login|auth)/i.test(finalUrl.pathname + finalUrl.hostname)) return { error: `redirected to a login page: ${finalUrl.href}` };
     const text = extractText(await res.text());
     if (text.length < 200) return { error: `page text too short (${text.length} chars); it may need JS rendering` };
-    return { text };
+    return { text, finalUrl: baseOverride ? url : finalUrl.href };
   } catch (e) {
     return { error: e.name === 'TimeoutError' ? 'timed out' : e.message };
   }
@@ -137,6 +142,90 @@ function firstSnapshotDay(id) {
   } catch {
     return null;
   }
+}
+
+const host = (u) => new URL(u).hostname.replace(/^www\./, '');
+// A product page that now lands on another site was sold, renamed or shut down
+export function movedTo(url, finalUrl) {
+  const [a, b] = [host(url), host(finalUrl)];
+  return a === b || a.endsWith(`.${b}`) || b.endsWith(`.${a}`) ? null : finalUrl;
+}
+export const reportFailure = (runs) => runs >= 2 && (runs - 2) % 7 === 0;
+
+// Is the repo still there, under the same name and not archived? Returns the problem, or null.
+async function repoProblem(repo) {
+  const m = new URL(repo).hostname === 'github.com' && new URL(repo).pathname.match(/^\/([^/]+\/[^/]+?)(?:\.git)?\/?$/);
+  if (!m || baseOverride) return null; // other hosts have no common API
+  const headers = { 'user-agent': UA, accept: 'application/vnd.github+json' };
+  const token = process.env.GH_TOKEN || process.env.GITHUB_TOKEN;
+  if (token) headers.authorization = `Bearer ${token}`;
+  try {
+    const res = await fetch(`https://api.github.com/repos/${m[1]}`, { headers, signal: AbortSignal.timeout(30000) });
+    if (!res.ok) return `repo: HTTP ${res.status}`;
+    const r = await res.json();
+    if (r.archived) return 'repo is archived';
+    if (r.full_name.toLowerCase() !== m[1].toLowerCase()) return `repo moved to ${r.html_url}`;
+    return null;
+  } catch (e) {
+    return `repo: ${e.name === 'TimeoutError' ? 'timed out' : e.message}`;
+  }
+}
+
+async function watchShowcase(report, day) {
+  const { items } = loadShowcase();
+  const stateFile = join(SNAP_DIR, 'showcase.json');
+  let state = {};
+  try {
+    if (existsSync(stateFile)) state = JSON.parse(readFileSync(stateFile, 'utf8'));
+  } catch (e) {
+    console.log(`! snapshots/showcase.json is unreadable (${e.message}); starting a new one`);
+  }
+  if (!only) for (const id of Object.keys(state)) if (!items.some((s) => s.id === id)) delete state[id];
+
+  for (const s of items) {
+    if (only && !only.has(s.id)) continue;
+    const before = state[s.id]?.failing ?? {};
+    const failing = {};
+    const fail = (url, error) => {
+      failing[url] = (before[url] ?? 0) + 1;
+      if (reportFailure(failing[url])) report.failed.push({ id: s.id, kind: 'showcase', url, error: `${error} (${failing[url]} runs in a row)` });
+      console.log(`✗ showcase/${s.id} ${url}: ${error}`);
+    };
+    if (s.repo) {
+      const problem = await repoProblem(s.repo);
+      if (problem) fail(s.repo, problem);
+    }
+    // When the product page is the repo itself, the API call above covers it; the page's counters change all day
+    const pages = [...new Set([...(s.url === s.repo ? [] : [s.url]), ...(s.check ?? [])])];
+    for (const url of pages) {
+      const result = await fetchText(url);
+      const moved = !result.error && movedTo(url, result.finalUrl);
+      if (result.error || moved) {
+        fail(url, result.error ?? `now redirects to ${moved}`);
+        continue;
+      }
+      const dir = join(SNAP_DIR, 'showcase', s.id);
+      const file = join(dir, `${slugForUrl(url)}.txt`);
+      mkdirSync(dir, { recursive: true });
+      const old = existsSync(file) ? readFileSync(file, 'utf8') : null;
+      writeFileSync(file, result.text);
+      if (old === null) {
+        report.created += 1;
+        console.log(`+ showcase/${s.id} ${url}: first snapshot`);
+        continue;
+      }
+      const diff = lineDiff(old, result.text);
+      if (!diff.added.length && !diff.removed.length) {
+        report.unchanged += 1;
+        continue;
+      }
+      report.changed.push({ id: s.id, kind: 'showcase', url, snapshot: file.replace(`${ROOT}/`, ''), ...diff });
+      console.log(`~ showcase/${s.id} ${url}: +${diff.added.length} -${diff.removed.length} lines`);
+    }
+    state[s.id] = Object.keys(failing).length ? { ...state[s.id], failing } : { checked: day };
+    await new Promise((r) => setTimeout(r, 500));
+  }
+  writeFileSync(stateFile, `${JSON.stringify(Object.fromEntries(Object.entries(state).sort(([a], [b]) => a.localeCompare(b))), null, 2)}\n`);
 }
 
 async function main() {
@@ -200,6 +289,8 @@ async function main() {
     await new Promise((r) => setTimeout(r, 500)); // be polite to providers' servers
   }
   writeFileSync(checkedFile, `${JSON.stringify(Object.fromEntries(Object.entries(checked).sort(([a], [b]) => a.localeCompare(b))), null, 2)}\n`);
+
+  await watchShowcase(report, day);
 
   writeFileSync(join(OUT_DIR, 'report.json'), JSON.stringify(report, null, 2));
   console.log(`\nchanged ${report.changed.length}, failed ${report.failed.length}, unchanged ${report.unchanged}, new snapshots ${report.created}`);

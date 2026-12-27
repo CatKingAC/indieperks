@@ -57,7 +57,7 @@ jobs:
         id: what
         run: |
           cat .watch/counts.env >> "$GITHUB_OUTPUT"
-          if [ -n "$(git status --porcelain data/offers)" ]; then echo "data=true" >> "$GITHUB_OUTPUT"; fi
+          if [ -n "$(git status --porcelain data/offers data/showcase)" ]; then echo "data=true" >> "$GITHUB_OUTPUT"; fi
       # Data edits go through a pull request for a human to review.
       - uses: peter-evans/create-pull-request@v7
         id: cpr
@@ -65,7 +65,9 @@ jobs:
         with:
           branch: bot/daily-watch
           delete-branch: true
-          add-paths: data/offers/*.yaml
+          add-paths: |
+            data/offers/*.yaml
+            data/showcase/*.yaml
           commit-message: 'watch: update data from official pages'
           title: 'watch: official pages changed'
           body-path: .watch/pr-body.md

@@ -308,6 +308,8 @@ export const ShowcaseSchema = z.strictObject({
   indie_offer: z.string().min(4).max(140).optional(),
   indie_offer_zh: z.string().min(2).max(80).optional(),
   open_source: z.boolean().default(false),
+  // Pages the daily watch compares with the entry besides the product page: pricing, FAQ, docs. Not shown on the site.
+  check: z.array(cleanUrl).max(3).optional(),
   // Maintainer only (CI rejects it in anyone else's pull request): a tool the maintainer has used and vouches for.
   // Its product link is a normal followed link; every other showcase link is rel="ugc".
   editor_pick: z.boolean().default(false),
