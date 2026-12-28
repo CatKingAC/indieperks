@@ -1363,12 +1363,11 @@ ${listPageLd(lang, 'CollectionPage', t.blogTitle, t.blogDesc, '/blog/', maxDate(
 const xShareUrl = (url, title) => `https://x.com/intent/post?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}&via=${X_HANDLE}`;
 const xShareButton = (url, title, lang) => `<a class="btn x-share" href="${xShareUrl(url, title)}" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>${lang === 'zh' ? '分享到 X' : 'Share on X'}</a>`;
 
-function postPage(n, lang) {
+// The share row under blog posts and showcase products: X first, then the other sites and a copy-link button.
+function shareRow(url, title, lang) {
   const t = T[lang];
-  const p = PREFIX[lang];
-  const url = `${SITE}${p}/blog/${n.slug}/`;
   const u = encodeURIComponent(url);
-  const ti = encodeURIComponent(n.title);
+  const ti = encodeURIComponent(title);
   const shares = [
     ['Hacker News', `https://news.ycombinator.com/submitlink?u=${u}&t=${ti}`],
     ['Reddit', `https://www.reddit.com/submit?url=${u}&title=${ti}`],
@@ -1377,6 +1376,18 @@ function postPage(n, lang) {
     ['Weibo', `https://service.weibo.com/share/share.php?url=${u}&title=${ti}`],
     ['Telegram', `https://t.me/share/url?url=${u}&text=${ti}`],
   ];
+  return `<div class="share" aria-label="share">
+  ${xShareButton(url, title, lang)}
+  <span class="mono muted">${t.share}</span>
+  ${shares.map(([name, href]) => `<a class="chip" href="${href}" target="_blank" rel="noopener">#${name}</a>`).join('')}
+  <button type="button" class="chip" data-copy="${url}" data-copied="${esc(t.copied)}">#${t.copy}</button>
+</div>`;
+}
+
+function postPage(n, lang) {
+  const t = T[lang];
+  const p = PREFIX[lang];
+  const url = `${SITE}${p}/blog/${n.slug}/`;
   const author = { '@type': 'Person', name: X_HANDLE, url: `${SITE}${p}/about/#maintainer`, sameAs: [`https://x.com/${X_HANDLE}`, `https://github.com/${X_HANDLE}`] };
   const related = relatedPosts(n, lang);
   const og = ogImage(`/og/${lang === 'zh' ? 'zh/' : ''}blog/${n.slug}.png`, {
@@ -1389,12 +1400,7 @@ function postPage(n, lang) {
   <p class="mono muted">${t.published} <time datetime="${n.date}">${n.date}</time>${n.updated !== n.date ? ` · ${t.lastUpdated} <time datetime="${n.updated}">${n.updated}</time>` : ''} · <a href="${p}/about/#maintainer" rel="author">@${X_HANDLE}</a>${n.tags.length ? ` · ${n.tags.map((g) => `#${esc(g)}`).join(' ')}` : ''}</p>
   ${headingIds(n.html)}
 </article>
-<div class="share" aria-label="share">
-  ${xShareButton(url, n.title, lang)}
-  <span class="mono muted">${t.share}</span>
-  ${shares.map(([name, href]) => `<a class="chip" href="${href}" target="_blank" rel="noopener">#${name}</a>`).join('')}
-  <button type="button" class="chip" data-copy="${url}" data-copied="${esc(t.copied)}">#${t.copy}</button>
-</div>
+${shareRow(url, n.title, lang)}
 ${related.length ? `<section><h2 class="sec"><span class="mono" aria-hidden="true">// </span>${t.relatedPosts}</h2>${postList(related, lang)}</section>` : ''}
 ${subscribeBox(lang)}
 <p class="actions"><a class="btn ghost" href="${p}/blog/">${t.allPosts}</a></p>
@@ -1669,7 +1675,8 @@ const SHOWCASE = {
     curated: '#curated', curatedTitle: 'Added by the maintainer from the maker’s public pages. The maker can claim, edit or remove it.', anchor: (n) => `Link to ${n} on this page`,
     claimTitle: 'Claim, edit or remove a listing', claim: 'Is your product marked #curated? Open an issue or email <a href="mailto:' + CONTACT + '">' + CONTACT + '</a> and we will add your GitHub handle, so you can edit the entry yourself, or take it down. If the entry already shows your handle, edit its file in <code>data/showcase/</code> with a pull request. <a href="' + CONTRIB + '#claim-edit-or-remove-a-listing">Details →</a>',
     badgeTitle: 'Badge for your site or README', badgeText: 'Listed here? Link back with this badge. Replace <code>your-id</code> with your entry’s id (the part after # when you click the # next to its name), or leave it out to link the whole page.', badgeMd: 'copy Markdown', badgeHtml: 'copy HTML', copied: 'copied ✓',
-    free: 'free plan', offer: 'indie offer', pick: '#editor-pick', pickTitle: 'A maintainer has used this tool and vouches for it', own: '#maintainer-made', ownTitle: "Disclosure: this product is made by the IndiePerks maintainer's company", os: 'open source', by: 'by', code: 'code ↗',
+    free: 'free plan', offer: 'indie offer', pick: '#editor-pick', pickTitle: 'A maintainer has used this tool and vouches for it', own: '#maintainer-made', ownTitle: "Disclosure: this product is made by the IndiePerks maintainer's company", os: 'open source', by: 'by', code: 'code ↗', share: 'share', shareLabel: (n) => `Share page for ${n}`,
+    visit: (n) => `Visit ${n} ↗`, all: '← all showcase products', maker: 'maker', source: 'source code', added: 'added', category: 'category', image: 'share image', imageAlt: (n) => `Share image for ${n}`, download: 'download image',
     empty: '// no entries yet. Built something that helps indie developers? Be the first.',
     addTitle: 'Add your tool', add: 'Open a pull request that adds one file to <code>data/showcase/</code>. A maintainer reviews it against the rules below. <a href="' + CONTRIB + '#community-showcase">How to submit →</a>',
     rules: ['It helps indie developers build, launch, sell or run a product.', 'It is live and usable today, not a waitlist or a landing page.', 'It has a free plan, or a clear discount for indie developers.', 'You are the maker, and you submit it yourself. Several products are fine, one pull request each. (Only the maintainer adds #curated entries.)', 'Plain description, no superlatives, no referral or tracking links.'],
@@ -1684,7 +1691,8 @@ const SHOWCASE = {
     curated: '#编辑收录', curatedTitle: '由维护者根据作者公开页面收录。作者可以认领、修改或要求移除。', anchor: (n) => `本页 ${n} 的链接`,
     claimTitle: '认领、修改或移除条目', claim: '你的产品标了 #编辑收录？开一个 Issue 或发邮件到 <a href="mailto:' + CONTACT + '">' + CONTACT + '</a>，我们会加上你的 GitHub 账号，之后你可以自己修改条目，也可以要求下架。条目上已经显示你的账号的话，直接开 Pull Request 修改 <code>data/showcase/</code> 下对应的文件。<a href="' + CONTRIB + '#claim-edit-or-remove-a-listing">详细说明（英文）→</a>',
     badgeTitle: '放在网站或 README 里的徽章', badgeText: '已经收录在这里？可以用这个徽章链接回来。把 <code>your-id</code> 换成你的条目 id（点名字旁边的 # 后，网址里 # 后面那一段），也可以删掉 #your-id，直接链接到整个页面。', badgeMd: '复制 Markdown', badgeHtml: '复制 HTML', copied: '已复制 ✓',
-    free: '免费档', offer: '独立开发者优惠', pick: '#编辑推荐', pickTitle: '维护者用过并认可这个工具', own: '#维护者自家产品', ownTitle: '声明：这是 IndiePerks 维护者公司的产品', os: '开源', by: '作者', code: '源码 ↗',
+    free: '免费档', offer: '独立开发者优惠', pick: '#编辑推荐', pickTitle: '维护者用过并认可这个工具', own: '#维护者自家产品', ownTitle: '声明：这是 IndiePerks 维护者公司的产品', os: '开源', by: '作者', code: '源码 ↗', share: '分享', shareLabel: (n) => `${n} 的分享页`,
+    visit: (n) => `访问 ${n} ↗`, all: '← 所有社区作品', maker: '作者', source: '源码', added: '收录于', category: '分类', image: '分享图', imageAlt: (n) => `${n} 的分享图`, download: '下载图片',
     empty: '// 还没有作品。做了帮助独立开发者的工具？欢迎成为第一个。',
     addTitle: '提交你的工具', add: '开一个 Pull Request，在 <code>data/showcase/</code> 下加一个文件。维护者会按下面的规则审核。<a href="' + CONTRIB + '#community-showcase">提交方法（英文）→</a>',
     rules: ['能帮独立开发者开发、上线、收款或运营产品。', '现在就能用，不是等候名单或只有落地页。', '有免费档，或者明确的独立开发者折扣。', '你是作者本人并亲自提交。可以提交多个产品，每个产品单独开一个 Pull Request。（#编辑收录 条目只由维护者添加。）', '介绍平实，不用夸张形容词，不带推荐链接或跟踪参数。'],
@@ -1692,18 +1700,60 @@ const SHOWCASE = {
   },
 };
 
-function showcaseCard(x, i, lang) {
+// What an indie developer gets, as [label, text] pairs: the free plan first, then the indie offer.
+const showcasePerks = (x, lang) => {
   const s = SHOWCASE[lang];
   const zh = lang === 'zh';
-  const perk = [x.free_plan && [s.free, zh ? x.free_plan_zh ?? x.free_plan : x.free_plan], x.indie_offer && [s.offer, zh ? x.indie_offer_zh ?? x.indie_offer : x.indie_offer]].filter(Boolean);
+  return [x.free_plan && [s.free, zh ? x.free_plan_zh ?? x.free_plan : x.free_plan], x.indie_offer && [s.offer, zh ? x.indie_offer_zh ?? x.indie_offer : x.indie_offer]].filter(Boolean);
+};
+const showcaseSummary = (x, lang) => (lang === 'zh' ? x.summary_zh ?? x.summary : x.summary);
+const showcaseTags = (x, s) => `${x.editor_pick ? `<span class="tag good" title="${s.pickTitle}">${s.pick}</span>` : ''}${x.maker && MAINTAINERS.includes(x.maker) ? `<span class="tag warn" title="${s.ownTitle}">${s.own}</span>` : ''}${x.curated ? `<span class="tag mono" title="${s.curatedTitle}">${s.curated}</span>` : '<span class="tag mono">#community</span>'}`;
+
+function showcaseCard(x, i, lang) {
+  const s = SHOWCASE[lang];
+  const perk = showcasePerks(x, lang);
   // id="<entry id>" so /showcase/#<id> lands on the card (linked from outreach emails and the badge)
   return `<article class="card show reveal" id="${esc(x.id)}" style="--i:${i % 12}">
-  <div class="card-head"><span class="cat mono">${esc(SHOWCASE_CATEGORIES[x.category][lang])}</span><span class="tags">${x.editor_pick ? `<span class="tag good" title="${s.pickTitle}">${s.pick}</span>` : ''}${x.maker && MAINTAINERS.includes(x.maker) ? `<span class="tag warn" title="${s.ownTitle}">${s.own}</span>` : ''}${x.curated ? `<span class="tag mono" title="${s.curatedTitle}">${s.curated}</span>` : `<span class="tag mono">#community</span>`}</span></div>
+  <div class="card-head"><span class="cat mono">${esc(SHOWCASE_CATEGORIES[x.category][lang])}</span><span class="tags">${showcaseTags(x, s)}</span></div>
   <h2><a href="${esc(x.url)}" rel="${x.editor_pick ? 'noopener' : 'noopener ugc'}">${esc(x.name)}</a> <a class="anchor mono" href="#${esc(x.id)}" aria-label="${esc(s.anchor(x.name))}" title="${esc(s.anchor(x.name))}">#</a></h2>
-  <p class="summary">${esc(zh ? x.summary_zh ?? x.summary : x.summary)}</p>
+  <p class="summary">${esc(showcaseSummary(x, lang))}</p>
   <ul class="perks">${perk.map(([k, v]) => `<li><span class="mono good-text">${k}</span> ${esc(v)}</li>`).join('')}</ul>
-  <div class="meta mono">${x.maker ? `<a class="by" href="https://github.com/${esc(x.maker)}" rel="noopener ugc">${s.by} @${esc(x.maker)}</a>` : '<span></span>'}${x.open_source ? `<a href="${esc(x.repo)}" rel="noopener ugc">${s.os} · ${s.code}</a>` : ''}</div>
+  <div class="meta mono">${x.maker ? `<a class="by" href="https://github.com/${esc(x.maker)}" rel="noopener ugc">${s.by} @${esc(x.maker)}</a>` : ''}${x.open_source ? `<a href="${esc(x.repo)}" rel="noopener ugc">${s.os} · ${s.code}</a>` : ''}<a class="to-share" href="${PREFIX[lang]}/showcase/${esc(x.id)}/" aria-label="${esc(s.shareLabel(x.name))}">${s.share} →</a></div>
 </article>`;
+}
+
+// One page per product, so that a shared link shows that product's own image (an #id on /showcase/ can't have one).
+// It repeats the card and little else, so it is noindex and left out of the sitemap: /showcase/ is the page to rank.
+function showcaseProductPage(x, lang) {
+  const s = SHOWCASE[lang];
+  const p = PREFIX[lang];
+  const path = `/showcase/${x.id}/`;
+  const summary = showcaseSummary(x, lang);
+  const perks = showcasePerks(x, lang);
+  const own = x.maker && MAINTAINERS.includes(x.maker);
+  const og = ogImage(`/og/${lang === 'zh' ? 'zh/' : ''}showcase/${x.id}.png`, {
+    lang, title: x.name, sub: summary, tile: true, perk: perks[0],
+    kicker: `${lang === 'zh' ? '#社区作品' : '#showcase'}${x.curated ? ` ${s.curated}` : ''}`,
+    // GitHub handles go up to 39 characters; the bottom row has room for about 20
+    tags: [`#${SHOWCASE_CATEGORIES[x.category][lang]}`, ...(own ? [s.own] : x.maker ? [`${s.by} @${x.maker.length > 20 ? `${x.maker.slice(0, 19)}…` : x.maker}`] : [])],
+  });
+  const rel = x.editor_pick ? 'noopener' : 'noopener ugc';
+  const body = `<p class="crumbs mono"><a href="${p}/showcase/">~/showcase</a> / <b>${esc(x.id)}</b></p>
+<h1 class="page-title">${esc(x.name)}</h1>
+<p class="lede">${esc(summary)}</p>
+<div class="tags">${showcaseTags(x, s)}</div>
+<dl class="facts mono product">
+  ${perks.map(([k, v]) => `<dt>${k}</dt><dd class="hl">${esc(v)}</dd>`).join('')}
+  <dt>${s.category}</dt><dd>${esc(SHOWCASE_CATEGORIES[x.category][lang])}</dd>
+  ${x.maker ? `<dt>${s.maker}</dt><dd><a href="https://github.com/${esc(x.maker)}" rel="noopener ugc">@${esc(x.maker)}</a></dd>` : ''}
+  ${x.repo ? `<dt>${s.source}</dt><dd><a href="${esc(x.repo)}" rel="noopener ugc">${esc(x.repo)}</a></dd>` : ''}
+  <dt>${s.added}</dt><dd><time datetime="${x.added}">${x.added}</time></dd>
+</dl>
+<p class="actions"><a class="btn" href="${esc(x.url)}" rel="${rel}">${esc(s.visit(x.name))}</a><a class="btn ghost" href="${p}/showcase/">${s.all}</a></p>
+${shareRow(`${SITE}${p}${path}`, `${x.name}: ${summary}`, lang)}
+<figure class="share-image"><img src="${og}" alt="${esc(s.imageAlt(x.name))}" width="1200" height="630" loading="lazy"><figcaption class="mono small"><span class="muted">${s.image}</span> <a href="${og}" download="${esc(x.id)}-indieperks.png">${s.download} ↓</a></figcaption></figure>
+<p class="notice">${s.notice}</p>`;
+  return layout({ lang, title: x.name, description: summary, path, body, active: 'showcase', noindex: true, og });
 }
 
 // "Listed on IndiePerks" badge (src/public/badge/listed-on-indieperks.svg) with copy-ready snippets. The link
@@ -1838,6 +1888,7 @@ for (const lang of LANGS) {
   if (applyGuides.length) write(at('apply/index.html'), applyIndex(lang));
   for (const g of applyGuides) write(at(`apply/${g.slug}/index.html`), applyPage(g, lang));
   write(at('showcase/index.html'), showcasePage(lang));
+  for (const x of showcase.items) write(at(`showcase/${x.id}/index.html`), showcaseProductPage(x, lang));
   // RSS: changes (one item per data change), blog, and both together (the one we promote)
   const changeItems = allChanges(lang).slice(0, 50).map((c) => ({ title: `${c.offer.name}: ${c.note}`, link: `${SITE}${PREFIX[lang]}/o/${c.offer.id}/`, guid: `${lang}-${c.offer.id}-${c.date}-${c.note.slice(0, 20)}`, date: c.date, description: c.note, category: lang === 'zh' ? '变更' : 'change' }));
   const postItems = posts[lang].map((n) => ({ title: n.title, link: `${SITE}${postUrl(n, lang)}`, date: n.date, description: n.summary, category: lang === 'zh' ? '博客' : 'blog' }));
