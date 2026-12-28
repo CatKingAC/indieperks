@@ -1,0 +1,79 @@
+For MCP maintainers
+Paste your MCP server's address. See what an agent would see.
+on-demand checks are recorded as tracking requests — inclusion is not guaranteed
+Try an example:
+https://mcpcheckup.com/mcp
+Free MCP server health check · 15 protocol checks · results in seconds · no account · result page expires in 24 hours
+Add a server for tracking →
+Claim your server to keep checks running every 8 hours, published as signed evidence →
+Is your server already listed? →
+Browse the servers we observe →
+What we have observed
+11,066 Servers in the directory Public servers with at least one stored tool list. Browse the directory →
+1,561,448 Runs completed Every probe run that finished since we began. Unsigned on-demand checks are not counted. How often we check →
+920,269 Signed results issued One per run whose result carries a signed attestation, since we began. Counts results, not servers. What "observed, unsigned" means →
+1,936 Servers whose tool set changed, last 30 days Two consecutive observations of the same server produced different tool set fingerprints. Each server is counted once. Tool set changes →
+Protocol revision Recorded in each server's latest result, among the 10,164 servers whose latest result is signed. 2025-11-25
+4,783
+2026-07-28
+3,201
+2025-06-18
+1,404
+2025-03-26
+2024-11-05
+2024-10-07
+2025-11-05
+2025-12-11
+What two numbers mean →
+As of 2026-12-28 00:12 UTC · computed once a day · MCP servers in numbers →
+Live
+Checking right now
+Each row is one check our probe ran, without credentials, shown as observed and without a verdict. Signed results, where there are any, are on each server's report.
+08:01:18 UTC · Checks run in rounds every 5 minutes.
+6,145
+Checks today
+since 00:00 UTC
+In the last hour
+about one every 4 s
+Last 30 checks, newest first Protocol revision
+2026-07-28 4
+2025-11-25 5
+2025-06-18 4
+2025-03-26 0
+not negotiated 17
+other revision 0
+UTC Server What we saw Time taken Protocol
+08:01:18 ux-llc/uxsearch uxsearch.app Connected · 35 tools · 265 ms 265 ms 2025-06-18 → 08:01:18 erikras/store-canary mcp.storecanary.app Connected · 8 tools · 204 ms 204 ms 2025-11-25 → 08:01:17 nvlsoft-ca/nexos mcp.nexos.ca Connected · sign-in required · 328 ms 328 ms not negotiated → 08:01:15 pedidosuno/changuito-mcp mcp.changuito.net Connected · sign-in required · 714 ms 714 ms not negotiated → 08:01:15 cetus-lab/eu-vat-company-verifier-mcp cetus--eu-vat-company-verifier-mcp.apify.actor Connected · tool list unreadable · 696 ms 696 ms not negotiated → 08:01:15 myhandreading/palmistry-mcp mcp.myhandreading.com Connected · 4 tools · 700 ms 700 ms 2025-11-25 → 08:01:14 getoffer/mianshi-web3-jobs getoffer.help Connected · tool list unreadable · 1,527 ms 1,527 ms not negotiated → 08:01:13 linkfetch/linkedin linkfetch.io Connected · sign-in required · 740 ms 740 ms not negotiated → 08:01:13 getpostcue/postcue getpostcue.com Connected · sign-in required · 744 ms 744 ms not negotiated → 08:01:12 stock/agents stock.app Connected · 53 tools · 819 ms 819 ms 2025-06-18 →
+Colour marks the protocol revision and nothing else. Time-taken bars use a log scale from 30 ms to 5 s. Each row opens that server's report.
+See all observed servers →
+For agents Your agent can ask us before it connects to an MCP server.
+MCP Checkup is listed in Claude's connector directory: in Claude, open Customize → Connectors → Browse and search for MCP Checkup.
+See the listing →
+Endpoint · Streamable HTTP · no key https://mcpcheckup.com/mcp
+Quickest way: Many agents can set this up themselves. Tell yours:
+“Read https://mcpcheckup.com/agents and add the MCP Checkup server.”
+Then ask your agent something like: “Before we add acme/weather-mcp, check what MCP Checkup has observed about it.”
+Six tools, limits and an example answer →
+Claude Code claude mcp add --transport http mcpcheckup https://mcpcheckup.com/mcp
+Add --scope user to use it in every project.
+Other clients: Cursor , VS Code , Muse Code , Claude , ChatGPT · dots , Grok , Hermes Agent , OpenClaw , Muse
+Checked against each product's documentation on 2026-10-01.
+Four states, never a score
+There is no total, no grade, no health percentage. Every check lands in exactly one of four states, and a check that wasn't run is never confused with one that passed.
+Verified the assertion was checked and held.
+Failed the assertion was checked and did not hold.
+Observed risk a signal was observed; it isn't a pass/fail verdict.
+Not checked not checked this run — always with a stated reason.
+Troubleshooting
+Guides for the errors a client or a check report shows, each with the commands to reproduce it.
+MCP server returns 406 Not Acceptable What the Accept header must say, and how to fix it in the client, the server and the proxy.
+MCP server won't connect Work through the error you get, from 401 and redirects to timeouts and "Connection closed".
+MCP error codes: protocol errors vs tool errors Which error a server should send, and what reaches the model in each case.
+Unknown tool: a JSON-RPC error, not isError What the error_taxonomy check sends and expects, and how to test your server with curl.
+Evidence you can check yourself
+Each signed run is packaged as an attestation with a digest of the exact check-suite version — you don't have to take our word for a Verified or a Failed. The signature format is a public standard, and the public keys that verify the signatures are published at /keys.
+Built for people who maintain, not a team that scores you
+It exists to give independent MCP maintainers — the people running one or a handful of servers, usually open source, usually without a dedicated budget — an honest, continuously-updated read on whether their server still does what it claims.
+Ready to check your server?
+Sign in with your email — there's no password, and no separate sign-up step.
+Sign in

@@ -1,0 +1,50 @@
+{
+  "aptabase": {
+    "checked": "2026-12-28"
+  },
+  "cron-job-org": {
+    "checked": "2026-12-28"
+  },
+  "glitchtip": {
+    "checked": "2026-12-28"
+  },
+  "goatcounter": {
+    "checked": "2026-12-28"
+  },
+  "healthchecks": {
+    "checked": "2026-12-28"
+  },
+  "hyperping": {
+    "checked": "2026-12-28"
+  },
+  "keygen": {
+    "checked": "2026-12-28"
+  },
+  "logsnag": {
+    "checked": "2026-12-28"
+  },
+  "mcp-checkup": {
+    "checked": "2026-12-28"
+  },
+  "ntfy": {
+    "checked": "2026-12-28"
+  },
+  "openstatus": {
+    "checked": "2026-12-28"
+  },
+  "plunk": {
+    "checked": "2026-12-28"
+  },
+  "statichost-eu": {
+    "checked": "2026-12-28"
+  },
+  "tally": {
+    "checked": "2026-12-28"
+  },
+  "uptime-kuma": {
+    "checked": "2026-12-28"
+  },
+  "webhook-site": {
+    "checked": "2026-12-28"
+  }
+}

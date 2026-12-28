@@ -1,0 +1,49 @@
+Free cron jobs — from every minute to once a year. - cron-job.org Scheduled requests to your websites and scripts.
+At a set time, or at flexible intervals, from every minute to once a year.
+Absolutely free.
+Start now
+Features
+Execute up to 60x/hour
+Jobs can be executed with frequencies up to once per minute.
+Versatile scheduling
+Simply choose from pre-defined schedules or configure entirely custom ones.
+Execution prediction
+See a preview of the next scheduled execution dates of your jobs.
+Execution history
+View the history of job executions including response data as well as timing details.
+Custom HTTP requests
+Configure the request method, headers and body data of your jobs.
+Test runs
+Execute your jobs right away to quickly verify they are configured correctly.
+Status notifications
+Get notified when one of your jobs fails or starts working again after prior failure.
+Webhooks
+We can also notify you via webhook or Slack, Telegram, Discord, etc.
+SSL expiry notifications
+Optionally, we can notify you when your SSL certificates are about to expire.
+Status pages
+Create status monitor jobs and publish status pages for your websites and services.
+Status badges
+Embed the status of your jobs into your websites, dashboards and markdown documents.
+Multi-factor auth
+Protect your account with your favorite authenticator app or your YubiKey.
+REST API
+Manage your cronjobs from your scripts and applications via a simple REST API.
+Environmentally friendly
+Our job execution servers run on 100% CO₂-neutral hydropower.
+Open source
+The source code for our service is GPL-licensed and available on GitHub.
+Free!
+Our service is absolutely free and financed entirely by voluntary donations.
+Trusted by many.
+cron-job.org provides the heartbeat for tens of thousands of websites and executes millions of cronjobs every day. We've been in service for over 15 years and are here to stay!
+users
+executions in the last 24 hours
+Recent news
+View all posts →
+Sep 29, 2026 Notification channels
+We’ve enhanced our notification feature: you can now add multiple notification channels, including email and webhook destinations.
+Jun 18, 2026 Status page incidents
+You can now add ongoing and past incidents to your status pages. In the cron-job.org console, edit your status page and you will find the incident manager below the “Common” section.
+Jun 12, 2026 SSL expiry notifications
+You can now ask cron-job.org to send you a notification when the SSL/TLS certificate of your website is about to expire. You can enable this notification per job, with a configurable notice period.

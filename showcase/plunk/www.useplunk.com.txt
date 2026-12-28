@@ -1,0 +1,153 @@
+The open-source
+email platform
+Transactional email, campaigns and workflows. One contact list, €1 per 1,000 emails.
+Start for free Read the docs
+No credit card needed to start
+Transactional
+Password reset
+Delivered
+Campaign
+Sent to 12,480 contacts
+AR Ana Ruiz
+ana@acme.com
+Subscribed
+Workflow
+Onboarding, step 2 of 4
+Segment
+Pro customers
+Built into products at
+2,500+ products send with Plunk.
+Domain
+acme.com
+SPF Verified
+DKIM Verified
+Ready to send
+First email in five minutes
+Add your domain, copy the DNS records, send.
+October usage
+48,210 contacts
+Free
+10,000 emails sent
+€10.00
+Total €10.00
+Pay for what you send
+€1 per 1,000 emails. Contacts are free.
+Plunk Cloud Hosted in the EU
+Your own servers Same open-source code
+5K+ stars on GitHub
+Open source under AGPL-3.0. Run it yourself whenever you want.
+Read the source on GitHub
+More than an email API.
+All of it is included, from your first email.
+One history per contact. Receipts, campaigns and replies on one timeline.
+AR Ana Ruiz
+ana@acme.com
+Subscribed
+Transactional Receipt #3980 delivered 2d
+Campaign Opened “August update” 5d
+Inbound Replied “Thanks, all sorted” 1w
+Workflow Finished “Onboarding” 3w
+Transactional Password reset delivered 1mo
+Campaigns. Send to everyone or one segment, and see who opened.
+46%
+opened the August product update
+Sent 12,480 recipients
+Audiences that stay current. Tomorrow’s campaign reaches whoever matches tomorrow.
+Inactive for 30+ days
+Pro, gone quiet
+2,455
+TB Tom Bakker
+Joined
+2m ago
+PN Priya Nair
+Active again, left
+1h ago
+Sequences that start in your product. Someone signs up. Plunk sends the welcome, waits three days and checks whether they came back.
+Trigger
+Contact signs up
+Send email
+Welcome to Acme
+Wait 3 days
+Condition
+Came back?
+Yes Send tips
+No Send a nudge
+Inbound email. Mail to support@ becomes a contact and can start a workflow.
+MW To support@acme.com
+Max Weber
+now
+Is there an annual plan? We’d like to pay for the year.
+Added as a contact
+Email validation. Catch typos before they bounce.
+jordan@ gmial .com
+Did you mean gmail.com ?
+Reputation monitoring. See why emails didn’t arrive, and what to fix.
+Why emails didn’t arrive
+Blocked as spam 1.4%
+Remove the link shortener.
+Mailbox full 0.3%
+Address doesn’t exist 0.2%
+Also included: a visual and HTML email editor , and SMTP for tools that only take a mail server, like WordPress or Supabase Auth.
+Skip the dashboard.
+Connect Claude, Cursor or any MCP client. Your agent creates the project, adds your domain, writes the templates and builds the workflows.
+Sign in once and you can reach your first email without opening the dashboard. Anything that sends to several people waits for your approval.
+Explore the MCP server
+Set up Plunk for acme.com and welcome everyone who signs up.
+Created project
+Acme
+Added domain
+acme.com
+Verified
+Created template
+Welcome to Acme
+Built workflow
+New sign-up
+Off
+Turn on “New sign-up”?
+It emails everyone who signs up from now on.
+Turn on Not yet
+Replace your email stack
+Most teams pay for two of these at once.
+Resend One plan for transactional and marketing email, with contacts free. Compare
+SendGrid Campaigns and automation on every account, billed per email. Compare
+Customer.io Event-driven workflows, sending within minutes of signing up. Compare
+useSend Both open source. Plunk adds workflows, segments and EU hosting. Compare
+All comparisons
+No tiers to outgrow.
+So you’ll never get the upgrade email. Contacts are free, however many you store.
+€0.001 /email
+Start for free Pricing details
+A month of 10,000 emails
+Plunk
+€10
+Resend
+$20 1.9x
+SendGrid
+$19.95 1.9x
+Mailchimp
+$26.50 2.5x
+What customers say
+“ We’ve tried all the big email sender services. All of them were expensive and complicated. We wanted a simple, fairly-priced solution, and then we found Plunk. We switched from day one and have never looked back! ” Malte Prüser CEO at Krater.ai
+“ Transparent and intuitive UI, extremely easy setup & automation and great support. ” Artur Czemiel Founder at GraphQL Editor “ I’ve been using Plunk for building & sending out marketing emails and genuinely love it! ” Joe Ashwell Founder at UnwindHR “ I loved the ease of use, beautiful UI and great UX. Everything simply works. ” Alisson Leal Founder at Brapi “ Simple to use, efficient and no regrets! ” Noah Di Gesu Founder at Smoothey “ Lots of care put into Plunk ” Jonni Lundy Founding Operations Manager at Resend “ Clean design, easy to understand, fair pricing. ” Pierre Jacquel Founder at Landingly
+Frequently asked questions
+Most email tools do one of transactional email, campaigns or automation, so teams run two side by side. Plunk does all three on one contact list, and the code is open source.
+No. We run it for you in the EU, and that is where most teams start. The code is public, so you can also run it on your own servers.
+Yes. Signup confirmations, password resets, receipts and any other one-off message go out through the same API and the same verified domains as your campaigns.
+Yes. Build a campaign against your whole list or any segment, schedule it, and track opens, clicks and bounces per send.
+Any language that can make an HTTP request can use the REST API. Frameworks with built-in mail, like Laravel, Rails or Django, can send through Plunk by pointing their SMTP settings at it.
+There are two plans. The free one covers 1,000 emails a month and carries Plunk branding. The paid one is €0.001 per email with no branding and no feature tiers. Contacts are unlimited on both, so storing a million you never mail costs nothing.
+Start sending in 5 minutes.
+Create an account, verify your domain and send. No credit card needed to start.
+Start for free Read the docs
+A Acme
+to ana@example.com
+Just now
+Welcome to Acme
+Hi Ana, thanks for signing up.
+Here are three things to try in your first week.
+Open your dashboard
+Domain
+acme.com
+Verified
+This email
+€0.001

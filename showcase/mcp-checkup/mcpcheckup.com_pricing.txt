@@ -1,0 +1,62 @@
+Pricing
+The paywall is on capability, not on how many servers you run. Adding more targets costs us fractions of a cent, so charging by the target would punish the maintainers who publish the most — and they're the ones worth the most to this product.
+What changes between tiers is check frequency and what a claim comes with — not which checks run (every tier runs the same ones), and not how many targets you're allowed to have data on.
+Indie exists for one reason: to know before your users do.
+Every tier: 15 protocol checks in four states, signed attestations (verifiable against the published public keys), a public report page with 90-day availability history, a listing in the directory, and answers through our MCP endpoint.
+Unclaimed
+Any public MCP server, checked without anyone signing in.
+Targets
+Not included
+Remote check frequency
+every 24 hours (less often after 30 days without an answer)
+README badge
+static "observed"
+Alert emails
+Not included
+Report page ownership
+public, unowned
+Servers you can follow
+Not included
+Older change history
+Not included
+Billing
+Not included
+Free
+$0 once claimed
+Claim your own server — checks every 8 hours once it's yours.
+Targets
+Remote check frequency
+every 8 hours
+README badge
+static "claimed"
+Alert emails
+unreachable or protocol check failed (once two runs in a row find it) · recovered · failed two uptime checks in a row · usable answers to uptime checks again (uptime: remote servers, checked every 2 hours) · daily digest
+Report page ownership
+yours, listed in your account
+Servers you can follow
+Older change history
+Not included
+Billing
+Not included
+For maintainers who want to know before their users do.
+Indie
+$49.99 / year, or $5.99 / month
+Founding offer: $20 off your first yearly payment ($29.99 for one subscription) — 49 of 50 places left.
+Targets
+10 (subscription quantity adjustable — 2× = 20, 3× = 30)
+Remote check frequency
+15 minutes
+README badge
+live if the latest check is signed: state + time; otherwise static "claimed"
+Alert emails
+same, checked every 15 minutes; uptime checked every minute, and the two uptime emails are sent only if the failure is still ongoing 2 minutes after it is confirmed
+Report page ownership
+same
+Servers you can follow
+Older change history
+Tool list changes from before the last 90 days too, up to the newest 100 per server, and older tool history entries for the first 50 tools by name (for everyone else, only from the last 90 days)
+Billing
+Stripe; manage from your account
+Requires a claimed server — claim first, then upgrade in one click.
+Get Indie interval=year · quantity=1
+Billing runs through Stripe. Signing in doesn't charge you — you'll see the actual checkout step before anything is billed.

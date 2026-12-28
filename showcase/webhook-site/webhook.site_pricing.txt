@@ -1,0 +1,221 @@
+Webhook.site - Test, transform and automate Web requests and emails - Features & Pricing
+Webhook.site Features & Pricing
+🔓 Unlock Features
+🎛️ Manage Multiple URLs
+📧 Email Support
+🔐 Secure Data Storage
+⏳ No URL Expiry
+📥 No Request Limit
+🧾 14-day Refund Period
+💳 Non-Binding Subscription
+More Benefits
+Basic & Pro features
+Create workflows using JavaScript, Custom Actions and Schedules
+Extract JSON data and send to e.g. Google Sheets
+Manage all your URLs in Control Panel
+Create advanced workflows with Custom Actions
+Create Schedules for any URL
+Use Queued Actions and Queue Profile to build workflows
+that don't overwhelm rate limited services and APIs
+Create advanced custom workflows with Custom Actions
+Extract data, send emails and HTTP requests, upload files, run scripts and more on each incoming request
+or email
+with the Webhook.site Custom Actions builder.
+Many Native Integrations
+Native integrations for Office 365, AWS, Dropbox, HubSpot, Google Sheets, Slack and others as well as
+e-mail, SSH, SFTP, MySQL, Postgres, and more .
+Handle Errors and Replay
+Additionally, replay your Custom Action workflow automations for all (or specific) requests and emails
+received in the past using our Replay feature.
+Easily handle Rate Limits
+With Queued actions and Queue Profiles ,
+you can run actions asynchronously and rate limit them - for example,
+when building workflows that interact with APIs that are rate limited.
+Flat Pricing
+With Webhook.site, you don't pay more no matter how many times your Custom Actions are executed.
+It's all included.
+Read more about Custom Actions &rarr;
+Create Schedules and uptime monitors
+Request any URL or run your Custom Actions automatically on an interval.
+Use a cron-style interval. Get an alert on timeout, or if keyword or status code doesn't match.
+Read more about how to create Schedules &rarr;
+Custom URL- and Email Addresses
+Get an address that's easy to remember:
+webhook.site/my-alias
+my-alias@emailhook.site
+Your data is securely stored in your Webhook.site Account
+As the data is now associated with your account, to view the data sent to a URLs or email addresses,
+API Key or login is required. Several options for managing exactly what data Webhook.site stores, if any, are available.
+Data never leaves Europe: Webhook.site is incorporated in Denmark and all server infrastructure is located in Germany.
+Our infrastructure provider is ISO 27001 and SOC 2 certified. We adhere to Danish and European data protection legislation.
+More information: Data Security Policy and
+Privacy Policy .
+URLs and Email Addresses do not automatically expire
+Free URLs and email addresses expire after 1 week. With a subscription, they don't expire.
+Auto-expiration can be enabled for e.g. testing use cases and data security/privacy concerns.
+Accept unlimited requests or emails on each URL
+The limit of 50 requests or emails before the free URL is disabled is removed.
+Depending on the subscription type, a history of either 1,000, 10,000 or 100,000 requests, emails or DNSHooks
+are available to be viewed, searched, processed, etc.
+All URLs will keep accepting an unlimited amount of requests and emails,
+but only the max amount specified by the subscription type or the URLs settings will be available and stored by Webhook.site.
+For Enterprise users, this amount is raised to 100,000.
+More about the Requests API .
+You can choose a lower request history amount
+for e.g. data security and privacy concerns.
+CSV Export
+1-click export all requests and emails to a CSV file.
+Localhost Forwarding
+Forward requests to your Webhook.site URL to your local network via
+Webhook.site CLI .
+Email Support
+With free unlimited e-mail support with quick response time, we’ll help you troubleshoot and set up
+your Custom Actions and workflows.
+Pro & Enterprise features
+Unlimited URLs
+Create as many upgraded URLs or email addresses as you need at no extra cost.
+Enterprise features
+In addition to all Pro features:
+Custom Domain
+Use your own (sub)domain for URLs and emails – SSL certificate included free of charge.
+mydomain.com/my-alias
+my-alias@mydomain.com
+Multi-User Support
+Ideal for larger organizations, share URLs, schedules, and other data with the rest of the organization.
+Configure individual users' access with User Types, and access to groups of URLs with User Roles.
+SAML 2.0 Single Sign-On
+Webhook.site Enterprise accounts can configure SAML 2.0 SSO so users of an enterprise
+organization can log in via e.g. Google Workspace, Microsoft Entra and many others.
+Frequently asked questions
+Is there a free version?
+Yes. Opening Webhook.site gives you a unique URL, email address and DNS name instantly, without signing up. Free URLs expire after 1 week and accept up to 50 requests. A subscription removes these limits and unlocks Custom Actions, Schedules, Databases and more.
+What counts as a request?
+Every HTTP request, email or DNS lookup (DNSHook) sent to one of your URLs counts as a request. All plans accept an unlimited number of requests. The request history is how many of the most recent requests are stored for each URL, depending on your plan.
+What happens to my free URL when I subscribe?
+If you came to this page from a free URL, it's added to your account when you subscribe. It stops expiring and keeps its address and the data it has already received.
+Can I cancel or change my plan?
+Yes. Subscriptions are non-binding: you can cancel at any time, and your upgrade stays active until the end of the paid period. You can also switch plans from the Control Panel.
+What is the refund policy?
+You can get a full refund within 14 days of creating your subscription. Contact Webhook.site Support and let us know the reason.
+Which payment methods do you accept, and how is VAT handled?
+Payments are handled by our payment provider, Paddle. Credit and debit cards: Visa, Mastercard, American Express, Maestro, Cartes Bancaires, Dankort, UnionPay, JCB, Diners Club and Discover. Wallets and local payment methods: PayPal, Apple Pay, Google Pay, Samsung Pay, Alipay, WeChat Pay, iDEAL | Wero, Bancontact, BLIK, MB WAY, Pix, UPI, KakaoPay, Naver Pay, Payco and Korean local cards. Bank transfer is available when paying by invoice - to pay by bank transfer, please contact Webhook.site Support . The methods shown at checkout depend on your location, currency and device. You're billed in your local currency, with VAT or sales tax calculated at checkout. After checkout, you receive an invoice by email where you can add a company address and VAT number.
+Where is my data stored?
+Webhook.site is incorporated in Denmark, and all server infrastructure is located in Germany with an ISO 27001 and SOC 2 certified provider. See the Data Security Policy for details.
+What our customers are saying
+We're extremely proud of tens of thousands of happy users around the world that use Webhook.site
+for many different purposes – whether it's automating work to save time or just make their life easier.
+You can find even more
+testimonials on X .
+Our company has relied on webhook site for a while and is very satisfied. We really like webhook.site.
+– Noah (18 January 2025; Customer since Mar 2024)
+... I LOVE webhook.site! in case i haven't mentioned that.
+– Raymond (21 January 2025; Customer since Feb 2024)
+Your product is so great. Thank you!
+– Jason (10 May 2025)
+Simon, you’re a LEGEND!! Thank you, I got it running real sweet! Does exactly what it needs to do.
+Really appreciate your epic support!!!!
+YOU RULE!
+– Dima (10 April 2025)
+I would like to appreciate the value you are adding by providing an excellent tool, documentation and support.
+We were using Zapier, Zoho Flow, Make for similar requirements, but those has only 10% of what Webhook.site offers.
+We are a Zoho Authorized Partner from India. I would like to rate 5/5 for Webhook, Schedule, and API Services you
+provide as we were able to build complete solution in 1 day which will take 15 days before.
+– Jai (26 March 2025)
+So impressed with y'all's platform. Love how easy and simple and intuitive it all is. Y'all are doing a great job,
+keep up the good work.
+– Barbara (24 March 2025)
+This service has been an incredible help while developing our webhook system. Please let me know where I can leave a 5 star review.
+– Jason (15 March 2025)
+Thanks for building such a wonderful tool and platform. It's already been a big help to our team, and we plan to expand its usage over time.
+– Taylor (18 February 2025)
+If you do any kind of work with RESTful APIs, this is one of the best friends you'll ever have. Use it. And thank me later.
+– Andy (10 December 2024)
+smartest thing i ever did was convince work to splurge on a subscription to webhook.site and then i added it as a listener for all our production webhooks.
+– @maunciple.devil.computer (27 November 2024)
+I really love the webhook.site. Thank you! And I will keep learning how to get the most out of it.
+– Damian (27 October 2024)
+I love your service by the way!
+– Jan (14 September 2024)
+I'm loving your platform by the way, think it'll become a core tool in my kit.
+– Mick (20 July 2024)
+Thank you for your quick support.
+Much appreciated! Your service is fantastic
+– Milan (16 July 2024)
+I've only been using this for a few hours but already I am very impressed with the app.
+– Brett (15 June 2024)
+I absolutely love your creation. I could build a webhook into my app, but it’s worth it to pay $10/mo
+and not have to write tests and maintain the code. It’s simply one less thing I have to worry about. Bravo!
+– Patrick (29 May 2024)
+Love the site! Great dev tool. Thank you. :)
+– Stephen (15 May 2024)
+I'm really glad to have you as an alternative to Zapier webhook.
+— Jamie (10 May 2024)
+you rock. Huge fan of webhook.site and everything it has to offer.
+— Justin (25 april 2024)
+I have been a paying webhook.site customer for a few weeks now and I LOVE IT!
+— Raymond (7 april 2024)
+Love your product and thank you for being so prompt and helpful.
+— Tyler (13 april 2024)
+webhook site is my all time favourite
+— @RaghuChinnannan
+March 11, 2024
+I don't know if I ever
+posted this site but if not - here you go. It's so usefull for debugging all kind of things.
+— Markus Fischbacher
+(@RealRockaut) August
+6, 2020
+I'd like to start off by saying thank you SO much for this site! I stumbled across it after getting
+fed up with other IFTTT and Zapier type services that just couldn't do what we needed them to do.
+This humble site works so perfectly for us and is very fast with so little overhead.
+Fantastic customer service. We certainly hope that this service doesn't disappear anytime soon.
+We've been able to integrate so much stuff into Discord because of it. It has only been a week and
+already we would be lost without this site now lol
+— DM-Tech
+OK, Webhook.site is amazing. Thanks @fredsted !
+Nicholas
+Russo (@nickrusso42518) January
+2, 2020
+Simon Fredsted @fredsted has been prolifically
+releasing new features for his fantastic webhook utility site
+🤖 Now manipulate CSVs, upload to S3, ping Slack and Discord, schedule actions.
+— Rick Cogley
+(@RickCogley) June
+16, 2020
+If you have trouble
+getting an HTTP request inbound from your target server due to VPN/NAT/your firewall/etc. on the
+"Get the server to make a request" section, I love Webhook.site
+as an alternate. It'll give you a unique URL and dump all inbound HTTP reqs it sees + IP
+Nemec (@djnemec) August
+2, 2020
+webhook.site is my favorite service at the moment - great work!!
+— Mike
+Webhook.site is absolutely amazing!
+— Steven
+TIL about Webhook.site A really simple app to test
+webhooks. Was useful when on the phone with Zoom's API support staff and wanted to test out
+webhooks without having to write an API, endpoint and expose it to the internet. I'd usually use
+ngrok, but this was easier
+— Greg Hilston (@GregHilston) May
+15,
+I love this site!
+— Nicholas
+Thanks for a great service - this is exactly what I've been looking for to translate a bunch of my
+webhooks with different services (at a price that doesn't break the bank). So thank you!!
+— Dwayne
+&emsp;
+VAT ID DK41561718
+&emsp;
+Support
+&emsp;
+Docs
+&emsp;
+Custom Actions
+&emsp;
+API
+&emsp;
+CLI
+&emsp;
+Terms of Service
+&emsp;
+Privacy Policy
+Made in Denmark 🇩🇰

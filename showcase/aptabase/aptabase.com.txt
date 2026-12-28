@@ -1,0 +1,144 @@
+Aptabase • Analytics for Mobile, Desktop and Web apps
+Analytics for Apps
+Privacy-First. Simple.
+Real-Time.
+Open Source alternative to
+Google Firebase
+Analytics.
+Learn more
+Free up to 20,000 events a month. No credit card required for the free plan.
+Works with the framework of your choice!
+Swift (iOS, macOS, watchOS, tvOS) Kotlin (Android) Flutter React Native NativeScript Electron Tauri .NET MAUI Web apps (SPA) React / Next.js Angular Browser extensions Unity Unreal Engine Godot Python C++
+Privacy front and center
+Analytics without the legal headaches
+In the realms of user tracking and privacy, Aptabase employs a unique
+strategy to secure the privacy of your users.
+Truly anonymous data
+Sessions tracked by Aptabase are completely anonymous and untraceable. The data we collect is not linked to any identifiable individual.
+Goodbye fingerprinting!
+Open Source
+Aptabase is 100% open source so you can inspect the code and make sure we're not doing anything shady :)
+100% Data Ownership
+It's your data, you own it. We don't sell it and we don't use it. It's yours and yours alone. You can even export it at any time!
+EU or US data residency, or bring your own
+You can decide where your data is stored. Choose between our EU or US data centers, or host your own servers!
+GDPR, CCPA and PECR compliant
+Aptabase does not collect any personal data to help you keep your application compliant with the latest strict privacy regulations.
+Get started in seconds
+Better, simpler and faster
+Aptabase is an easy to use and open source alternative to Google
+Firebase Analytics for Mobile and Desktop applications.
+With Aptabase you go from zero to a beautiful analytics dashboard in
+seconds.
+Real Time
+Data is updated in real time as users interact with your app. No need to wait hours to see what's happening.
+Event Tracking
+Measure anything that happens in your app. Track button clicks, feature usage, configuration changes, and more. You're in control of what to track and measure.
+MCP server and REST API
+Ask your AI assistant
+Connect Claude, ChatGPT or any Agent to Aptabase and ask things like
+“Which app versions are people running in the last 7 days?”
+Read-only, and only the apps you choose
+You sign in to Aptabase and pick the apps. Reading individual sessions is a separate permission you can leave off. Revoke a connection at any time.
+A REST API for your own dashboards
+The same data for scripts and services, with credentials that belong to one app.
+How it works →
+Built with ❤️ by developers, for developers!
+We've built apps too and we know what things matter most to you.
+Lightweight SDK
+17 SDKs to choose from. All lightweight and built to do one
+thing, and do it well.
+The SDKs are built to be as small and fast as possible that you
+won't even notice them.
+Dark Mode
+Because we know you love it. We do too!
+Debug / Release mode
+Aptabase automatically detects if the app is running in Debug so
+that you can easily run experiments without affecting your
+production data.
+Mobile-first Dashboard
+A built-in dashboard made for mobile so you can peek at your data on
+the go.
+Pricing plans for apps of all sizes
+Free up to 20,000 events a month, then from $10/month. No overage fees.
+Free
+up to 20,000 events/month
+No credit card required for the free plan. Every plan includes:
+✓ Unlimited Apps
+✓ EU or US data residency
+✓ Built-in Dashboard
+✓ Live View Dashboard
+✓ Session Timeline
+✓ Export to CSV
+✓ MCP server for AI assistants
+✓ Read-only REST API
+✓ SDKs for popular platforms
+✓ 100% Data Ownership
+Pay as you grow
+from $10/month Monthly pricing by number of events Events per month
+Price
+Up to 20,000
+Free
+200,000
+$10
+1,000,000
+$20
+2,000,000
+$40
+5,000,000
+$75
+10,000,000
+$140
+20,000,000
+$240
+30,000,000
+$300
+50,000,000
+$450
+Plans don't change automatically. Upgrade to the next tier whenever you need to. Exceed your tier's limit and analytics pause until you upgrade or the next month starts.
+Need more than 50,000,000 events per month?
+Email us
+for a custom plan.
+Every plan includes
+✓ Unlimited Apps
+✓ EU or US data residency
+✓ Built-in Dashboard
+✓ Live View Dashboard
+✓ Session Timeline
+✓ Export to CSV
+✓ MCP server for AI assistants
+✓ Read-only REST API
+✓ SDKs for popular platforms
+✓ 100% Data Ownership
+See full pricing details →
+There are no overage fees. We email you when you're close to your plan's monthly limit; if you exceed it, analytics pause until you upgrade or the next month starts.
+Frequently asked questions
+Can't find the answer you're looking for?
+Send us an email
+and we'll get back to you as soon as we can.
+What does “Data not linked to anyone” really mean?
+It means all data points sent by an App instrumented by Aptabase are disconnected in a way that prevents them from being associated with a specific individual. No device identifiers, accounts or persistent IDs are collected. The only link between events is a pseudonymous daily identifier derived on the server from a keyed hash of the IP address and User-Agent, using a per-app salt that is rotated every 24 hours and then deleted. Once the salt is gone, the identifier cannot be reversed or correlated across days or apps.
+But what's the difference between Pseudonymised and Anonymised?
+Based on the GDPR Article 4(5), the main difference between pseudonymisation and anonymisation is that pseudonymisation is a reversible process that allows the data subject to be re-identified using the additional information kept separately, whereas anonymisation is an irreversible process that results in data that cannot be linked back to a specific individual.
+Opt-in consent is required whenever personal data is collected, even when pseudonymisation techniques such as hashing is applied as the data is still considered personal data. However, anonymised data is not considered personal data and therefore does not require consent as per Recital 26 of the GDPR.
+This seems too good to be true. What's the catch?
+Anonymous analytics have a huge benefit in terms of end-user data privacy and significantly reduced compliance burden. However, it does come with a few limitations for app developers.
+Because data points collected by Aptabase do not have a unique user identifier, it's not possible to perform user-level analytics such as Monthly Active Users or User Retention.
+While we've grown used to these metrics, have you asked yourself if they are really worth it? The alternative is to ask for consent, which also has its own limitations. We believe that the benefits of anonymous analytics far outweigh the limitations.
+What can an AI assistant see when I connect it?
+Only what you allow. When an assistant connects through the MCP server you sign in to Aptabase, choose the apps it may read, and tick one or both permissions: aggregated statistics, and individual sessions and events. Access is read-only, and you can revoke a connection at any time under API access in your account menu.
+Aptabase does not run an AI model. The assistant you connect receives the results of the queries it makes, and since Aptabase stores no device identifiers, IP addresses, names or emails, none of that can reach it.
+Why is Aptabase not free like Firebase and Google Analytics?
+You've likely heard this many times, but simply put — we don't sell your end-users data.
+Free analytics usually sell end-users data to third-parties (known as Data Brokers) which then use it to perform user profiling and targeted advertising. This is a huge privacy concern and is the reason why we have to charge a subscription fee to keep the lights on.
+What happens if I go over my plan's monthly limit?
+You will not be charged any overage fees. We will send you an email notification when you're close to reaching your plan's monthly limit. If you exceed your plan's monthly limit, we pause your analytics until you upgrade or the next month starts.
+What counts as an event?
+Every call to the SDK's track function counts as one event. Nothing is tracked automatically, so you decide exactly how many events your app sends.
+Our growing wall of love 😍
+Look at what people are saying about us!
+Where would you prefer to host your data?
+European Union Germany United States Virginia
+We typically advise selecting the region nearest to the majority of your
+users' locations. However, if your user base is global and dispersed, opt
+for the region that is geographically closest to your own location.

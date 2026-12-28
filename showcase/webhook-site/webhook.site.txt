@@ -1,0 +1,259 @@
+Webhook.site - Test, transform and automate Web requests and emails
+Webhook.site: test, inspect and automate webhooks, HTTP requests and emails
+Webhook.site instantly gives you a free, unique URL and email address. Every HTTP request and email
+sent to them is captured and shown in real time, so you can see exactly which headers, query string
+and body a webhook, API or app is sending. No signup is required.
+Free URLs expire after 1 week and keep up to 50 requests.
+A Webhook.site account removes these limits and unlocks workflows, custom domains and more.
+Features
+Unique URL : captures any HTTP method and sub-path sent to
+https://webhook.site/<id> or https://<id>.webhook.site. Append a status code, e.g. /404,
+to test retry logic.
+Unique email address : emails sent to <id>@emailhook.site are
+captured with headers, body and attachments.
+DNSHook : DNS lookups for *.<id>.dnshook.site are captured.
+Custom Actions : a visual workflow editor to filter, transform, forward and respond
+to incoming requests and emails, without running your own server.
+WebhookScript and JavaScript : scripted actions for logic that doesn't fit a no-code step.
+Webhook.site CLI : forward captured requests to localhost or a private network.
+Schedules, Databases and REST API : run workflows on a timer, store data and manage
+everything programmatically.
+Learn more
+Documentation
+API reference
+Custom Actions
+Webhook.site CLI
+Features and pricing
+Blog
+Terms, privacy and security
+llms.txt
+Inbox ({{ requests.total || 0 }}{{ !token.premium ? '/' + appConfig.MaxRequests : '' }})
+0" width="12" height="12"/>
+Waiting for the first request
+No results
+&& requests.total > requests.data.length
+&& requests.current_page != 1
+&& requests.to != requests.data.length">
+Previous Page
+{{ request.custom_action_errors.length }}
+Webhook.site
+{{ request.method }}
+Mail
+DNS {{ request.method }}
+#{{ request.uuid.substring(0, 5) }}
+{{ request.ip }}
+{{ request.sender }}
+{{ request.ip }}
+{{ request.created_at | humanDate:'local' }}
+{{ friendlyBytes(request.size) }}
+Next page
+First
+&leftarrow; Prev
+Next &rightarrow;
+Last
+= appConfig.MaxRequests-5">
+You’ve received {{ requests.total }}/{{ appConfig.MaxRequests }} requests.
+Upgrade to accept endless requests, keep this URL forever + run workflows on every hit.
+24">
+This URL is not associated with your Webhook.site Account. It is not protected by login, can accept a maximum of
+{{ appConfig.MaxRequests }} requests, expires {{ token.expires_at | humanDate:'rel' }},
+and upgraded features are not available.
+This URL expires in {{ diffInHours(token.expires_at) }} hours.
+{{ user.team.subscribed ? 'Add it to your Webhook.site account' : 'Sign up' }}
+to accept endless requests, keep this URL forever + run workflows on every hit.
+&ensp;
+{{ user.team.subscribed ? 'Add to account' : 'Sign Up Now' }}
+{{ createTokenError }}
+Sign up now &rarr;
+Your unique URL
+{{ useSubdomain ? getUrlSubdomain() : getUrl() }}
+Open in new tab
+Examples
+&emsp;
+Subdomain
+Alternate URL
+Your unique email address
+{{ getEmail() }}
+Open in mail client
+Your unique DNS name
+*. {{ getDnshook() }}
+About DNSHook
+Tunnel using Webhook.site CLI
+whcli forward --target=https://localhost
+Info & installation (Mac/Win/Linux)
+Star on GitHub
+@webhooksite on &Xopf;
+What is Webhook.site?
+Webhook.site generates free, unique URLs and e-mail addresses
+and lets you see everything that’s sent there instantly.
+Benefits of upgrading to a
+Webhook.site account
+Webhook.site takes away the frustration of building software and automations that
+communicate via webhook or email. No lost webhooks. Replay items later.
+Remove restrictions. Save time and development costs by running
+workflows directly on our cloud.
+Unlimited requests, emails, DNSHooks
+Receive endless webhooks with permanent addresses that are protected and managed
+in your account. View a history of up to 100.000 requests.
+Forward and Transform
+Transform data and resend to different URLs or emails – with retry
+and error notifications. Fetch data with our easy-to-use
+API .
+Workflows and Automations
+Click, drag and drop or use AI to
+create workflows that run on each incoming request.
+Go back and see what happened and run again
+with Error Log, Replay and notifications.
+Build using native integrations including
+Google Sheets,
+Excel,
+Slack,
+S3,
+Dropbox,
+JavaScript,
+SFTP,
+push notifications,
+databases, and much
+more .
+More Features
+Schedules & Cronjobs: Set your workflows to run every minute, day, week.
+Use as an uptime & SSL monitor.
+Multi-user & SSO: Onboard your org instantly. Roles and user levels.
+Connect to e.g. Google Workspace, Microsoft Entra.
+Custom Domains & URLs: Bring your own domain,
+and name your Webhook.site URLs and email addresses so they're easy to remember.
+Share them with clients on a white-label site.
+Sign Up Now – from $7.5/month
+Read more about
+benefits
+About Us
+Documentation
+FAQ
+Request Details & Headers
+XHR Redirect
+Redirect Now
+{{ type }}
+{{ type }}
+Delete
+{{ currentRequest.method }}
+Host
+&emsp; {{ currentRequest.protocol }}
+Whois
+Shodan
+Netify
+Censys
+VirusTotal
+Location
+{{ currentRequest.country_code | countryFlag }} {{ currentRequest.city }},
+{{ currentRequest.region === currentRequest.city ? '' : currentRequest.region + ', ' }} {{ currentRequest.country }}
+{{ currentRequest.as_name | default:'AS #' + currentRequest.as_number }}
+Host
+&emsp;
+Whois &ensp;
+Shodan &ensp;
+Netlify &ensp;
+Censys
+From
+{{ currentRequest.headers.from[0] | default:currentRequest.sender }}
+Subject
+{{ currentRequest.headers.subject[0] | default:'No Subject' }}
+Date
+{{ currentRequest.created_at | humanDate:'local' }}
+({{ currentRequest.created_at | humanDate:'rel' }})
+Size
+{{ friendlyBytes(currentRequest.size) }}
+Time
+{{ (currentRequest.time | number:3) }} sec
+ID
+{{ currentRequest.uuid }}
+Checks
+{{ checkName }}
+Note
+Add Note
+{{ currentRequest.note }}
+{{ headerName }}
+{{ values.join(', ') }}
+7">
+7" style="margin-bottom: 5px; margin-top: -10px">
+Show more
+7" style="margin-bottom: 5px; margin-top: -10px">
+Show less
+Query strings
+None
+{{ name }}
+{{ value === '' ? '(empty)' : value }}
+Form values
+None
+{{ name }}
+{{ value === '' ? '(empty)' : value }}
+Files
+{{ fileId }}
+-1"
+ng-src="{{ '/token/' + token.uuid + '/request/' + currentRequest.uuid + '/download/' + fileProps.id }}"
+alt="Attached image preview">
+{{ fileProps['filename'] }} ({{ fileProps['content_type'] }},
+{{ friendlyBytes(fileProps['size']) }})
+Request Content
+No content
+Word-Wrap
+&emsp; Copy
+Text Content
+Word-Wrap
+&emsp; Copy
+HTML Content
+Format JSON&emsp;
+Word-Wrap
+&emsp; Copy
+Raw Content
+Cannot show content due to size.
+Download
+original email.
+Custom Actions Output
+No action output
+Create Custom Action
+Replay Actions
+Unknown Action
+(#{{ id.substring(0, 5) }})
+#{{ getAction(id).order }}
+{{ getAction(id).name
+? getAction(id).name
+: actionNames[getAction(id).type]}}
+Delayed
+HTTP Requests & Responses
+Clear All
+HTTP Request #{{ response.uuid.substring(0, 5) }}
+{{ response.method
+}}
+{{ response.url }}
+Custom Action
+#{{ getAction(response.action_id).order }}
+{{ getAction(response.action_id).name ? getAction(response.action_id).name : actionNames[getAction(response.action_id).type]
+}}
+Unknown Action
+(#{{ response.action_id.substring(0, 5) }})
+Date
+{{ response.created_at | humanDate:'local' }}
+({{ response.created_at | humanDate:'rel' }})
+Request Headers
+{{ headerName }}
+{{ value === '' ? '(empty)' : value }}{{ $last ? '' : ', ' }}
+No request content
+Response Details
+URL
+{{ response.url }}
+Status code
+Error
+{{ response.status }}
+Time
+{{ response.request_time | number:3 }} sec
+Note
+{{ response.note }}
+Response Headers
+{{ headerName }}
+{{ value === '' ? '(empty)' : value }}{{ $last ? '' : ', ' }}
+No response content
+Verify You're Human
+Please complete the check below to create a new Webhook.site URL.
+Skip verification – sign up for a Webhook.site account
+Create unlimited URLs with any IP by
+signing up for a Webhook.site account &rarr;

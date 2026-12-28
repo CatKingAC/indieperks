@@ -1,0 +1,124 @@
+Pricing
+Hobby
+Host your first site on fully European infrastructure for free.
+Free
+Get started
+1 site
+10 GB bandwidth
+100 build minutes
+Starter
+Move your entire portfolio to European infrastructure.
+9 €
+/ month
+Get started
+Unlimited sites
+500 GB bandwidth
+then 1 € / 10 GB
+5,000 build minutes
+then 1 € / 100 min
++ Staging environments
+Professional
+Performance and support, directly from the founder.
+49 €
+/ month
+Get started
+Unlimited sites
+1 TB bandwidth
+then 1 € / 10 GB
+5,000 build minutes
+then 1 € / 100 min
++ Performance CDN
++ Prioritized builds
++ Priority support
+Full feature comparison
+Hobby
+Starter
+Pro
+Sites included
+1 site
+Unlimited sites
+Unlimited sites
+Bandwidth
+10 GB
+500 GB
+then 1 € / 10 GB
+1 TB
+then 1 € / 10 GB
+Build minutes
+100 minutes
+5,000 minutes
+then 1 € / 100 min
+5,000 minutes
+then 1 € / 100 min
+Build scheduling
+Queue system
+Queue system
+Immediate start
+Enhanced support
+Priority email
+Europe-wide CDN
+Optional world-wide CDN
+Performance CDN
+Custom domains
+Automatic HTTPS
+Use any git provider
+Private repositories
+Deployment webhooks
+Instant rollbacks
+Staging environments
+via separate site
+via separate site
+API access
+Build environment cache
+Custom Cache-Control headers
+Advanced header configurations
+Password protected sites
+Team management
+5 seats included
+then 19 € / seat
+FAQ
+Is this a free trial, or actually free?
+No trial period and no credit card required. The Hobby plan is free to get
+started. Experience the full platform and expand when you need to.
+What does "fully European infrastructure" actually mean?
+Every layer - servers, CDN, DNS, and even tooling - runs on European
+providers. No AWS, no Cloudflare, no US cloud dependencies anywhere in the
+tech stack.
+Do I need a credit card to sign up?
+No. You can sign up and deploy your first site without entering any payment
+details.
+What git provider can be used?
+Any. Repositories are accessed via the standard `git clone` command, so
+there are no restrictions on git provider or repository visibility. For
+private repositories, SSH access and authenticated HTTPS requests are
+supported.
+What static site generators are supported?
+Any. There are presets for the most common SSG's (Next.js, Astro, Hugo,
+Eleventy, SvelteKit, plain HTML, etc), and for advanced use cases any Docker
+container image can be used to build your site.
+Can I use a custom domain on the free plan?
+Yes. Custom domains with automatic HTTPS are included on all plans,
+including Hobby.
+Can I set a spending limit for overages?
+Yes. Please contact support in order to set up your spending limit.
+Can I cancel or migrate away at any time?
+Yes. Your code stays in your own git repository and you can point your DNS
+records to another hosting solution at any time. If you ever leave, you take
+everything with you.
+Will statichost.eu still be around in a few years?
+Yes. statichost.eu is independently owned and bootstrapped, with funding
+for years to come. There's no investor pressure to pivot, shut down a
+free tier, or get acquired. statichost.eu is an operationally profitable
+business with the goal of providing long-term, sustainable European hosting
+infrastructure.
+Do you offer discounts for open source projects?
+Yes. We have an open source plan available for qualifying projects. The
+specifics of the plan are tailored case-by-case, but will include generous
+limits and all the team members you need. Contact support for more information.
+For enterprise solutions such as
+99.99% SLA,
+serverless functions,
+high-performance and concurrent builds,
+Single Sign-On and
+dedicated phone support,
+please contact sales .

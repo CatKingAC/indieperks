@@ -1,0 +1,219 @@
+Keygen Cloud pays for itself in maintenance cost-savings alone
+when compared to a custom in-house solution
+Dead-simple, scalable pricing based on your licensing volume
+compare_arrows Drag the slider to determine the best tier for you
+Loading plans…
+Interested in self-hosting Keygen?
+You can purchase a flat-rate singleplayer Keygen EE license today, or reach out for a 30-day no-strings-attached trial of Keygen EE or to discuss a multiplayer license of Keygen EE.
+We also have a free self-hosted option, Keygen CE.
+Have any questions?
+We'd love to get your team set up. Discuss your requirements over email.
+Keygen Tiers & Features
+Dev 1
+Std 1–5
+Ent 1–3
+Software Licensing API
+check
+check
+check
+&emsp; Licensing Analytics
+check
+check
+check
+&emsp; License Entitlements
+check
+check
+check
+&emsp; Device Activations
+check
+check
+check
+&emsp; User Identities
+check
+check
+check
+&emsp; Perpetual Licenses
+check
+check
+check
+&emsp; Timed Licenses
+check
+check
+check
+&emsp; Trial Licenses
+check
+check
+check
+&emsp; Node-Locked Licenses
+check
+check
+check
+&emsp; User-Locked Licenses
+check
+check
+check
+&emsp; Floating Licenses
+check
+check
+check
+&emsp; Metered Licenses
+check
+check
+check
+&emsp; Feature Licenses
+check
+check
+check
+&emsp; Offline Licenses
+check
+check
+check
+Distribution API
+check
+check
+&emsp; OCI/Docker engine
+check
+check
+&emsp; npm engine
+check
+check
+&emsp; Rubygems engine
+check
+check
+&emsp; Tauri engine
+check
+check
+&emsp; PyPI engine
+check
+check
+&emsp; Binary engine
+check
+check
+Custom Environments
+check
+check
+check
+Roles and Permissions
+check
+check
+check
+Request Logs
+check
+check
+check
+Audit Logs
+check
+check
+Priority Support
+check
+check
+SAML/SSO
+check
+IP Black/Whitelisting
+check
+Custom Rate Limits
+check
+99.99% Uptime SLA
+check
+Keygen Add-Ons
+Availability
+Cost
+Whitelabel API (bring your own domain via CNAME)
+Std 1–5, Ent 1–3
+$995/yr per domain
+Premium Support SLA (12x5 email/chat, 1hr/8hr support)
+Ent 1–3
+$995/mo
+Custom Support SLA (12x7, phone, pager, chat, etc.)
+Ent 1–3
+Varies
+Custom API Rate Limits
+Ent 1–3
+Varies
+Static IPs
+Ent 1–3
+Varies
+Pricing FAQs
+Can we do a sales call?
+We don't do formal sales calls. But if you're looking at an Ent tier,
+we'd be more than happy to jump on a short 1-1 call to introduce ourselves before moving
+onto email or other text-based discussions such as Slack.
+What is an "active licensed user"?
+An "active licensed user" (ALU) is somebody you license to use your product, typically
+identified through a license object, or a user object if you're using Keygen's identity
+management offering, with activity within the last 90 days.
+"Activity" means API actions such as license validation, device activation/deactivation,
+entitlement/meter consumption, or offline check-in and check-out.
+Do trial licenses count as an ALU?
+Yes. But unconverted, i.e. expired, trial licenses will eventually drop-off after 90 days
+of inactivity, same as any other licensed user, so you won't be paying for unconverted
+trials forever.
+Remember — an expired license may not always mean an inactive license, depending on
+the use-case!
+How can I reduce my ALUs?
+You may be able to reduce your ALUs by deleting expired or otherwise unused licenses
+before the 90 day drop-off, which will immediately be reflected in your account's
+ALU calculation.
+How can I keep an eye on my license and request volume?
+Your admin Dashboard includes a graph of your account's license and request volume. You
+can also view individual request logs from your Dashboard, which includes additional
+information.
+What happens if I exceed my limits?
+Dev and trialing accounts have a 'hard' license and request limit, and we'll return a
+402 status code when a limit is reached. All paid tiers have 'soft' limits, meaning
+we'll continue to return the standard API responses to you and your customers.
+In either case, we'll send you a quick email notification indicating you've gone over
+your limit. If it happens regularly, we'll ask you to upgrade to a larger tier.
+How does the Dev tier work?
+We'll start you off on our limited free tier, which should give you or your team enough
+flexibility during the integration and development phase, or for small side projects.
+Once you're ready for production, you can upgrade to a paid tier at any time from
+your account's billing dashboard.
+The free Dev tier allows up to 100 active licensed users (ALUs) and 10 product releases.
+This should allow you to integrate on your own timeline and get an idea of what Keygen
+offers.
+Do you offer an SLA?
+Yes. We offer our standard 99.99% uptime SLA for all customers
+on Ent tiers.
+Do you support a SAML/SSO?
+Yes. We offer SAML/SSO on our Ent tiers.
+What kind of support services do you offer?
+For customers on our Std tiers, we offer 8x5 email support, 24hr response time. For customers
+on our Ent tiers, we offer 12x5 email support, 8hr response time, as well as expert engineering
+support, uptime SLAs, and priority routing for issues. We also offer premium support options
+for customers on our Ent tiers for wider availability, shorter response times, as well as
+phone and other options.
+Use Slack? Let us know! We'd love to set up a private 1-1 channel for direct support
+during the integration phase.
+Can I self-host your APIs on-premise?
+Yes. We offer Keygen CE, our community edition, and Keygen EE, our enterprise edition.
+More info can be found in our self-hosting docs .
+Do you take a percentage of revenue?
+No. We charge a fair, flat monthly or yearly fee. We will never take a percentage of
+revenue, or charge transaction fees, or anything of that sort. Your revenue is yours.
+Can I upgrade/downgrade my plan?
+Absolutely. You can upgrade or downgrade your plan at anytime from your billing dashboard.
+Can I cancel my subscription?
+We'd be sad to see you go, but yes, you can cancel at anytime using your billing dashboard.
+All self-serve, no questions asked.
+What payment methods do you accept?
+We accept Visa, MasterCard, American Express, Discover and JCB credit cards. Debit
+cards are also accepted for Visa, MasterCard or JCB. In addition, we offer the
+option for enterprise customers to pay invoices via bank transfer.
+What is the starting cost for enterprises?
+You can find pricing for Ent tiers 1 through 3 above. We do offer larger Ent tiers, so please
+reach out to us if your licensing volume is projected to be
+higher than 1MM ALU. We are a small team, and as such, we do not have the bandwidth to
+facilitate custom agreements, pricing or quotes for enterprises.
+What if I need a larger plan?
+No problem! We have larger tiers available. Reach out to us
+and we'll get you set up with exactly what you need.
+Do you offer plans for Open Source projects?
+Yes. We'd love to help Open Source projects distribute their software. Send a quick email to
+[email protected] with a link to the project and we'll get you set
+up on the Open Source tier.
+We do ask that commercial open source projects subscribe to a paid tier. In general —
+if you've monetized the project, or if it's developed primarily by a for-profit company,
+it's likely not elligible for the Open Source tier.
+Can I ask a different question?
+Of course. Ask away .

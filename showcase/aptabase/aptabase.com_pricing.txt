@@ -1,0 +1,74 @@
+Pricing
+Free up to 20,000 events a month, then from $10/month. No overage fees. No credit card required for the free plan.
+Free
+Up to 20,000 events per month.
+Every plan includes
+✓ Unlimited Apps
+✓ EU or US data residency
+✓ Built-in Dashboard
+✓ Live View Dashboard
+✓ Session Timeline
+✓ Export to CSV
+✓ MCP server for AI assistants
+✓ Read-only REST API
+✓ SDKs for popular platforms
+✓ 100% Data Ownership
+Pay as you grow
+From $10/month. Billed monthly in USD. Cancel any time.
+Monthly pricing by number of events Events per month
+Price
+Up to 20,000
+Free
+200,000
+$10
+1,000,000
+$20
+2,000,000
+$40
+5,000,000
+$75
+10,000,000
+$140
+20,000,000
+$240
+30,000,000
+$300
+50,000,000
+$450
+Plans don't change automatically. Upgrade to the next tier whenever you need to. Exceed your tier's limit and analytics pause until you upgrade or the next month starts.
+Need more than 50,000,000 events per month?
+Email us
+for a custom plan.
+There are no overage fees. We email you when you're close to your plan's monthly limit; if you exceed it, analytics pause until you upgrade or the next month starts.
+MCP server and REST API
+Included in every plan. Requests are counted per month, across all the
+apps you own.
+How it works →
+MCP and REST API allowance by plan
+Plan (events/month)
+Requests per month
+Longest period per query
+Credentials per app
+Free
+1,000
+30 days
+200,000 to 2,000,000 events
+5,000
+90 days
+Above 2,000,000, up to 20,000,000 events
+10,000
+365 days
+Above 20,000,000 events
+50,000
+No limit
+Frequently asked questions
+Can't find the answer you're looking for?
+Send us an email
+and we'll get back to you as soon as we can.
+Why is Aptabase not free like Firebase and Google Analytics?
+You've likely heard this many times, but simply put — we don't sell your end-users data.
+Free analytics usually sell end-users data to third-parties (known as Data Brokers) which then use it to perform user profiling and targeted advertising. This is a huge privacy concern and is the reason why we have to charge a subscription fee to keep the lights on.
+What happens if I go over my plan's monthly limit?
+You will not be charged any overage fees. We will send you an email notification when you're close to reaching your plan's monthly limit. If you exceed your plan's monthly limit, we pause your analytics until you upgrade or the next month starts.
+What counts as an event?
+Every call to the SDK's track function counts as one event. Nothing is tracked automatically, so you decide exactly how many events your app sends.

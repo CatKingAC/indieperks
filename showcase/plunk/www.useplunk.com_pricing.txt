@@ -1,0 +1,71 @@
+Simple, transparent pricing
+Free plan: 1,000 emails per month. Paid plan: €0.001 per email. Unlimited contacts, no hidden fees.
+Free
+1,000 emails / mo
+No credit card required
+Transactional email and SMTP
+Campaigns and newsletters
+Event-triggered workflows
+Dynamic segments
+Inbound email
+MCP server for AI agents
+Custom domains and tracking
+Unlimited contacts
+Plunk badge on every email
+Start for free
+Pay as you grow
+€0.001 / email
+Billed monthly for what you send
+Everything in Free
+No Plunk badge
+No monthly send limit
+Spend limits per email type
+Get started
+Every feature, every plan.
+No feature tiers, no add-ons, no surprises.
+Sending
+Transactional email
+Campaigns and newsletters
+SMTP relay
+Custom domains with DKIM
+Open and click tracking
+Audience
+Unlimited contacts
+Dynamic segments
+Email validation
+Unsubscribe handling
+Inbound email
+Automation
+Event-triggered workflows
+Delays and conditions
+Webhook steps
+Segment entry triggers
+Building
+Visual and HTML editor
+REST API
+MCP server for agents
+Open source, self-hostable
+Self-hostable
+Run it on your own infrastructure
+The same code under AGPL-3.0, on your own servers. You pay for the server and for Amazon SES.
+Frequently asked questions
+Every email Plunk sends, whether it is transactional, part of a campaign or sent by a workflow, and every email you receive. An email with attachments counts as two. Emails that fail or are cancelled before sending are not billed.
+No. You can store as many contacts as you like on either plan, and you pay only for email.
+No. On the paid plan you pay €0.001 for each email and nothing else.
+Yes. Set a monthly limit for transactional, campaign and workflow email in your project settings, and a separate cap for inbound email.
+It includes 1,000 emails a month, and each email carries a small Plunk badge. The features are the same.
+Start sending in 5 minutes.
+Start free. No credit card required.
+Start for free Self-host for free
+A Acme
+to ana@example.com
+Just now
+Welcome to Acme
+Hi Ana, thanks for signing up.
+Here are three things to try in your first week.
+Open your dashboard
+Domain
+acme.com
+Verified
+This email
+€0.001

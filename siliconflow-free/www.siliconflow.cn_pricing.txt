@@ -96,6 +96,10 @@ Kimi-K2.6 (Pro) Pro/moonshotai/Kimi-K2.6
 ¥ 27.00
 ¥ 1.10
 腾讯混元
+Hy4.1-flash tencent/Hy4.1-flash
+¥ 0.50
+¥ 2.00
+¥ 0.02
 Hunyuan-MT-7B tencent/Hunyuan-MT-7B
 免费
 免费

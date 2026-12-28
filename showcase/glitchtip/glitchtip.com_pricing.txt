@@ -1,0 +1,55 @@
+Pricing | GlitchTip
+Pricing Blog Documentation Docs Support
+Login Register
+Pricing
+Simple per-event pricing. Start free, upgrade when you need more.
+Hosted version
+Sign up at app.glitchtip.com
+Self-hosted version
+Run on your own server
+Hobby & Trial
+Explore features or build side projects
+check_circle Up to 1,000 events/mo
+check_circle Error tracking
+check_circle 30 days of event retention
+check_circle Ideal for testing before upgrading
+Free ($0)
+Get started
+Small
+For small teams
+Everything from Hobby & Trial +
+check_circle Up to 100k events/mo
+check_circle 90 days of event retention
+check_circle Unlimited projects
+check_circle Unlimited team members
+check_circle Support access
+$15 / month
+Get started
+Medium
+For growing businesses
+Everything from Small +
+check_circle Up to 500k events/mo
+check_circle Priority email & live chat support
+$50 / month
+Get started
+Large
+For large scaling organizations
+Everything from Medium +
+check_circle Up to 3 million events/mo
+check_circle Development support & prioritization
+check_circle Business Associate Agreement (BAA) available upon request
+$250 / month
+Get started
+medical_information US Healthcare: HIPAA-compliant hosting available Add on to Large plans
+Learn More passport EU Hosting: Data sovereignty in Germany All plans available on our EU instance
+Learn More
+Questions & answers about hosted pricing
+What is an event? Almost everything GlitchTip records counts toward your monthly events. Each error and each performance transaction counts as one event. Uptime checks and logs are lighter: ten of either count as one event. Release and debug file uploads count as one event per megabyte. Your plan sets how many events your organization can use each month.
+Is there a free trial? Our Free plan is free forever with up to 1,000 events per month. You can upgrade to a paid plan at any time.
+What happens when I exceed my event limit? We throttle: once your limit is full we start dropping about 10% of events, then more as usage climbs, blocking fully at twice your limit. We email your organization's billing contact when throttling starts. To keep collecting every event, move to a bigger plan.
+Can I change plans at any time? Yes. On the Free plan, you can upgrade to a paid plan yourself at any time. If you're already on a paid plan, contact us at support@glitchtip.com and we'll change it for you.
+Do you offer annual billing? Yes. Every plan above has a Monthly/Annual toggle, and annual plans are discounted. For invoicing or contract arrangements, contact us at support@glitchtip.com .
+Can I choose where my data is hosted? Yes, we offer hosting in both the US and EU (Germany). All plans are available on our EU instance for data sovereignty requirements.
+Do you offer discounts for non-profits or open source projects? Yes, we offer discounted plans for non-profits and open source projects starting at $5 per month. Contact us at support@glitchtip.com .
+What payment methods do you accept? We accept all major credit cards through our payment processor. For annual plans, invoicing, or contract-based arrangements, contact us at support@glitchtip.com .
+What's the difference between the Medium and Large plans? In addition to increased event limits, the Large plan includes development support & prioritization, as well as a Business Associate Agreement (BAA) available upon request, while Medium plan support includes only priority email & live chat support.

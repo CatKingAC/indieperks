@@ -1,0 +1,56 @@
+Open Source Error Tracking | GlitchTip
+Pricing Blog Documentation Docs Support
+Login Register
+Simple, open source error tracking
+Collect every error from your project in real time, organize them to make them useful, and receive alerts when and where you want...without breaking the budget.
+Try GlitchTip for free
+Have some bugs in your code?
+GlitchTip makes monitoring software easy. Track errors, monitor performance, and check site uptime all in one place. Our app is compatible with Sentry client SDKs, but easier to run.
+It's also open source, so you can view, modify, and use the code as you see fit. Run it on your server , or let us host it for you. All you need to do is register with your email and password. Then, select the subscription that works best for you.
+GlitchTip is the right choice if you value simplicity, affordability, and the freedom provided by open source.
+Feature
+Error Tracking
+Report your website or application's exceptions, log messages, Content Security Policy violations, and more to one place to triage and resolve. GlitchTip works with Sentry's open source client SDKs to receive error data from your application.
+Pricing
+Hosted version
+Sign up at app.glitchtip.com
+Self-hosted version
+Run on your own server
+Hobby & Trial
+Explore features or build side projects
+check_circle Up to 1,000 events/mo
+check_circle Error tracking
+check_circle 30 days of event retention
+check_circle Ideal for testing before upgrading
+Free ($0)
+Get started
+Small
+For small teams
+Everything from Hobby & Trial +
+check_circle Up to 100k events/mo
+check_circle 90 days of event retention
+check_circle Unlimited projects
+check_circle Unlimited team members
+check_circle Support access
+$15 / month
+Get started
+Medium
+For growing businesses
+Everything from Small +
+check_circle Up to 500k events/mo
+check_circle Priority email & live chat support
+$50 / month
+Get started
+Large
+For large scaling organizations
+Everything from Medium +
+check_circle Up to 3 million events/mo
+check_circle Development support & prioritization
+check_circle Business Associate Agreement (BAA) available upon request
+$250 / month
+Get started
+Stay up-to-date on our latest features and releases
+Product updates and release notes, straight to your inbox. No spam, unsubscribe anytime.
+Who’s making this?
+GlitchTip was created by Burke Software and Consulting, a small team of software developers doing consulting work and supporting open source software development. We also created Passit .
+GlitchTip is open source, which means that you can be making it too! If you’re interested in doing so, visit our GitLab page for more information, or start a live chat on this page.

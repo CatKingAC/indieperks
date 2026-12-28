@@ -1,0 +1,149 @@
+The simplest way to create forms
+Say goodbye to boring forms and surveys. Meet Tally — the free, intuitive form builder you’ve been looking for.
+No signup required
+Powering 2,500,000+ teams at the world’s best companies
+A form builder like no other
+Tally makes it simple for anyone to build free online forms. No need to code — just type like you would in a doc, or create forms with AI.
+Unlimited forms and submissions for free
+Paywalls getting in the way? Not anymore. Tally gives you unlimited forms and submissions, completely free, as long as you stay within our fair usage guidelines .
+Just start typing
+Tally is an online form builder that works like a text document. Type and insert blocks, just as in Notion. Or ask Tally AI , Claude , ChatGPT or any other AI assistant to build your form.
+Privacy-friendly form builder
+Your data privacy and security are our top priorities. We are GDPR compliant and treat your data with care and confidentiality.
+“Loving Tally! Not sure why I only started using it now, so good!” Ben Lang
+Building SpaceXAI, previously at Notion
+Simple but powerful
+Advanced features packed in a simple form builder. It couldn’t be easier to create forms that convert.
+Build any form in seconds
+Easily create online forms using our wide range of free input blocks. Collect contact info, files, signatures, payments, and much more. Build everything from surveys to quizzes to lead generation forms, or describe what you need and let Tally AI build it.
+Contact info. Collect names, addresses, phone numbers, verified emails & links.
+Accept payments . Sell products and tickets with Stripe, with no extra fees on top.
+Signatures . Collect e-signatures and download a branded PDF.
+Ratings & scales. Collect opinions with ratings, rankings, linear scales, matrix, NPS and CSAT questions.
+File uploads . Collect images, PDFs, video and audio files.
+Date & Time. Allow respondents to easily select date and time.
+Craft intelligent forms
+Our smart features make it easy to turn your forms into a tailored experience for every respondent.
+Conditional logic
+Build dynamic forms that adapt to every answer. Show or hide questions and pages, jump to any page, and combine conditions with AND/OR. Or just describe the logic, and Tally AI sets it up.
+Calculations
+Use variables to create dynamic content and calculate values, scores, and prices with formulas. Or ask Tally AI to do it for you.
+Hidden fields
+Pass data to your form with URL parameters. Pre-fill answers, track UTM parameters or personalize the form with data you already have.
+tally.so/r/3qDpEY? name=Lucy
+Answer piping . Mention answers from questions to personalize your form.
+Email notifications . Send tailored emails to yourself and respondents.
+Redirect on completion . Send respondents to any web page after they submit.
+Randomize answers. Avoid biased data by showing answer options in a random order.
+Partial submissions . Capture unfinished form submissions.
+reCAPTCHA . Protect your forms from spam and bots, or restrict access with a password.
+“Tally is my go-to platform to collect customer info and emails with custom designed forms.” Oliur
+Designer, Creator, YouTuber
+Make forms uniquely yours
+Easily customize the design and layout to fit any form to your brand.
+Customize your form
+Start from a theme or design your own. Pick colors and fonts, add your logo and cover image, and fine-tune everything from page width, inputs and buttons down to corner radius and spacing.
+AI brand styling . Let Tally AI match your brand from your website or a screenshot.
+Custom CSS . Inject custom CSS to fully control your form design.
+Column layout . Display content side-by-side using columns.
+Multi-page forms . Create a single-page or multi-page form.
+Embed online content . Embed YouTube, Calendly, Maps, and more.
+Multilingual forms . Let respondents fill out your form in their own language.
+Share with your audience
+Tailor how you share and display forms to connect with your audience across platforms.
+Embed
+Embed your forms in your website, landing page or Notion . Whether you use Webflow , Framer , Canva , WordPress or an AI builder like Lovable , it takes a copy-paste or a single prompt.
+Popup
+Create an eye-catching popup form for your website in seconds.
+Tally links
+Share your unique Tally form link with anyone, and customize link previews.
+tally.so/r/VLkvxj
+Open in new tab
+Custom domains
+Host forms on your own (sub)domain and send emails from your own domain.
+forms.acme.com/feedback
+Analyze your data
+Visualize answers, track visits and spot where respondents drop off, all from the Insights tab.
+Form performance insights
+Understand how your forms perform, analyze form submissions, and improve your response rates with form insights .
+Answer insights. See every answer as a chart, with automatic NPS and CSAT scores.
+Visit insights. Track visits, traffic sources and devices for every form.
+Drop-off analytics. See which question makes people leave, and fix it.
+Connect your favorite tools
+Save time using popular integrations to sync your form submissions and build forms from your AI assistant.
+ChatGPT . Build forms and analyze results in ChatGPT .
+Claude . Build forms and analyze results in Claude .
+MCP server . Connect Codex, Cursor, Grok or any other MCP client .
+Tally API . Create forms and sync submissions from your code .
+Google Sheets . Send submissions to a sheet .
+Notion . Send submissions to Notion .
+Airtable . Send submissions to Airtable .
+Webhooks . Send events for new submissions to HTTP endpoints .
+Slack . Send Slack messages for new submissions .
+Discord . Send Discord messages for new submissions .
+Zapier . Send submissions to your favorite tools .
+Make . Send submissions to your favorite tools .
+n8n . Send submissions to your favorite tools .
+Google Analytics . Analyze traffic sources, visitor behavior and time spent .
+Meta Pixel . Measure and optimize your ad campaigns .
+Linear . Create issues in Linear for new submissions .
+Attio . Create records in Attio for new submissions .
+Coda . Send submissions to Coda .
+Pipedream . Send submissions to your favorite tools .
+And many more. Integrate with thousands of tools using Zapier, Make or n8n.
+“Can attest that Tally >>> Typeform hands down” Steven Tey
+Founder Dub.co, previously at Vercel
+Designed for you
+Start from scratch or explore templates created by our community.
+Creators
+· Order & payment form
+· Contact form
+· Quote request form
+Product
+· Feedback form
+· Product-market fit survey
+· Waitlist form
+Marketing
+· Lead generation form
+· Event registration form
+· Customer satisfaction survey
+HR
+· Employee engagement survey
+· Job application form
+· Time off request form
+Office
+· Suggestion box
+· Incident report form
+· Expense reimbursement form
+Personal
+· Personality quiz
+· RSVP form
+· Trivia quiz
+“While most tools out there are pretty clunky, Tally is an absolute joy to use. We use them for all our form needs at Ghost.” John O’Nolan
+Founder of Ghost
+Build stunning forms for free
+It’s as simple as one-two-three, and guess what? You don’t even need an account to try it out!
+“We extensively tested more than 20 form builders, and Tally just stood out from the crowd instantly. No complexity, it’s straight to the point, clean and neat. Now we just use Tally by default.” Pierre Lombard
+Previously VP CX, Make
+Questions & answers
+Is Tally really free?
+Yes! Born out of frustration with expensive form builders, Tally offers unlimited forms and submissions for free within our fair use guidelines . Advanced features like conditional logic , signatures , calculations , integrations , and many more — all for free and without limits.
+How can it be free? Tally is an independent and bootstrapped company, funded by our customers instead of investors. Teams who need more upgrade to Pro or Business , and that keeps the core free for everyone.
+Can I make surveys and quizzes with Tally?
+Yes, for free and with unlimited responses. Build surveys with ratings, NPS, matrix and ranking questions, and follow up with conditional logic. For quizzes, use calculations to score answers, show a score or a personality result at the end, and email results to respondents — for both knowledge quizzes and personality quizzes .
+Is Tally an AI form builder?
+Yes, Tally offers a built-in AI assistant and an MCP server. Describe the form you need and Tally AI builds it in seconds, right inside the builder, with questions, logic, calculations and styling included. Tally AI is free for all Tally users, but optional. Prefer to build it yourself? Just start typing, like in a doc.
+Rather work from your own AI assistant? Connect Claude , ChatGPT , or any other MCP client, and build, edit and analyze your forms in plain language. See how Tally stacks up in our guide to the best AI form builders .
+How does Tally compare to other form builders?
+Most form builders limit submissions or lock advanced features behind paid plans. Tally gives you an intuitive interface, with unlimited forms and submissions, conditional logic, calculations and signatures, for free, in an editor that works like a doc. See how Tally compares to Typeform , Jotform , Google Forms , Notion Forms , SurveyMonkey , Microsoft Forms , and others in our comparison guides .
+Is Tally safe and GDPR compliant?
+Yes, Tally takes security seriously. As a Belgium-based (EU) company, we fully comply with GDPR requirements and store all form data in Europe. Your data is encrypted both in transit and at rest, and we provide you complete control over the information you collect. For enterprise needs, Tally Business adds controls like submission data retention .
+Who’s behind Tally?
+Tally is built by a small independent team of 10 based in Europe, founded by Marie Martens and Filip Minev . We build in public and shape Tally with your feedback on our public roadmap — many features you see here started as user requests.
+How can I get started?
+Right away, no signup needed. Pick the way that suits you:
+Start typing in a blank form , just like a doc
+Describe your form and let Tally AI build it
+Import forms in one click , or ask Tally AI to rebuild them from a screenshot.
+Pick a template from our free form templates
+Developers can also use the Tally API

@@ -1,0 +1,337 @@
+New Ask Hyperping, the AI that investigates Show uptime.
+Catch downtime.
+Monitoring, status pages and on-call in one simple platform.
+Get started Sign up with Google
+20 monitors free. No credit card required.
+Trusted by teams that put uptime first.
+Read customer stories
+We’re on watch
+Checks run today
+0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 , 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 , 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 28,480,000
+Active monitors
+0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 , 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 19,600
+Outages caught today
+0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 , 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 6,100
+Alerts sent today
+0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 , 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 24,400
+Heartbeats received today
+0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 , 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 160,000
+Live status pages
+0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 , 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 1,700
+Checks run today
+0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 , 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 , 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 28,480,000
+Active monitors
+0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 , 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 19,600
+Outages caught today
+0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 , 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 6,100
+Alerts sent today
+0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 , 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 24,400
+Heartbeats received today
+0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 , 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 160,000
+Live status pages
+0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 , 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 1,700
+All systems operational 99.99%
+Uptime monitoring
+Catch downtime the moment it happens, from multiple regions, before your customers notice.
+CPU
+Memory
+Disk
+Server monitoring
+A lightweight agent tracks CPU, memory and disk, so you spot trouble before it turns into downtime.
+1 import { test, expect } from '@playwright/test' ; 2 3 test ( 'Checkout is ready' , async ( { page } ) => { 4 await page.goto ( 'https://shop.example.com' ) ; 5 await page.getByText ( 'Add to cart' ) .click () ; 6 await page.getByText ( 'Checkout' ) .click () ; 7 8 const checkout = page.getByRole ( 'heading' , { 9 name: 'Checkout' , exact: true 10 } ) ; 11 await expect ( checkout ) .toBeVisible () ; 12 } ) ;
+Browser checks / E2E
+Playwright tests that catch broken sign-ins and checkouts before your customers do.
+DB backup Every hour
+Data sync Every 5 min
+Daily report Daily at 09:00
+Hyperping
+Cron job monitoring
+Get alerted when a backup or scheduled job silently fails to run, not days later.
+api.acme.com is down. HTTP 503 from Paris, confirmed from Frankfurt and N. Virginia. 9:42 AM
+Incident published on status.acme.com. 1,240 subscribers notified by email. 9:43 AM
+api.acme.com is back up. Downtime 4 min 12 s, incident resolved automatically. 9:46 AM
+View incident
+Notification channels
+Alerts reach the right person on Slack , Teams , SMS or a phone call , whichever wakes them up.
+https:// acme.com Certificate valid 64d Expiring soon 7d
+SSL monitoring
+Keep certificates in check. Get alerted before they expire, so your customers always connect securely.
+On call now Joel Kai
+Mon Tue Wed Thu Fri Sat Sun
+Joel Alex Sam
+Kai Nina Kai
+On-call calendar
+Plan rotations, share the load, and see who’s on call. Every incident reaches the right person, at the right time.
+Get updates
+All systems operational
+Contra landing page
+Discover independents page
+Profile page
+Custom profiles
+Get updates
+All Systems Operational
+API 100.00%
+Payments 100.00%
+Dashboard 100.00%
+Website 100.00%
+Keep customers informed
+Share live uptime, incidents and maintenance updates on a status page that feels like your brand.
+Acme status Private status page
+Sign in to view status Continue with SAML SSO
+Continue with Google
+Continue with Entra ID
+or use email
+you@acme.com
+Email me a sign-in code
+Private status pages
+Keep internal updates private. Sign in with your team’s SSO or an email code.
+See how Alma gets alerted before Datadog with Hyperping
+Time to first alert
+<60s
+Merchants relying on Alma
+25K+
+Read the story
+Alma at Paris Retail Week Photo: Alma
+How Higgsfield keeps AI video generation flowing for 25M creators with Hyperping
+Mean time to acknowledge
+<2 min
+Videos generated
+300M
+Explore Higgsfield
+Inside Higgsfield · Cinema Studio Photo: Higgsfield
+How Havas keeps client sites online in 100+ countries with Hyperping
+Sites and campaigns monitored
+400+
+Uptime tracked across brands
+99.98%
+Explore Havas
+Havas Café · Cannes, 2026 © Stephane Sby Balmy / Havas
+How EF keeps enrollment and student portals reachable worldwide with Hyperping
+Portals and sites monitored
+60+
+Countries and regions served
+100+
+Explore EF
+Inside an EF school Photo: EF Education First
+How a Proofpoint team keeps its services online, with Hyperping on watch
+Customers protected by Proofpoint
+3.4M
+Fortune 100 companies using Proofpoint
+80+
+Explore Proofpoint
+Proofpoint office · Toronto Photo: Raysonho, CC0
+monitoring locations worldwide
+30s
+between checks, down to 10s
+99.99%
+uptime for the Hyperping platform
+SSO/SAML
+single sign-on for your team
+SLA
+service-level agreement
+Audit logs
+a record of your team's activity
+GDPR
+Compliant
+EU hosting in Frankfurt, DPA included
+SOC 2
+In progress
+SOC 2 Type II cloud infrastructure
+ISO 27001
+In progress
+ISO 27001 EU data centers
+Verified alerts. Where your team works.
+Every alert is double-checked from at least two other locations before it reaches the tools your team already uses.
+Explore all integrations →
+Slack
+Microsoft Teams
+Google Chat
+PagerDuty
+Opsgenie
+Jira Service Management
+Discord
+Telegram
+Mobile app
+Email
+SMS
+Phone call
+Webhooks
+Procurement Prepare a tender or vendor review Migration Plan the switch from your current tools Partners Plan a deployment for a client
+status.pitch.com
+Pitch Open
+A dark, branded page listing seven services, all operational.
+status.slite.com
+Slite Open
+90-day uptime and response times for every service.
+status.beatport.com
+Beatport Open
+Live uptime for the store, the API and Baseware.
+status.cleanshot.com
+CleanShot X Open
+Cloud, licensing and thumbnails APIs with a 90-day history.
+status.omr.com
+OMR Open
+OMR.com, the ticket shop and the reviews platform, side by side.
+status.rewardful.com
+Rewardful Open
+Website, application, API and tracking script, grouped.
+status.runn.io
+Runn Open
+EU and US servers in separate groups, each with uptime and response times.
+status.devexpress.com
+DevExpress Open
+Every customer-facing service, from the NuGet server to the downloads CDN.
+status.refiner.io
+Refiner Open
+Website, API, app and JavaScript client with 90-day uptime bars.
+status.eversports.com
+Eversports Open
+Applications, APIs and websites in three groups, each with 90-day uptime.
+status.import.io
+Import.io Open
+Frontend and backend groups, with response time charts per API.
+status.screeb.app
+Screeb Open
+Frontend and backend services with uptime bars in the brand's purple.
+status.helpdocs.io
+HelpDocs Open
+Seven services, from the API to the realtime search, on a light page.
+status.oviva.com
+Oviva Open
+Login, coaching suite, learning portal and CRMs per country, all listed.
+status.archireport.com
+Archireport Open
+Servers in Europe, North America and Oceania, each with a response time chart.
+status.insites.com
+Insites Open
+Core platform, SEOpal and lead signals, with a welcome note and pink bars.
+status.storekit.com
+storekit Open
+API, storefront, dashboard, print server and webhooks under a big green check.
+status.placid.app
+Placid Open
+App and API with 90-day uptime and a response time chart, kept minimal.
+status.vivenu.com
+vivenu Open
+Core API, dashboard, payments and ticket delivery, each with 90-day uptime.
+Guillermo Rauch CEO, Vercel
+@hyperping is really amazing
+Fabrice Gregoire Site Reliability Engineer, Alma
+Hyperping’s reputation in our company is that it’s more reactive than Datadog. We usually get notifications from Hyperping before Datadog.
+Pierre Renaudin CTO, Slite
+We picked Hyperping to bring a high quality incidents and status reporting dashboard to our users.
+Moritz Dausinger CEO & Founder, Refiner
+We have the real-time alerts from Hyperping telling us if the app is down. These are sometimes arriving even before AWS notices or notifies us.
+Gary Gaspar CEO & Founder, Marker.io
+We couldn’t imagine running our SaaS business without Hyperping now.
+Jakob Bo Storjohann CEO, Ideanote
+Hyperping nails all aspects: from smooth setup to peace of mind and attentive customer service.
+Ask Hyperping ⌘J
+Why did checkout fail last night?
+Read 3 monitors, 46 checks, 1 server and 1 incident
+Checkout API returned 502 from 02:14 to 02:31 UTC, from every region. DNS and the certificate stayed healthy, so the failure was at the origin.
+Memory on api-2 peaked at 97% just before the first failed check, and recovered when the process restarted at 02:30.
+Checkout API
+api-2
+Incident #128
+Ask about your monitors, incidents or on-call…
+Ask Hyperping
+Ask why. Get the evidence.
+Ask what broke, which region it hit, who was on call or what last month’s uptime was. Every answer names the monitors, checks and incidents it comes from, one click away.
+Try it free for 14 days
+Investigate
+Paged at 3 a.m.? It already looked.
+Turn on automatic investigations and Hyperping starts digging as soon as someone is paged: what failed, where, since when, and what changed around it. The findings land on the incident and in the Slack thread.
+Dashboard and Slack
+Ask where you already are.
+Press ⌘J in the dashboard or type /hp ask in Slack. Only you see the answer until you share it with the channel. It reads, it never changes your setup: a new monitor comes back as a draft for you to create.
+Your own key
+Try it on ours. Run it on yours.
+Every paid plan and trial includes monthly questions and investigations on our AI: 10 and 3 on trial, 30 and 5 on Essentials, 150 and 25 on Pro, and 500 and 75 on Business. Connect your own OpenAI, Anthropic, Gemini or OpenRouter key and both become unlimited.
+MCP server 70 tools · OAuth
+Prefer Claude, Cursor or Codex? Connect Hyperping with OAuth or an API key to query and manage your monitors, incidents and status pages across 70 tools.
+Explore MCP server Included on paid plans and trials. Not available on EU-only accounts, whose data never goes to an AI provider.
+curl -X POST \
+https://api.hyperping.io/v1/monitors \
+-H "Authorization: Bearer $API_KEY" \
+-H "Content-Type: application/json" \
+-d '{
+"name" : "Production API" ,
+"url" : "https://api.example.com" ,
+"check_frequency" : 60
+}'
+REST API
+A few lines. Full control.
+Create monitors, manage incidents, and update status pages from your own tools. Automate the work that keeps you online.
+Explore the API
+# Monitoring, versioned with your infrastructure
+resource "hyperping_monitor" "api" {
+name = "Production API"
+url = "https://api.example.com"
+protocol = "http"
+check_frequency = 60
+Terraform Community provider
+Your monitoring, as code.
+Define monitors alongside your infrastructure with the Develeap provider. Review every change in a pull request.
+Explore the provider
+# OAuth in Claude Code or Codex (US)
+claude mcp add --transport http hyperping \
+https://api.hyperping.io/v1/mcp
+codex mcp add hyperping \
+--url https://api.hyperping.io/v1/mcp
+# EU accounts: https://api.eu.hyperping.io/v1/mcp
+# Verify access with get_status_summary
+MCP Model Context Protocol
+Your AI, in the loop.
+Connect Claude, Claude Code, Cursor or Codex with OAuth (or an API key) for 70 read and write tools. Investigate outages, search logs, check who’s on call, and manage monitors or status pages from a prompt.
+Explore MCP
+USD · Monthly billing for every plan
+The tool mix
+Three subscriptions to keep it all running.
+Example stack
+Pingdom 100 uptime + 20 advanced checks
+$149 /mo
+Statuspage Public Startup + private Growth
+$348 /mo
+PagerDuty Professional · 10 users × $25
+$250 /mo
+Combined cost $747 /month
+$8,964 over 12 months
+Everything connected, from the first check.
+Business
+1,000 monitors
+10 status pages
+20 team members
+On-call & escalations
+20-second checks
+Priority support
+One platform. One subscription. $299 /month
+$3,588 over 12 months
+60% less Save $5,376 a year with this mix.
+Explore pricing
+Pricing sources & assumptions Reviewed September 16, 2026 . All amounts are USD; local currency prices may differ.
+Pingdom Synthetic Monitoring : $149/month for 100 uptime checks, 20 advanced checks and 350 SMS credits. USD rate from our August 17, 2026 review ; the live calculator served EUR during this check, so the USD rate was not independently reverified today.
+Statuspage : one public Startup page ($99/month, 1,000 subscribers, 10 team members) and one private Growth page ($249/month, 300 authenticated subscribers, 15 team members).
+PagerDuty Professional : $25/user/month on monthly billing, for 10 users. Its $21 rate requires annual billing.
+Hyperping Business : $299/month on monthly billing. The advertised $249/month is a rounded annual equivalent of $2,990/year and is not used in this comparison.
+This is one example of a three-tool stack, not the cheapest possible setup or a feature-for-feature match. Pingdom and PagerDuty also include status-page features; a separate Statuspage subscription may not be needed by every team. Usage charges and paid connectors are not included. Annual totals are 12 monthly payments, not annual subscription quotes.
+What is Hyperping?
+Hyperping is an uptime monitoring and status page platform that helps teams detect downtime before their customers do. It combines multi-region website and API monitoring from 18 locations, branded status pages and on-call scheduling with escalation policies in one tool. Endpoints are checked every 30 seconds, false positives are eliminated with auto-retry verification, and alerts reach your team via Slack, SMS, phone call, PagerDuty or email.
+How much does Hyperping cost?
+You can start with 20 monitors, one team member and one basic status page for free, no credit card required. Paid plans start at $29/month on monthly billing and include on-call scheduling. Each plan has its own monitoring, status-page and seat limits; extra seats and optional add-ons are billed separately. See pricing for the full breakdown.
+How is Hyperping different from Better Stack, UptimeRobot or Pingdom?
+Hyperping replaces a stack of separate tools (Pingdom + Statuspage + PagerDuty) with one platform: 30-second check intervals, zero false positives through multi-location auto-retry verification, built-in branded status pages with custom domains and plans with included team seats. Compare them in detail: Hyperping vs UptimeRobot , Hyperping vs Pingdom and Hyperping vs Better Stack .
+Who is Hyperping best for?
+Hyperping is built for CTOs, VPs of Engineering and DevOps teams at B2B SaaS companies who need reliable monitoring and transparent customer communication. It is also used by agencies managing client sites, hosting providers proving reliability, universities communicating IT incidents, and enterprise teams who need SSO, GDPR compliance and audit logs.
+What does a good status page look like?
+A good status page is public, branded and on your own domain, lists every service your customers depend on, shows 90-day uptime and response time history, and posts incident updates in real time. See live status page examples from Pitch, Slite, Beatport, CleanShot X and other teams, all hosted on Hyperping status pages .
+How do I get started with Hyperping?
+Sign up for free, add your first website or API endpoint, and monitoring starts within minutes. You can publish a branded status page in seconds, connect alert channels (Slack, SMS, email, phone) and create on-call schedules with escalation policies. Most teams are fully set up in under 5 minutes; the documentation covers every step.
+What types of monitoring does Hyperping support?
+HTTP/HTTPS and API monitoring, SSL certificate monitoring , cron job and heartbeat monitoring , Playwright-based synthetic browser checks , TCP port, ICMP ping, DNS and keyword content monitoring. Every check type runs from multiple regions with auto-retry verification.
+Does Hyperping have AI features?
+Yes. Ask Hyperping answers questions about your monitors, incidents, servers and on-call in the dashboard and in Slack, and can investigate an incident on its own as soon as someone is paged. It is included on paid plans and trials: 10 questions and 3 investigations on trial, 30 and 5 on Essentials, 150 and 25 on Pro, and 500 and 75 on Business each month, or unlimited with your own OpenAI, Anthropic, Gemini or OpenRouter key. It is not available on EU-only accounts. Your own AI tools can also work with Hyperping through the MCP server .
+Does Hyperping integrate with my existing tools?
+Yes. Alerts go to Slack, Microsoft Teams, PagerDuty, Opsgenie, Discord, Telegram, email, SMS, phone calls and webhooks, and Hyperping can also replace them on its own: see Hyperping vs PagerDuty and Hyperping vs Opsgenie . Monitoring can be managed as code with the REST API , Terraform and an MCP server for AI assistants.
+Stay ahead of downtime.
+Talk to sales Start monitoring
