@@ -62,8 +62,10 @@ const tag = (text, active) => h('div', {
  * @param {string} [o.sub]    one or two lines under the headline
  * @param {string[]} [o.tags] mono chips at the bottom; the first one is highlighted
  * @param {string} [o.lang]   'en' or 'zh'
+ * @param {boolean} [o.tile]  show the title's first letter in a square next to it (showcase products)
+ * @param {[string, string]} [o.perk] highlighted box under the sub line: [label, text], e.g. ['free plan', '…']
  */
-export async function renderOg({ kicker = '', title, sub = '', tags = [], lang = 'en' }) {
+export async function renderOg({ kicker = '', title, sub = '', tags = [], lang = 'en', tile = false, perk = null }) {
   const cjk = lang === 'zh';
   const len = [...title].reduce((n, ch) => n + (ch.codePointAt(0) > 0x2e80 ? 2 : 1), 0);
   const size = len <= 22 ? 76 : len <= 36 ? 66 : len <= 52 ? 56 : 48;
@@ -79,12 +81,17 @@ export async function renderOg({ kicker = '', title, sub = '', tags = [], lang =
         { type: 'img', props: { src: MARK, width: 60, height: 60 } },
         h('div', { display: 'flex', fontFamily: 'Mono', fontSize: 34, fontWeight: 700 }, 'indie', h('span', { color: C.accent }, 'perks'))),
       kicker ? h('div', { display: 'flex', fontFamily: 'Mono', fontSize: 26, color: C.accent2 }, kicker) : null),
-    h('div', { display: 'flex', width: 1040, height: 394, flexDirection: 'column', justifyContent: 'center', gap: 22 },
-      h('div', { display: 'flex', width: 1040, fontSize: size, fontWeight: 700, lineHeight: 1.12, letterSpacing: cjk ? 0 : -1.5 }, title),
-      sub ? h('div', { display: 'flex', width: 1040, fontSize: 30, lineHeight: 1.45, color: C.muted, maxHeight: 88, overflow: 'hidden' }, sub) : null),
+    h('div', { display: 'flex', width: 1040, height: 394, flexDirection: 'column', justifyContent: 'center', gap: perk ? 18 : 22 },
+      h('div', { display: 'flex', width: 1040, alignItems: 'center', gap: 26 },
+        tile ? h('div', { display: 'flex', flexShrink: 0, width: 84, height: 84, borderRadius: 20, alignItems: 'center', justifyContent: 'center', border: `2px solid ${C.accent}66`, background: C.bg2, color: C.accent, fontSize: 48, fontWeight: 700 }, [...title][0].toUpperCase()) : null,
+        h('div', { display: 'flex', width: tile ? 930 : 1040, fontSize: size, fontWeight: 700, lineHeight: 1.12, letterSpacing: cjk ? 0 : -1.5 }, title)),
+      sub ? h('div', { display: 'block', width: 1040, fontSize: 30, lineHeight: 1.45, color: C.muted, lineClamp: 2 }, sub) : null,
+      perk ? h('div', { display: 'flex', width: 1040, boxSizing: 'border-box', alignItems: 'flex-start', gap: 20, padding: '16px 22px', borderRadius: 14, border: `1px solid ${C.accent}55`, background: C.bg2 },
+        h('div', { display: 'flex', flexShrink: 0, fontFamily: cjk ? 'Noto' : 'Mono', fontSize: 22, fontWeight: 700, lineHeight: 1.5, color: C.accent }, perk[0]),
+        h('div', { display: 'block', flexGrow: 1, flexBasis: 0, fontSize: 24, lineHeight: 1.4, lineClamp: 2 }, perk[1])) : null),
     h('div', { display: 'flex', width: 1040, alignItems: 'center', justifyContent: 'space-between' },
       h('div', { display: 'flex', gap: 14 }, tags.slice(0, 3).map((t, i) => tag(t, i === 0))),
       h('div', { display: 'flex', fontFamily: 'Mono', fontSize: 26, color: C.accent2 }, 'indieperks.dev')));
-  const svg = await satori(tree, { width: 1200, height: 630, fonts: fontsFor(`${kicker}${title}${sub}${tags.join('')}indieperks.dev`) });
+  const svg = await satori(tree, { width: 1200, height: 630, fonts: fontsFor(`${kicker}${title}${sub}${tags.join('')}${perk ? perk.join('') : ''}${tile ? [...title][0].toUpperCase() : ''}…indieperks.dev`) });
   return new Resvg(svg, { fitTo: { mode: 'width', value: 1200 } }).render().asPng();
 }
