@@ -1733,8 +1733,9 @@ function showcaseProductPage(x, lang) {
   const own = x.maker && MAINTAINERS.includes(x.maker);
   const og = ogImage(`/og/${lang === 'zh' ? 'zh/' : ''}showcase/${x.id}.png`, {
     lang, title: x.name, sub: summary, tile: true, perk: perks[0],
-    kicker: lang === 'zh' ? '#社区作品' : '#showcase',
-    tags: [`#${SHOWCASE_CATEGORIES[x.category][lang]}`, own ? s.own : x.maker ? `${s.by} @${x.maker}` : s.curated],
+    kicker: `${lang === 'zh' ? '#社区作品' : '#showcase'}${x.curated ? ` ${s.curated}` : ''}`,
+    // GitHub handles go up to 39 characters; the bottom row has room for about 20
+    tags: [`#${SHOWCASE_CATEGORIES[x.category][lang]}`, ...(own ? [s.own] : x.maker ? [`${s.by} @${x.maker.length > 20 ? `${x.maker.slice(0, 19)}…` : x.maker}`] : [])],
   });
   const rel = x.editor_pick ? 'noopener' : 'noopener ugc';
   const body = `<p class="crumbs mono"><a href="${p}/showcase/">~/showcase</a> / <b>${esc(x.id)}</b></p>

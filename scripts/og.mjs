@@ -84,7 +84,7 @@ export async function renderOg({ kicker = '', title, sub = '', tags = [], lang =
     h('div', { display: 'flex', width: 1040, height: 394, flexDirection: 'column', justifyContent: 'center', gap: perk ? 18 : 22 },
       h('div', { display: 'flex', width: 1040, alignItems: 'center', gap: 26 },
         tile ? h('div', { display: 'flex', flexShrink: 0, width: 84, height: 84, borderRadius: 20, alignItems: 'center', justifyContent: 'center', border: `2px solid ${C.accent}66`, background: C.bg2, color: C.accent, fontSize: 48, fontWeight: 700 }, [...title][0].toUpperCase()) : null,
-        h('div', { display: 'flex', width: tile ? 930 : 1040, fontSize: size, fontWeight: 700, lineHeight: 1.12, letterSpacing: cjk ? 0 : -1.5 }, title)),
+        h('div', { display: 'flex', width: tile ? 930 : 1040, fontSize: size, fontWeight: 700, lineHeight: 1.12, letterSpacing: cjk ? 0 : -1.5, wordBreak: 'break-word' }, title)),
       sub ? h('div', { display: 'block', width: 1040, fontSize: 30, lineHeight: 1.45, color: C.muted, lineClamp: 2 }, sub) : null,
       perk ? h('div', { display: 'flex', width: 1040, boxSizing: 'border-box', alignItems: 'flex-start', gap: 20, padding: '16px 22px', borderRadius: 14, border: `1px solid ${C.accent}55`, background: C.bg2 },
         h('div', { display: 'flex', flexShrink: 0, fontFamily: cjk ? 'Noto' : 'Mono', fontSize: 22, fontWeight: 700, lineHeight: 1.5, color: C.accent }, perk[0]),
