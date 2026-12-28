@@ -1,0 +1,8 @@
+id: zipline
+name: Zipline
+url: https://zipline.fast
+maker: shmuelhizmi
+category: build
+summary: Hosted Linux runners for GitHub Actions. Change the runs-on label of a job and it runs on a new VM with 2 to 64 vCPU.
+free_plan: 12,000 vCPU-minutes a month, which is 6,000 minutes on the 2 vCPU size. After that $0.001 per vCPU-minute.
+added: 2026-12-28
