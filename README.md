@@ -69,6 +69,7 @@ flowchart LR
 | Job | When | What it does |
 |---|---|---|
 | [**Daily watch**](.github/workflows/watch.yml) | every day | Snapshots each official page into [`snapshots/`](snapshots). When the text changes, an LLM drafts the YAML update **and must quote the exact sentence it relied on**. If the quote can't be found on the page, the draft is thrown away. A pull request is opened either way, and nothing is merged without a human. |
+| [**Showcase check**](.github/workflows/watch.yml) | every day | Part of the daily watch: makes sure each [showcase](https://indieperks.dev/showcase/) product and repo is still there and its public pages still match the entry. |
 | [**Weekly radar**](.github/workflows/radar.yml) | Mondays | Scans Hacker News and the commit history of similar lists for new programs, lists entries that haven't been verified in 60 days, and opens an issue. |
 | [**CI**](.github/workflows/ci.yml) | every PR | Validates every YAML file against the schema and builds the site. |
 
