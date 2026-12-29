@@ -1,0 +1,137 @@
+12,000 vCPU-minutes free every month T he cheapest fast CI.
+5x cheaper than GitHub-hosted runners and 1.5x faster. Billed by the millisecond.
+Opens Claude Code in your terminal
+Hands the change to your coding agent. Nothing runs until you press Enter.
+Opens Claude Code in your terminal
+Quickstart Q
+Same workflow. New runner.
+Change one line in your GitHub Actions workflow to run your jobs on Zipline.
+Read the setup guide S
+1 name: CI
+2 on: push
+3 jobs:
+4 test:
+5 − runs-on: ubuntu-latest
+5 + runs-on: zipline
+6 steps:
+7 - uses: actions/checkout@v4
+8 - run: npm ci
+9 - run: npm test
+Repository Moves Last active Pull request
+acme/api Runs on Zipline 12 min ago Merged
+acme/storefront Runs on Zipline 40 min ago Merged
+acme/payments 2 jobs in 1 file 2 h ago Open #642
+acme/mobile-app 2 jobs in 1 file 1 d ago Open #88
+acme/infra 1 job in 1 file 3 d ago Open #1207
+One pull request per repository.
+Setup finds the jobs that can move and opens one pull request in each repository. Review deploy jobs before you merge.
+Connect GitHub G
+Same jobs, a fifth of the bill.
+We ran the CI of four open-source projects on GitHub-hosted runners and on Zipline with the same commits and jobs.
+4.9x cheaper than GitHub-hosted runners
+Zipline $6.02
+GitHub $29.38
+234 jobs from 14 commits. They also finished 1.54x faster.
+Every run, live and priced.
+J K
+Zipline
+Repositories
+MO Maya Okafor
+Runs All repositories
+Duration by run
+All 11 In progress 1 Failed 2 Passed 8 Cancelled 0 /
+Run Commit Status Repository Branch Duration Cost Started
+Follow the live log
+Every run of every repository in one list. Open one to see its steps on the run's own time and the running step's log.
+Every run, priced
+Rank runs, jobs, repositories or workflows by cost. See spend by day and the month at this pace.
+The machine you know
+Ubuntu 22.04, 24.04 or 26.04 with the apt packages GitHub installs, Docker with buildx and compose, and passwordless sudo.
+CI you and your agent can read.
+When a run fails, one command finds the line that broke it. The Zipline CLI searches a job's log, runs the failed jobs again and waits for the result. Add --json and your coding agent reads the same answer.
+$ zipline runs --failed
+RUN NUMBER STATUS REPOSITORY WORKFLOW BRANCH STARTED 4821 #312 failed api CI fix-retries 4 min ago 4790 #88 failed storefront E2E main 2 h ago
+exit 0 Narrow it with --repo, --workflow or --branch.
+logs <job> --grep Find matching lines in a job log. Add --step to search just one step, or --failed to check the step that broke.
+--json Every command takes it. Read runs as structured data and follow log lines as they arrive. A passing run exits 0, a failed run exits 1.
+connect Check the code in your terminal and approve in the browser. Your agent acts as you, inside the limits your org sets.
+Pay for the milliseconds.
+$0.001 per vCPU-minute, memory and disk included. GitHub rounds every job up to a whole minute. Zipline stops the clock when the job ends.
+12,000 vCPU-minutes free every month, on any size.
+See all pricing R
+1 min 12 s 80% less than GitHub
+for this job
+1 s 1 min 10 min 1 h 6 h
+GitHub-hosted
+Billed 2 min
+$0.0120
+Zipline
+Billed 72.000 s
+$0.0024
+Runner sizes, price per minute runs-on
+vCPU
+Memory
+Disk
+Zipline
+GitHub -hosted
+zipline-2vcpu
+8 GiB
+80 GiB
+$0.002
+$0.006
+zipline-4vcpu
+16 GiB
+80 GiB
+$0.004
+$0.012
+zipline-8vcpu
+32 GiB
+160 GiB
+$0.008
+$0.022
+zipline-16vcpu
+64 GiB
+750 GiB
+$0.016
+$0.042
+zipline-24vcpu
+96 GiB
+750 GiB
+$0.024
+Not offered
+zipline-28vcpu
+112 GiB
+750 GiB
+$0.028
+Not offered
+zipline-32vcpu
+128 GiB
+1,500 GiB
+$0.032
+$0.082
+zipline-48vcpu
+192 GiB
+1,500 GiB
+$0.048
+Not offered
+zipline-64vcpu
+256 GiB
+1,500 GiB
+$0.064
+$0.162
+Pick a size, change one line.
+Set the size with the runs-on label. The first 12,000 vCPU-minutes of every month are free, on any size.
+Start saving F Compare the sizes Z
+Questions
+01 What runs on Zipline? Linux x86-64 jobs. Keep macOS, Windows and Arm jobs on GitHub-hosted runners.
+02 What is on the machine? Ubuntu 22.04, 24.04 or 26.04 with the apt packages GitHub installs, Docker with buildx and compose, and passwordless sudo.
+Add -ubuntu-2204 or -ubuntu-2604 to a size to run 22.04 or 26.04.
+03 Is queued time billed? No. Billing starts when the job reaches its runner and stops when it ends, to the millisecond.
+04 Does the Actions cache work? Yes, and the first 500 GiB are free. An entry nobody reads for 7 days is removed.
+05 How do I switch back? Change runs-on back.
+Change one line.
+Or let your agent change it. The first 12,000 vCPU-minutes of every month are free.
+Opens Claude Code in your terminal
+Hands the change to your coding agent. Nothing runs until you press Enter.
+Opens Claude Code in your terminal
+Start saving F Docs D

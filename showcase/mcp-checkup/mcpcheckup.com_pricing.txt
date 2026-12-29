@@ -57,6 +57,6 @@ Older change history
 Tool list changes from before the last 90 days too, up to the newest 100 per server, and older tool history entries for the first 50 tools by name (for everyone else, only from the last 90 days)
 Billing
 Stripe; manage from your account
-Requires a claimed server — claim first, then upgrade in one click.
+You can buy Indie without a claimed server. Checks every 15 minutes are for the servers you claim and for private addresses of your own (only you see their results). A server you only follow keeps its own schedule, usually every 24 hours.
 Get Indie interval=year · quantity=1
 Billing runs through Stripe. Signing in doesn't charge you — you'll see the actual checkout step before anything is billed.

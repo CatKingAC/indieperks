@@ -4,8 +4,9 @@ description: "All the OVHcloud Startup Program documentation: applying to the pr
 url: https://docs.ovhcloud.com/en/guides/account-and-service-management/startup-program/landing-page-startup-program
 lang: en
 lastUpdated: 2026-11-25
+product: "Account and service management > Startup Program"
 ---
-> For AI agents: the complete documentation index is available at https://docs.ovhcloud.com/en/llms.txt, the full documentation bundle is available at https://docs.ovhcloud.com/en/llms-full.txt.
+> For AI agents: this page belongs to Account and service management > Startup Program. The index of this product is available at https://docs.ovhcloud.com/en/llms/startup-program/llms.txt, its full text at https://docs.ovhcloud.com/en/llms/startup-program/llms-full.txt. The complete documentation index is available at https://docs.ovhcloud.com/en/llms.txt.
 # OVHcloud Startup Program
 ## OVHcloud Startup Program
 The [OVHcloud Startup Program](https://startup.ovhcloud.com/en-gb/) helps startups build and scale their server infrastructure on OVHcloud. Once your application is accepted and your contract signed, you receive free credits valid for 12 months, and our Startup Program Managers support you throughout the program.

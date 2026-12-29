@@ -1,50 +1,53 @@
 {
   "aptabase": {
-    "checked": "2026-12-28"
+    "checked": "2026-12-29"
   },
   "cron-job-org": {
-    "checked": "2026-12-28"
+    "checked": "2026-12-29"
   },
   "glitchtip": {
-    "checked": "2026-12-28"
+    "checked": "2026-12-29"
   },
   "goatcounter": {
-    "checked": "2026-12-28"
+    "checked": "2026-12-29"
   },
   "healthchecks": {
-    "checked": "2026-12-28"
+    "checked": "2026-12-29"
   },
   "hyperping": {
-    "checked": "2026-12-28"
+    "checked": "2026-12-29"
   },
   "keygen": {
-    "checked": "2026-12-28"
+    "checked": "2026-12-29"
   },
   "logsnag": {
-    "checked": "2026-12-28"
+    "checked": "2026-12-29"
   },
   "mcp-checkup": {
-    "checked": "2026-12-28"
+    "checked": "2026-12-29"
   },
   "ntfy": {
-    "checked": "2026-12-28"
+    "checked": "2026-12-29"
   },
   "openstatus": {
-    "checked": "2026-12-28"
+    "checked": "2026-12-29"
   },
   "plunk": {
-    "checked": "2026-12-28"
+    "checked": "2026-12-29"
   },
   "statichost-eu": {
-    "checked": "2026-12-28"
+    "checked": "2026-12-29"
   },
   "tally": {
-    "checked": "2026-12-28"
+    "checked": "2026-12-29"
   },
   "uptime-kuma": {
-    "checked": "2026-12-28"
+    "checked": "2026-12-29"
   },
   "webhook-site": {
-    "checked": "2026-12-28"
+    "checked": "2026-12-29"
+  },
+  "zipline": {
+    "checked": "2026-12-29"
   }
 }
