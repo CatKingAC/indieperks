@@ -147,8 +147,8 @@ Run `npm run validate` before opening the pull request.
   you edit a curated entry you can drop `curated: true`; it then shows as a normal community entry.
 - To share a product, use its own page, `https://indieperks.dev/showcase/<id>/` (`/zh/showcase/<id>/` in Chinese):
   the link preview shows an image with the product's name, made at build time from the YAML file. `/showcase/#<id>`
-  still lands on its card in the list. The showcase page has a
-  "Listed on IndiePerks" badge (`/badge/listed-on-indieperks.svg`) with Markdown and HTML snippets.
+  still lands on its card in the list. The showcase page has a "Listed on IndiePerks" badge
+  (`/badge/listed-on-indieperks.svg`) with Markdown and HTML snippets that link to the product's page.
 
 **Curated entries (maintainers)**: `curated: true`, written only from the maker's public pages (pricing, docs, FAQ),
 with no `editor_pick` (their links stay `rel="ugc"`). Set `maker` only when the handle is certain (the repo lives

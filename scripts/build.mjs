@@ -1674,7 +1674,7 @@ const SHOWCASE = {
     notice: '<b>Community-submitted and curated.</b> These are not perks we verify: descriptions come from the makers or, for #curated entries, from the makers’ public pages, and we do not verify their claims. A bot checks daily that each product is still online and whether its public pages changed. We do not vouch for the products either, except those marked #editor-pick, which a maintainer has used. Products made by the maintainer’s own company are marked #maintainer-made. They are kept separate from the perks lists and data.json.',
     curated: '#curated', curatedTitle: 'Added by the maintainer from the maker’s public pages. The maker can claim, edit or remove it.', anchor: (n) => `Link to ${n} on this page`,
     claimTitle: 'Claim, edit or remove a listing', claim: 'Is your product marked #curated? Open an issue or email <a href="mailto:' + CONTACT + '">' + CONTACT + '</a> and we will add your GitHub handle, so you can edit the entry yourself, or take it down. If the entry already shows your handle, edit its file in <code>data/showcase/</code> with a pull request. <a href="' + CONTRIB + '#claim-edit-or-remove-a-listing">Details →</a>',
-    badgeTitle: 'Badge for your site or README', badgeText: 'Listed here? Link back with this badge. Replace <code>your-id</code> with your entry’s id (the part after # when you click the # next to its name), or leave it out to link the whole page.', badgeMd: 'copy Markdown', badgeHtml: 'copy HTML', copied: 'copied ✓',
+    badgeTitle: 'Badge for your site or README', badgeText: 'Listed here? Link back to your product’s page with this badge. Replace <code>your-id</code> with your entry’s id: click “share →” on your card, and it is the last part of that page’s address.', badgeMd: 'copy Markdown', badgeHtml: 'copy HTML', copied: 'copied ✓',
     free: 'free plan', offer: 'indie offer', pick: '#editor-pick', pickTitle: 'A maintainer has used this tool and vouches for it', own: '#maintainer-made', ownTitle: "Disclosure: this product is made by the IndiePerks maintainer's company", os: 'open source', by: 'by', code: 'code ↗', share: 'share', shareLabel: (n) => `Share page for ${n}`,
     visit: (n) => `Visit ${n} ↗`, all: '← all showcase products', maker: 'maker', source: 'source code', added: 'added', category: 'category', image: 'share image', imageAlt: (n) => `Share image for ${n}`, download: 'download image',
     empty: '// no entries yet. Built something that helps indie developers? Be the first.',
@@ -1690,7 +1690,7 @@ const SHOWCASE = {
     notice: '<b>社区提交和编辑收录。</b>这些不是我们核实的优惠：介绍由作者提供，标 #编辑收录 的条目来自作者的公开页面，我们不核实其中的说法，只是每天由程序检查产品是否还在线、公开页面有没有变化。我们也不为产品背书，标了 #编辑推荐 的除外，那些是维护者用过的。维护者自己公司的产品会标 #维护者自家产品。它们和优惠清单、data.json 分开存放。',
     curated: '#编辑收录', curatedTitle: '由维护者根据作者公开页面收录。作者可以认领、修改或要求移除。', anchor: (n) => `本页 ${n} 的链接`,
     claimTitle: '认领、修改或移除条目', claim: '你的产品标了 #编辑收录？开一个 Issue 或发邮件到 <a href="mailto:' + CONTACT + '">' + CONTACT + '</a>，我们会加上你的 GitHub 账号，之后你可以自己修改条目，也可以要求下架。条目上已经显示你的账号的话，直接开 Pull Request 修改 <code>data/showcase/</code> 下对应的文件。<a href="' + CONTRIB + '#claim-edit-or-remove-a-listing">详细说明（英文）→</a>',
-    badgeTitle: '放在网站或 README 里的徽章', badgeText: '已经收录在这里？可以用这个徽章链接回来。把 <code>your-id</code> 换成你的条目 id（点名字旁边的 # 后，网址里 # 后面那一段），也可以删掉 #your-id，直接链接到整个页面。', badgeMd: '复制 Markdown', badgeHtml: '复制 HTML', copied: '已复制 ✓',
+    badgeTitle: '放在网站或 README 里的徽章', badgeText: '已经收录在这里？可以用这个徽章链接回你的产品页。把 <code>your-id</code> 换成你的条目 id：点卡片上的“分享 →”，打开的网址里最后一段就是。', badgeMd: '复制 Markdown', badgeHtml: '复制 HTML', copied: '已复制 ✓',
     free: '免费档', offer: '独立开发者优惠', pick: '#编辑推荐', pickTitle: '维护者用过并认可这个工具', own: '#维护者自家产品', ownTitle: '声明：这是 IndiePerks 维护者公司的产品', os: '开源', by: '作者', code: '源码 ↗', share: '分享', shareLabel: (n) => `${n} 的分享页`,
     visit: (n) => `访问 ${n} ↗`, all: '← 所有社区作品', maker: '作者', source: '源码', added: '收录于', category: '分类', image: '分享图', imageAlt: (n) => `${n} 的分享图`, download: '下载图片',
     empty: '// 还没有作品。做了帮助独立开发者的工具？欢迎成为第一个。',
@@ -1712,7 +1712,7 @@ const showcaseTags = (x, s) => `${x.editor_pick ? `<span class="tag good" title=
 function showcaseCard(x, i, lang) {
   const s = SHOWCASE[lang];
   const perk = showcasePerks(x, lang);
-  // id="<entry id>" so /showcase/#<id> lands on the card (linked from outreach emails and the badge)
+  // id="<entry id>" so /showcase/#<id> lands on the card (linked from outreach emails and badges copied before product pages existed)
   return `<article class="card show reveal" id="${esc(x.id)}" style="--i:${i % 12}">
   <div class="card-head"><span class="cat mono">${esc(SHOWCASE_CATEGORIES[x.category][lang])}</span><span class="tags">${showcaseTags(x, s)}</span></div>
   <h2><a href="${esc(x.url)}" rel="${x.editor_pick ? 'noopener' : 'noopener ugc'}">${esc(x.name)}</a> <a class="anchor mono" href="#${esc(x.id)}" aria-label="${esc(s.anchor(x.name))}" title="${esc(s.anchor(x.name))}">#</a></h2>
@@ -1757,12 +1757,12 @@ ${shareRow(`${SITE}${p}${path}`, `${x.name}: ${summary}`, lang)}
 }
 
 // "Listed on IndiePerks" badge (src/public/badge/listed-on-indieperks.svg) with copy-ready snippets. The link
-// carries a your-id placeholder for the maker to replace with their entry id (each card has id="<entry id>").
+// carries a your-id placeholder for the maker to replace with their entry id, so the badge opens the product's own page.
 const LISTED_BADGE = '/badge/listed-on-indieperks.svg';
 const LISTED_BADGE_SIZE = (() => { const svg = readFileSync(join(ROOT, 'src', 'public', LISTED_BADGE)); return { w: Number(String(svg).match(/width="(\d+)"/)[1]), h: Number(String(svg).match(/height="(\d+)"/)[1]) }; })();
 function showcaseBadge(lang) {
   const s = SHOWCASE[lang];
-  const href = `${SITE}${PREFIX[lang]}/showcase/#your-id`;
+  const href = `${SITE}${PREFIX[lang]}/showcase/your-id/`;
   const md = `[![Listed on IndiePerks](${SITE}${LISTED_BADGE})](${href})`;
   const html = `<a href="${href}"><img src="${SITE}${LISTED_BADGE}" alt="Listed on IndiePerks" width="${LISTED_BADGE_SIZE.w}" height="${LISTED_BADGE_SIZE.h}"></a>`;
   return `<details class="embed" id="badge"><summary class="mono small">${s.badgeTitle}</summary>
