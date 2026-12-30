@@ -22,6 +22,7 @@ Invoices
 Account
 Chat
 Create a Chat Completion POST
+Create a Response POST
 Create a Message POST
 Create a System One decision request (TypeSafe) POST
 Create a Embedding POST

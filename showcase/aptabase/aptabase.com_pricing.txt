@@ -35,8 +35,14 @@ $240
 $300
 50,000,000
 $450
+100,000,000
+$750
+200,000,000
+$1,200
+500,000,000
+$2,000
 Plans don't change automatically. Upgrade to the next tier whenever you need to. Exceed your tier's limit and analytics pause until you upgrade or the next month starts.
-Need more than 50,000,000 events per month?
+Need more than 500,000,000 events per month?
 Email us
 for a custom plan.
 There are no overage fees. We email you when you're close to your plan's monthly limit; if you exceed it, analytics pause until you upgrade or the next month starts.

@@ -191,6 +191,79 @@ $2.80 / mo
 Maximum per cluster
 1,000 GB
 Creating or deleting a cluster mid-month is prorated. Same-region transfer is free.
+Redis pricing
+Redis Pay as you go
+Managed Redis from Upstash, billed on your Fly.io invoice.
+Item
+Price
+Commands, per 100K
+$0.20
+Storage, per GB per month
+$0.25
+Prod Pack add-on, per database
+$200 / mo
+On pay as you go, writes and storage are also billed for each read region.
+Redis Fixed plans
+A set monthly price, for queues that poll Redis or steady workloads.
+Data
+Transfer
+Per month
+Read region
+250MB
+50GB
+$10
++$5
+1GB
+100GB
+$20
++$10
+5GB
+500GB
+$100
++$50
+10GB
+1TB
+$200
++$100
+50GB
+5TB
+$400
++$200
+100GB
+10TB
+$800
++$400
+Object Storage pricing
+Object Storage Storage
+S3-compatible storage from Tigris, billed on your Fly.io invoice.
+Tier
+Per GB / mo
+Retrieval / GB
+Standard
+$0.02
+Free
+Infrequent Access
+$0.01
+$0.01
+Archive
+$0.004
+Free
+Archive Instant Retrieval
+$0.004
+$0.03
+Prices are for Global buckets, the default. Multi-region and dual-region buckets cost more. Infrequent Access has a 30-day minimum retention, and both archive tiers 90 days.
+Object Storage Requests and egress
+Reads, writes and notifications are billed by count. Data transfer out is free.
+Item
+Price
+Class A requests (writes and lists), per 1,000
+$0.005
+Class B requests (reads), per 1,000
+$0.0005
+Object notifications, per 1,000
+$0.01
+Egress
+Free
 Know your bill before it arrives
 Tell the calculator what you plan to run and get a monthly estimate across Machines, Sprites, Postgres, storage and bandwidth.
 Calculate your cost

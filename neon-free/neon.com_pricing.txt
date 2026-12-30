@@ -64,6 +64,9 @@ Learn more about Early-stage startups
 Open Source Program Open source projects
 Sponsorship for the open source you maintain.
 Learn more about Open source projects
+Migration Assistance Large production databases
+A migration plan and help with the cutover.
+Learn more about Large production databases
 What a full backend costs on Neon
 Neon charges for usage, with no monthly minimum or per-project fee. These five estimates cover Postgres, Auth, Object Storage, Functions, and egress.
 Low load Side project or MVP
@@ -536,6 +539,9 @@ Consumption limits , set per project with the Neon API, suspend compute when a p
 Startups: early startups that have received venture funding can apply for up to $100k in credits through the Startup Program .
 Agent platforms: platforms that provision databases for their users can apply to the Agent Plan , with sponsored free-tier infrastructure and up to $25,000 in paid-tier credits.
 Open source: the Open Source Program offers monthly sponsorships for maintainers.
+Migrations: teams moving a production database to Neon can request migration assistance . Qualifying migrations can get credits toward migration costs.
+Yes. Request migration assistance with your current database and its size, and Neon sends a migration plan for that source. For larger migrations, the Neon team helps you plan the cutover and can offer credits toward the cost of running both databases while you move.
+Most production migrations use logical replication , which keeps the source serving traffic until you switch over. Storage on paid plans grows with your data at $0.35 per GB-month, with no volume to provision.
 ASK AI
 Still have questions? Ask our AI.
 It knows Neon inside and out.
