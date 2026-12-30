@@ -22,7 +22,7 @@ gotchas:
   - Keyless use also has a 30-day budget per IP address, but the docs do not state the amount; once reached, requests are refused until the budget allows more usage. A free API key removes this budget
   - Keyless REST requests must use the /public endpoints and send an X-Keenable-Title header (or keenable_title parameter) naming your app, otherwise the API returns 400; some sites cannot be searched or fetched without an API key
   - Auto top-up is off until you turn it on. By default it charges your saved card $20 when the purchased balance falls below $5, with a $1,000 monthly cap; if the balance is already below the threshold, it charges the first top-up as soon as you enable it
-  - "Some products are priced or restricted differently: a successful SELECT query costs $0.10, Live Monitors are billed per delivery, and SELECT and Live Monitors need an account"
+  - "Some products are priced differently: a successful SELECT query costs $0.10, and Live Monitors cost $2 per 1,000 deliveries that have results"
   - By default Keenable logs search queries, fetched URLs, prompts and results, with or without an API key; do not send secrets or personal data
   - The terms license API output for internal business purposes, not for resale, sublicensing or standalone distribution
 url: https://keenable.ai/pricing
@@ -67,6 +67,6 @@ zh:
     - 无 key 使用还有按 IP 计算的 30 天额度，文档没有写明具体数额；达到后请求会被拒绝，直到可以恢复使用。免费 API key 不受这项额度限制
     - 无 key 的 REST 请求必须调用 /public 接口，并通过 X-Keenable-Title 请求头（或 keenable_title 参数）注明应用名称，否则返回 400；部分网站必须使用 API key 才能搜索或抓取
     - 自动充值默认关闭，需要手动开启。默认在购买的余额低于 5 美元时从已保存的银行卡扣款 20 美元，每月上限 1,000 美元；如果开启时余额已低于阈值，会立即扣取第一次充值
-    - 部分产品的计费或使用条件不同：每次成功的 SELECT 查询收费 0.10 美元，Live Monitors 按推送计费，SELECT 和 Live Monitors 都需要账号
+    - 部分产品单独计费：每次成功的 SELECT 查询收费 0.10 美元，Live Monitors 每 1,000 次有结果的推送收费 2 美元
     - 默认情况下，无论是否使用 API key，Keenable 都会记录搜索词、抓取的网址、提示词和结果；不要发送密钥或个人数据
     - 服务条款允许将 API 输出用于内部业务，不允许转售、再许可或单独分发
