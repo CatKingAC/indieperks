@@ -1,0 +1,47 @@
+id: keenable-startups
+name: Keenable AI Startups
+provider: Keenable
+hq: US
+kind: credits
+category: devtools
+summary: Apply for $5,000 in web search credits for AI teams with less than $50M in funding, valid for 6 months
+max_usd: 5000
+self_apply: true
+needs_card: null
+over_limit: paid-upgrade
+details:
+  - $5,000 in Keenable credits, valid for 6 months across all Keenable products; Keenable estimates about 1.25 million search requests or 50,000 SELECT queries at current prices
+  - "Who can apply: AI teams building something ambitious with less than $50M in funding, startups backed by Accel and Conviction, and friends and partners of Keenable"
+  - Apply through the form on the program page with your name, company email, company website, latest funding round and a description of what you are building; the funding options include "Not raised yet"
+  - Also includes a shared Slack channel with the Keenable team, a call with an engineer and help promoting your launch
+  - Free monthly allowance is spent first, then credits that expire soonest; on the expiry date, unused granted credits are removed from the balance
+gotchas:
+  - This is an application program; the page does not say whether a card is required or how long review takes
+  - The program page mentions "continuous daily spend" for these credits but does not explain what it means
+  - If the free allowance and the prepaid balance both run out, search and fetch requests return 402 until you top up or the monthly allowance resets
+url: https://keenable.ai/startups
+sources:
+  - url: https://keenable.ai/startups
+    watch: true
+  - url: https://keenable.ai/pricing
+    watch: true
+  - url: https://docs.keenable.ai/credits
+    fetch: https://docs.keenable.ai/credits.md
+    watch: true
+  - url: https://keenable.ai/about
+    watch: false
+    watch_note: Company location only.
+last_verified: 2026-12-30
+zh:
+  name: Keenable AI 初创公司计划
+  summary: 融资额低于 5,000 万美元的 AI 团队可申请 5,000 美元网页搜索额度，有效期 6 个月
+  details:
+    - 5,000 美元的 Keenable 额度，有效期 6 个月，适用于所有 Keenable 产品；Keenable 按当前价格估算，约可进行 125 万次搜索或 5 万次 SELECT 查询
+    - 可申请对象：正在开发雄心勃勃的项目且融资额低于 5,000 万美元的 AI 团队，Accel 和 Conviction 投资的初创公司，以及 Keenable 的朋友和合作伙伴
+    - 通过项目页面上的表单申请，填写姓名、公司邮箱、公司网站、最近一轮融资和正在开发的项目；融资选项包含「尚未融资」
+    - 还包括与 Keenable 团队共用的 Slack 频道、一次与工程师的通话，以及产品发布推广支持
+    - 先消耗每月免费额度，再消耗最早过期的额度；到期当天，未使用的赠送额度会从余额中移除
+  gotchas:
+    - 这是需要申请的项目；页面没有说明是否需要绑卡，也没有说明审核需要多久
+    - 项目页面提到这些额度时使用了「continuous daily spend」（持续每日消耗）的说法，但没有解释具体含义
+    - 如果免费额度和预付余额都用完，搜索和抓取请求会返回 402，直到充值或每月额度重置

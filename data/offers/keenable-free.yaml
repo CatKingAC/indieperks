@@ -1,0 +1,72 @@
+id: keenable-free
+name: Keenable Free
+provider: Keenable
+hq: US
+kind: free-tier
+category: devtools
+summary: "Web search and page fetch for AI agents: 100,000 free requests a month with an API key, or use it without a key"
+self_apply: true
+needs_card: false
+over_limit: paid-upgrade
+details:
+  - "No account or API key needed: search and fetch over the API, MCP server and CLI share 1,000 free requests per hour per IP address, plus 10 requests per second on each endpoint"
+  - With a free account and API key, each organization gets 100,000 free requests a month, shared by everyone in the team; default limit is 10 requests per second per organization
+  - A search and a page fetch each use one credit at standard prices; the same allowance covers the API and the MCP server
+  - The monthly allowance resets on the day of the month the organization was created, or on the last day of a shorter month; free requests are used before purchased ones
+  - No card is needed to start with a regular email; a card is needed to buy credits or turn on auto top-up
+  - When the free allowance and any prepaid balance run out, /v1/search and /v1/fetch return 402 until you top up or the allowance resets; after the free allowance, search and fetch cost $4 per 1,000 requests from a prepaid balance
+  - Manual top-ups range from $5 to $10,000 per payment; purchased credits never expire
+gotchas:
+  - If you sign up with a disposable or privacy email domain such as Proton or Tuta, you start with 1,000 free requests a month; save a card in the console to get the full 100,000. Keenable says saving the card charges nothing
+  - Everyone on the same IP address shares the keyless limit, which matters on shared hosting such as Replit or Vercel; keyless limits may change, and exceeding them returns 429
+  - Keyless use also has a 30-day budget per IP address, but the docs do not state the amount; once reached, requests are refused until the budget allows more usage. A free API key removes this budget
+  - Keyless REST requests must use the /public endpoints and send an X-Keenable-Title header (or keenable_title parameter) naming your app, otherwise the API returns 400; some sites cannot be searched or fetched without an API key
+  - Auto top-up is off until you turn it on. By default it charges your saved card $20 when the purchased balance falls below $5, with a $1,000 monthly cap; if the balance is already below the threshold, it charges the first top-up as soon as you enable it
+  - "Some products are priced differently: a successful SELECT query costs $0.10, and Live Monitors cost $2 per 1,000 deliveries that have results"
+  - By default Keenable logs search queries, fetched URLs, prompts and results, with or without an API key; do not send secrets or personal data
+  - The terms license API output for internal business purposes, not for resale, sublicensing or standalone distribution
+url: https://keenable.ai/pricing
+sources:
+  - url: https://keenable.ai/pricing
+    watch: true
+  - url: https://docs.keenable.ai/pricing
+    fetch: https://docs.keenable.ai/pricing.md
+    watch: true
+  - url: https://docs.keenable.ai/credits
+    fetch: https://docs.keenable.ai/credits.md
+    watch: true
+  - url: https://docs.keenable.ai/guides/keyless-access
+    fetch: https://docs.keenable.ai/guides/keyless-access.md
+    watch: true
+  - url: https://docs.keenable.ai/auto-top-up
+    fetch: https://docs.keenable.ai/auto-top-up.md
+    watch: true
+  - url: https://docs.keenable.ai/data-privacy
+    fetch: https://docs.keenable.ai/data-privacy.md
+    watch: true
+  - url: https://keenable.ai/terms
+    watch: true
+  - url: https://keenable.ai/about
+    watch: false
+    watch_note: Company location only.
+last_verified: 2026-12-30
+zh:
+  name: Keenable 免费档
+  summary: 面向 AI 智能体的网页搜索和抓取：使用 API key 每月免费 100,000 次，也可以不用 key
+  details:
+    - 无需账号或 API key：通过 API、MCP 服务器和 CLI 进行搜索和网页抓取，每个 IP 每小时共 1,000 次免费请求，每个接口每秒 10 次
+    - 注册免费账号并创建 API key 后，每个组织每月有 100,000 次免费请求，团队成员共用；默认每个组织每秒 10 次
+    - 按标准价格，每次搜索和每抓取一个网页各消耗 1 个积分；API 和 MCP 服务器共用这份额度
+    - 每月额度在组织创建日对应的日期重置，当月没有这一天则在月末重置；总是先用免费请求，再用购买的额度
+    - 使用普通邮箱注册时无需绑卡；购买额度或开启自动充值时才需要绑卡
+    - 免费额度和预付余额都用完后，/v1/search 和 /v1/fetch 返回 402，充值或等额度重置后恢复；免费额度用完后，搜索和抓取按每 1,000 次请求 4 美元从预付余额扣除
+    - 每次手动充值金额为 5 到 10,000 美元；购买的额度永不过期
+  gotchas:
+    - 使用一次性邮箱或 Proton、Tuta 等隐私邮箱注册，初始每月只有 1,000 次免费请求；在控制台保存银行卡后可获得完整的 100,000 次。Keenable 表示保存银行卡不会扣款
+    - 同一 IP 的所有用户共用无 key 额度，在 Replit 或 Vercel 等共享托管环境上尤其要注意；无 key 限制可能变化，超出后返回 429
+    - 无 key 使用还有按 IP 计算的 30 天额度，文档没有写明具体数额；达到后请求会被拒绝，直到可以恢复使用。免费 API key 不受这项额度限制
+    - 无 key 的 REST 请求必须调用 /public 接口，并通过 X-Keenable-Title 请求头（或 keenable_title 参数）注明应用名称，否则返回 400；部分网站必须使用 API key 才能搜索或抓取
+    - 自动充值默认关闭，需要手动开启。默认在购买的余额低于 5 美元时从已保存的银行卡扣款 20 美元，每月上限 1,000 美元；如果开启时余额已低于阈值，会立即扣取第一次充值
+    - 部分产品单独计费：每次成功的 SELECT 查询收费 0.10 美元，Live Monitors 每 1,000 次有结果的推送收费 2 美元
+    - 默认情况下，无论是否使用 API key，Keenable 都会记录搜索词、抓取的网址、提示词和结果；不要发送密钥或个人数据
+    - 服务条款允许将 API 输出用于内部业务，不允许转售、再许可或单独分发
