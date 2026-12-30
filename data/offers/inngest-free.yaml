@@ -1,0 +1,37 @@
+id: inngest-free
+name: Inngest Free
+provider: Inngest
+hq: US
+kind: free-tier
+category: devtools
+summary: 50K executions a month for background jobs and event-driven workflows, no card needed
+self_apply: true
+needs_card: false
+over_limit: paid-upgrade
+details:
+  - Monthly free allowance of 50K executions and 500K events ingested
+  - 5 seats, 5 concurrent steps and 3 workers, plus unlimited serverless workers
+  - 24-hour trace history
+  - No credit card required
+gotchas:
+  - "There are no metered overages on Free: execution pauses when you hit the free quota, and you need to upgrade to resume"
+  - Executions = runs × (steps + 1), so a run with several steps uses several executions
+url: https://www.inngest.com/pricing
+sources:
+  - url: https://www.inngest.com/pricing
+    watch: true
+  - url: https://www.inngest.com/privacy
+    watch: false
+    watch_note: Company location only.
+last_verified: 2026-12-30
+zh:
+  name: Inngest 免费档
+  summary: 后台任务和事件驱动工作流，每月 5 万次执行，无需绑卡
+  details:
+    - 每月免费 5 万次执行和 50 万个事件摄入
+    - 5 个席位、5 个并发步骤、3 个 worker，Serverless worker 不限数量
+    - 链路记录保留 24 小时
+    - 无需信用卡
+  gotchas:
+    - 免费档不会按超额用量计费：达到免费额度后执行暂停，需要升级才能恢复
+    - 执行次数 = 运行次数 ×（步骤数 + 1），因此包含多个步骤的一次运行会消耗多次执行额度

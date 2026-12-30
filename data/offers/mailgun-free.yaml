@@ -1,0 +1,42 @@
+id: mailgun-free
+name: Mailgun Free
+provider: Mailgun
+hq: US
+kind: free-tier
+category: email
+summary: 100 free emails a day with 1 custom sending domain, no card needed; 1 day of log retention
+self_apply: true
+needs_card: false
+over_limit: unknown
+details:
+  - "$0 a month: up to 100 emails a day; the pricing page shows 3,000 emails a month included"
+  - REST API and SMTP relay, 1 custom sending domain, tracking, analytics and webhooks
+  - 1 inbound route, 2 API keys and ticket support
+  - Mailgun's help center says the free plan requires no credit card
+gotchas:
+  - Logs are retained for only 1 day, and the free plan is limited to 1 user per account
+  - Monthly overage options are listed for paid plans; Mailgun's pricing pages do not say what happens on Free after the daily limit
+url: https://www.mailgun.com/pricing/
+sources:
+  - url: https://www.mailgun.com/pricing/
+    watch: true
+  - url: https://www.mailgun.com/pricing.md
+    watch: true
+  - url: https://help.mailgun.com/hc/en-us/articles/203068914-What-does-the-Free-plan-offer
+    watch: false
+    watch_note: Help center returned HTTP 403 to automated requests on 2026-12-30; check by hand.
+  - url: https://www.mailgun.com/contact/
+    watch: false
+    watch_note: Company location only.
+last_verified: 2026-12-30
+zh:
+  name: Mailgun 免费档
+  summary: 每天免费发送 100 封邮件，支持 1 个自定义发信域名，无需绑卡；日志保留 1 天
+  details:
+    - 每月 0 美元：每天最多 100 封邮件；定价页显示每月含 3000 封
+    - 提供 REST API 和 SMTP 转发、1 个自定义发信域名，以及跟踪、分析和 Webhook
+    - 1 条收信路由、2 个 API key 和工单支持
+    - Mailgun 帮助中心表示免费档无需信用卡
+  gotchas:
+    - 日志仅保留 1 天，免费档每个账号限 1 个用户
+    - 定价页只为付费档列出了每月超额选项，没有说明免费档达到每日上限后会怎样
