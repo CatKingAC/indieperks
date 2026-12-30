@@ -1,0 +1,9 @@
+id: onbiom
+name: Onbiom
+url: https://onbiom.com
+maker: vlobachev
+category: launch
+summary: Check a live website for search and AI crawler rules, structured data and security basics before client handover.
+free_plan: Save 3 websites for weekly checks and monitor 1 MCP server daily. Some website findings are blurred.
+check: [https://onbiom.com/pricing]
+added: 2026-12-30
