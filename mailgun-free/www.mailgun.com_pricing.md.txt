@@ -1,0 +1,84 @@
+# Mailgun Send Pricing
+Machine-readable pricing for Mailgun Send plans. All prices are monthly. USD pricing shown unless noted.
+---
+## Plans
+### Free
+- **Price:** $0 / month
+- **Included emails:** 100 emails/day
+- **Sign up:** https://signup.mailgun.com/new/signup?plan_name=dev_free&currency=USD
+- **Features:**
+- RESTful email APIs and SMTP relay
+- 1 custom sending domain
+- Tracking, analytics, and webhooks
+- 2 API keys
+- Email analytics and reporting
+- 1 day log retention
+- 1 inbound route
+- Ticket support
+---
+### Basic
+- **Price:** $15 / month (USD) · €14 / month (EUR) · £12 / month (GBP)
+- **Included emails:** 10,000 emails/month
+- **Overage emails:** from $1.80 / 1,000 emails (USD)
+- **Email validations (add-on):** from $1.20 / 100 validations (USD)
+- **Sign up:** https://signup.mailgun.com/new/signup?plan_name=basic_10k&currency=USD
+- **Features:**
+- No daily email limit
+- Monthly email overage options
+- RESTful email APIs and SMTP relay
+- 1 custom sending domain
+- Tracking, analytics, and webhooks
+- 2 API keys
+- Email analytics and reporting
+- 1 day log retention
+- 5 inbound routes
+---
+### Foundation
+- **Price:**
+- Up to 50,000 emails/month: $35 / month (USD) · €32 / month (EUR) · £28 / month (GBP)
+- Up to 100,000 emails/month: $75 / month (USD) · €69 / month (EUR) · £60 / month (GBP)
+- **Free trial:** 1 month free
+- **Overage emails:** from $1.30 / 1,000 emails (USD)
+- **Email validations (add-on):** from $1.20 / 100 validations (USD)
+- **Sign up:** https://signup.mailgun.com/new/signup?plan_name=foundation_50k_trial&currency=USD
+- **Features** (everything in Basic, plus):
+- Full access to RESTful email APIs and SMTP relays
+- 1,000 custom sending domains
+- Email template builder and API
+- 5 days log retention
+- 1 day message retention
+- Full access to inbound routing
+---
+### Scale
+- **Price (USD):**
+- Up to 100,000 emails/month: $90 / month
+- Up to 250,000 emails/month: $215 / month
+- Up to 500,000 emails/month: $400 / month
+- Up to 750,000 emails/month: $550 / month
+- Up to 1,000,000 emails/month: $700 / month
+- Up to 2,500,000 emails/month: $1,250 / month
+- **Price (EUR):** from €82 / month · **Price (GBP):** from £72 / month
+- **Free trial:** 1 month free
+- **Overage emails (USD):** from $1.00 / 1,000 emails
+- **Email validations included:** 5,000 / month
+- **Sign up:** https://signup.mailgun.com/new/signup?plan_name=scale_100k_trial&currency=USD
+- **Features** (everything in Foundation, plus):
+- SAML SSO
+- 5,000 email validations included
+- Dedicated IP pools
+- Send time optimization
+- Live phone & chat support
+- 30 days log retention
+- Up to 7 days message retention
+- Schedule and send analytics reports
+---
+### Enterprise
+- **Price:** Upon request (contact sales)
+- **Volume:** Custom / high volume
+- **Details:** Tailored plan — contact https://www.mailgun.com/contact/
+---
+## Notes
+- All prices are billed monthly.
+- Foundation and Scale plans include a 1-month free trial.
+- Additional email validation tiers available for Basic and Foundation plans.
+- EUR and GBP pricing available; select at checkout.

@@ -1,0 +1,128 @@
+Backblaze B2 API Pricing | Class A, B, C, D Costs
+Backblaze announces multi-exabyte storage agreement with CoreWeave.
+Read the announcement
+Partners
+Support
+Sign In
+B2 Cloud Storage
+B2 Overdrive
+B2 for Neoclouds
+Artificial Intelligence
+Cloud Application Data
+Powered by Backblaze
+Content Delivery
+Backup & Archive
+Ransomware & DR
+Pricing
+Integration Partners
+AI Integrations
+Docs
+Resource Hub
+Customer Stories
+Trust Center
+Why Backblaze
+Drive Stats
+Blog
+Startup Program
+Business
+Personal
+Pricing
+Partners
+Support
+Sign In
+Start Free
+Contact Sales
+English
+Pricing Organized by API Calls
+These details are provided for developers and programmers.
+Transactions Class A
+Cost: Free
+B2 Native API
+b2_cancel_large_file
+b2_delete_bucket
+b2_delete_file_version
+b2_delete_key
+b2_finish_large_file
+b2_get_upload_part_url
+b2_get_upload_url
+b2_hide_file
+b2_start_large_file
+b2_update_file_legal_hold
+b2_update_file_retention
+b2_upload_file
+b2_upload_part
+S3 Compatible API
+AbortMultipartUpload
+CreateMultipartUpload
+CompleteMultipartUpload
+DeleteBucket
+DeleteObject
+DeleteObjects
+PutObject
+PutObjectLegalHold
+PutObjectLockConfiguration
+PutObjectRetention
+UploadPart
+Note: There is no charge to send data (upload) to Backblaze B2. Backblaze does not charge bandwidth fees and does not charge for b2_upload_file calls. Once uploaded, storage charges apply to all data after the first 10GB in your account at the rate of $ 0.005 /GB/month.
+Transactions Class B
+Cost: Free
+B2 Native API
+b2_download_file_by_id
+b2_download_file_by_name
+b2_get_file_info
+S3 Compatible API
+GetObject
+GetObjectLegalHold
+GetObjectLockConfiguration
+GetObjectRetention
+HeadObject
+Note: Backblaze supports unlimited data egress, including free egress up to 3x your monthly average storage, with any additional egress priced at $ 0.01 /GB.
+Transactions Class C
+Cost: Free
+B2 Native API
+b2_authorize_account
+b2_copy_file
+b2_copy_part
+b2_create_bucket
+b2_create_key
+b2_get_download_authorization
+b2_list_buckets
+b2_list_file_names
+b2_list_file_versions
+b2_list_keys
+b2_list_parts
+b2_list_unfinished_large_files
+b2_update_bucket
+b2_get_bucket_notification_rules
+b2_set_bucket_notification_rules
+S3 Compatible API
+CopyObject (Put Object Copy)
+CreateBucket
+DeleteBucketCors
+DeleteBucketEncryption
+GetBucketAcl (List Objects)
+GetBucketCors
+GetBucketEncryption
+GetBucketLocation
+GetBucketVersioning
+GetObjectAcl
+HeadBucket
+ListBuckets
+ListMultipartUploads
+ListObjectsV2
+ListObjectVersions
+ListParts
+PutBucketAcl
+PutBucketCors
+PutBucketEncryption
+PutObjectAcl
+UploadPartCopy
+Transactions Class D
+Cost: The first 2,500 of these calls are free each day, then $0.004 per 10,000
+Outbound Calls
+Event Notification
+A Publicly Traded Company (BLZE)
+Backblaze © 2024
+About Us Newsroom Investor Relations Careers
+Terms and Policies Privacy Contact Your Privacy Choices
+Staging secure is temporarily unavailable. Please check for any ongoing deploys. If none are in progress, contact the fullstack team for assistance. Click me to dismiss.

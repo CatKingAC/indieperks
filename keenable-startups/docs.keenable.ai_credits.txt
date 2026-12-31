@@ -1,0 +1,81 @@
+---
+agent:
+instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+endpoint: https://docs.keenable.ai/.well-known/search?q={query}
+method: GET
+documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.keenable.ai/llms.txt
+> Use this file to discover all available pages before exploring further.
+> ## Agent Instructions
+> Every page is listed in https://docs.keenable.ai/llms.txt. To pick a product for a job, read https://docs.keenable.ai/choose.md
+> Setup steps for agents, covering the SDKs, the MCP server and the CLI: https://docs.keenable.ai/skill.md
+> Keenable search and fetch work without an API key. To add them to code, use the official SDK for the project's language: https://docs.keenable.ai/sdks.md
+> Without a key, call POST https://api.keenable.ai/v1/search/public or POST https://api.keenable.ai/v1/fetch/public with an X-Keenable-Title header that names your app.
+> With a key, send it in the X-API-Key header and read it from the KEENABLE_API_KEY environment variable. Never ask a user to paste a key into chat. Every access method: https://docs.keenable.ai/auth.md
+> To search and then read a page with a key, call POST https://api.keenable.ai/v1/search, then POST https://api.keenable.ai/v1/fetch with the result URLs in the body {"urls": ["https://..."], "content": {"prompt": "...", "max_chars": 600}}: prompt and max_chars go inside content. Check the fetch's HTTP status first, then each entry in results: a page that can't be read has error instead of content. A complete program, the request bodies and the response shapes are at the top of https://docs.keenable.ai/llms.txt
+> To set up a Live Monitor for a user, follow https://docs.keenable.ai/monitors-setup.md
+> To get signed-in access for a user, follow the section Get signed-in access in https://docs.keenable.ai/skill.md: a route that already works, then MCP sign-in, then device login, a hand-made key last.
+> MCP server: https://api.keenable.ai/mcp (no key, or X-API-Key; keyless Codex uses https://api.keenable.ai/mcp-public), or https://api.keenable.ai/mcp-oauth for OAuth sign-in. These docs are an MCP server at https://docs.keenable.ai/mcp and the OpenAPI spec is at https://docs.keenable.ai/api-reference/openapi.json
+> Keenable searches and fetches public web pages. If a question needs no web information, skip the call.
+> On 402 with an API key (code insufficient_credits), stop and ask a human to add credits; don't retry. On 429, wait the number of seconds in Retry-After, then retry; code public_domain_requires_api_key is not retryable and needs a key or sign-in. Before you ship, follow https://docs.keenable.ai/production.md
+> Every error, with its cause and fix, is in https://docs.keenable.ai/errors.md and moving from another search API is covered in https://docs.keenable.ai/migrate.md
+> Before you compare Keenable with another search API, read https://docs.keenable.ai/guides/evaluate-search-apis.md
+# Balance and usage
+> The free allowance of 100,000 requests a month, your prepaid dollar balance after that, how a response reports its cost and what happens at zero.
+[Rate limits](https://docs.keenable.ai/rate-limits.md) cap how *fast* you can call the API. Your balance caps how *much*. Every organization gets a free monthly allowance, then pays from a prepaid dollar balance at \$4 per 1,000 requests. Everyone in your [team](https://docs.keenable.ai/team.md) draws on the same allowance and balance.
+## Monthly allowance
+With an API key, your organization gets 100,000 requests a month free, worth \$400 at \$4 per 1,000. The allowance resets each month. To keep going once you've used it, top up your balance on the [Billing page](https://app.keenable.ai/console/billing?tab=add): pick a package or type any amount from \$5 to \$10,000 in one payment. For more, pay in parts or [contact Keenable](https://keenable.ai/contact). The console also shows how much of the allowance and the balance you have left. To check prices and balance from code, call [`GET /v1/billing`](https://docs.keenable.ai/api-reference/billing) or the MCP tool [`get_billing`](https://docs.keenable.ai/mcp-server#get_billing), both in beta. Plans are on [Keenable pricing](https://keenable.ai/pricing). To estimate a month's cost from your search and fetch volume, see [Cost at volume](https://docs.keenable.ai/guides/cost-at-volume.md).
+The allowance is counted in requests because a search and a fetch each cost the same at standard prices. If your organization has its own prices, read what each call cost from the response rather than counting calls.
+If you don't send an API key, Keenable doesn't charge your requests. The [request limits](https://docs.keenable.ai/rate-limits.md) cap them, so evaluating without a key doesn't use the allowance. [Pay-per-request](https://docs.keenable.ai/pay-per-request.md) calls don't use it either: you pay for each one in USDC as you make it.
+## What a call costs
+Each call is billed under a SKU that names what ran. At standard prices, each search and each page fetched costs \$4 per 1,000, and listing Time Machine versions is free. See [Pricing](https://docs.keenable.ai/pricing.md#what-each-call-costs).
+| SKU | Operation |
+| - | - |
+| `search.realtime` | A search served in `realtime` mode |
+| `search.pro` | A search served in `pro` mode |
+| `fetch` | A fetch of Keenable's indexed copy of a page |
+| `fetch.live` | A fetch made live from the source: with [`retrieval.max_age_hours` set to `0`](https://docs.keenable.ai/api-reference/fetch-post), or when Keenable has no indexed copy of the page |
+The [Time Machine](https://docs.keenable.ai/api-reference/time-machine.md) endpoints, in Early Access, bill under `search.time_machine` and `fetch.time_machine`, each \$4 per 1,000 at standard prices (`fetch.time_machine` per page read). Listing versions bills `fetch.time_machine_versions` at \$0.
+Prices can be set per organization, so read what a call actually cost from the response rather than assuming a flat rate.
+The search mode decides the SKU. Over HTTP, pass [`mode`](https://docs.keenable.ai/api-reference/search#request) on `/v1/search`. Over MCP, an integrator can pin the mode with [`_meta["keenable/overrides"]`](https://docs.keenable.ai/mcp-server#operator-overrides-request-_meta). If neither is set, the search runs in `pro` mode, unless your organization has a different default. The response includes the mode that served the call.
+## Reading usage per call
+Every billed call reports what it cost. The API counts cost in credits: 1 credit is \$0.004, so \$1 is 250 credits and a call at \$4 per 1,000 costs 1 credit. Over HTTP, a `/v1/search` response, and each page a `/v1/fetch` call reads, carries a `usage` object:
+```json theme={"theme":{"light":"github-light-high-contrast","dark":"dark-plus"}}
+"usage": { "sku": "search.pro", "amount": 1, "credits": 1, "paid": true, "credits_remaining": 99120, "cost": { "amount": 0.004, "amount_decimal": "0.004", "currency": "usd" }, "balance": { "amount": 396.48, "amount_decimal": "396.48", "currency": "usd" } }
+```
+Over MCP, every authenticated tool call reports the same object under `_meta["keenable/usage"]`, outside the text the model sees:
+```json theme={"theme":{"light":"github-light-high-contrast","dark":"dark-plus"}}
+"content": [{ "type": "text", "text": "..." }],
+"_meta": {
+"keenable/usage": { "sku": "search.realtime", "amount": 1, "credits": 1, "paid": true, "credits_remaining": 99120, "cost": { "amount": 0.004, "amount_decimal": "0.004", "currency": "usd" }, "balance": { "amount": 396.48, "amount_decimal": "396.48", "currency": "usd" } }
+```
+`cost` is what the call cost and `balance` is what your organization has left after it, both in US dollars. `credits` is the same cost in credits of \$0.004. `paid` shows where the cost came from: `false` for the free monthly allowance, `true` for your prepaid balance. Attribute cost per call from this object. To add costs up, for example to check a bill against your usage, add `amount_decimal`, the exact decimal string, with a decimal type such as Python's `decimal.Decimal`. Most JSON parsers read `amount` as a binary float, and a float sum picks up rounding errors.
+`balance` is the unused free allowance plus your prepaid balance. It goes down with every call, and, like `credits_remaining`, it's an estimate that can lag your other calls by a few seconds. When it reaches 0, billed calls return `402`, unless your organization is allowed a negative balance.
+To estimate how many more calls the balance covers:
+1. Take the price of the SKU you're about to call from [`GET /v1/billing`](https://docs.keenable.ai/api-reference/billing). Skip any SKU priced at 0.
+2. Divide the balance by that price times the units each call bills: one per search, and one per page read for a fetch. A fetch of 10 URLs bills at most 10 pages.
+3. If one fetch can read pages both from the index and live, which bill under different SKUs, budget with the higher price.
+On a fetch of several URLs, each page's `cost` is that page's, and every page carries the same `balance` for the whole call. That figure counts every page in the call, so it's never too high because of the call itself. Your other calls running at the same time can still lower the real balance below it.
+`credits_remaining` is the balance in credits: 99,120 credits are the \$396.48 in `balance`. Watch it to see the balance running out before calls start failing with `402`. It's an estimate that can lag your other calls by a few seconds, and it's left out if the balance couldn't be read. With `-p`, the [CLI](https://docs.keenable.ai/cli.md#balance-left) shows `balance` as `Balance left`, or `credits_remaining` as `Credits left` when the response has no `balance`, and no line when it has neither. See [Metadata for integrators](https://docs.keenable.ai/mcp-server.md#metadata-for-integrators) for the full field list.
+Calls that cost nothing report no usage: keyless calls, [x402](https://docs.keenable.ai/pay-per-request.md) and ZeroClick calls, and failed calls. A [Time Machine](https://docs.keenable.ai/api-reference/time-machine.md#usage) fetch does bill a page that failed after Keenable started reading it, and the error body can carry its `usage`.
+## Usage per API key
+See what each API key spent, for example production apart from staging, on the [Usage page](https://app.keenable.ai/console/usage) in the console. Pick the **API key** tab to see requests and spend per key. Spend is what the calls cost before the free monthly allowance, because the allowance belongs to the organization, not to a key. Calls made without an API key, from the playground or from an app you signed in to with OAuth, are listed as **Console**, and so are monitor deliveries, which are billed to the organization, not to a key.
+* **Ranges:** **This period** or **Last period**, or the last 7, 14 or 30 days. A period is your billing period: it starts when your free allowance renews, at 00:00 UTC on the day of the month your organization was activated, or on the month's last day when it has no such day (an organization activated on the 31st starts February's period on the 28th or 29th). An organization without one sees **This month** and **Last month**, UTC calendar months. Every day is a UTC day.
+* **Free allowance:** on **This period**, hover over the total to see how much of its spend the free allowance paid and how much your prepaid balance paid. The chart marks the day the allowance ran out, and a line under the total compares this period with the last one at the same day. **Last period** and the day ranges show neither.
+* **Filters:** by product and by API key.
+* **Download CSV:** one row per day, key and product, following the range and filters you picked. The columns are `Date (UTC)`, `API key` (the key's name), `Key` (the masked key), `Product`, `Requests` and `Cost (USD)`, with cost to 4 decimal places.
+To read each key's requests and spend before the free allowance from code, call [`GET /v1/usage`](https://docs.keenable.ai/api-reference/usage), in beta. It doesn't split spend between the free allowance and your prepaid balance.
+## Low-credit email
+When your organization has used 80% of its monthly free allowance, meaning what it has left (unused allowance plus prepaid balance) drops to 20% of the allowance or below, Keenable emails its admins. With the standard allowance of 100,000 requests, that's at 20,000 requests, or \$80, left. The email gives what's left in credits of \$0.004 each and the date the allowance resets, and links to Billing in the console to top up or turn on auto top-up. It goes out at most once per billing period. Organizations with [auto top-up](https://docs.keenable.ai/auto-top-up.md) turned on don't get it while auto top-up can still refill the balance, and do once it has reached its monthly limit.
+## Credits that expire
+Credits you buy, by top-up or [auto top-up](https://docs.keenable.ai/auto-top-up.md), never expire. Credits Keenable gives you, from a promo code or a grant, can expire, by default 12 months after you get them. The period counts from the day the credits reach your balance. A promo code's redemption dates are only the window for redeeming the code, not the date its credits expire.
+* **Spending order:** after the free allowance, Keenable spends the credits that expire soonest first, then the credits that never expire.
+* **On the expiry date:** what's left of those credits leaves your balance. Credits you already spent aren't affected.
+* **In debt:** if your prepaid balance is negative when a grant or promo credit arrives, it pays off that debt first. Only the remainder can expire.
+## When credits run out
+If you've used the allowance and your prepaid balance is used up, `/v1/search` and `/v1/fetch` return [`402`](https://docs.keenable.ai/errors#402) with the code `insufficient_credits`. The body links to the billing page in `billing_url`. Top up in the [console](https://app.keenable.ai/console) to resume, or wait for the allowance to reset.
+A WebQL query that succeeds is charged once it has run, so one that finishes after your credits ran out is still charged, and your prepaid balance can go slightly below zero. The free allowance pays that. About once an hour, Keenable moves as much of the amount below zero as the allowance you have left can cover; if this month's allowance is used up, that happens within an hour of the next reset. What the allowance cannot cover stays below zero until a top-up or the following reset pays it. If your contract allows a negative balance, the amount is billed instead.
+To avoid the `402`, turn on [auto top-up](https://docs.keenable.ai/auto-top-up.md). It adds to your balance whenever it runs low.
+This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

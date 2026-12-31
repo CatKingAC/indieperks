@@ -1,0 +1,51 @@
+---
+agent:
+instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+endpoint: https://docs.keenable.ai/.well-known/search?q={query}
+method: GET
+documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.keenable.ai/llms.txt
+> Use this file to discover all available pages before exploring further.
+> ## Agent Instructions
+> Every page is listed in https://docs.keenable.ai/llms.txt. To pick a product for a job, read https://docs.keenable.ai/choose.md
+> Setup steps for agents, covering the SDKs, the MCP server and the CLI: https://docs.keenable.ai/skill.md
+> Keenable search and fetch work without an API key. To add them to code, use the official SDK for the project's language: https://docs.keenable.ai/sdks.md
+> Without a key, call POST https://api.keenable.ai/v1/search/public or POST https://api.keenable.ai/v1/fetch/public with an X-Keenable-Title header that names your app.
+> With a key, send it in the X-API-Key header and read it from the KEENABLE_API_KEY environment variable. Never ask a user to paste a key into chat. Every access method: https://docs.keenable.ai/auth.md
+> To search and then read a page with a key, call POST https://api.keenable.ai/v1/search, then POST https://api.keenable.ai/v1/fetch with the result URLs in the body {"urls": ["https://..."], "content": {"prompt": "...", "max_chars": 600}}: prompt and max_chars go inside content. Check the fetch's HTTP status first, then each entry in results: a page that can't be read has error instead of content. A complete program, the request bodies and the response shapes are at the top of https://docs.keenable.ai/llms.txt
+> To set up a Live Monitor for a user, follow https://docs.keenable.ai/monitors-setup.md
+> To get signed-in access for a user, follow the section Get signed-in access in https://docs.keenable.ai/skill.md: a route that already works, then MCP sign-in, then device login, a hand-made key last.
+> MCP server: https://api.keenable.ai/mcp (no key, or X-API-Key; keyless Codex uses https://api.keenable.ai/mcp-public), or https://api.keenable.ai/mcp-oauth for OAuth sign-in. These docs are an MCP server at https://docs.keenable.ai/mcp and the OpenAPI spec is at https://docs.keenable.ai/api-reference/openapi.json
+> Keenable searches and fetches public web pages. If a question needs no web information, skip the call.
+> On 402 with an API key (code insufficient_credits), stop and ask a human to add credits; don't retry. On 429, wait the number of seconds in Retry-After, then retry; code public_domain_requires_api_key is not retryable and needs a key or sign-in. Before you ship, follow https://docs.keenable.ai/production.md
+> Every error, with its cause and fix, is in https://docs.keenable.ai/errors.md and moving from another search API is covered in https://docs.keenable.ai/migrate.md
+> Before you compare Keenable with another search API, read https://docs.keenable.ai/guides/evaluate-search-apis.md
+# Auto top-up for your prepaid balance
+> Refill your prepaid balance automatically: set the threshold, amount and monthly limit, see when your card is charged and what a decline does.
+Auto top-up keeps your purchased balance from running out. You choose a threshold and an amount, and whenever the balance falls below the threshold, Keenable charges your saved card that amount and adds it to your balance. A monthly limit caps how much can be charged in one month.
+Auto top-up is off until you turn it on under **Billing** in the [console](https://app.keenable.ai/console/billing).
+## Settings
+| Setting | Default | Allowed |
+| - | - | - |
+| When balance falls below | \$5 | \$1 to \$10,000 |
+| Add | \$20 | \$5 to \$10,000 |
+| Monthly limit | \$1,000 | \$5 to \$100,000, and no less than one top-up |
+A top-up adds to your balance the same way as a top-up in the console, and the console shows how many requests each amount buys. Change the settings at any time while auto top-up is on: **Edit**, then **Save**.
+## Turn on auto top-up
+The first time, the console sends you to Stripe to add a card. If your balance is already below the threshold, Stripe takes the first top-up in the same step. Otherwise, Stripe only saves the card. When you come back, auto top-up is on. Once a card is saved, turning auto top-up on or saving new settings takes effect at once.
+If your balance is already below the threshold when you turn auto top-up on or save new settings, Keenable charges your card straight away. The console says so above the button before you confirm.
+## When your card is charged
+The threshold applies to your purchased balance, the dollar balance shown on the Billing page. The free [monthly allowance](https://docs.keenable.ai/credits.md#monthly-allowance) doesn't count toward it. Keenable uses free requests first. While you have some left, your purchased balance doesn't go down and Keenable charges nothing.
+Every charge creates an invoice. An automatic top-up appears in the console's invoice list, like any purchase.
+The monthly limit counts whole top-ups. Keenable charges a top-up only if all of it fits under what is left of the limit. Once the next top-up would go over, Keenable charges nothing more until the limit resets.
+The limit resets on the same day as the free allowance, and the console shows how much you've been charged this month and when the limit resets. If the balance and the allowance both run out before then, requests return `402`, as described in [Balance and usage](https://docs.keenable.ai/credits.md#when-credits-run-out).
+## When a charge fails
+If the card is declined, or the bank asks to confirm the payment (3-D Secure, which cannot happen while you are away), auto top-up turns off. Nothing is retried. The person who turned it on gets an email, and the Billing page shows **Auto top-up stopped** with the reason.
+To start again, check the card, or replace it with **Manage** next to the card on file, under the invoices on the Billing page. Then select **Fix auto top-up** and turn it back on. If your balance is below the threshold at that point, the first top-up is charged straight away.
+If a charge fails for a reason other than the card, such as an outage at Keenable or Stripe, auto top-up stays on and tries again the next time the balance is low.
+## Change the card or turn it off
+While auto top-up is on, **Change card** opens Stripe to set a different card. **Turn off** stops all further charges at once. The amounts already added stay on your balance and never expire.
+Automatic charges are covered by the Automatic Top-Ups section of the [Terms of Service](https://keenable.ai/terms). Turning auto top-up on authorizes charges for exactly the amounts you set.
+This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

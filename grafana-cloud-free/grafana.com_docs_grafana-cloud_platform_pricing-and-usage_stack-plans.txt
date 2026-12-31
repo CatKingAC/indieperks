@@ -1,0 +1,32 @@
+Documentation
+Grafana Cloud
+Platform
+Pricing and usage
+Plans and stack tiers
+Grafana Cloud
+Plans and stack tiers
+The differences between pricing tiers are listed below.
+Free accounts aren’t able to create or delete individual services from a stack and are limited to one Grafana Cloud Stack.
+All accounts on a paid month-to-month subscription are allowed to create up to three Grafana Cloud Stacks by default.
+Reach out to Grafana to inquire about adding additional stacks to your account.
+Contracted Cloud accounts are configured to the needs of the customer according to agreed-upon terms.
+View subscription details
+To view your Grafana Cloud subscription details:
+Click Log In to sign in to your Grafana account portal.
+Use the buttons in each service box to view details and configure services. Information about your account’s subscription is below the Stack section.
+Click Manage Plan to make changes.
+Was this page helpful?
+Email docs@grafana.com
+Help and support
+Community
+Related resources from Grafana Labs
+Additional helpful documentation, links, and articles:
+Video
+Getting started with managing your metrics, logs, and traces using Grafana
+In this webinar, we’ll demo how to get started using the LGTM Stack: Loki for logs, Grafana for visualization, Tempo for traces, and Mimir for metrics.
+Video
+Start with Grafana Assistant
+Learn how Grafana Assistant helps teams get answers faster using AI—without writing PromQL. Join this webinar to discover prompting best practices and security FAQs.
+Video
+Building advanced Grafana dashboards
+In this webinar, we’ll demo how to build and format Grafana dashboards.

@@ -1,0 +1,78 @@
+---
+agent:
+instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+endpoint: https://docs.keenable.ai/.well-known/search?q={query}
+method: GET
+documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.keenable.ai/llms.txt
+> Use this file to discover all available pages before exploring further.
+> ## Agent Instructions
+> Every page is listed in https://docs.keenable.ai/llms.txt. To pick a product for a job, read https://docs.keenable.ai/choose.md
+> Setup steps for agents, covering the SDKs, the MCP server and the CLI: https://docs.keenable.ai/skill.md
+> Keenable search and fetch work without an API key. To add them to code, use the official SDK for the project's language: https://docs.keenable.ai/sdks.md
+> Without a key, call POST https://api.keenable.ai/v1/search/public or POST https://api.keenable.ai/v1/fetch/public with an X-Keenable-Title header that names your app.
+> With a key, send it in the X-API-Key header and read it from the KEENABLE_API_KEY environment variable. Never ask a user to paste a key into chat. Every access method: https://docs.keenable.ai/auth.md
+> To search and then read a page with a key, call POST https://api.keenable.ai/v1/search, then POST https://api.keenable.ai/v1/fetch with the result URLs in the body {"urls": ["https://..."], "content": {"prompt": "...", "max_chars": 600}}: prompt and max_chars go inside content. Check the fetch's HTTP status first, then each entry in results: a page that can't be read has error instead of content. A complete program, the request bodies and the response shapes are at the top of https://docs.keenable.ai/llms.txt
+> To set up a Live Monitor for a user, follow https://docs.keenable.ai/monitors-setup.md
+> To get signed-in access for a user, follow the section Get signed-in access in https://docs.keenable.ai/skill.md: a route that already works, then MCP sign-in, then device login, a hand-made key last.
+> MCP server: https://api.keenable.ai/mcp (no key, or X-API-Key; keyless Codex uses https://api.keenable.ai/mcp-public), or https://api.keenable.ai/mcp-oauth for OAuth sign-in. These docs are an MCP server at https://docs.keenable.ai/mcp and the OpenAPI spec is at https://docs.keenable.ai/api-reference/openapi.json
+> Keenable searches and fetches public web pages. If a question needs no web information, skip the call.
+> On 402 with an API key (code insufficient_credits), stop and ask a human to add credits; don't retry. On 429, wait the number of seconds in Retry-After, then retry; code public_domain_requires_api_key is not retryable and needs a key or sign-in. Before you ship, follow https://docs.keenable.ai/production.md
+> Every error, with its cause and fix, is in https://docs.keenable.ai/errors.md and moving from another search API is covered in https://docs.keenable.ai/migrate.md
+> Before you compare Keenable with another search API, read https://docs.keenable.ai/guides/evaluate-search-apis.md
+# Keenable pricing
+> Search and fetch are free without a key. With one, 100,000 requests a month are free, then $4 per 1,000. Monitors bill deliveries, extra results.
+You can call search and fetch free without an API key, within the keyless rate limits. With an API key, your organization gets 100,000 free requests a month, worth \$400. After that, each request costs \$4 per 1,000, paid from a balance you top up in advance. [Live Monitors](#live-monitors) are billed per delivery, and results past the 10th in a delivery cost extra. An agent with no account can pay for each request instead.
+## Ways to pay
+| Way to pay | What it costs | Limits |
+| - | - | - |
+| No API key | Free | Limits apply per IP address and may change; search and fetch share one hourly limit. See [rate limits](https://docs.keenable.ai/rate-limits.md). |
+| API key, free allowance | Free for 100,000 requests a month | 10 requests per second per organization by default, no hourly cap. See [the free allowance](https://docs.keenable.ai/credits.md#monthly-allowance). |
+| API key, prepaid balance | \$4 per 1,000 requests. A [SELECT](https://docs.keenable.ai/select.md) query that succeeds costs \$0.10. | 10 requests per second per organization by default, 25 after \$1,000 of top-ups in 90 days. See [rate limits](https://docs.keenable.ai/rate-limits.md#raise-your-limit). |
+| [Pay per request](https://docs.keenable.ai/pay-per-request.md) (x402) | \$0.01 per search or fetch, \$0.10 per SELECT query, in USDC on Base | 50 paid requests per second per wallet, no hourly cap |
+| [Prepaid balance through ZeroClick](https://docs.keenable.ai/pay-per-request.md#prepaid-credits-through-zeroclick) | \$4 per 1,000 searches or fetches, \$0.10 per SELECT query. A balance starts at \$0.50. | 50 requests per second per agent, no hourly cap |
+These are standard rates. Your organization can have its own prices. Each keyed `/v1/search` and `/v1/fetch` response reports what the call cost in `usage.credits`; Time Machine responses report it in `usage.total` instead. A credit is \$0.004, so \$1 buys 250 credits and a \$4-per-1,000 call costs 1 credit. See [reading usage per call](https://docs.keenable.ai/credits.md#reading-usage-per-call).
+Keenable uses the free allowance first, then your prepaid balance. The allowance resets each month, on the day of the month your organization was activated; if your prepaid balance is below zero, the allowance pays that first, unless your contract allows a negative balance (see [when credits run out](https://docs.keenable.ai/credits.md#when-credits-run-out)). Credits you buy never expire. Credits Keenable gives you, from a promo code or a grant, can have an expiry date. See [credits that expire](https://docs.keenable.ai/credits.md#credits-that-expire).
+If you sign up with an address from a disposable or privacy mail domain, such as Proton or Tuta, your organization starts with 1,000 free requests a month. Save a card in the console to get the full 100,000. Saving the card charges nothing.
+## What each call costs
+With an API key, each call is billed under a SKU that names what ran. A search is one request whether it returns 1 result or 50. Live Monitors are different: you pay for each delivery that has results, and for each result past the 10th in that delivery.
+| SKU | Operation | Standard price |
+| - | - | - |
+| `search.pro` | A search served in `pro` mode | \$4 per 1,000 |
+| `search.realtime` | A search served in `realtime` mode | \$4 per 1,000 |
+| `fetch` | A fetch of Keenable's indexed copy of a page | \$4 per 1,000 |
+| `fetch.live` | A fetch made live from the source | \$4 per 1,000 |
+| `search.time_machine` | A [Time Machine](https://docs.keenable.ai/api-reference/time-machine.md) search | \$4 per 1,000 |
+| `fetch.time_machine` | A page read by a [Time Machine](https://docs.keenable.ai/api-reference/time-machine.md) fetch | \$4 per 1,000 pages |
+| `fetch.time_machine_versions` | Listing the stored versions of a page with [Time Machine](https://docs.keenable.ai/api-reference/time-machine.md) | \$0 |
+| `monitors.delivery` | A [Live Monitors](https://docs.keenable.ai/products/monitors) delivery with results. It includes the first 10 results. | \$2 per 1,000 deliveries |
+| `monitors.extra_result` | Each result past the 10th in one Live Monitors delivery | \$1 per 1,000 results |
+Your organization can have its own prices. To check your prices and balance, call [`GET /v1/billing`](https://docs.keenable.ai/api-reference/billing) or the MCP tool [`get_billing`](https://docs.keenable.ai/mcp-server#get_billing), both in beta. They don't list the Time Machine SKUs: the table above gives their standard prices, and a Time Machine response that billed something gives the unit price applied to your organization in `usage.items[].price` and what the call cost in `usage.total`. A Time Machine fetch that billed no page has no `usage` object. The [Time Machine](https://docs.keenable.ai/api-reference/time-machine.md) endpoints are in Early Access. A Time Machine search bills one `search.time_machine`. When `max_results` is above 10, a search, Time Machine or not, also counts each result it returns past the 10th as `search.extra_result`, at \$0. A Time Machine fetch bills one `fetch.time_machine` per page it reads, and reading a listed version is an ordinary Time Machine fetch. To see what a `/v1/search` or `/v1/fetch` call cost, read `usage.credits` in the response. See [reading usage per call](https://docs.keenable.ai/credits.md#reading-usage-per-call). Time Machine responses report the standard usage object instead: read `usage.total`, in US dollars. See [Usage](https://docs.keenable.ai/api-reference/time-machine.md#usage).
+### Live Monitors
+A Live Monitor costs nothing to create, keep, pause or delete. You pay when it delivers results: \$2 per 1,000 deliveries, which covers the first 10 results of each delivery, plus \$1 per 1,000 for every result past the 10th in the same delivery. An empty delivery is free.
+| Delivery | Billed as | Cost |
+| - | - | - |
+| No results | Nothing | Free |
+| 1 to 10 results | 1 `monitors.delivery` | \$0.002 |
+| 12 results | 1 `monitors.delivery` and 2 `monitors.extra_result` | \$0.004 |
+| 100 results | 1 `monitors.delivery` and 90 `monitors.extra_result` | \$0.092 |
+A monitor's `max_results`, 10 by default, caps the results in one delivery, so at the default you never pay for extra results. With a higher `max_results` or `null`, a busy topic can make large deliveries. Each delivery reports what it cost in `usage`: its `items` list the SKUs and `usage.total.amount_decimal` gives the total in USD. Deliveries draw on the free allowance first, then on your prepaid balance. Reading a delivery again, reading its next result page and webhook retries cost nothing. See [Monitors pricing](https://docs.keenable.ai/products/monitors#pricing).
+The MCP server isn't billed separately. With an API key, its tool calls draw on the same balance at the same price as the HTTP API.
+To turn your expected search and fetch volume into a monthly figure, see [Cost at volume](https://docs.keenable.ai/guides/cost-at-volume.md).
+## Top up and auto top-up
+Top up your balance under **Billing** in the [console](https://app.keenable.ai/console/billing). You need a card to top up, to turn on auto top-up, or to get the full allowance after a signup from a disposable or privacy mail domain. One payment adds \$5 to \$10,000. For more, pay in parts or [contact Keenable](https://keenable.ai/contact).
+If the allowance and your prepaid balance both run out, `/v1/search` and `/v1/fetch` return `402` until you top up or the allowance resets. To avoid the `402`, turn on [auto top-up](https://docs.keenable.ai/auto-top-up.md). When your prepaid balance falls below a threshold you set, Keenable charges your saved card and adds that amount.
+## What isn't billed
+These calls cost nothing:
+| Call | Why |
+| - | - |
+| Calls without an API key | Keenable doesn't meter them. The [rate limits](https://docs.keenable.ai/rate-limits.md) cap them instead. |
+| Failed calls | A failed call costs nothing. A [Time Machine](https://docs.keenable.ai/api-reference/time-machine.md#usage) fetch does bill a page that comes back `not_captured` or failed after Keenable started reading it. On the pay-per-request paths, an error from the request itself, `400` or above, is never charged. A `502` with `payment_facilitator_error` can follow a transfer that settled. See [what is charged](https://docs.keenable.ai/pay-per-request.md#what-is-charged). |
+| Empty [Live Monitors](#live-monitors) deliveries | A delivery with no results is free. A delivery with results is billed: see [Live Monitors](#live-monitors). |
+| Pay-per-request calls | An x402 or ZeroClick call is paid for on its own. It never draws on your organization's allowance or balance. |
+## Plans and volume pricing
+Dedicated capacity costs \$1 per 1,000 requests at 100 or more requests per second, in the cloud or on-premises. Prices between \$4 and \$1 per 1,000 requests are quoted per organization.
+See [Keenable pricing](https://keenable.ai/pricing) for the current plans. For a volume quote, [contact Keenable](https://keenable.ai/contact). To raise your rate limit, see [Raise your limit](https://docs.keenable.ai/rate-limits.md#raise-your-limit).
+This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

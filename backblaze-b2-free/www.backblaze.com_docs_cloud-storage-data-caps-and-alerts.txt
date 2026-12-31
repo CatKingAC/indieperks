@@ -1,0 +1,57 @@
+Understand Backblaze B2 Data Caps and Alerts
+Contents x
+About Backblaze B2 Cloud Storage
+Get Started with the Web Console
+Get Started with the Enterprise Web Console
+AI & Machine Learning
+Quickstart and Developer Guides
+Backblaze B2 APIs: S3 Compatible, B2 Native, Partner API, Organizations API, IAM-STS API, Storage Usage API
+Community SDKs for the Backblaze B2 Cloud Storage API
+Integration Guides
+Additional Resources
+Understand Backblaze B2 Data Caps and Alerts
+22 May 2026
+Print
+Dark
+Light
+Contents
+Understand Backblaze B2 Data Caps and Alerts
+Updated on 22 May 2026
+Print
+Dark
+Light
+Article summary
+Did you find this summary helpful?
+Thank you for your feedback
+You can limit the charges that occur per day due to storage, downloads, or transaction usage. For details about viewing, setting, and managing data caps and alerts, see Create and Manage Caps and Alerts .
+A data cap is a limit that you can place on the amount of money that is spent per day. Each category includes a number of free transactions. If you stay within the free usage limits, you are not charged. Usage counters reset daily at 12:00 AM GMT.
+The following transaction classes are available:
+Class A : Covers uploads and write operations
+Class B : Covers downloads and read operations
+Class C : Covers listing operations and bucket or application key management
+Class D : Covers service-related operations, including Event Notifications outbound calls
+You can set data caps for storage and for Class A, B, and C transactions. Data caps cannot be set for Class D transactions.
+Alerts are triggered when usage reaches 75% and 100% of the cap value that you set.
+If you do not set up data caps, your Backblaze B2 Cloud Storage account usage is unlimited, and unlimited charges can accrue.
+Was this article helpful?
+Thank you for your feedback! Our team will get back to you
+How can we improve this article?
+Your feedback
+Need more information
+Difficult to understand
+Inaccurate or irrelevant content
+Missing/broken link
+Others
+Comment
+Comment (Optional)
+Character limit : 500
+Please enter your comment
+Email (Optional)
+Email
+Notify me about change
+Please enter a valid email
+Related articles
+How to Create and Manage Caps and Alerts in Backblaze B2 Cloud Storage
+Event Notifications Reference Guide
+What's Next
+Security
