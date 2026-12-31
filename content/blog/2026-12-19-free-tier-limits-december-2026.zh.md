@@ -1,7 +1,7 @@
 ---
 title: "免费额度用完会怎样？37 个免费档的超额规则对比（2026 年 12 月）"
 date: 2026-12-19
-updated: 2026-12-23
+updated: 2026-12-31
 description: 37 个免费档里，11 个到上限就停（如 Cloudflare Workers、Netlify），5 个可能暂停或回收（如 Supabase、Vercel），只有阿里云百炼默认按量扣费，另外 17 个官方页面没写。
 summary: 截至 2026 年 12 月 19 日，我们核对了 IndiePerks 收录的 74 个云、AI 与开发者优惠：37 个长期免费档中 11 个到上限就停，5 个可能暂停或回收，1 个默认按量扣费，15 个在用免费档官方页没写超额规则。
 tags: [免费档, 数据, 超额规则]
@@ -83,6 +83,8 @@ tags: [免费档, 数据, 超额规则]
 
 ## 官方页面没写
 
+*2026 年 12 月 31 日更新：Neon 的官方页面其实写了，免费档到上限会暂停计算或禁止写入，不收超额费用。本文的统计数字仍是 12 月 19 日的快照。详见[免费 Postgres 横向对比](/zh/blog/free-postgres-compared/)。*
+
 下面 15 个仍在提供的免费档，官方页面没有写超额后会怎样：
 
 [Cloudflare R2 / D1 / KV 免费档](/zh/o/cloudflare-storage/)、[Firebase Spark](/zh/o/firebase-spark/)、[Fly.io 免费计划](/zh/o/fly-free/)、[Gemini API 免费档](/zh/o/gemini-api-free/)、[GitHub Pages](/zh/o/github-pages/)、[Google Cloud Always Free](/zh/o/google-cloud-always-free/)、[Groq 免费档](/zh/o/groq-free/)、[MongoDB Atlas M0](/zh/o/mongodb-atlas-m0/)、[Neon 免费档](/zh/o/neon-free/)、[OpenRouter 免费模型](/zh/o/openrouter-free/)、[Railway Free](/zh/o/railway-free/)、[Resend 免费档](/zh/o/resend-free/)、[Turso 免费档](/zh/o/turso-free/)、[Upstash Redis 免费档](/zh/o/upstash-redis-free/)、[Wave 免费档](/zh/o/wave-starter/)。
@@ -110,7 +112,7 @@ tags: [免费档, 数据, 超额规则]
 
 ## 一套超额就停、不会扣费的免费组合
 
-如果希望额度用完就停、不产生账单，可以参考：托管用 Cloudflare Workers，统计和报错用 PostHog 或 Sentry，邮件用 Brevo，免费模型调用用硅基流动、火山方舟或智谱 GLM Flash。数据库要自己再确认一下超额规则，因为 Neon 和 Turso 都在“官方页面没写”那一组。
+如果希望额度用完就停、不产生账单，可以参考：托管用 Cloudflare Workers，统计和报错用 PostHog 或 Sentry，邮件用 Brevo，免费模型调用用硅基流动、火山方舟或智谱 GLM Flash。数据库可以用 Neon，它写明免费档不收超额费用（见上文更新）；选别家的话，先自己确认超额规则。
 
 ## 数据和转载
 

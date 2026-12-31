@@ -1,7 +1,7 @@
 ---
 title: "Free Tiers: What Happens When You Hit the Limit (Dec 2026)"
 date: 2026-12-19
-updated: 2026-12-23
+updated: 2026-12-31
 description: "Of 37 free tiers, 11 stop at the limit (Cloudflare Workers, Netlify), 5 may pause you (Supabase, Vercel), 1 bills by default (Alibaba) and 17 don't say."
 summary: We checked 74 cloud, AI and dev-tool perks. 11 free tiers stop at the limit, 5 may pause you, 1 bills by default, and 36 entries don't say.
 tags: [free-tier, data, overage]
@@ -83,6 +83,8 @@ Startup credits and SaaS deals are different, because most of them are time-limi
 
 ## The official page doesn't say
 
+*Update, December 31, 2026: Neon's official pages do state it. The Free plan suspends compute or blocks writes at the limit and doesn't bill overages. The counts in this post are the December 19 snapshot. Details: [free Postgres compared](/blog/free-postgres-compared/).*
+
 For 15 active free tiers, the official page doesn't state what happens when you go over:
 
 [Cloudflare R2 / D1 / KV Free](/o/cloudflare-storage/), [Firebase Spark](/o/firebase-spark/), [Fly.io Free Plan](/o/fly-free/), [Gemini API Free Tier](/o/gemini-api-free/), [GitHub Pages](/o/github-pages/), [Google Cloud Always Free](/o/google-cloud-always-free/), [Groq Free Tier](/o/groq-free/), [MongoDB Atlas M0](/o/mongodb-atlas-m0/), [Neon Free](/o/neon-free/), [OpenRouter Free Models](/o/openrouter-free/), [Railway Free](/o/railway-free/), [Resend Free](/o/resend-free/), [Turso Free](/o/turso-free/), [Upstash Redis Free](/o/upstash-redis-free/), [Wave Starter](/o/wave-starter/).
@@ -103,7 +105,7 @@ Among free tiers, 16 say no card is needed and 2 require one. Fly.io gives a one
 
 ## A $0 setup that stops instead of billing
 
-If you want a stack that stops at the limit rather than charging you, the entries above point to: Cloudflare Workers for hosting, PostHog or Sentry for analytics and errors, Brevo for email, and SiliconFlow, Volcengine Ark or Zhipu GLM Flash for free model calls. Pair them with a database whose limits you have checked yourself, since Neon and Turso are both in the "not stated" group.
+If you want a stack that stops at the limit rather than charging you, the entries above point to: Cloudflare Workers for hosting, PostHog or Sentry for analytics and errors, Brevo for email, and SiliconFlow, Volcengine Ark or Zhipu GLM Flash for free model calls. Pair them with a database whose limits you have checked yourself, or use Neon, which says it doesn't bill overages on the Free plan (see the update above).
 
 ## Data and reuse
 
