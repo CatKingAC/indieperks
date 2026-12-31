@@ -1,0 +1,41 @@
+id: tidb-cloud-starter-free
+name: TiDB Cloud Starter Free
+provider: PingCAP
+hq: US
+kind: free-tier
+category: database
+summary: Up to 5 free MySQL-compatible databases, each with 5 GiB row storage a month; throttled, not charged, over the limit
+self_apply: true
+needs_card: false
+over_limit: stop-no-charge
+details:
+  - "Monthly free quota for each of the first 5 MySQL-compatible Starter instances in an organization: 5 GiB row storage, 5 GiB columnar storage and 50M Request Units"
+  - Up to 25 GiB row storage, 25 GiB columnar storage and 250M Request Units free per organization each month
+  - No credit card is required to get started
+  - When a free instance reaches its quota, reads and writes are throttled until the next month or until you set a spending limit
+gotchas:
+  - Free instances limit memory to 256 MiB per query and may have bottlenecks in Request Units per second
+  - A sixth instance must be a scalable instance, which needs a credit card and a spending limit; usage beyond the free quota is charged if a spending limit is set
+url: https://www.pingcap.com/tidb-cloud-starter-pricing-details/
+sources:
+  - url: https://www.pingcap.com/tidb-cloud-starter-pricing-details/
+    watch: true
+  - url: https://docs.pingcap.com/tidbcloud/select-cluster-tier/
+    watch: true
+  - url: https://docs.pingcap.com/tidbcloud/serverless-faqs/
+    watch: true
+  - url: https://www.pingcap.com/about-us/
+    watch: false
+    watch_note: Company location only.
+last_verified: 2026-12-30
+zh:
+  name: TiDB Cloud Starter 免费档
+  summary: 最多 5 个免费的 MySQL 兼容数据库，每个每月 5 GiB 行存；超出后限流，不收费
+  details:
+    - 每个组织的前 5 个 MySQL 兼容 Starter 实例，每月各有免费额度：5 GiB 行存、5 GiB 列存和 5000 万请求单元（RU）
+    - 每个组织每月最多免费 25 GiB 行存、25 GiB 列存和 2.5 亿请求单元
+    - 开始使用无需信用卡
+    - 免费实例达到额度后，读写会被限流，直到下个月或设置消费上限
+  gotchas:
+    - 免费实例每条查询的内存限制为 256 MiB，每秒请求单元也可能成为瓶颈
+    - 第 6 个实例必须是可扩展实例，需要绑定信用卡并设置消费上限；设置消费上限后，超出免费额度的用量会计费

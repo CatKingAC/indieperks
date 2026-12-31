@@ -1,0 +1,39 @@
+id: new-relic-free
+name: New Relic Free
+provider: New Relic
+hq: US
+kind: free-tier
+category: devtools
+summary: 100 GB of monitoring data a month forever free; data ingest and access stop at the limit until next month or upgrade
+self_apply: true
+needs_card: false
+over_limit: stop-no-charge
+details:
+  - 100 GB of free data ingest per month, with no time limit
+  - One free full platform user and unlimited basic users
+  - 500 synthetic checks and default data retention of at least 8 days
+  - No credit card required
+gotchas:
+  - You get an email and an in-app alert at 85% of the monthly allowance
+  - Over 100 GB, data ingest stops and you lose access to the platform until you upgrade or the first day of the next month
+  - Standard and Pro charge $0.40 per GB beyond the free 100 GB
+url: https://newrelic.com/pricing
+sources:
+  - url: https://newrelic.com/pricing
+    watch: true
+  - url: https://newrelic.com/termsandconditions/privacy
+    watch: false
+    watch_note: Company location only.
+last_verified: 2026-12-30
+zh:
+  name: New Relic 免费档
+  summary: 每月永久免费 100 GB 监控数据；达到上限后停止摄入和访问，下个月或升级后恢复
+  details:
+    - 每月免费摄入 100 GB 数据，没有使用期限
+    - 1 个免费完整平台用户，基础用户数量不限
+    - 500 次合成监控检查，数据默认至少保留 8 天
+    - 无需信用卡
+  gotchas:
+    - 用量达到每月额度的 85% 时，会收到邮件和平台内提醒
+    - 超过 100 GB 后停止摄入数据，并无法访问平台，直到升级或到下个月 1 日
+    - Standard 和 Pro 对超出免费 100 GB 的部分每 GB 收费 0.40 美元

@@ -1,0 +1,37 @@
+id: trigger-dev-free
+name: Trigger.dev Free
+provider: Trigger.dev
+hq: GB
+kind: free-tier
+category: devtools
+summary: $5 of background job usage every month and 20 concurrent runs, no card needed
+self_apply: true
+needs_card: false
+over_limit: paid-upgrade
+details:
+  - $5 of free usage credits every month
+  - 20 concurrent runs, unlimited tasks and 5 team members
+  - Dev and production environments, 10 schedules and 1 day of log retention
+  - No credit card required
+gotchas:
+  - Once the monthly credits are used, you need to upgrade to keep running tasks
+  - The next paid plan, Hobby, costs $10 a month
+url: https://trigger.dev/pricing
+sources:
+  - url: https://trigger.dev/pricing
+    watch: true
+  - url: https://trigger.dev/legal
+    watch: false
+    watch_note: Company location only.
+last_verified: 2026-12-30
+zh:
+  name: Trigger.dev 免费档
+  summary: 每月 5 美元的后台任务用量额度和 20 个并发运行，无需绑卡
+  details:
+    - 每月 5 美元免费使用额度
+    - 20 个并发运行、任务数不限、5 名团队成员
+    - 包含开发和生产环境，10 个定时任务，日志保留 1 天
+    - 无需信用卡
+  gotchas:
+    - 每月额度用完后，需要升级才能继续运行任务
+    - 下一个付费档 Hobby 每月 10 美元

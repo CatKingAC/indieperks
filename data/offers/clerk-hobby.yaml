@@ -1,0 +1,39 @@
+id: clerk-hobby
+name: Clerk Hobby
+provider: Clerk
+hq: US
+kind: free-tier
+category: devtools
+summary: Free user authentication for up to 50,000 monthly retained users per app, no card needed
+self_apply: true
+needs_card: false
+over_limit: paid-upgrade
+details:
+  - Free for up to 50,000 monthly retained users per app and 100 monthly retained organizations
+  - Up to 3 dashboard seats, unlimited applications and custom domain support
+  - No credit card required
+  - After exceeding the free allowance, you need to upgrade; Clerk gives a one-month grace period
+gotchas:
+  - A user's first 24 hours never count toward monthly retained users
+  - Hobby sessions have a fixed 7-day lifetime and application logs are kept for 1 day; removing Clerk branding and multi-factor authentication require Pro
+  - Pro costs $20 a month billed annually, plus $0.02 per user beyond 50,000
+url: https://clerk.com/pricing
+sources:
+  - url: https://clerk.com/pricing
+    watch: true
+  - url: https://clerk.com/legal/privacy
+    watch: false
+    watch_note: Company location only.
+last_verified: 2026-12-30
+zh:
+  name: Clerk Hobby 免费档
+  summary: 免费用户认证：每个应用最多 5 万月留存用户，无需绑卡
+  details:
+    - 每个应用最多 5 万月留存用户免费，另含 100 个月留存组织
+    - 最多 3 个控制台席位、不限应用数量，支持自定义域名
+    - 无需信用卡
+    - 超出免费额度后需要升级；Clerk 提供一个月宽限期
+  gotchas:
+    - 用户注册后的前 24 小时不计入月留存用户
+    - Hobby 的会话固定为 7 天，应用日志保留 1 天；移除 Clerk 品牌标识和多因素认证需要 Pro
+    - Pro 按年付费为每月 20 美元，超过 5 万的用户每个另收 0.02 美元
