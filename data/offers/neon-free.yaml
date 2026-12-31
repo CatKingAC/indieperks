@@ -7,16 +7,26 @@ category: database
 summary: 100 projects with 1 GB each, scale to zero after 5 idle minutes; no time limit, no credit card
 self_apply: true
 needs_card: false
-over_limit: unknown
+over_limit: stop-no-charge
 details:
 - 100 projects, each with 100 CU-hours, 1 GB storage and 5 GB egress a month
 - Scales to zero after 5 idle minutes; CU-hours accrue while compute is running, including idle time before it scales to zero
 - Neon says there is no time limit and no credit card required
+- Storage is also capped at 20 GB across all projects
+- Neon does not bill overages on the Free plan; none of the limits delete data
+gotchas:
+- At 100 CU-hours or 5 GB egress, that project's compute is suspended until the next billing period or an upgrade
+- At the storage limit, writes that need more space fail
 url: https://neon.com/pricing
 sources:
 - url: https://neon.com/pricing
-last_verified: 2026-12-15
+- url: https://neon.com/docs/introduction/plans
+- url: https://neon.com/faqs/free-plan-limits-and-quotas
+last_verified: 2026-12-30
 changes:
+- date: 2026-12-30
+  note: "Over-limit behavior is now recorded: Neon's official pages say the Free plan suspends compute or blocks writes at the limit and does not bill overages."
+  note_zh: 补上超额规则：Neon 官方页面写明，免费档到上限会暂停计算或禁止写入，不收超额费用。
 - date: 2026-12-15
   note: Neon now states that CU-hours accrue while compute is running, including idle time before scale-to-zero, so the free tier detail about idle time not counting toward CU-hours was corrected.
   note_zh: Neon 现说明 CU 小时在计算运行期间累计，包括缩容至零前的空闲时间，因此已更正免费档中空闲时间不计入 CU 小时的说明。
@@ -27,3 +37,8 @@ zh:
   - 100 个项目，每个项目每月 100 CU 小时、1 GB 存储、5 GB 出站流量
   - 空闲 5 分钟后缩到零；CU 小时在计算运行期间累计，包括缩容至零前的空闲时间
   - 官方写了没有时间限制，不用信用卡
+  - 所有项目的存储合计最多 20 GB
+  - 免费档不收超额费用，超出任何一项限制都不会删数据
+  gotchas:
+  - 用满 100 CU 小时或 5 GB 出站流量，该项目的计算会暂停，到下个计费周期或升级后恢复
+  - 存储到上限后，需要更多空间的写入会失败
