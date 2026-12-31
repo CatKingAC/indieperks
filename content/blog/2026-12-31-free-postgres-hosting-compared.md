@@ -1,7 +1,7 @@
 ---
-title: "Free Postgres Compared: What Happens When You Go Over the Limit"
-seo_title: "Free Postgres Hosting Compared: What Happens Over the Limit"
-description: "Neon, Supabase, Aiven, Render, Prisma and Railway free Postgres compared: storage, idle rules, and whether going over stops, pauses or bills you."
+title: "Free Postgres Hosting Compared: What Happens When You Hit the Limit"
+seo_title: "Free Postgres Hosting 2026: 6 Free Tiers and Their Limits"
+description: "Neon, Supabase, Aiven, Render, Prisma and Railway free PostgreSQL compared: storage, idle rules, and whether hitting the limit stops, pauses or bills you."
 date: 2026-12-31
 summary: "Six free Postgres options side by side. Most stop or block writes instead of billing you, but one deletes the database after 30 days plus a grace period."
 tags: [postgres, free-tier, overage]
@@ -9,7 +9,7 @@ devto: true
 devto_tags: [postgres, database, webdev, startup]
 ---
 
-Most free Postgres comparisons rank providers by gigabytes. For a side project, the more useful question is what happens on the day you run out: does the database stop, get paused, or start costing money?
+Most lists of free Postgres hosting rank providers by gigabytes. For a side project, the more useful question is what happens on the day you run out: does the database stop, get paused, or start costing money? This post compares six free PostgreSQL tiers on exactly that.
 
 **The short answer:** without a card on file, none of the six options below describes an automatic overage charge. They fail in different ways:
 
@@ -33,7 +33,7 @@ Most free Postgres comparisons rank providers by gigabytes. For a side project, 
 | [Prisma Postgres](https://www.prisma.io/postgres/free) | 2 GB per workspace | 200,000 operations a month (one SQL statement is one operation); up to 50 databases | No |
 | [Railway](/o/railway-free/) | 0.5 GB volume | $5 of usage a month, shared by everything you run there | No |
 
-## What happens when you go over, or go quiet
+## What happens when you hit the limit, or stop using it
 
 | Provider | Storage full | Monthly usage gone | Database sits idle |
 |---|---|---|---|
@@ -42,9 +42,17 @@ Most free Postgres comparisons rank providers by gigabytes. For a side project, 
 | Aiven | Read-only | No monthly quota listed | Can be powered off after a notice |
 | Render | Free plan page doesn't say | No monthly database quota listed | Expires after 30 days either way |
 | Prisma Postgres | Not stated | Queries stop until the 1st of next month | Not paused |
-| Railway | Free plan page doesn't say | Services stop until the next billing cycle | Container services sleep |
+| Railway | Free plan page doesn't say | Services stop until the next billing cycle | Sleeps, wakes on the next connection |
 
-## Neon: stops, and says it won't bill you
+## Which free Postgres should you pick?
+
+- **You never want a surprise bill:** Neon. It is the only one of the six where we found both "no overage billing" and "no data deleted" in writing.
+- **You also want auth, file storage and an API:** Supabase, if the project gets some traffic every week.
+- **A small, steady app with few connections:** Aiven, or Prisma Postgres if your query count is low.
+- **A demo or a weekend project:** Render, as long as losing the data is fine.
+- **Your app already runs on Railway:** Railway, while app and database together fit in $5.
+
+## Neon free tier: stops, and says it won't bill you
 
 Neon has the clearest rules of the six. Its [free plan FAQ](https://neon.com/faqs/free-plan-limits-and-quotas) says "Neon does not bill overages on the Free plan" and "None of these limits delete your data."
 
@@ -55,7 +63,7 @@ There are two separate failure modes, described in the [plan docs](https://neon.
 
 100 CU-hours is enough to run the smallest 0.25 CU compute for 400 hours. A month has about 730, so an app that queries the database around the clock will run out before the month ends. `pg_dump` counts toward egress too, so don't leave your export to the last minute.
 
-## Supabase: a grace period, then restrictions
+## Supabase free tier: a grace period, then restrictions
 
 Two different limits get mixed up here:
 
@@ -68,9 +76,9 @@ Supabase's own docs disagree on how the 500 MB is counted. The [database size pa
 
 The limit a small project is likely to meet first is inactivity. Low activity over 7 days gets a free project [paused](https://supabase.com/docs/guides/platform/project-pausing), with a warning email about a week before. You can restore it for up to a year.
 
-Watch cached egress as well. I used up that separate 5 GB with public images in Supabase Storage. Images that get a lot of traffic are better kept [somewhere else](/o/cloudflare-storage/).
+Watch cached egress as well. I used up that separate 5 GB with public images in Supabase Storage. Images that get a lot of traffic are better kept on [Cloudflare R2](/o/cloudflare-storage/), which doesn't charge for egress.
 
-## Aiven: read-only when the disk fills up
+## Aiven free PostgreSQL: read-only when the disk fills up
 
 Aiven's free PostgreSQL has [no time limit](https://aiven.io/free-postgresql-database) and needs no card. When the disk is almost full, Aiven [turns on read-only mode](https://aiven.io/docs/products/postgresql/howto/prevent-full-disk) to protect the database. You can turn writes back on for a session, delete data, and carry on.
 
@@ -78,21 +86,23 @@ The trade-offs are in the [free tier docs](https://aiven.io/docs/products/postgr
 
 Older posts may still say 5 GB. Aiven [cut free storage to 1 GB](https://aiven.io/changelog/6ad6c429-6c1c-4418-abfb-2ca82f927414) in May 2025.
 
-## Render: the only one here with an expiry date
+## Render free Postgres: expires after 30 days
 
 [Render's free database](https://render.com/docs/free) expires 30 days after you create it. You then have 14 days to upgrade before Render deletes it with all its data. Render emails you before both dates. There are no backups on the free plan.
 
 The free plan page doesn't say what happens at 1 GB. Render's [general Postgres docs](https://render.com/docs/postgresql-creating-connecting) say a database that exceeds its storage is suspended.
 
-This is also where a card changes the answer. If your workspace has a payment method, extra outbound bandwidth is billed. Without one, Render suspends your free services for the rest of the month. Use it for demos, not for data you want to keep.
+If you host the app on Render too, a card changes the answer. With a payment method on the workspace, extra outbound bandwidth from web services is billed. Without one, Render suspends all your free services for the rest of the month.
 
-## Prisma Postgres: watch the query count
+Use it for demos, not for data you want to keep.
+
+## Prisma Postgres free plan: watch the query count
 
 [Prisma Postgres](https://www.prisma.io/postgres/free) counts operations, not hours. The free 200,000 a month works out to about 6,600 SQL statements a day. When they're gone, the databases stop accepting queries until the 1st of the next month. Once per workspace, you can restore access for 24 hours to export your data.
 
 An idle database isn't paused and has no cold start. The catch is chatty code: a page that runs 20 queries uses the monthly allowance in 10,000 views. Prisma's own page says the storage-limit behavior is ["Not stated"](https://www.prisma.io/postgres/free-database-out-of-storage), and that the free plan has no usage billing.
 
-## Railway: one $5 credit for everything
+## Railway free plan: one $5 credit for everything
 
 On Railway, Postgres spends the same $5 as your app. [When it runs out](https://docs.railway.com/pricing/free-plan), your services stop until the next billing cycle or an upgrade, and volumes are kept.
 
@@ -104,20 +114,26 @@ CockroachDB speaks the Postgres protocol but is a different database, so it isn'
 
 You need a payment method on file to get it, and usage above $15 is charged. [Set resource limits](https://docs.cockroachlabs.com/docs/cockroachcloud/plan-your-cluster-basic) if you want it to stop instead. If you start on trial credits and never add a payment method, your clusters are deleted 30 days after the credits end.
 
-## Which free Postgres should you pick?
+## Backups on free Postgres plans
 
-- **You never want a surprise bill:** Neon. It is the only one of the six where we found both "no overage billing" and "no data deleted" in writing.
-- **You also want auth, file storage and an API:** Supabase, if the project gets some traffic every week.
-- **A small, steady app with few connections:** Aiven, or Prisma Postgres if your query count is low.
-- **A demo or a weekend project:** Render, as long as losing the data is fine.
-- **Your app already runs on Railway:** Railway, while app and database together fit in $5.
+Whichever you choose, export a copy on a schedule. What the free plans include:
 
-Whichever you choose, export a copy on a schedule. Supabase and Render include no backups on their free plans, Neon keeps up to 6 hours of history, and Prisma lets you go back 12 hours.
+- **Supabase and Render:** no backups.
+- **Neon:** restore to a point in the last 6 hours, up to 1 GB of changes, plus one manual snapshot.
+- **Prisma Postgres:** restore to a point in the last 12 hours; no daily backups.
+- **Aiven:** backups are included, but the free tier page doesn't say how many.
+- **Railway:** the pricing and free plan pages don't mention backups.
 
 ## Common questions
 
-### Is there a free Postgres with no time limit?
+### Is there a free PostgreSQL database with no time limit?
 Yes. Neon, Aiven and Prisma all say their free plans have no time limit. Render's free database lasts 30 days.
+
+### Which free Postgres has the most storage?
+Neon allows up to 20 GB in total, but only 1 GB in any one project. For a single database, Prisma's 2 GB per workspace is the largest of the six.
+
+### Do free Postgres databases go to sleep?
+Some do. Neon scales to zero after 5 idle minutes and Railway databases sleep when idle; both wake on the next connection. Supabase is different: a paused project stays down until you resume it from the dashboard. Prisma says its idle databases don't cold start.
 
 ### Which free Postgres doesn't need a credit card?
 Neon, Supabase, Aiven, Prisma Postgres and Railway. Render's free plan page doesn't say.
@@ -125,6 +141,6 @@ Neon, Supabase, Aiven, Prisma Postgres and Railway. Render's free plan page does
 ### Will my data be deleted if I go over?
 Neon says no. On Render, the 30-day expiry leads to deletion if you don't upgrade within 14 days. For the others, we found no page saying that going over a free limit deletes data right away, which is not the same as a promise.
 
-More: [free alternatives to Supabase](/alternatives/supabase-free/), [free alternatives to Neon](/alternatives/neon-free/), and [what happens at the limit across 37 free tiers](/blog/free-tier-limits-december-2026/).
+More: [free tiers that never charge](/never-charges/), [free alternatives to Supabase](/alternatives/supabase-free/), [free alternatives to Neon](/alternatives/neon-free/), and [what happens at the limit across 37 free tiers](/blog/free-tier-limits-december-2026/).
 
 Free plans change often, so confirm on the official page before you rely on one. If something here is out of date, open an [issue on GitHub](https://github.com/CatKingAC/indieperks/issues).

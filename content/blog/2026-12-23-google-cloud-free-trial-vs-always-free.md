@@ -107,7 +107,7 @@ Other providers have their own traps: see [cloud pitfalls](/blog/pitfalls-2026-1
 - [Netlify Free](/o/netlify-free/): 300 credits a month as a hard cap; all your sites pause if you run out.
 - [Firebase Spark](/o/firebase-spark/): Firestore without a payment method, but no Cloud Functions or Cloud Storage.
 - [Neon Free](/o/neon-free/): Postgres with no time limit.
-- [Supabase Free](/o/supabase-free/): two Postgres projects; inactive ones get paused.
+- [Supabase Free](/o/supabase-free/): two Postgres projects; inactive ones get paused. See [free Postgres hosting compared](/blog/free-postgres-hosting-compared/).
 
 More: [free tiers with no credit card](/no-credit-card/) and [free tiers that never charge](/never-charges/).
 

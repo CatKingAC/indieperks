@@ -105,7 +105,7 @@ e2-micro 建在俄勒冈（us-west1）、爱荷华（us-central1）、南卡罗�
 - [Netlify Free](/zh/o/netlify-free/)：每月 300 credits 硬上限，用完后名下站点全部暂停。
 - [Firebase Spark](/zh/o/firebase-spark/)：不用支付方式就能用 Firestore，但没有 Cloud Functions 和 Cloud Storage。
 - [Neon Free](/zh/o/neon-free/)：没有时间限制的 Postgres。
-- [Supabase Free](/zh/o/supabase-free/)：两个 Postgres 项目，不活跃会被暂停。
+- [Supabase Free](/zh/o/supabase-free/)：两个 Postgres 项目，不活跃会被暂停。参见[免费 Postgres 数据库横向对比](/zh/blog/free-postgres-hosting-compared/)。
 
 更多：[免绑卡的免费档](/zh/no-credit-card/)、[永远不会扣费的免费档](/zh/never-charges/)。
 

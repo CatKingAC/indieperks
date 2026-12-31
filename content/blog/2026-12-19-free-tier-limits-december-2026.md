@@ -83,7 +83,7 @@ Startup credits and SaaS deals are different, because most of them are time-limi
 
 ## The official page doesn't say
 
-*Update, December 31, 2026: Neon's official pages do state it. The Free plan suspends compute or blocks writes at the limit and doesn't bill overages. The counts in this post are the December 19 snapshot. Details: [free Postgres compared](/blog/free-postgres-compared/).*
+*Update, December 31, 2026: Neon's official pages do state it. The Free plan suspends compute or blocks writes at the limit and doesn't bill overages. The counts in this post are the December 19 snapshot. Details: [free Postgres compared](/blog/free-postgres-hosting-compared/).*
 
 For 15 active free tiers, the official page doesn't state what happens when you go over:
 
