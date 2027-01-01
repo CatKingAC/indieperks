@@ -12,7 +12,7 @@
   collected: 2027-01-01
   type: suspended
   confidence: official
-  text: AI Studio can suddenly require a phone QR check on free tier accounts and projects. Google's docs say it needs an unrooted Android phone with Play services or an iPhone on iOS 16.4+, each phone can verify only a limited number of accounts, and desktops can't pass. Otherwise, set up billing.
+  text: AI Studio can suddenly require a phone QR check on free tier accounts. Google's docs say it needs an unrooted Android phone with Play services or an iPhone on iOS 16.4+, each phone can verify only a limited number of accounts, and desktops can't pass. Otherwise, set up billing.
   text_zh: 免费档账号和项目可能突然要在 AI Studio 用手机扫码验证。谷歌文档写明：需要带 Play 服务且未 root 的安卓机，或 iOS 16.4 以上开了 App Clip 的 iPhone，每台手机能验证的账号有限，电脑过不了；否则只能开通付费。
   sources:
     - url: https://discuss.ai.google.dev/t/google-ai-studio-free-tier-locked-by-qr-verification-my-only-device-is-an-uncertified-huawei-phone/208536
