@@ -249,7 +249,7 @@ Your own key
 Try it on ours. Run it on yours.
 Every paid plan and trial includes monthly questions and investigations on our AI: 10 and 3 on trial, 30 and 5 on Essentials, 150 and 25 on Pro, and 500 and 75 on Business. Connect your own OpenAI, Anthropic, Gemini or OpenRouter key and both become unlimited.
 MCP server 70 tools · OAuth
-Prefer Claude, Cursor or Codex? Connect Hyperping with OAuth or an API key to query and manage your monitors, incidents and status pages across 70 tools.
+Prefer Claude, ChatGPT or Cursor? Connect Hyperping with OAuth or an API key to query and manage your monitors, incidents and status pages across 70 tools.
 Explore MCP server Included on paid plans and trials. Not available on EU-only accounts, whose data never goes to an AI provider.
 curl -X POST \
 https://api.hyperping.io/v1/monitors \
@@ -283,7 +283,7 @@ codex mcp add hyperping \
 # Verify access with get_status_summary
 MCP Model Context Protocol
 Your AI, in the loop.
-Connect Claude, Claude Code, Cursor or Codex with OAuth (or an API key) for 70 read and write tools. Investigate outages, search logs, check who’s on call, and manage monitors or status pages from a prompt.
+Connect Claude, ChatGPT, Cursor or Codex with OAuth (or an API key) for 70 read and write tools. Investigate outages, search logs, check who’s on call, and manage monitors or status pages from a prompt.
 Explore MCP
 USD · Monthly billing for every plan
 The tool mix
