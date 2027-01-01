@@ -30,3 +30,12 @@
   sources:
     - url: https://community.cloudflare.com/t/question-about-cloudflare-for-startups-application-process/976940
       site: Cloudflare Community
+- date: 2026-12-19
+  collected: 2027-01-01
+  type: surprise-bill
+  confidence: single
+  text: Startup credits stopped covering Workers AI on December 1, 2026. One team in the program missed the notice email, kept using Workers AI for 17 days and got a $672 invoice; support said the charge was correct.
+  text_zh: 创业额度从 2026 年 12 月 1 日起不再覆盖 Workers AI。一个团队没注意到通知邮件，继续用了 17 天，收到 672 美元账单，客服确认收费无误。
+  sources:
+    - url: https://community.cloudflare.com/t/small-startups-member-missed-the-dec-1-workers-ai-change-asking-for-one-time-good/991657
+      site: Cloudflare Community

@@ -48,3 +48,12 @@
   sources:
     - url: https://community.cloudflare.com/t/charge-kept-climbing-after-i-deleted-my-r2-bucket-and-revoked-all-api-tokens-are/947307
       site: Cloudflare Community
+- date: 2026-12-17
+  collected: 2027-01-01
+  type: surprise-bill
+  confidence: single
+  text: A bot attack on a Workers Paid site ran up a $196.73 D1 rows-read overage in two days. The unpaid invoice moved the account back to Free, where D1 reads hit the daily limit most of the day and the portal offered no way to open a billing case.
+  text_zh: 一个 Workers Paid 站点被机器人刷了两天，D1 读行数超额 196.73 美元。账单没付，账号被降回 Free，D1 每天大部分时间都撞上读取上限，而 Free 下的支持页面开不了账单工单。
+  sources:
+    - url: https://community.cloudflare.com/t/goodwill-credit-request-d1-rows-read-overage-196-73-caused-by-bot-attack-case/991260
+      site: Cloudflare Community
