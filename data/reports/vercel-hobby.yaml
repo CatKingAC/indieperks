@@ -30,3 +30,14 @@
       site: Vercel Community
     - url: https://community.vercel.com/t/hobby-team-still-paused-months-after-usage-returned-within-limits/49601
       site: Vercel Community
+- date: 2026-12-03
+  collected: 2027-01-01
+  type: suspended
+  confidence: multiple
+  text: Hobby includes 2,000 Blob Advanced Operations a month, and listing blobs counts, even refreshing the dashboard file browser. A site that called list() on every page view used them up; the store was locked for 30 days and its data could not be exported in the meantime.
+  text_zh: Hobby 每月只含 2,000 次 Blob 高级操作，列出文件也算，连刷新控制台的文件浏览器都算。一个每次访问都调用 list() 的网站很快用完，存储被锁 30 天，期间数据也导不出来。
+  sources:
+    - url: https://community.vercel.com/t/hobby-blob-store-paused-advanced-operations-2k2k-cause-fixed-requesting-early-reactivation/1000000647
+      site: Vercel Community
+    - url: https://community.vercel.com/t/how-can-i-export-my-private-vercel-blob-data-after-hobby-plan-usage-limit-paused-store-access/47559
+      site: Vercel Community

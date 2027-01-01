@@ -30,3 +30,12 @@
       site: Supabase docs
     - url: https://supabase.com/changelog/46599-changes-to-email-template-customisation-on-free-tier
       site: Supabase changelog
+- date: 2026-12-24
+  collected: 2027-01-01
+  type: suspended
+  confidence: multiple
+  text: After an overdue invoice moved an organization from Pro to Free, all six projects hung in "Pausing" for days. Restore was refused as they were not paused, and Free has no downloadable backups. Free tickets wait behind Pro; a helper saw about a dozen such hangs that month.
+  text_zh: 一个组织因欠费从 Pro 降为 Free 后，6 个项目都卡在「Pausing」好几天：恢复被拒（说不是暂停状态），Free 又没有可下载的备份。Free 工单排在 Pro 后面，社区志愿者说当月见过十来起同样的情况。
+  sources:
+    - url: https://github.com/supabase/supabase/issues/56016
+      site: GitHub

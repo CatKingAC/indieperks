@@ -8,3 +8,25 @@
   sources:
     - url: https://discuss.ai.google.dev/t/free-tier-limit-exhaust-very-fast/208025
       site: Google AI Developers Forum
+- date: 2026-12-03
+  collected: 2027-01-01
+  type: suspended
+  confidence: official
+  text: AI Studio can suddenly require a phone QR check on free tier accounts. Google's docs say it needs an unrooted Android phone with Play services or an iPhone on iOS 16.4+, each phone can verify only a limited number of accounts, and desktops can't pass. Otherwise, set up billing.
+  text_zh: 免费档账号和项目可能突然要在 AI Studio 用手机扫码验证。谷歌文档写明：需要带 Play 服务且未 root 的安卓机，或 iOS 16.4 以上开了 App Clip 的 iPhone，每台手机能验证的账号有限，电脑过不了；否则只能开通付费。
+  sources:
+    - url: https://discuss.ai.google.dev/t/google-ai-studio-free-tier-locked-by-qr-verification-my-only-device-is-an-uncertified-huawei-phone/208536
+      site: Google AI Developers Forum
+    - url: https://discuss.ai.google.dev/t/complaint-ai-studio-device-verification-always-fails-on-android-and-iphone/218579
+      site: Google AI Developers Forum
+- date: 2026-12-09
+  collected: 2027-01-01
+  type: rejected
+  confidence: official
+  text: Some new projects show "Free tier unavailable". Listing models works, but every generate call returns 403. Google staff said eligibility is decided automatically, cannot be reviewed by hand, and a new API key in the same project does not help; only the paid tier works.
+  text_zh: 有些新项目显示「Free tier unavailable」：能列出模型，但每次生成都返回 403。谷歌工作人员说资格是自动判定的，不能人工复核，同一项目换新 key 也没用，只能用付费档。
+  sources:
+    - url: https://discuss.ai.google.dev/t/key-lists-models-fine-200-but-every-generatecontent-call-is-403-free-tier-is-not-available-for-this-project-could-someone-review-my-project/211146
+      site: Google AI Developers Forum
+    - url: https://discuss.ai.google.dev/t/request-for-manual-review-gemini-api-project-restricted-free-tier-unavailable/209012
+      site: Google AI Developers Forum

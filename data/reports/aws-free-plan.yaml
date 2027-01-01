@@ -34,3 +34,14 @@
       site: AWS re:Post
     - url: https://repost.aws/questions/QUF71iZD8bRPuS8tqphCkaSA/aws-settings-free-plan-unable-to-upgrade-to-paid-plan-this-account-is-not-eligible-case-unanswered-since-oct-26
       site: AWS re:Post
+- date: 2026-12
+  collected: 2027-01-01
+  type: suspended
+  confidence: multiple
+  text: New Free Plan accounts in India show as verified and active, yet EC2 and S3 bounce back to the projects page and CloudShell says verification is still in progress. Support cases sat unassigned for days or weeks, and the upgrade to the Paid Plan was unavailable meanwhile.
+  text_zh: 印度新注册的 Free Plan 账号显示已验证、已激活，但 EC2 和 S3 跳回项目页，CloudShell 提示验证仍在进行。工单几天到几周没人接，期间也没法升级到 Paid Plan。
+  sources:
+    - url: https://repost.aws/questions/QUOUUDDkopTnaB-z0NvI60WQ/new-account-in-india-ec2-s3-and-cloudshell-blocked-case-without-reply
+      site: AWS re:Post
+    - url: https://repost.aws/questions/QUUS6J1K4cRT-0pmFHByYfBw/why-does-aws-cloudshell-show-pending-verification-when-the-aws-account-is-active
+      site: AWS re:Post

@@ -19,3 +19,14 @@
   sources:
     - url: https://community.cloudflare.com/t/my-worker-returns-error-1101-after-automated-abuse-reports/985468
       site: Cloudflare Community
+- date: 2026-12-26
+  collected: 2027-01-01
+  type: limit-change
+  confidence: multiple
+  text: Several Free plan accounts say Durable Objects kept failing with the free-tier quota error after the 00:00 UTC reset, or while the dashboard showed use far below the limit. Their apps stayed down and the Free plan has no support ticket to ask for a reset.
+  text_zh: 多个 Free 账号反映：过了 UTC 0 点重置，或者控制台显示用量远低于上限，Durable Objects 仍然报免费额度用尽，应用一直挂着，Free 计划也没法开工单求重置。
+  sources:
+    - url: https://community.cloudflare.com/t/durable-objects-free-tier-quota-exceeded-despite-dashboard-showing-lower-usage/993769
+      site: Cloudflare Community
+    - url: https://community.cloudflare.com/t/durable-objects-free-tier-still-blocked-after-daily-quota-reset/992119
+      site: Cloudflare Community

@@ -21,3 +21,12 @@
       site: AWS re:Post
     - url: https://forums.developer.nvidia.com/t/nvidia-inception-x-aws-activate-four-months-in-still-no-answer-on-the-org-id-tier-mapping-question/371135
       site: NVIDIA Developer Forums
+- date: 2026-12-29
+  collected: 2027-01-01
+  type: support
+  confidence: single
+  text: A startup with $10,200 in Activate credits on the Paid Plan still could not use Bedrock or CloudShell because of an account verification hold. Support first said it was fixed, then replied that the account lacked billing history and to wait a billing cycle or contact Sales.
+  text_zh: 一家有 10,200 美元 Activate 额度、已是 Paid Plan 的创业公司，因账号验证卡住仍用不了 Bedrock 和 CloudShell。客服先说已解决，之后又改口说账号缺少付费记录，让等一个账单周期或联系销售。
+  sources:
+    - url: https://repost.aws/questions/QUuQ_6TOogRliF4xUlBC1USQ/aws-support-confirmed-in-writing-my-account-verification-hold-was-resolved-yet-bedrock-and-cloudshell-remain-blocked-then-reverted-to-low-billing-template-hours-later
+      site: AWS re:Post
