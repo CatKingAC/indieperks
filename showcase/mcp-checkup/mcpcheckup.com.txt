@@ -9,41 +9,41 @@ Claim your server to keep checks running every 8 hours, published as signed evid
 Is your server already listed? →
 Browse the servers we observe →
 What we have observed
-13,068 Servers in the directory Public servers with at least one stored tool list. Browse the directory →
-1,634,485 Runs completed Every probe run that finished since we began. Unsigned on-demand checks are not counted. How often we check →
-966,329 Signed results issued One per run whose result carries a signed attestation, since we began. Counts results, not servers. What "observed, unsigned" means →
-2,187 Servers whose tool set changed, last 30 days Two consecutive observations of the same server produced different tool set fingerprints. Each server is counted once. Tool set changes →
-Protocol revision Recorded in each server's latest result, among the 12,081 servers whose latest result is signed. 2025-11-25
-5,606
+13,075 Servers in the directory Public servers with at least one stored tool list. Browse the directory →
+1,653,720 Runs completed Every probe run that finished since we began. Unsigned on-demand checks are not counted. How often we check →
+978,751 Signed results issued One per run whose result carries a signed attestation, since we began. Counts results, not servers. What "observed, unsigned" means →
+2,202 Servers whose tool set changed, last 30 days Two consecutive observations of the same server produced different tool set fingerprints. Each server is counted once. Tool set changes →
+Protocol revision Recorded in each server's latest result, among the 12,098 servers whose latest result is signed. 2025-11-25
+5,616
 2026-07-28
-3,875
+3,890
 2025-06-18
-1,603
+1,601
 2025-03-26
 2024-11-05
 2024-10-07
 2025-11-05
 2025-12-11
 What two numbers mean →
-As of 2027-01-01 00:12 UTC · computed once a day · MCP servers in numbers →
+As of 2027-01-02 00:12 UTC · computed once a day · MCP servers in numbers →
 Live
 Checking right now
 Each row is one check our probe ran, without credentials, shown as observed and without a verdict. Signed results, where there are any, are on each server's report.
-08:15:36 UTC · Checks run in rounds every 5 minutes.
-6,849
+07:41:10 UTC · Checks run in rounds every 5 minutes.
+6,339
 Checks today
 since 00:00 UTC
 In the last hour
 about one every 4 s
 Last 30 checks, newest first Protocol revision
-2026-07-28 5
-2025-11-25 8
-2025-06-18 4
-2025-03-26 0
+2026-07-28 6
+2025-11-25 5
+2025-06-18 2
+2025-03-26 2
 not negotiated 12
-other revision 1
+other revision 3
 UTC Server What we saw Time taken Protocol
-08:15:36 robertoyanguas-ops/hn-pulse-mcp hn-pulse-72343955726.us-central1.run.app Connected · tool list unreadable · 465 ms 465 ms not negotiated → 08:15:36 run402-2a2d3b/mcp careerforge-ai.run402.com Connected · 4 tools · 5,425 ms 5,425 ms 2024-11-05 → 08:15:36 clawhard/doorman doorman.clawhard.com Connected · 1 tool · 368 ms 368 ms 2025-11-25 → 08:15:34 exploratory/exploratory-server exploratory.io Connected · sign-in required · 610 ms 610 ms not negotiated → 08:15:34 infinihash-905b33/oryah-mail mail-mcp.infinihash.com Connected · sign-in required · 621 ms 621 ms not negotiated → 08:15:34 commsharbor/commsharbor commsharbor.com Connected · 46 tools · 1,220 ms 1,220 ms 2025-06-18 → 08:15:30 grovehopper/property-tax-appeal www.grovehopper.com Connected · 5 tools · 1,356 ms 1,356 ms 2025-11-25 → 08:15:30 nakamotonotes/barometer nakamotonotes.com Connected · 3 tools · 663 ms 663 ms 2025-06-18 → 08:15:30 signal-forge-ai/x402-agent-tools x402-agent-tools.x402agenttools.workers.dev Connected · 9 tools · 151 ms 151 ms 2025-06-18 → 08:15:29 deltabridge/deltabridge mcp.deltabridge.ai Connected · sign-in required · 728 ms 728 ms not negotiated →
+07:41:10 selfping/selfping www.selfping.com Connected · 4 tools · 785 ms 785 ms 2025-06-18 → 07:41:10 helsama/helsama helsama.se Connected · 8 tools · 744 ms 744 ms 2025-06-18 → 07:41:10 spanndecken-roth/preisrechner spanndecken-roth.de Connected · 1 tool · 1,285 ms 1,285 ms 2026-07-28 → 07:41:09 sopvo/site sopvo.com Connected · 7 tools · 3,191 ms 3,191 ms 2025-11-25 → 07:41:09 agnes/agnes app.agnes.dev Connected · 6 tools · 566 ms 566 ms 2025-11-25 → 07:41:09 whereabot/whereabot relay.whereabot.io Connected · sign-in required · 643 ms 643 ms not negotiated → 07:41:09 mivaroo/mivaroo mivaroo.com Connected · 992 tools · 545 ms 545 ms 2025-11-25 → 07:41:06 bootleads/bootleads bootleads.com Connected · sign-in required · 458 ms 458 ms not negotiated → 07:41:06 gearsnyper/mcp gearsnyper.com Connected · 11 tools · 192 ms 192 ms 2024-11-05 → 07:41:06 hahachinese/base-token-check hahachinese.site Connected · 1 tool · 379 ms 379 ms 2025-11-25 →
 Colour marks the protocol revision and nothing else. Time-taken bars use a log scale from 30 ms to 5 s. Each row opens that server's report.
 See all observed servers →
 For agents Your agent can ask us before it connects to an MCP server.

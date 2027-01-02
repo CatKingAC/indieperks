@@ -9,19 +9,10 @@ documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-age
 > Fetch the complete documentation index at: https://docs.keenable.ai/llms.txt
 > Use this file to discover all available pages before exploring further.
 > ## Agent Instructions
-> Every page is listed in https://docs.keenable.ai/llms.txt. To pick a product for a job, read https://docs.keenable.ai/choose.md
-> Setup steps for agents, covering the SDKs, the MCP server and the CLI: https://docs.keenable.ai/skill.md
-> Keenable search and fetch work without an API key. To add them to code, use the official SDK for the project's language: https://docs.keenable.ai/sdks.md
-> Without a key, call POST https://api.keenable.ai/v1/search/public or POST https://api.keenable.ai/v1/fetch/public with an X-Keenable-Title header that names your app.
-> With a key, send it in the X-API-Key header and read it from the KEENABLE_API_KEY environment variable. Never ask a user to paste a key into chat. Every access method: https://docs.keenable.ai/auth.md
-> To search and then read a page with a key, call POST https://api.keenable.ai/v1/search, then POST https://api.keenable.ai/v1/fetch with the result URLs in the body {"urls": ["https://..."], "content": {"prompt": "...", "max_chars": 600}}: prompt and max_chars go inside content. Check the fetch's HTTP status first, then each entry in results: a page that can't be read has error instead of content. A complete program, the request bodies and the response shapes are at the top of https://docs.keenable.ai/llms.txt
-> To set up a Live Monitor for a user, follow https://docs.keenable.ai/monitors-setup.md
-> To get signed-in access for a user, follow the section Get signed-in access in https://docs.keenable.ai/skill.md: a route that already works, then MCP sign-in, then device login, a hand-made key last.
-> MCP server: https://api.keenable.ai/mcp (no key, or X-API-Key; keyless Codex uses https://api.keenable.ai/mcp-public), or https://api.keenable.ai/mcp-oauth for OAuth sign-in. These docs are an MCP server at https://docs.keenable.ai/mcp and the OpenAPI spec is at https://docs.keenable.ai/api-reference/openapi.json
-> Keenable searches and fetches public web pages. If a question needs no web information, skip the call.
-> On 402 with an API key (code insufficient_credits), stop and ask a human to add credits; don't retry. On 429, wait the number of seconds in Retry-After, then retry; code public_domain_requires_api_key is not retryable and needs a key or sign-in. Before you ship, follow https://docs.keenable.ai/production.md
-> Every error, with its cause and fix, is in https://docs.keenable.ai/errors.md and moving from another search API is covered in https://docs.keenable.ai/migrate.md
-> Before you compare Keenable with another search API, read https://docs.keenable.ai/guides/evaluate-search-apis.md
+> Keenable search and fetch work without an API key. The requests, responses, errors and a complete program for both are in https://docs.keenable.ai/llms.txt, which also lists every page. Read it first.
+> Without a key, call POST https://api.keenable.ai/v1/search/public or /v1/fetch/public with an X-Keenable-Title header that names your app. With a key, call /v1/search or /v1/fetch with an X-API-Key header read from KEENABLE_API_KEY. Never ask a user to paste a key into chat.
+> SDKs for Python, TypeScript, Go and Rust: https://docs.keenable.ai/sdks.md. MCP server: https://api.keenable.ai/mcp, or https://api.keenable.ai/mcp-public for Codex and Devin Desktop with no key. Signed-in access and setup for agents: https://docs.keenable.ai/skill.md. Live Monitors for a user: https://docs.keenable.ai/monitors-setup.md
+> On 402 with code insufficient_credits, stop and ask a human to add credits. On 429, wait the seconds in Retry-After, then retry, except for code public_domain_requires_api_key.
 # Balance and usage
 > The free allowance of 100,000 requests a month, your prepaid dollar balance after that, how a response reports its cost and what happens at zero.
 [Rate limits](https://docs.keenable.ai/rate-limits.md) cap how *fast* you can call the API. Your balance caps how *much*. Every organization gets a free monthly allowance, then pays from a prepaid dollar balance at \$4 per 1,000 requests. Everyone in your [team](https://docs.keenable.ai/team.md) draws on the same allowance and balance.
@@ -41,7 +32,7 @@ The [Time Machine](https://docs.keenable.ai/api-reference/time-machine.md) endpo
 Prices can be set per organization, so read what a call actually cost from the response rather than assuming a flat rate.
 The search mode decides the SKU. Over HTTP, pass [`mode`](https://docs.keenable.ai/api-reference/search#request) on `/v1/search`. Over MCP, an integrator can pin the mode with [`_meta["keenable/overrides"]`](https://docs.keenable.ai/mcp-server#operator-overrides-request-_meta). If neither is set, the search runs in `pro` mode, unless your organization has a different default. The response includes the mode that served the call.
 ## Reading usage per call
-Every billed call reports what it cost. The API counts cost in credits: 1 credit is \$0.004, so \$1 is 250 credits and a call at \$4 per 1,000 costs 1 credit. Over HTTP, a `/v1/search` response, and each page a `/v1/fetch` call reads, carries a `usage` object:
+Every billed search and fetch reports what it cost. A [SELECT](https://docs.keenable.ai/select.md) result doesn't: the [Usage API](https://docs.keenable.ai/api-reference/usage.md) gives what your queries cost each day. The API counts cost in credits: 1 credit is \$0.004, so \$1 is 250 credits and a call at \$4 per 1,000 costs 1 credit. Over HTTP, a `/v1/search` response, and each page a `/v1/fetch` call reads, carries a `usage` object:
 ```json theme={"theme":{"light":"github-light-high-contrast","dark":"dark-plus"}}
 "usage": { "sku": "search.pro", "amount": 1, "credits": 1, "paid": true, "credits_remaining": 99120, "cost": { "amount": 0.004, "amount_decimal": "0.004", "currency": "usd" }, "balance": { "amount": 396.48, "amount_decimal": "396.48", "currency": "usd" } }
 ```
@@ -76,6 +67,6 @@ Credits you buy, by top-up or [auto top-up](https://docs.keenable.ai/auto-top-up
 * **In debt:** if your prepaid balance is negative when a grant or promo credit arrives, it pays off that debt first. Only the remainder can expire.
 ## When credits run out
 If you've used the allowance and your prepaid balance is used up, `/v1/search` and `/v1/fetch` return [`402`](https://docs.keenable.ai/errors#402) with the code `insufficient_credits`. The body links to the billing page in `billing_url`. Top up in the [console](https://app.keenable.ai/console) to resume, or wait for the allowance to reset.
-A WebQL query that succeeds is charged once it has run, so one that finishes after your credits ran out is still charged, and your prepaid balance can go slightly below zero. The free allowance pays that. About once an hour, Keenable moves as much of the amount below zero as the allowance you have left can cover; if this month's allowance is used up, that happens within an hour of the next reset. What the allowance cannot cover stays below zero until a top-up or the following reset pays it. If your contract allows a negative balance, the amount is billed instead.
+A [SELECT](https://docs.keenable.ai/select.md) query that succeeds is charged once it has run. If your credits run out while it runs, it is still charged, and your prepaid balance can go below zero. The free allowance pays that. About once an hour, Keenable moves as much of the amount below zero as the allowance you have left can cover; if this month's allowance is used up, that happens within an hour of the next reset. What the allowance cannot cover stays below zero until a top-up or the following reset pays it. If your contract allows a negative balance, the amount is billed instead.
 To avoid the `402`, turn on [auto top-up](https://docs.keenable.ai/auto-top-up.md). It adds to your balance whenever it runs low.
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

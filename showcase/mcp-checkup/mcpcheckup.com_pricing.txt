@@ -17,6 +17,8 @@ Report page ownership
 public, unowned
 Servers you can follow
 Not included
+Confirmed tool list
+Not included
 Older change history
 Not included
 Billing
@@ -34,6 +36,8 @@ unreachable or protocol check failed (once two runs in a row find it) · recover
 Report page ownership
 yours, listed in your account
 Servers you can follow
+Confirmed tool list
+Not included
 Older change history
 Not included
 Billing
@@ -53,6 +57,8 @@ same, checked every 15 minutes; uptime checked every minute, and the two uptime 
 Report page ownership
 same
 Servers you can follow
+Confirmed tool list
+for servers you claim: confirm the tool list you intend; later checks compare with it, and a difference in tool names or input schemas shows as an unconfirmed change
 Older change history
 Tool list changes from before the last 90 days too, up to the newest 100 per server, and older tool history entries for the first 50 tools by name (for everyone else, only from the last 90 days)
 Billing

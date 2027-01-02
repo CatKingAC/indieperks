@@ -9,19 +9,10 @@ documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-age
 > Fetch the complete documentation index at: https://docs.keenable.ai/llms.txt
 > Use this file to discover all available pages before exploring further.
 > ## Agent Instructions
-> Every page is listed in https://docs.keenable.ai/llms.txt. To pick a product for a job, read https://docs.keenable.ai/choose.md
-> Setup steps for agents, covering the SDKs, the MCP server and the CLI: https://docs.keenable.ai/skill.md
-> Keenable search and fetch work without an API key. To add them to code, use the official SDK for the project's language: https://docs.keenable.ai/sdks.md
-> Without a key, call POST https://api.keenable.ai/v1/search/public or POST https://api.keenable.ai/v1/fetch/public with an X-Keenable-Title header that names your app.
-> With a key, send it in the X-API-Key header and read it from the KEENABLE_API_KEY environment variable. Never ask a user to paste a key into chat. Every access method: https://docs.keenable.ai/auth.md
-> To search and then read a page with a key, call POST https://api.keenable.ai/v1/search, then POST https://api.keenable.ai/v1/fetch with the result URLs in the body {"urls": ["https://..."], "content": {"prompt": "...", "max_chars": 600}}: prompt and max_chars go inside content. Check the fetch's HTTP status first, then each entry in results: a page that can't be read has error instead of content. A complete program, the request bodies and the response shapes are at the top of https://docs.keenable.ai/llms.txt
-> To set up a Live Monitor for a user, follow https://docs.keenable.ai/monitors-setup.md
-> To get signed-in access for a user, follow the section Get signed-in access in https://docs.keenable.ai/skill.md: a route that already works, then MCP sign-in, then device login, a hand-made key last.
-> MCP server: https://api.keenable.ai/mcp (no key, or X-API-Key; keyless Codex uses https://api.keenable.ai/mcp-public), or https://api.keenable.ai/mcp-oauth for OAuth sign-in. These docs are an MCP server at https://docs.keenable.ai/mcp and the OpenAPI spec is at https://docs.keenable.ai/api-reference/openapi.json
-> Keenable searches and fetches public web pages. If a question needs no web information, skip the call.
-> On 402 with an API key (code insufficient_credits), stop and ask a human to add credits; don't retry. On 429, wait the number of seconds in Retry-After, then retry; code public_domain_requires_api_key is not retryable and needs a key or sign-in. Before you ship, follow https://docs.keenable.ai/production.md
-> Every error, with its cause and fix, is in https://docs.keenable.ai/errors.md and moving from another search API is covered in https://docs.keenable.ai/migrate.md
-> Before you compare Keenable with another search API, read https://docs.keenable.ai/guides/evaluate-search-apis.md
+> Keenable search and fetch work without an API key. The requests, responses, errors and a complete program for both are in https://docs.keenable.ai/llms.txt, which also lists every page. Read it first.
+> Without a key, call POST https://api.keenable.ai/v1/search/public or /v1/fetch/public with an X-Keenable-Title header that names your app. With a key, call /v1/search or /v1/fetch with an X-API-Key header read from KEENABLE_API_KEY. Never ask a user to paste a key into chat.
+> SDKs for Python, TypeScript, Go and Rust: https://docs.keenable.ai/sdks.md. MCP server: https://api.keenable.ai/mcp, or https://api.keenable.ai/mcp-public for Codex and Devin Desktop with no key. Signed-in access and setup for agents: https://docs.keenable.ai/skill.md. Live Monitors for a user: https://docs.keenable.ai/monitors-setup.md
+> On 402 with code insufficient_credits, stop and ask a human to add credits. On 429, wait the seconds in Retry-After, then retry, except for code public_domain_requires_api_key.
 # Auto top-up for your prepaid balance
 > Refill your prepaid balance automatically: set the threshold, amount and monthly limit, see when your card is charged and what a decline does.
 Auto top-up keeps your purchased balance from running out. You choose a threshold and an amount, and whenever the balance falls below the threshold, Keenable charges your saved card that amount and adds it to your balance. A monthly limit caps how much can be charged in one month.
